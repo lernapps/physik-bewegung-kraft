@@ -44,37 +44,36 @@ Kräfte in einer Linie addieren oder abziehen, das Kräfteparallelogramm zeichne
 ### Ausprobieren
 
 Nach dieser Seite kannst du Kräfte auf einen Körper zu einer Gesamtkraft zusammensetzen und erkennen, wann Kräftegleichgewicht herrscht.
-Du weißt schon: Ein Kraftpfeil zeigt mit seiner Länge den Betrag in N und mit seiner Spitze die Richtung.
+Du weißt schon: Ein Kraftpfeil zeigt mit der Länge den Betrag in N und mit der Spitze die Richtung.
 
-Zwei Mannschaften ziehen an einem Seil. Die Pfeile an der Seilmitte zeigen die Kraft von A nach links und die von B nach rechts. Die Regler „Kraft von A“ und „Kraft von B“ stellen beide Kräfte ein. Unter dem Bild steht, was alle Kräfte zusammen bewirken. „Los“ lässt das Seil 3 s laufen.
-Stelle erst zwei verschiedene, dann zwei gleiche Kräfte ein. Achte darauf, wohin sich die Seilmitte bewegt.
+Das Seil ist ein Modell für zwei Kräfte an einem Körper: Wir betrachten nur die Seilmitte, an der zwei Mannschaften ziehen. Die Pfeile dort zeigen die Kraft von A nach links und die von B nach rechts. Die Regler „Kraft von A“ und „Kraft von B“ stellen beide ein, der Maßstab unten zeigt die Länge von 100 N. Unter dem Bild steht die Gesamtkraft. (Beim echten Tauziehen zählt auch der Stand auf dem Boden.)
+Stelle erst verschiedene, dann gleiche Kräfte ein.
 
-Interaktiv: Mannschaft A zieht mit 200 N nach links, Mannschaft B mit 350 N nach rechts. Die Gesamtkraft ist 150 N nach rechts. Bei 400 kg Gesamtmasse wandert die Seilmitte in 3 s etwa 1,7 m nach rechts. Bei zwei gleichen Kräften ist die Gesamtkraft 0 N, und das Seil bleibt in Ruhe.
+Interaktiv: Mannschaft A zieht mit 200 N nach links, Mannschaft B mit 350 N nach rechts. Die Gesamtkraft an der Seilmitte ist 150 N nach rechts. Bei zwei gleichen Kräften ist die Gesamtkraft 0 N, es gibt keine Richtung.
 
 ### Die Gesamtkraft
 
 Alle Kräfte an einem Körper kannst du durch eine einzige Kraft ersetzen, die **Gesamtkraft** $F_{\text{ges}}$. Sie wirkt wie alle zusammen.
-Zeigen zwei Kräfte in dieselbe Richtung, addierst du die Beträge. Zeigen sie gegeneinander, ziehst du die kleinere von der größeren ab. Die Gesamtkraft zeigt dann in die Richtung der größeren.
+Zeigen zwei Kräfte in dieselbe Richtung, addierst du die Beträge. Zeigen sie gegeneinander, ziehst du die kleinere von der größeren ab. Die Gesamtkraft zeigt dann wie die größere.
 
 Zwei Kräfte in einer Linie:
 - Die Kräfte | Die Gesamtkraft
 - zeigen in dieselbe Richtung | Beträge addieren, Richtung bleibt
 - zeigen gegeneinander | Beträge abziehen, Richtung der größeren
-- sind gleich groß und zeigen gegeneinander | 0 N
+- sind gleich groß und zeigen gegeneinander | 0 N, ohne Richtung
 
-Beispiel: A zieht mit 250 N nach links, B mit 300 N nach rechts. Das Seil wird mit 300 N − 250 N = 50 N nach rechts gezogen, nicht mit 300 N.
-Ist die Gesamtkraft 0 N, herrscht **Kräftegleichgewicht**: Die Kräfte heben ihre Wirkung auf, auch wenn jede einzelne Kraft groß ist.
+Beispiel: A zieht mit 250 N nach links, B mit 300 N nach rechts. Auf die Seilmitte wirkt insgesamt eine Kraft von 300 N − 250 N = 50 N nach rechts, nicht von 300 N.
+Ist die Gesamtkraft 0 N, herrscht **Kräftegleichgewicht**: Die Kräfte heben ihre Wirkung auf, auch wenn jede groß ist.
 
 **Merke: Merke**
 
-Die größere Mannschaft zieht nicht mit ihrer ganzen Kraft: Die Kraft der Gegenseite geht davon ab.
-Beträge addierst du nur, wenn die Kräfte in dieselbe Richtung zeigen.
+Die Gesamtkraft ist kleiner als die größere Einzelkraft, weil die Gegenkraft abgezogen wird. Beträge addierst du nur, wenn die Kräfte in dieselbe Richtung zeigen.
 
 ### Kräfte im Winkel
 
-Oft zeigen zwei Kräfte nicht in eine Linie, zum Beispiel wenn zwei Kinder einen Schlitten schräg ziehen. Dann zeichnest du ein **Kräfteparallelogramm**: Beide Pfeile starten am Angriffspunkt. Ergänze sie mit gestrichelten Linien zu einem Parallelogramm. Seine Diagonale vom Angriffspunkt aus ist die Gesamtkraft.
+Oft zeigen zwei Kräfte nicht in eine Linie, etwa wenn zwei Kinder einen Schlitten schräg ziehen. Dann zeichnest du ein **Kräfteparallelogramm**: Beide Pfeile starten am Angriffspunkt, gestrichelte Linien ergänzen sie zum Parallelogramm. Seine Diagonale ab dem Angriffspunkt ist die Gesamtkraft.
 Im Bild liegt ein Raster, ein Kästchen sind 10 N. Die Regler „Winkel“, „Kraft F1“ und „Kraft F2“ stellen den Winkel zwischen den Kräften und ihre Beträge ein. Unter dem Bild steht die Gesamtkraft F.
-Stelle 0°, 90° und 180° ein und vergleiche F mit den Beträgen von F1 und F2. Bei 90° ist das Parallelogramm ein Rechteck. Seine Diagonale misst du am Raster oder rechnest sie mit dem Satz des Pythagoras.
+Stelle 0°, 90° und 180° ein und vergleiche F mit F1 und F2. Bei 90° ist das Parallelogramm ein Rechteck. Seine Diagonale misst du am Raster oder rechnest sie mit dem Satz des Pythagoras.
 
 Interaktiv: Zwei Kräfte, F1 = 20 N und F2 = 30 N, bilden einen Winkel von 90°. Das Parallelogramm ist ein Rechteck, seine Diagonale ist die Gesamtkraft: F = 36,1 N. Bei 0° ist F = 50 N (die Summe), bei 180° ist F = 10 N (die Differenz).
 
@@ -82,7 +81,7 @@ Interaktiv: Zwei Kräfte, F1 = 20 N und F2 = 30 N, bilden einen Winkel von 90°.
 
 - Aufgabe `gesamtkraft-ablesen` (unten)
 
-- Aufgabe `seil-gezogen` (unten)
+- Aufgabe `moegliche-gesamtkraft` (unten)
 
 - Aufgabe `fehlende-kraft` (unten)
 
@@ -181,18 +180,18 @@ Nr. | angaben | Lösung | F2 | F3
 67 | Am Körper ziehen 2 Kräfte in einer Linie: 80 N nach links, 80 N nach rechts. Ein Kästchen sind 20 N. | 0 N | 80 N nach links | 160 N nach rechts
 ```
 
-### Aufgabe seil-gezogen
+### Aufgabe moegliche-gesamtkraft
 
-- Aufgabe: Mannschaft A zieht mit 520 N nach links, Mannschaft B mit 480 N nach rechts. Wie wird das Seil gezogen?
+- Aufgabe: Zwei Kräfte mit 30 N und 40 N greifen an einem Körper an. Der Winkel zwischen ihnen kann beliebig sein. Welche Gesamtkraft kann sich ergeben?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Mit 520 N nach links, denn die größere Mannschaft gewinnt mit ihrer ganzen Kraft. – Auch B zieht, und diese Kraft geht von der Kraft von A ab.
-  - ✗ Mit 1000 N nach links, denn beide Kräfte wirken am Seil. – Beträge addierst du nur bei gleicher Richtung. Hier ziehen die Mannschaften gegeneinander.
-  - ✓ Mit 40 N nach links, denn die Gesamtkraft ist der Unterschied der Beträge. – 520 N − 480 N = 40 N, in Richtung der größeren Kraft.
-  - ✗ Gar nicht, denn die Kräfte sind fast gleich, also herrscht Kräftegleichgewicht. – Kräftegleichgewicht gilt nur bei genau gleichen Beträgen. Ein kleiner Unterschied bleibt als Gesamtkraft übrig.
-- Lösung: Mit 40 N nach links, denn die Gesamtkraft ist der Unterschied der Beträge.
-- Erklärung: Gegeneinander gerichtete Kräfte ziehen voneinander ab. Die Gesamtkraft zeigt in die Richtung der größeren.
-- Link: [../?via=tutor#seil-gezogen](../?via=tutor#seil-gezogen)
+  - ✗ 5 N, wenn die Kräfte fast gegeneinander zeigen. – Am kleinsten wird die Gesamtkraft bei genau entgegengesetzten Kräften. Wie groß ist sie dann?
+  - ✗ 0 N, denn zwei Kräfte können sich immer aufheben. – Aufheben können sich nur gleich große Kräfte, die gegeneinander zeigen. Hier sind die Beträge verschieden.
+  - ✓ 50 N, wenn die Kräfte im rechten Winkel stehen. – Zwischen den Grenzfällen bei 0° und 180° liegen alle anderen Winkel.
+  - ✗ 80 N, wenn die Kräfte in dieselbe Richtung zeigen. – Zeigen beide in dieselbe Richtung, addierst du die Beträge. Wie viel ergibt das?
+- Lösung: 50 N, wenn die Kräfte im rechten Winkel stehen.
+- Erklärung: Die Gesamtkraft liegt zwischen der Differenz (10 N bei 180°) und der Summe (70 N bei 0°). Bei 90° sind es 50 N.
+- Link: [../?via=tutor#moegliche-gesamtkraft](../?via=tutor#moegliche-gesamtkraft)
 
 ### Aufgabe fehlende-kraft
 
@@ -378,7 +377,7 @@ Nr. | angaben | Lösung | F10
 
 ### Aufgabe vierte-kraft
 
-- Aufgabe: „Ein Wagen ruht. Zwei Kinder ziehen ihn nach rechts, mit {a} N und mit {b} N. Ein drittes Kind zieht mit {c} N nach links. Mit welcher Kraft muss ein viertes Kind nach links ziehen, damit der Wagen weiter ruht?“
+- Aufgabe: „Ein Wagen ruht auf ebenem Boden, Reibung lassen wir weg. Zwei Kinder ziehen ihn nach rechts, mit {a} N und mit {b} N. Ein drittes Kind zieht mit {c} N nach links. Mit welcher Kraft muss ein viertes Kind nach links ziehen, damit der Wagen weiter ruht?“
 - Antwortformat: eine Zahl eintippen (N)
 - Tipp der App: „Im Gleichgewicht ist die Summe der Kräfte nach links so groß wie die Summe der Kräfte nach rechts.“
 - Lösungsweg:
@@ -391,71 +390,71 @@ Nr. | angaben | Lösung | F10
 
 ```
 Nr. | a | b | c | Lösung | F1 | F2
-1 | 100 | 50 | 30 | 120 N | 180 | 150
-2 | 80 | 80 | 40 | 120 N | 200 | 160
-3 | 40 | 30 | 50 | 20 N | 120 | 70
-4 | 60 | 50 | 60 | 50 N | 170 | 110
-5 | 80 | 100 | 60 | 120 N | 240 | 180
-6 | 50 | 90 | 70 | 70 N | 210 | 140
-7 | 70 | 70 | 20 | 120 N | 160 | 140
-8 | 100 | 50 | 80 | 70 N | 230 | 150
-9 | 40 | 60 | 40 | 60 N | 140 | 100
-10 | 50 | 30 | 50 | 30 N | 130 | 80
-11 | 110 | 100 | 80 | 130 N | 290 | 210
-12 | 70 | 70 | 30 | 110 N | 170 | 140
-13 | 50 | 100 | 40 | 110 N | 190 | 150
-14 | 110 | 100 | 50 | 160 N | 260 | 210
-15 | 50 | 100 | 30 | 120 N | 180 | 150
-16 | 100 | 40 | 80 | 60 N | 220 | 140
-17 | 100 | 90 | 80 | 110 N | 270 | 190
-18 | 40 | 100 | 40 | 100 N | 180 | 140
-19 | 80 | 40 | 40 | 80 N | 160 | 120
-20 | 60 | 30 | 20 | 70 N | 110 | 90
-21 | 70 | 60 | 70 | 60 N | 200 | 130
-22 | 60 | 70 | 20 | 110 N | 150 | 130
-23 | 100 | 60 | 70 | 90 N | 230 | 160
-24 | 100 | 80 | 70 | 110 N | 250 | 180
-25 | 110 | 90 | 70 | 130 N | 270 | 200
-26 | 60 | 90 | 50 | 100 N | 200 | 150
-27 | 120 | 50 | 60 | 110 N | 230 | 170
-28 | 120 | 60 | 20 | 160 N | 200 | 180
-29 | 40 | 60 | 50 | 50 N | 150 | 100
-30 | 120 | 90 | 50 | 160 N | 260 | 210
-31 | 120 | 40 | 70 | 90 N | 230 | 160
-32 | 90 | 60 | 30 | 120 N | 180 | 150
-33 | 40 | 100 | 70 | 70 N | 210 | 140
-34 | 60 | 80 | 40 | 100 N | 180 | 140
-35 | 120 | 90 | 60 | 150 N | 270 | 210
-36 | 50 | 100 | 80 | 70 N | 230 | 150
-37 | 110 | 40 | 70 | 80 N | 220 | 150
-38 | 40 | 70 | 20 | 90 N | 130 | 110
-39 | 70 | 30 | 40 | 60 N | 140 | 100
-40 | 60 | 90 | 80 | 70 N | 230 | 150
-41 | 120 | 30 | 30 | 120 N | 180 | 150
-42 | 70 | 60 | 60 | 70 N | 190 | 130
-43 | 60 | 100 | 40 | 120 N | 200 | 160
-44 | 120 | 100 | 20 | 200 N | 240 | 220
-45 | 90 | 90 | 40 | 140 N | 220 | 180
-46 | 80 | 90 | 30 | 140 N | 200 | 170
-47 | 40 | 50 | 70 | 20 N | 160 | 90
-48 | 70 | 100 | 30 | 140 N | 200 | 170
-49 | 70 | 70 | 80 | 60 N | 220 | 140
-50 | 80 | 60 | 70 | 70 N | 210 | 140
-51 | 70 | 90 | 40 | 120 N | 200 | 160
-52 | 100 | 70 | 70 | 100 N | 240 | 170
-53 | 120 | 40 | 30 | 130 N | 190 | 160
-54 | 90 | 60 | 40 | 110 N | 190 | 150
-55 | 50 | 80 | 60 | 70 N | 190 | 130
-56 | 90 | 30 | 40 | 80 N | 160 | 120
-57 | 60 | 40 | 30 | 70 N | 130 | 100
-58 | 110 | 50 | 40 | 120 N | 200 | 160
-59 | 40 | 40 | 20 | 60 N | 100 | 80
-60 | 50 | 70 | 30 | 90 N | 150 | 120
-61 | 80 | 60 | 20 | 120 N | 160 | 140
-62 | 100 | 50 | 70 | 80 N | 220 | 150
-63 | 110 | 50 | 20 | 140 N | 180 | 160
-64 | 50 | 90 | 80 | 60 N | 220 | 140
-65 | 90 | 70 | 50 | 110 N | 210 | 160
-66 | 80 | 100 | 30 | 150 N | 210 | 180
-67 | 80 | 30 | 50 | 60 N | 160 | 110
+1 | 70 | 30 | 20 | 80 N | 120 | 100
+2 | 50 | 60 | 30 | 80 N | 140 | 110
+3 | 30 | 20 | 30 | 20 N | 80 | 50
+4 | 40 | 30 | 40 | 30 N | 110 | 70
+5 | 60 | 70 | 40 | 90 N | 170 | 130
+6 | 40 | 60 | 50 | 50 N | 150 | 100
+7 | 50 | 50 | 10 | 90 N | 110 | 100
+8 | 70 | 30 | 60 | 40 N | 160 | 100
+9 | 30 | 40 | 20 | 50 N | 90 | 70
+10 | 40 | 20 | 30 | 30 N | 90 | 60
+11 | 80 | 70 | 60 | 90 N | 210 | 150
+12 | 50 | 50 | 20 | 80 N | 120 | 100
+13 | 40 | 70 | 20 | 90 N | 130 | 110
+14 | 80 | 70 | 40 | 110 N | 190 | 150
+15 | 30 | 70 | 20 | 80 N | 120 | 100
+16 | 70 | 60 | 60 | 70 N | 190 | 130
+17 | 60 | 30 | 30 | 60 N | 120 | 90
+18 | 40 | 20 | 10 | 50 N | 70 | 60
+19 | 50 | 40 | 50 | 40 N | 140 | 90
+20 | 40 | 50 | 10 | 80 N | 100 | 90
+21 | 70 | 40 | 50 | 60 N | 160 | 110
+22 | 70 | 60 | 50 | 80 N | 180 | 130
+23 | 80 | 60 | 50 | 90 N | 190 | 140
+24 | 40 | 60 | 40 | 60 N | 140 | 100
+25 | 80 | 30 | 40 | 70 N | 150 | 110
+26 | 80 | 40 | 10 | 110 N | 130 | 120
+27 | 30 | 40 | 30 | 40 N | 100 | 70
+28 | 80 | 70 | 30 | 120 N | 180 | 150
+29 | 80 | 30 | 50 | 60 N | 160 | 110
+30 | 60 | 40 | 10 | 90 N | 110 | 100
+31 | 30 | 70 | 50 | 50 N | 150 | 100
+32 | 40 | 60 | 30 | 70 N | 130 | 100
+33 | 80 | 70 | 50 | 100 N | 200 | 150
+34 | 40 | 70 | 60 | 50 N | 170 | 110
+35 | 70 | 20 | 50 | 40 N | 140 | 90
+36 | 60 | 40 | 20 | 80 N | 120 | 100
+37 | 30 | 50 | 10 | 70 N | 90 | 80
+38 | 50 | 20 | 30 | 40 N | 100 | 70
+39 | 40 | 60 | 60 | 40 N | 160 | 100
+40 | 80 | 20 | 20 | 80 N | 120 | 100
+41 | 50 | 40 | 40 | 50 N | 130 | 90
+42 | 50 | 70 | 60 | 60 N | 180 | 120
+43 | 60 | 70 | 30 | 100 N | 160 | 130
+44 | 60 | 60 | 20 | 100 N | 140 | 120
+45 | 30 | 40 | 50 | 20 N | 120 | 70
+46 | 50 | 70 | 20 | 100 N | 140 | 120
+47 | 50 | 50 | 60 | 40 N | 160 | 100
+48 | 60 | 40 | 50 | 50 N | 150 | 100
+49 | 70 | 50 | 50 | 70 N | 170 | 120
+50 | 80 | 30 | 10 | 100 N | 120 | 110
+51 | 40 | 50 | 40 | 50 N | 130 | 90
+52 | 60 | 20 | 30 | 50 N | 110 | 80
+53 | 40 | 30 | 20 | 50 N | 90 | 70
+54 | 70 | 40 | 20 | 90 N | 130 | 110
+55 | 30 | 30 | 10 | 50 N | 70 | 60
+56 | 30 | 50 | 20 | 60 N | 100 | 80
+57 | 70 | 30 | 10 | 90 N | 110 | 100
+58 | 30 | 60 | 60 | 30 N | 150 | 90
+59 | 60 | 50 | 30 | 80 N | 140 | 110
+60 | 60 | 20 | 40 | 40 N | 120 | 80
+61 | 30 | 50 | 30 | 50 N | 110 | 80
+62 | 50 | 30 | 50 | 30 N | 130 | 80
+63 | 50 | 50 | 50 | 50 N | 150 | 100
+64 | 30 | 20 | 10 | 40 N | 60 | 50
+65 | 70 | 40 | 40 | 70 N | 150 | 110
+66 | 60 | 60 | 30 | 90 N | 150 | 120
+67 | 80 | 20 | 60 | 40 N | 160 | 100
 ```

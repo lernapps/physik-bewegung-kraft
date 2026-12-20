@@ -44,17 +44,17 @@ Beschleunigung als Änderung des Tempos pro Sekunde erklären: an einem Auto, da
 ### Ausprobieren
 
 Nach dieser Seite kannst du die Beschleunigung berechnen: wie stark sich das Tempo in einer Sekunde ändert.
-Du weißt schon, dass ein Auto beim Anfahren schneller wird und beim Bremsen langsamer.
+Du weißt schon, dass ein Auto beim Anfahren schneller wird und beim Bremsen langsamer. Mit „Tempo“ meinen wir den Betrag der Geschwindigkeit, also die Zahl in m/s.
 
-Ein Auto steht an der Ampel und fährt an. Die Kamera setzt jede Sekunde einen Punkt. Unter jedem Punkt stehen die Zeit und das Tempo in m/s.
-Der Regler „Zugkraft“ stellt ein, wie stark der Motor das Auto zieht. Das Auto startet immer mit Tempo 0.
-Stelle die Zugkraft auf 1, auf 2 und auf 4 und vergleiche: Wie viele m/s kommen in jeder Sekunde dazu? „Noch einmal ablaufen“ zeigt die Fahrt in Echtzeit.
+Ein Modellauto mit 1 kg Masse steht still und fährt an. Die Kamera setzt jede Sekunde einen Punkt. Unter jedem Punkt stehen die Zeit und das Tempo in m/s.
+Der Regler „Antrieb“ stellt in N ein, wie stark das Auto angetrieben wird. Das Auto startet immer mit Tempo 0.
+Stelle den Antrieb auf 1, auf 2 und auf 4 und vergleiche: Wie viele m/s kommen in jeder Sekunde dazu? „Noch einmal ablaufen“ zeigt die Fahrt in Echtzeit.
 
-Interaktiv: Ein Auto startet mit Tempo 0. Die Kamera setzt jede Sekunde einen Punkt. Bei Zugkraft 2 zeigen die Punkte das Tempo 0, 2, 4, 6, 8 und 10 m/s nach 0, 1, 2, 3, 4 und 5 s. Das Tempo wächst jede Sekunde um 2 m/s. Bei Zugkraft 4 wächst es jede Sekunde um 4 m/s, bei Zugkraft 1 um 1 m/s.
+Interaktiv: Ein Modellauto mit 1 kg Masse startet mit Tempo 0. Die Kamera setzt jede Sekunde einen Punkt. Bei Antrieb 2 N zeigen die Punkte das Tempo 0, 2, 4, 6, 8 und 10 m/s nach 0, 1, 2, 3, 4 und 5 s. Das Tempo wächst jede Sekunde um 2 m/s. Bei Antrieb 4 N wächst es jede Sekunde um 4 m/s, bei Antrieb 1 N um 1 m/s.
 
 ### Tempo je Sekunde
 
-Bei Zugkraft 2 wächst das Tempo jede Sekunde um 2 m/s, bei Zugkraft 4 um 4 m/s. Das Tempo ändert sich gleichmäßig.
+Bei Antrieb 2 wächst das Tempo jede Sekunde um 2 m/s, bei Antrieb 4 um 4 m/s. Das Tempo ändert sich gleichmäßig.
 Wie stark, sagt die **Beschleunigung**.
 
 - **Beschleunigung**: Die Beschleunigung $a$ sagt, um wie viel m/s das Tempo in einer Sekunde wächst. Man teilt die Änderung des Tempos $\Delta v$ (Endtempo minus Anfangstempo) durch die Zeit $\Delta t$, in der sie geschieht.
@@ -99,7 +99,7 @@ Rechne km/h zuerst in m/s um (km/h geteilt durch 3,6). Bremst ein Auto, wird das
 
 ### Aufgabe beschleunigung-lesen
 
-- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht einen Tisch. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
+- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
 - Aufgabe: „Das Auto fährt gleichmäßig beschleunigt. Wie groß ist seine Beschleunigung? Zeit und Tempo stehen an den Punkten. {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
@@ -303,8 +303,12 @@ Nr. | v0 | t | v1 | Lösung | F1 | F2 | F3
 
 ### Aufgabe bremsen-beschleunigung
 
-- Aufgabe: Ein Auto bremst von 20 m/s auf 10 m/s. Es wird nicht schneller, also hat es keine Beschleunigung.
-- Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
-- Lösung: Die Aussage stimmt nicht.
-- Erklärung: Das Tempo ändert sich, nur nach unten. Die Änderung $\Delta v$ ist negativ, also ist auch die Beschleunigung negativ.
+- Aufgabe: Ein Auto bremst gleichmäßig. Die Tabelle zeigt sein Tempo zu drei Zeiten. Wie groß ist seine Beschleunigung in m/s²?
+- Antwortformat: eine Zahl eintippen (m/s²)
+- Lösung: −3 m/s² (erlaubte Abweichung: 0,05 m/s²)
+- Erklärung: Das Tempo ändert sich in 5 s um $\Delta v = -15$ m/s. Also ist $a = -15 / 5 = -3$ m/s².
+- Typische Fehler und was die App sagt:
+  - 3: Prüfe das Vorzeichen. Wird das Tempo größer oder kleiner?
+  - -15: Das ist die Änderung über die ganze Zeit. Die Beschleunigung gilt für eine Sekunde.
+  - 1: Du hast das Endtempo durch die Zeit geteilt. Das Auto startet nicht bei 0.
 - Link: [../?via=tutor#bremsen-beschleunigung](../?via=tutor#bremsen-beschleunigung)

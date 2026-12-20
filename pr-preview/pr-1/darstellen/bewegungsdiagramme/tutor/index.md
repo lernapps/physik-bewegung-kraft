@@ -45,25 +45,25 @@ Eine Bewegung im Weg-Zeit- und im Geschwindigkeit-Zeit-Diagramm darstellen und a
 
 Nach dieser Seite kannst du eine Bewegung in einem Weg-Zeit-Diagramm und in einem Geschwindigkeit-Zeit-Diagramm ablesen. Du weißt schon, wie du aus Strecke und Zeit das Tempo berechnest.
 
-Ein Fahrrad fährt 3 s, steht 2 s und fährt dann 4 s langsamer weiter. Oben steht das **Weg-Zeit-Diagramm** (s-t): waagerecht die Zeit $t$ in s, senkrecht der Weg $s$ in m, gemessen vom Start. Darunter steht das **Geschwindigkeit-Zeit-Diagramm** (v-t): senkrecht das Tempo $v$ in m/s. Unter beiden liegt die Bahn als gerade Linie mit Wagen und Spur. Der Regler „Zeit t“ schiebt die Zeit. Schiebe ihn langsam und achte auf beide Linien.
+Ein Fahrrad fährt 3 s mit 4 m/s, steht 2 s und fährt dann 4 s mit 2 m/s weiter. Es bremst und fährt der Einfachheit halber ohne Übergang an. Oben steht das **Weg-Zeit-Diagramm** (s-t): waagerecht die Zeit $t$ in s, senkrecht der Weg $s$ in m, also wie weit das Fahrrad vom Start entfernt ist. Darunter steht das **Geschwindigkeit-Zeit-Diagramm** (v-t): senkrecht das Tempo $v$ in m/s. Unter beiden liegt die Bahn als gerade Linie mit dem Wagen. Der Regler „Zeit t“ schiebt die Zeit. Schiebe ihn langsam und achte auf beide Linien.
 
 Interaktiv: Ein Fahrrad fährt 3 s mit 4 m/s, steht 2 s und fährt dann 4 s mit 2 m/s. Das Weg-Zeit-Diagramm hat die Punkte (0 s | 0 m), (3 s | 12 m), (5 s | 12 m) und (9 s | 20 m). Das Geschwindigkeit-Zeit-Diagramm zeigt nacheinander 4 m/s, 0 m/s und 2 m/s.
 
 ### So liest du die Diagramme
 
-Ein Punkt im s-t-Diagramm sagt: Zu dieser Zeit ist das Fahrrad so weit vom Start entfernt. Das Tempo siehst du am Anstieg der Linie. Das Dreieck im Diagramm zeigt, wie viele Meter es in wie vielen Sekunden schafft.
+Ein Punkt im s-t-Diagramm sagt: Zu dieser Zeit ist das Fahrrad so weit vom Start entfernt. Das Tempo siehst du am Anstieg der Linie. Die gestrichelten Linien $\Delta t$ (Zeit) und $\Delta s$ (Weg) zeigen, wie viele Meter das Fahrrad in wie vielen Sekunden schafft. Wird die Linie steiler, wird das Fahrrad schneller. Wird sie flacher, wird es langsamer.
 
-Interaktiv: Das Weg-Zeit-Diagramm des Fahrrads. Im ersten Abschnitt steigt die Linie in 3 s um 12 m. Das Dreieck zeigt 12 m in 3 s, das sind 4 m/s.
+Interaktiv: Das Weg-Zeit-Diagramm des Fahrrads. Im ersten Abschnitt steigt die Linie in 3 s um 12 m. Die Linien zeigen 12 m in 3 s, das sind 4 m/s.
 
 Linien in den beiden Diagrammen:
 - Bewegung | Linie im s-t | Linie im v-t
 - Stehen | waagerecht | auf 0
-- Gleichmäßig fahren | gerade, ansteigend | waagerecht über 0
+- Gleichförmig fahren (gleiches Tempo) | gerade, ansteigend | waagerecht über 0
 - Schneller fahren | steiler | höher
 
 **Merke: Merke**
 
-Das s-t-Diagramm ist kein Bild der Bahn. Die Bahn ist hier eine gerade Linie. Ein Anstieg der Linie ist kein Berg, er heißt Weg wächst. Waagerecht im s-t heißt Stehen. Waagerecht im v-t heißt gleiches Tempo, nicht Stehen.
+Ein Diagramm ist kein Bild der Bahn. Steigt die Linie im s-t, wächst der Weg. Es geht nicht bergauf. Waagerecht im s-t heißt Stehen. Waagerecht im v-t heißt gleiches Tempo, nicht Stehen.
 
 ### Übung
 
@@ -71,11 +71,13 @@ Das s-t-Diagramm ist kein Bild der Bahn. Die Bahn ist hier eine gerade Linie. Ei
 
 - Aufgabe `tempo-ablesen` (unten)
 
-- Aufgabe `waagerecht-vt` (unten)
+- Aufgabe `lena-waagerecht` (unten)
 
 - Aufgabe `diagramm-zuordnen` (unten)
 
 - Aufgabe `diagramm-geschichte` (unten)
+
+- Aufgabe `schnittpunkt` (unten)
 
 ### Aufgabe weg-ablesen
 
@@ -249,18 +251,18 @@ Nr. | angaben | Lösung | F2
 67 | Weg-Zeit-Diagramm mit den Punkten (t / s): 0 s / 0 m; 3 s / 9 m; 6 s / 15 m; 10 s / 27 m; dazwischen gerade Linien. Markiert ist Abschnitt 2 (von links gezählt). | 2 m/s | 15 m/s
 ```
 
-### Aufgabe waagerecht-vt
+### Aufgabe lena-waagerecht
 
-- Aufgabe: Im Geschwindigkeit-Zeit-Diagramm eines Fahrrads liegt die Linie ein Stück waagerecht oberhalb der Zeitachse. Was macht das Fahrrad in dieser Zeit?
+- Aufgabe: Lena sieht das Geschwindigkeit-Zeit-Diagramm eines Fahrrads. Die Linie liegt zwischen 2 s und 6 s waagerecht bei 3 m/s. Lena sagt: „Da steht das Fahrrad, die Linie bleibt ja waagerecht.“ Was stimmt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Es steht, denn die Linie bleibt auf gleicher Höhe. – Im v-t steht die Höhe für das Tempo. Stehen wäre die Linie auf 0.
-  - ✓ Es fährt mit gleichem Tempo. – Die gleiche Höhe heißt gleiches Tempo. Der Weg wächst gleichmäßig.
-  - ✗ Es fährt in dieser Zeit immer schneller. – Wird es schneller, steigt die Linie im v-t.
-  - ✗ Es fährt auf gerader Strecke langsam und dann schnell. – Eine gleich hohe Linie zeigt kein Wechseln des Tempos.
-- Lösung: Es fährt mit gleichem Tempo.
-- Erklärung: Im v-t heißt waagerecht über 0 gleiches Tempo. Stehen ist die Linie auf 0.
-- Link: [../?via=tutor#waagerecht-vt](../?via=tutor#waagerecht-vt)
+  - ✗ Lena hat recht, denn waagerecht heißt, dass sich nichts ändert. – Im v-t steht die Höhe der Linie für das Tempo. Was sich nicht ändert, ist das Tempo.
+  - ✓ Lena verwechselt die Diagramme. Das Fahrrad fährt in dieser Zeit mit 3 m/s weiter. – Im s-t wäre waagerecht Stehen. Im v-t liegt Stehen auf der Linie bei 0 m/s.
+  - ✗ Lena hat recht, denn der Weg wächst in dieser Zeit nicht mehr. – Bei 3 m/s legt das Fahrrad in jeder Sekunde 3 m zurück. Der Weg wächst also.
+  - ✗ Lena irrt sich, denn das Fahrrad wird in dieser Zeit schneller. – Wird das Fahrrad schneller, steigt die Linie im v-t. Hier bleibt sie auf gleicher Höhe.
+- Lösung: Lena verwechselt die Diagramme. Das Fahrrad fährt in dieser Zeit mit 3 m/s weiter.
+- Erklärung: Im v-t zeigt die Höhe das Tempo. Eine waagerechte Linie über 0 heißt gleiches Tempo.
+- Link: [../?via=tutor#lena-waagerecht](../?via=tutor#lena-waagerecht)
 
 ### Aufgabe diagramm-zuordnen
 
@@ -433,3 +435,16 @@ Nr. | angaben | Lösung | F4
 66 | Weg-Zeit-Diagramm mit den Punkten (t / s): 0 s / 0 m; 4 s / 4 m; 8 s / 16 m; dazwischen gerade Linien. Zur Wahl: A) Das Fahrzeug fährt zwischendurch ein Stück zurück. B) Das Fahrzeug fährt über einen Hügel: hinauf und auf der anderen Seite wieder hinunter. C) Das Fahrzeug wird immer schneller. D) Das Fahrzeug fährt am Schluss schneller als am Anfang. | D) Das Fahrzeug fährt am Schluss schneller als am Anfang. | B) Das Fahrzeug fährt über einen Hügel: hinauf und auf der anderen Seite wieder hinunter.
 67 | Weg-Zeit-Diagramm mit den Punkten (t / s): 0 s / 0 m; 4 s / 24 m; 8 s / 40 m; dazwischen gerade Linien. Zur Wahl: A) Das Fahrzeug fährt am Schluss langsamer als am Anfang. B) Das Fahrzeug bleibt zwischendurch stehen und fährt dann weiter. C) Das Fahrzeug fährt einen Berg hinauf. D) Das Fahrzeug wird immer schneller. | A) Das Fahrzeug fährt am Schluss langsamer als am Anfang. | C) Das Fahrzeug fährt einen Berg hinauf.
 ```
+
+### Aufgabe schnittpunkt
+
+- Aufgabe: Zwei Fahrräder starten am selben Punkt. Das zweite startet 2 s später als das erste. Im Weg-Zeit-Diagramm schneiden sich die beiden Linien bei 4 s und 16 m. Das Diagramm des zweiten Fahrrads ist steiler. Was bedeutet das?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Beide fahren ab 4 s gleich schnell. – Der Schnittpunkt sagt etwas über den Weg, nicht über das Tempo. Das Tempo siehst du am Anstieg der Linien, und der ist verschieden.
+  - ✗ Das erste Fahrrad ist schneller, denn seine Linie beginnt früher. – Wie früh eine Linie beginnt, sagt nichts über ihr Tempo. Vergleiche die Anstiege.
+  - ✓ Bei 4 s sind beide 16 m vom Start entfernt. Das zweite ist schneller und holt das erste ein. – Am Schnittpunkt haben beide denselben Weg. Danach liegt die steilere Linie vorn.
+  - ✗ Bei 4 s bleiben beide Fahrräder stehen. – Stehen wäre eine waagerechte Linie. Beide Linien steigen weiter.
+- Lösung: Bei 4 s sind beide 16 m vom Start entfernt. Das zweite ist schneller und holt das erste ein.
+- Erklärung: Am Schnittpunkt sind beide gleich weit vom Start. Die steilere Linie ist das schnellere Fahrrad.
+- Link: [../?via=tutor#schnittpunkt](../?via=tutor#schnittpunkt)

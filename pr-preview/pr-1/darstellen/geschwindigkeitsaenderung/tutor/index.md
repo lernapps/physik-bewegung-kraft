@@ -43,11 +43,11 @@ Beschreiben, wann sich eine Bewegung beschleunigt, verlangsamt oder die Richtung
 
 ### Ausprobieren
 
-Nach dieser Seite kannst du an einer Bewegungsspur beschreiben, wann sich eine Bewegung beschleunigt, verlangsamt oder die Richtung ändert. Du weißt schon, was Geschwindigkeit ist, und kannst eine Spur lesen.
+Nach dieser Seite kannst du an einer Bewegungsspur beschreiben, wann ein Körper schneller oder langsamer wird oder seine Richtung ändert. Du weißt schon, was Geschwindigkeit ist, und kannst eine Spur lesen.
 
-Ein Wagen fährt auf einem glatten Boden nach rechts. Die Kamera setzt alle 1 s einen Punkt. Der Regler „Tempo“ stellt das Anfangstempo ein. Der Regler „Anschub“ schiebt den Wagen die ganze Zeit nach rechts an. Was das genau ist, lernst du später. Hier zählt nur, was sich an der Spur ändert. Stelle „Anschub“ erst auf 0, dann höher. Vergleiche die Abstände der Punkte.
+Ein Wagen fährt auf einem glatten Boden nach rechts. Die Kamera setzt alle 1 s einen Punkt. Der Regler „Tempo“ stellt das Anfangstempo ein. Der Regler „Antrieb“ schiebt den Wagen die ganze Zeit nach rechts. Die Einheit N steht für Newton, die Einheit der Kraft. Was das genau ist, lernst du später. Hier zählt nur, was sich an der Spur ändert. Sage vorher, wie die Punkte bei Antrieb 0 liegen. Stelle ihn dann auf 0 und danach höher. Vergleiche die Abstände der Punkte.
 
-Interaktiv: Ein Wagen fährt mit 4 m/s nach rechts, die Kamera setzt alle 1 s einen Punkt. Ohne Anschub liegen die Punkte 4 m auseinander, bei 0, 4, 8, 12 m. Mit Anschub rücken die Punkte immer weiter auseinander, der Wagen wird schneller.
+Interaktiv: Ein Wagen fährt mit 4 m/s nach rechts, die Kamera setzt alle 1 s einen Punkt. Ohne Antrieb liegen die Punkte 4 m auseinander, bei 0, 4, 8, 12 m. Mit Antrieb rücken die Punkte immer weiter auseinander, der Wagen wird schneller.
 
 ### Was sich ändern kann
 
@@ -59,6 +59,7 @@ Was die Spur zeigt:
 - Abstände der Punkte werden kleiner, Punkte auf einer Geraden | Das Tempo sinkt: verlangsamen
 - Abstände gleich, Punkte auf einer Geraden | Nichts ändert sich
 - Abstände gleich, Punkte auf einem Bogen | Die Richtung ändert sich
+- Abstände ändern sich, Punkte auf einem Bogen | Tempo und Richtung ändern sich
 
 **Merke: Merke**
 
@@ -66,17 +67,19 @@ Auch eine Kurve mit gleichem Tempo ändert die Geschwindigkeit, weil sich die Ri
 
 ### Bremsen und Kurve
 
-Probiere zwei weitere Fälle. Der Wagen rollt mit Tempo 10 m/s. Mit der Auswahl „Boden“ wählst du Eis, Holz oder Gummi. Sieh nach, wie sich die Spur ändert. Die Kugel unten wird waagerecht vom Tisch geworfen. Der Regler „Tempo“ stellt ihr Tempo ein. Achte auf die Form der Spur.
+Probiere zwei weitere Fälle. Ein Klotz rutscht mit Tempo 10 m/s nach rechts. Mit der Auswahl „Boden“ wählst du Eis, Holz oder Gummi. Je rauer der Boden, desto stärker bremst er. Sage vorher, auf welchem Boden die Punkte am schnellsten zusammenrücken, und sieh nach. Die Kugel darunter wird waagerecht von einem Dach geworfen. Der Regler „Tempo“ stellt ihr Tempo ein. Achte auf die Form der Spur und auf die Abstände.
 
-Interaktiv: Ein Wagen rollt mit 10 m/s nach rechts. Auf Eis liegen die Punkte fast gleich weit auseinander. Auf Holz und Gummi rücken die Punkte immer näher zusammen, der Wagen wird langsamer und bleibt stehen.
+Interaktiv: Ein Klotz rutscht mit 10 m/s nach rechts. Auf Eis rücken die Punkte nur langsam zusammen. Auf Holz und Gummi rücken sie schnell zusammen, der Klotz wird langsamer und bleibt stehen. Auf Gummi geschieht das nach etwa 1,7 s.
 
-Interaktiv: Eine Kugel verlässt waagerecht einen Tisch von 10 m Höhe. Ihre Bahn ist ein Bogen nach unten. Die Punkte liegen auf dem Bogen, die Richtung ändert sich ständig.
+Interaktiv: Eine Kugel verlässt waagerecht ein Dach von 10 m Höhe. Ihre Bahn ist ein Bogen nach unten. Die Punkte liegen auf dem Bogen, ihre Abstände werden größer. Tempo und Richtung ändern sich ständig.
 
 ### Übung
 
 - Aufgabe `aenderung-erkennen` (unten)
 
-- Aufgabe `karussell` (unten)
+- Aufgabe `orte-folgen` (unten)
+
+- Aufgabe `tacho-kurve` (unten)
 
 - Aufgabe `aenderungen-finden` (unten)
 
@@ -84,7 +87,7 @@ Interaktiv: Eine Kugel verlässt waagerecht einen Tisch von 10 m Höhe. Ihre Bah
 
 ### Aufgabe aenderung-erkennen
 
-- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht einen Tisch. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
+- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
 - Aufgabe: „Ein Körper bewegt sich, die Kamera setzt Punkte. Zeit und Ort stehen an den Punkten. Was ändert sich an seiner Bewegung? {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
@@ -130,18 +133,31 @@ Nr. | angaben | Lösung | F5
 27 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
 ```
 
-### Aufgabe karussell
+### Aufgabe orte-folgen
 
-- Aufgabe: Ein Kind sitzt in einem Karussell, das sich mit immer gleichem Tempo dreht. Die Punkte seiner Spur liegen alle gleich weit auseinander. Was gilt für seine Geschwindigkeit?
+- Aufgabe: Ein Wagen fährt geradeaus. Die Kamera setzt jede Sekunde einen Punkt. Die Orte der Punkte sind 0 m, 8 m, 14 m, 18 m und 20 m. Was tut der Wagen?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Sie bleibt gleich, weil das Tempo gleich bleibt. – Zur Geschwindigkeit gehört auch die Richtung. Sie ändert sich im Kreis ständig.
-  - ✗ Sie wächst, weil sich das Kind im Kreis immer weiter bewegt. – Gleich weite Abstände heißen, dass das Tempo gleich bleibt.
-  - ✓ Sie ändert sich, weil sich die Richtung ändert. – Auf einem Kreis zeigt die Bewegung immer in eine andere Richtung.
-  - ✗ Sie sinkt, weil ein Kreis kürzer ist als eine Gerade. – Die Länge der Bahn ändert das Tempo nicht. Die Abstände der Punkte bleiben gleich.
-- Lösung: Sie ändert sich, weil sich die Richtung ändert.
-- Erklärung: Geschwindigkeit hat Tempo und Richtung. Ändert sich eines davon, ändert sich die Geschwindigkeit.
-- Link: [../?via=tutor#karussell](../?via=tutor#karussell)
+  - ✗ Er wird schneller, weil die Orte immer größer werden. – Dass der Ort wächst, heißt nur, dass der Wagen vorwärts fährt. Das Tempo zeigen die Abstände.
+  - ✗ Er fährt gleichmäßig weiter, weil er immer vorwärts fährt. – Vergleiche die Abstände zwischen den Orten. Sind sie gleich?
+  - ✓ Er wird langsamer. – Die Abstände sind 8 m, 6 m, 4 m und 2 m. Sie nehmen ab.
+  - ✗ Er fährt eine Kurve, weil die Abstände nicht gleich sind. – Die Orte liegen auf einer Geraden. Die Abstände zeigen das Tempo, nicht die Richtung.
+- Lösung: Er wird langsamer.
+- Erklärung: Das Tempo steht in den Abständen der Punkte, nicht in den Orten.
+- Link: [../?via=tutor#orte-folgen](../?via=tutor#orte-folgen)
+
+### Aufgabe tacho-kurve
+
+- Aufgabe: Max sagt: Ein Auto fährt mit 50 km/h durch eine Kurve. Seine Geschwindigkeit ändert sich nicht, weil der Tacho immer 50 anzeigt. Was stimmt?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Max hat recht, denn der Tacho zeigt die Geschwindigkeit an. – Der Tacho zeigt nur das Tempo.
+  - ✗ Max hat recht, denn in einer Kurve ändert sich nur die Richtung, und die gehört nicht zur Geschwindigkeit. – Die Richtung gehört zur Geschwindigkeit. Ändert sie sich, ändert sich die Geschwindigkeit.
+  - ✗ Max irrt sich, denn das Tempo muss in einer Kurve kleiner werden. – In einer Kurve kann das Tempo gleich bleiben.
+  - ✓ Max irrt sich. Das Tempo bleibt gleich, aber die Richtung ändert sich. Damit ändert sich die Geschwindigkeit. – Zur Geschwindigkeit gehören Tempo und Richtung. Der Tacho zeigt nur das Tempo.
+- Lösung: Max irrt sich. Das Tempo bleibt gleich, aber die Richtung ändert sich. Damit ändert sich die Geschwindigkeit.
+- Erklärung: Der Tacho zeigt das Tempo. Die Geschwindigkeit hat Tempo und Richtung.
+- Link: [../?via=tutor#tacho-kurve](../?via=tutor#tacho-kurve)
 
 ### Aufgabe aenderungen-finden
 
@@ -159,13 +175,13 @@ Nr. | angaben | Lösung | F5
 
 ### Aufgabe ball-hoch
 
-- Aufgabe: Ein Ball fliegt senkrecht nach oben, steht am höchsten Punkt kurz still und fällt zurück. Welche Aussage über seine Bewegung stimmt?
+- Aufgabe: Ein Ball fliegt senkrecht nach oben, erreicht seinen höchsten Punkt und fällt zurück. Eine Kamera misst jede Sekunde sein Tempo: 20, 10, 0, 10 und 20 m/s. Welche Aussage stimmt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Auf dem Weg nach oben wird er langsamer, oben ist das Tempo kurz null, dann wird er auf dem Rückweg schneller. – Tempo und Richtung wechseln. Die Geschwindigkeit ändert sich auf dem ganzen Weg.
-  - ✗ Seine Geschwindigkeit ändert sich nur am höchsten Punkt, weil er dort die Richtung wechselt. – Schon auf dem Weg hinauf sinkt das Tempo, auf dem Weg hinab wächst es.
-  - ✗ Nach oben ändert sie sich, nach unten nicht, weil Fallen keine Bewegung mit Änderung ist. – Auch beim Herunterfallen wächst das Tempo. Das ist ebenfalls eine Änderung.
-  - ✗ Seine Geschwindigkeit bleibt gleich, weil der Ball auf derselben Linie bleibt. – Eine gerade Bahn heißt nicht gleiche Geschwindigkeit. Das Tempo ändert sich.
-- Lösung: Auf dem Weg nach oben wird er langsamer, oben ist das Tempo kurz null, dann wird er auf dem Rückweg schneller.
-- Erklärung: Auf einer geraden Bahn kann sich das Tempo ändern. Beim Wechsel von Auf nach Ab dreht sich auch die Richtung um.
+  - ✗ Die Geschwindigkeit ändert sich nur am höchsten Punkt, weil der Ball dort die Richtung wechselt. – Vergleiche die Zahlen vor dem höchsten Punkt. Das Tempo ändert sich schon dort.
+  - ✗ Bei der 2. und der 4. Messung hat der Ball dieselbe Geschwindigkeit, denn beide Male sind es 10 m/s. – Das Tempo ist gleich, die Richtung nicht. Zur Geschwindigkeit gehört die Richtung.
+  - ✓ Die Geschwindigkeit ändert sich von Messung zu Messung, beim Steigen und beim Fallen. – Das Tempo ändert sich jede Sekunde um 10 m/s. Oben kehrt sich zudem die Richtung um.
+  - ✗ Beim Fallen ändert sie sich nicht mehr, weil der Ball dann nur noch fällt. – Vergleiche die letzten Zahlen. Auch beim Fallen ändert sich das Tempo.
+- Lösung: Die Geschwindigkeit ändert sich von Messung zu Messung, beim Steigen und beim Fallen.
+- Erklärung: Auf einer geraden Bahn kann sich das Tempo ändern. Beim Wechsel von Auf nach Ab kehrt sich auch die Richtung um.
 - Link: [../?via=tutor#ball-hoch](../?via=tutor#ball-hoch)

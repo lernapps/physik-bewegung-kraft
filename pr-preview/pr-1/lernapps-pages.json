@@ -103,7 +103,7 @@
     },
     {
       "path": "bewegung-kraft/kraft-aendert-geschwindigkeit/",
-      "title": "Kraft und Geschwindigkeit",
+      "title": "Kraft ändert die Geschwindigkeit",
       "competencies": [
         "kraft-aendert-geschwindigkeit"
       ]

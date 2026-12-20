@@ -45,14 +45,14 @@ Das Hebelgesetz F₁ · a₁ = F₂ · a₂ nennen und anwenden: an der Wippe un
 
 Nach dieser Seite kannst du das Hebelgesetz nennen und anwenden. Du kennst schon Kräfte in Newton (N) und ihre Pfeile.
 
-Lisa (30 kg) und Ben (40 kg) sitzen auf einer Wippe. Sie dreht sich um den **Drehpunkt** in der Mitte. Die Plätze sind auf jeder Seite von 1 bis 5 nummeriert, Platz 1 liegt am nächsten am Drehpunkt. Lisa sitzt auf Platz 4, Ben zuerst auch. Der Pfeil an jedem Kind zeigt seine Kraft nach unten, unter der Wippe steht „Masse · Platz“. Stelle mit den Reglern „Platz von Ben“ und „Ben“ (seine Masse) das Gleichgewicht ein. Suche einen Platz für 40 kg, dann für 60 kg.
+Lisa (30 kg) und Ben (40 kg) sitzen auf einer Wippe. Sie dreht sich um den **Drehpunkt** in der Mitte. Die Plätze sind auf jeder Seite von 1 bis 5 nummeriert, Platz 1 liegt am nächsten am Drehpunkt. Lisa sitzt auf Platz 4, Ben zuerst auch. Der Pfeil an jedem Kind zeigt seine Gewichtskraft in N: Jedes Kilogramm zieht auf der Erde mit etwa 10 N nach unten (g = 10 N/kg). Unter der Wippe steht „Masse · Platz“ für beide Kinder. Stelle mit den Reglern „Platz von Ben“ und „Ben“ (seine Masse) das Gleichgewicht ein. Suche den Platz für 40 kg, dann für 60 kg.
 
 Interaktiv: Lisa (30 kg) sitzt auf Platz 4, Ben (40 kg) sitzt zuerst auch auf Platz 4. Masse mal Platz ergibt bei Lisa 120 und bei Ben 160, die Wippe kippt zu Ben. Auf Platz 3 ergibt es bei Ben 120: Gleichgewicht. Mit 60 kg passt Platz 2, mit 30 kg Platz 4.
 
 ### Das Hebelgesetz
 
-Die Wippe ist ein **Hebel**: ein Balken, der sich um einen Drehpunkt dreht. Der **Hebelarm** ist der Abstand zwischen dem Drehpunkt und der Stelle, an der die Kraft angreift. Bei der Wippe ist das der Platz. Die Seite sinkt, auf der „Kraft mal Hebelarm“ größer ist.
-Jedes Kilogramm zieht auf der Erde mit etwa 10 N nach unten (g = 10 N/kg). Bei der Wippe darfst du deshalb „Masse mal Platz“ vergleichen.
+Die Wippe ist ein **Hebel**: ein Balken, der sich um einen Drehpunkt dreht. Der **Hebelarm** ist der Abstand zwischen dem Drehpunkt und der Stelle, an der die Kraft angreift. Die Plätze liegen gleich weit auseinander, darum zählt der Platz wie der Abstand. Die Seite sinkt, auf der „Kraft mal Hebelarm“ größer ist.
+Weil die Gewichtskraft zur Masse gehört, darfst du bei der Wippe „Masse mal Platz“ vergleichen.
 
 - **Hebelgesetz**: Ein Hebel ist im Gleichgewicht, wenn auf beiden Seiten Kraft mal Hebelarm gleich ist.
 
@@ -62,11 +62,11 @@ $F_1$ und $a_1$ gehören zu einer Seite, $F_2$ und $a_2$ zur anderen. Das Produk
 
 **Merke: Merke**
 
-Es zählt das Produkt aus Kraft und Hebelarm, nicht die Summe und nicht der Abstand allein. Ein langer Hebelarm braucht eine kleinere Kraft. Das leichtere Kind sitzt deshalb weiter außen.
+Ein langer Hebelarm braucht eine kleinere Kraft. Das leichtere Kind sitzt deshalb weiter außen.
 
 ### Am Hebel
 
-Links hängt eine Last, rechts drückst du mit einer Kraft nach unten. Die Zahlen an der Skala sind Abstände vom Drehpunkt in m. Der Regler „Kraft“ stellt deine Kraft ein, der Regler „Last“ die Last. Unter dem Hebel steht Kraft mal Hebelarm für beide Seiten. Finde die Kraft für das Gleichgewicht. Stelle dann die Last auf 90 N, rechne die nötige Kraft und prüfe sie am Regler.
+Links hängt eine Last, rechts drückst du mit einer Kraft nach unten. Die Zahlen an der Skala sind Abstände vom Drehpunkt in m, auf beiden Seiten von der Mitte aus gezählt. Der Regler „Kraft“ stellt deine Kraft ein, der Regler „Last“ die Last. Unter dem Hebel steht Kraft mal Hebelarm für beide Seiten. Finde die Kraft für das Gleichgewicht. Stelle dann die Last auf 90 N, rechne die nötige Kraft und prüfe sie am Regler.
 
 Interaktiv: Ein Hebel mit einer Last von 60 N im Abstand 0,4 m links vom Drehpunkt. Rechts drückt eine Kraft im Abstand 0,6 m. Links ist Kraft mal Hebelarm 24 N·m. Die Kraft von 40 N ergibt rechts auch 24 N·m: Gleichgewicht. Mit 20 N ergibt sich rechts 12 N·m, der Hebel kippt zur Last.
 
@@ -74,7 +74,7 @@ Interaktiv: Ein Hebel mit einer Last von 60 N im Abstand 0,4 m links vom Drehpun
 
 - Aufgabe `wippe-platz` (unten)
 
-- Aufgabe `doppelte-masse` (unten)
+- Aufgabe `wippe-vorhersage` (unten)
 
 - Aufgabe `hebel-kraft` (unten)
 
@@ -175,18 +175,18 @@ Nr. | angaben | Lösung | F1 | F2
 67 | Lisa (24 kg) sitzt auf Platz 4, Ben hat 48 kg. Die Plätze sind von 1 bis 5 nummeriert. | Platz 2 | Platz 4 | –
 ```
 
-### Aufgabe doppelte-masse
+### Aufgabe wippe-vorhersage
 
-- Aufgabe: Zwei Kinder wippen im Gleichgewicht. Das eine hat die doppelte Masse des anderen. Wie sitzen sie?
+- Aufgabe: Lisa (40 kg) sitzt auf Platz 3, Ben (30 kg) auf Platz 4. Die Wippe ist im Gleichgewicht. Beide rücken einen Platz nach außen, Lisa auf Platz 4, Ben auf Platz 5. Was geschieht, und warum?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Beide sitzen gleich weit vom Drehpunkt entfernt. – Dann sinkt die Seite des schwereren Kindes. Gleiche Plätze gleichen nur gleiche Massen aus.
-  - ✗ Das schwerere Kind sitzt doppelt so weit außen. – Weiter außen wirkt seine Kraft noch stärker. Seine Seite sänke erst recht.
-  - ✗ Das leichtere Kind sitzt einen Platz weiter außen. – Es kommt nicht auf den Unterschied der Plätze an. Masse mal Platz muss auf beiden Seiten gleich sein.
-  - ✓ Das leichtere Kind sitzt doppelt so weit vom Drehpunkt entfernt. – Die halbe Masse braucht den doppelten Hebelarm, damit Masse mal Platz gleich bleibt.
-- Lösung: Das leichtere Kind sitzt doppelt so weit vom Drehpunkt entfernt.
-- Erklärung: Masse mal Platz ist auf beiden Seiten gleich. Das schwerere Kind sitzt näher am Drehpunkt.
-- Link: [../?via=tutor#doppelte-masse](../?via=tutor#doppelte-masse)
+  - ✗ Bens Seite sinkt, denn er sitzt weiter außen. – Auch Lisa sitzt jetzt weiter außen, und sie hat die größere Masse. Der Platz allein entscheidet nicht.
+  - ✗ Es bleibt im Gleichgewicht, denn beide rücken gleich weit. – Gleich weit gerückt heißt nicht gleiche Wirkung. Die Wirkung hängt von Masse und Platz zusammen ab.
+  - ✓ Lisas Seite sinkt, denn bei ihr ist Masse mal Platz größer. – Vergleiche die beiden Produkte Masse mal Platz.
+  - ✗ Lisas Seite sinkt, denn die Masse zählt mehr als der Platz. – Es gibt keine solche Rangfolge. Ben sitzt jetzt weiter außen. Vergleiche Masse mal Platz auf beiden Seiten.
+- Lösung: Lisas Seite sinkt, denn bei ihr ist Masse mal Platz größer.
+- Erklärung: Lisa 40 kg · Platz 4 = 160, Ben 30 kg · Platz 5 = 150. Die Seite mit dem größeren Produkt sinkt.
+- Link: [../?via=tutor#wippe-vorhersage](../?via=tutor#wippe-vorhersage)
 
 ### Aufgabe hebel-kraft
 
@@ -283,15 +283,15 @@ Nr. | angaben | Lösung | F3 | F4 | F5
 
 ### Aufgabe toms-rechnung
 
-- Aufgabe: Tom soll die Kraft F ausrechnen, die einen Hebel im Gleichgewicht hält. Die Last ist 90 N, ihr Hebelarm 0,2 m. Der Hebelarm der Kraft ist 0,5 m. Tom rechnet: 90 + 0,2 = F + 0,5, also F = 89,7 N. Was ist falsch?
+- Aufgabe: Ein Hebel hält eine Last von 90 N im Abstand 0,2 m vom Drehpunkt. Tom drückt auf der anderen Seite im Abstand 0,5 m. Er rechnet: F = 90 N · 0,5 m : 0,2 m = 225 N. Ohne nachzurechnen: Warum kann das nicht stimmen?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Tom hat die Hebelarme vertauscht. Es müsste 90 · 0,5 = F · 0,2 heißen. – Last und Lastarm stehen richtig zusammen. Der Fehler liegt in der Rechenart.
-  - ✗ Nichts. Ein Hebel ändert die Kraft nur wenig, 89,7 N ist plausibel. – Ein Hebel kann die Kraft stark ändern. Hier ist der Kraftarm mehr als doppelt so lang wie der Lastarm.
-  - ✓ Tom hat Kraft und Hebelarm addiert. Es muss das Produkt sein. – Das Hebelgesetz lautet Kraft mal Hebelarm gleich Kraft mal Hebelarm. Eine Summe aus N und m ergibt keinen Sinn.
-  - ✗ Tom hätte die Hebelarme in cm angeben müssen, dann stimmt die Summe. – Die Einheit ändert nichts an der Rechenart. Eine Summe aus Newton und Metern ist keine sinnvolle Größe.
-- Lösung: Tom hat Kraft und Hebelarm addiert. Es muss das Produkt sein.
-- Erklärung: Du multiplizierst Kraft und Hebelarm. Die beiden Produkte müssen gleich sein.
+  - ✓ Tom hat die Hebelarme vertauscht. Sein Arm ist länger als der der Last, also müsste die Kraft kleiner als 90 N sein. – Der längere Hebelarm braucht die kleinere Kraft.
+  - ✗ Nichts, denn ein Hebel macht die Kraft immer größer. 225 N ist plausibel. – Ein langer Kraftarm kann die Kraft kleiner machen als die Last. Auf welcher Seite ist der Arm hier länger?
+  - ✗ Tom hätte die Hebelarme erst in cm umrechnen müssen. – Die Einheit der Arme ändert nichts, solange beide gleich sind. Es geht um die Größe des Ergebnisses.
+  - ✗ Tom hätte die beiden Hebelarme addieren müssen, 0,2 m + 0,5 m. – Das Hebelgesetz vergleicht Produkte aus Kraft und Hebelarm. Eine Summe der Arme kommt darin nicht vor.
+- Lösung: Tom hat die Hebelarme vertauscht. Sein Arm ist länger als der der Last, also müsste die Kraft kleiner als 90 N sein.
+- Erklärung: Der Kraftarm (0,5 m) ist länger als der Lastarm (0,2 m). Darum ist die Kraft kleiner als die Last.
 - Link: [../?via=tutor#toms-rechnung](../?via=tutor#toms-rechnung)
 
 ### Aufgabe brecheisen-kraft

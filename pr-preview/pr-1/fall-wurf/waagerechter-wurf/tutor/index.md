@@ -49,13 +49,13 @@ Du kennst den freien Fall und das Trägheitsprinzip: Wirkt keine Kraft, bleibt d
 Eine Kugel verlässt einen Turm waagerecht. Die Kamera setzt alle 0,5 s einen Punkt mit der Zeit. Die Skala am Boden zeigt Meter vom Turm aus, die Skala links die Höhe.
 Die kleinen Punkte auf dem Boden und an der gepunkteten Linie links sind Schatten der Kugel. Sie zeigen nur die waagerechte oder nur die senkrechte Bewegung.
 Der Regler „Tempo“ stellt das Tempo beim Abwurf ein, der Regler „Höhe“ die Höhe des Turms, die Auswahl „Ort“ Erde, Mond oder Mars. „Los“ startet den Wurf.
-Wirf mit Tempo 3 und mit Tempo 6 und achte auf die Schatten und auf die Zeit bis zur Landung.
+Stelle Tempo 3 und dann Tempo 6 ein und achte auf die Schatten und auf die Zeit bis zur Landung.
 
 Interaktiv: Eine Kugel verlässt einen 20 m hohen Turm auf der Erde waagerecht mit 4 m/s. Sie fliegt 2 s und landet 8 m vom Turm. Bei 8 m/s landet sie nach derselben Zeit 16 m weit. Die Schatten am Boden haben gleiche Abstände, die Schatten an der Wand rücken auseinander. Auf dem Mond fällt die Kugel aus 20 m erst nach 5 s.
 
 ### Zwei Bewegungen zugleich
 
-Die Schatten am Boden haben gleiche Abstände: Waagerecht wirkt keine Kraft, die Kugel fliegt **gleichförmig**. Die Schatten an der Wand rücken auseinander: Senkrecht fällt die Kugel **frei**.
+Die Schatten am Boden haben gleiche Abstände: Waagerecht wirkt keine Kraft (die Luft lassen wir weg), die Kugel fliegt **gleichförmig**. Die Schatten an der Wand rücken auseinander: Senkrecht fällt die Kugel **frei**.
 Beide Bewegungen laufen zugleich und stören sich nicht. Das heißt **Überlagerung**.
 
 Die Flugzeit ist die Fallzeit aus der Höhe $h$. Das Tempo $v$ beim Abwurf ändert sie nicht. In dieser Zeit fliegt die Kugel mit $v$ nach vorn. Für $g$ gilt 10 m/s² auf der Erde, 1,6 m/s² auf dem Mond, 3,7 m/s² auf dem Mars.
@@ -77,6 +77,8 @@ Wer schneller wirft, fliegt weiter, aber nicht länger.
 
 - Aufgabe `spur-abstaende` (unten)
 
+- Aufgabe `mond-oder-erde` (unten)
+
 - Aufgabe `landepunkt-vorhersagen` (unten)
 
 - Aufgabe `wurfweite-berechnen` (unten)
@@ -86,10 +88,10 @@ Wer schneller wirft, fliegt weiter, aber nicht länger.
 - Aufgabe: Zwei Kugeln sind gleich hoch. Die eine wird losgelassen, die andere im selben Moment waagerecht mit großem Tempo abgeworfen. Welche kommt zuerst unten an?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Die losgelassene, denn die geworfene hat den längeren Weg. – Der Weg ist länger, aber senkrecht fallen beide gleich. Die Fallzeit hängt nur von der Höhe ab.
-  - ✗ Die geworfene, denn sie hat mehr Tempo. – Das waagerechte Tempo wirkt nicht nach unten. Es ändert die Fallzeit nicht.
+  - ✗ Die losgelassene, denn die geworfene hat den längeren Weg. – Betrachte nur die senkrechte Bewegung. Was ist dafür bei beiden Kugeln gleich?
+  - ✗ Die geworfene, denn sie hat mehr Tempo. – Prüfe, ob das waagerechte Tempo etwas an der senkrechten Bewegung ändert.
   - ✓ Beide kommen gleichzeitig an. – Senkrecht fallen beide aus derselben Höhe mit demselben g. Das waagerechte Tempo bringt nur Weite.
-  - ✗ Das hängt vom Tempo ab. Je schneller geworfen, desto später landet die Kugel. – Wer schneller wirft, fliegt weiter, nicht länger.
+  - ✗ Das hängt vom Tempo ab. Je schneller geworfen, desto später landet die Kugel. – Überlege, wovon die Fallzeit abhängt, und ob das Tempo dazugehört.
 - Lösung: Beide kommen gleichzeitig an.
 - Erklärung: Die senkrechte Bewegung ist ein freier Fall, ganz gleich, wie schnell die Kugel nach vorn fliegt.
 - Link: [../?via=tutor#zugleich-unten](../?via=tutor#zugleich-unten)
@@ -99,19 +101,32 @@ Wer schneller wirft, fliegt weiter, aber nicht länger.
 - Aufgabe: Eine waagerecht geworfene Kugel wird alle 0,5 s fotografiert. Was gilt für die Punkte der Spur?
 - Antwortformat: alle richtigen Antworten wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Der senkrechte Abstand benachbarter Punkte bleibt gleich. – Senkrecht beschleunigt die Kugel, ihr Tempo nach unten wächst. Die Abstände nehmen zu.
+  - ✗ Der senkrechte Abstand benachbarter Punkte bleibt gleich. – Senkrecht ist die Bewegung ein freier Fall. Wie entwickelt sich beim freien Fall das Tempo?
   - ✓ Der waagerechte Abstand benachbarter Punkte bleibt gleich. – Waagerecht wirkt keine Kraft. In gleicher Zeit fliegt die Kugel gleich weit.
-  - ✗ Die Kugel fliegt erst waagerecht, dann fällt sie senkrecht. – Der Fall beginnt sofort beim Abwurf. Beide Bewegungen laufen zugleich.
+  - ✗ Die Kugel fliegt erst waagerecht, dann fällt sie senkrecht. – Prüfe, wann der Fall beginnt. Wirkt die Gewichtskraft erst später?
   - ✓ Der senkrechte Abstand benachbarter Punkte wird von Punkt zu Punkt größer. – Das Tempo nach unten wächst wie beim freien Fall. In gleicher Zeit fällt die Kugel weiter.
-  - ✗ Der waagerechte Abstand wird kleiner, weil die Kugel langsamer wird. – Ohne waagerechte Kraft bleibt das waagerechte Tempo gleich.
+  - ✗ Der waagerechte Abstand wird kleiner, weil die Kugel langsamer wird. – Überlege, welche Kraft waagerecht wirkt und was ohne Kraft mit dem Tempo geschieht.
 - Lösung: Der waagerechte Abstand benachbarter Punkte bleibt gleich.; Der senkrechte Abstand benachbarter Punkte wird von Punkt zu Punkt größer.
 - Erklärung: Waagerecht gleiche Abstände, senkrecht wachsende Abstände. Beides gilt zugleich.
 - Link: [../?via=tutor#spur-abstaende](../?via=tutor#spur-abstaende)
 
+### Aufgabe mond-oder-erde
+
+- Aufgabe: Dieselbe Kugel wird von derselben Kante mit demselben Tempo waagerecht abgeworfen, einmal auf der Erde und einmal auf dem Mond. Wo landet sie weiter vom Fuß der Kante entfernt?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Auf der Erde, denn dort zieht die Gewichtskraft die Kugel stärker nach vorn. – Die Gewichtskraft zeigt nach unten. Nach vorn wirkt keine Kraft.
+  - ✓ Auf dem Mond, denn die Kugel fällt dort langsamer und fliegt länger. – Die Flugzeit ist die Fallzeit, und die ist mit kleinerem g länger.
+  - ✗ Gleich weit, denn das waagerechte Tempo ist gleich. – Das Tempo ist gleich, die Flugzeit nicht. Wovon hängt sie ab?
+  - ✗ Auf der Erde, denn dort fällt sie schneller und kommt zuerst unten an. – Prüfe, was eine kürzere Flugzeit für die Weite heißt, wenn das Tempo gleich ist.
+- Lösung: Auf dem Mond, denn die Kugel fällt dort langsamer und fliegt länger.
+- Erklärung: Weite ist Tempo mal Flugzeit. Das Tempo ist gleich, nur die Flugzeit ist auf dem Mond länger.
+- Link: [../?via=tutor#mond-oder-erde](../?via=tutor#mond-oder-erde)
+
 ### Aufgabe landepunkt-vorhersagen
 
-- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht einen Tisch. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
-- Aufgabe: „Eine Kugel verlässt einen Tisch waagerecht. Wo landet sie? Tippe auf den Boden oder gib die Weite in m ein, dann läuft der Wurf ab. {angaben}“
+- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
+- Aufgabe: „Eine Kugel verlässt eine Kante waagerecht. Wo landet sie? Tippe auf den Boden oder gib die Weite in m ein, dann läuft der Wurf ab. {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -173,49 +188,49 @@ Nr. | angaben | Lösung | F3
 
 ### Aufgabe wurfweite-berechnen
 
-- Aufgabe: „Ein Ball wird von einem {e.h} m hohen Turm {e.ort} waagerecht mit {v} m/s abgeworfen. Wie weit vom Turm landet er? Die Luft spielt keine Rolle.“
+- Aufgabe: „Ein Ball wird {e.ort} an einer Kante in {e.h} m Höhe waagerecht mit {v} m/s abgeworfen. Wie weit von der Kante landet er? Die Luft lassen wir weg.“
 - Antwortformat: eine Zahl eintippen (m)
-- Tipp der App: „Suche zuerst die Flugzeit aus der Höhe. Für g gilt Erde 10, Mond 1,6, Mars 3,7 (m/s²).“
+- Tipp der App: „Welche Größe brauchst du außer dem Tempo? Für g gilt Erde 10, Mond 1,6, Mars 3,7 (m/s²).“
 - Lösungsweg:
   - $t = \sqrt{\frac{2 \cdot {e.h}}{{e.g}}} = {e.t}$ s: So lange fällt der Ball und so lange fliegt er.
   - $x = v \cdot t = {v} \cdot {e.t} = {answer}$ m.
 - Typische Fehler und was die App sagt:
-  - F1: „Du hast Tempo mal Höhe gerechnet. Die Weite ist das Tempo mal die Flugzeit.“
-  - F2: „Du hast h durch g geteilt. Die Flugzeit ist aber eine Wurzel aus $2 \cdot h$ durch $g$.“
-  - F3: „In der Wurzel der Flugzeit fehlen die 2 und das g.“
+  - F1: „Tempo mal Höhe ergibt keine Weite: Die Einheit passt nicht. Welche Größe fehlt?“
+  - F2: „Prüfe die Formel der Flugzeit: Sie ist eine Wurzel.“
+  - F3: „Prüfe, was in der Wurzel der Flugzeit steht: Die Höhe allein reicht nicht.“
 - Link zu Nummer n: `../?wurfweite-berechnen=n&via=tutor#wurfweite-berechnen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | e.h | e.ort | v | e.g | e.t | Lösung | F1 | F2 | F3
-1 | 45 | auf der Erde | 3 | 10 | 3 | 9 m (erlaubte Abweichung: 0,05 m) | 135 | 13,5 | 20,12
-2 | 29,6 | auf dem Mars | 3 | 3,7 | 4 | 12 m (erlaubte Abweichung: 0,05 m) | 88,8 | 24 | 16,32
-3 | 80 | auf der Erde | 8 | 10 | 4 | 32 m (erlaubte Abweichung: 0,05 m) | 640 | 64 | 71,55
-4 | 29,6 | auf dem Mars | 6 | 3,7 | 4 | 24 m (erlaubte Abweichung: 0,05 m) | 177,6 | 48 | 32,64
-5 | 20 | auf dem Mond | 5 | 1,6 | 5 | 25 m (erlaubte Abweichung: 0,05 m) | 100 | 62,5 | 22,36
-6 | 29,6 | auf dem Mars | 8 | 3,7 | 4 | 32 m (erlaubte Abweichung: 0,05 m) | 236,8 | 64 | 43,52
-7 | 80 | auf der Erde | 4 | 10 | 4 | 16 m (erlaubte Abweichung: 0,05 m) | 320 | 32 | 35,78
-8 | 80 | auf der Erde | 5 | 10 | 4 | 20 m (erlaubte Abweichung: 0,05 m) | 400 | 40 | 44,72
-9 | 12,8 | auf dem Mond | 8 | 1,6 | 4 | 32 m (erlaubte Abweichung: 0,05 m) | 102,4 | 64 | 28,62
-10 | 7,2 | auf dem Mond | 3 | 1,6 | 3 | 9 m (erlaubte Abweichung: 0,05 m) | 21,6 | 13,5 | 8,05
-11 | 7,2 | auf dem Mond | 4 | 1,6 | 3 | 12 m (erlaubte Abweichung: 0,05 m) | 28,8 | 18 | 10,73
-12 | 20 | auf dem Mond | 6 | 1,6 | 5 | 30 m (erlaubte Abweichung: 0,05 m) | 120 | 75 | 26,83
-13 | 45 | auf der Erde | 6 | 10 | 3 | 18 m (erlaubte Abweichung: 0,05 m) | 270 | 27 | 40,25
-14 | 7,2 | auf dem Mond | 5 | 1,6 | 3 | 15 m (erlaubte Abweichung: 0,05 m) | 36 | 22,5 | 13,42
-15 | 80 | auf der Erde | 6 | 10 | 4 | 24 m (erlaubte Abweichung: 0,05 m) | 480 | 48 | 53,67
-16 | 45 | auf der Erde | 5 | 10 | 3 | 15 m (erlaubte Abweichung: 0,05 m) | 225 | 22,5 | 33,54
-17 | 12,8 | auf dem Mond | 4 | 1,6 | 4 | 16 m (erlaubte Abweichung: 0,05 m) | 51,2 | 32 | 14,31
-18 | 12,8 | auf dem Mond | 5 | 1,6 | 4 | 20 m (erlaubte Abweichung: 0,05 m) | 64 | 40 | 17,89
-19 | 20 | auf dem Mond | 4 | 1,6 | 5 | 20 m (erlaubte Abweichung: 0,05 m) | 80 | 50 | 17,89
-20 | 7,2 | auf dem Mond | 8 | 1,6 | 3 | 24 m (erlaubte Abweichung: 0,05 m) | 57,6 | 36 | 21,47
-21 | 29,6 | auf dem Mars | 5 | 3,7 | 4 | 20 m (erlaubte Abweichung: 0,05 m) | 148 | 40 | 27,2
-22 | 20 | auf dem Mond | 8 | 1,6 | 5 | 40 m (erlaubte Abweichung: 0,05 m) | 160 | 100 | 35,78
-23 | 80 | auf der Erde | 3 | 10 | 4 | 12 m (erlaubte Abweichung: 0,05 m) | 240 | 24 | 26,83
-24 | 12,8 | auf dem Mond | 6 | 1,6 | 4 | 24 m (erlaubte Abweichung: 0,05 m) | 76,8 | 48 | 21,47
-25 | 29,6 | auf dem Mars | 4 | 3,7 | 4 | 16 m (erlaubte Abweichung: 0,05 m) | 118,4 | 32 | 21,76
-26 | 7,2 | auf dem Mond | 6 | 1,6 | 3 | 18 m (erlaubte Abweichung: 0,05 m) | 43,2 | 27 | 16,1
-27 | 45 | auf der Erde | 8 | 10 | 3 | 24 m (erlaubte Abweichung: 0,05 m) | 360 | 36 | 53,67
-28 | 45 | auf der Erde | 4 | 10 | 3 | 12 m (erlaubte Abweichung: 0,05 m) | 180 | 18 | 26,83
-29 | 12,8 | auf dem Mond | 3 | 1,6 | 4 | 12 m (erlaubte Abweichung: 0,05 m) | 38,4 | 24 | 10,73
-30 | 20 | auf dem Mond | 3 | 1,6 | 5 | 15 m (erlaubte Abweichung: 0,05 m) | 60 | 37,5 | 13,42
+Nr. | e.ort | e.h | v | e.g | e.t | Lösung | F1 | F2 | F3
+1 | auf der Erde | 45 | 3 | 10 | 3 | 9 m (erlaubte Abweichung: 0,05 m) | 135 | 13,5 | 20,12
+2 | auf dem Mars | 29,6 | 3 | 3,7 | 4 | 12 m (erlaubte Abweichung: 0,05 m) | 88,8 | 24 | 16,32
+3 | auf der Erde | 80 | 8 | 10 | 4 | 32 m (erlaubte Abweichung: 0,05 m) | 640 | 64 | 71,55
+4 | auf dem Mars | 29,6 | 6 | 3,7 | 4 | 24 m (erlaubte Abweichung: 0,05 m) | 177,6 | 48 | 32,64
+5 | auf dem Mond | 20 | 5 | 1,6 | 5 | 25 m (erlaubte Abweichung: 0,05 m) | 100 | 62,5 | 22,36
+6 | auf dem Mars | 29,6 | 8 | 3,7 | 4 | 32 m (erlaubte Abweichung: 0,05 m) | 236,8 | 64 | 43,52
+7 | auf der Erde | 80 | 4 | 10 | 4 | 16 m (erlaubte Abweichung: 0,05 m) | 320 | 32 | 35,78
+8 | auf der Erde | 80 | 5 | 10 | 4 | 20 m (erlaubte Abweichung: 0,05 m) | 400 | 40 | 44,72
+9 | auf dem Mond | 12,8 | 8 | 1,6 | 4 | 32 m (erlaubte Abweichung: 0,05 m) | 102,4 | 64 | 28,62
+10 | auf dem Mond | 7,2 | 3 | 1,6 | 3 | 9 m (erlaubte Abweichung: 0,05 m) | 21,6 | 13,5 | 8,05
+11 | auf dem Mond | 7,2 | 4 | 1,6 | 3 | 12 m (erlaubte Abweichung: 0,05 m) | 28,8 | 18 | 10,73
+12 | auf dem Mond | 20 | 6 | 1,6 | 5 | 30 m (erlaubte Abweichung: 0,05 m) | 120 | 75 | 26,83
+13 | auf der Erde | 45 | 6 | 10 | 3 | 18 m (erlaubte Abweichung: 0,05 m) | 270 | 27 | 40,25
+14 | auf dem Mond | 7,2 | 5 | 1,6 | 3 | 15 m (erlaubte Abweichung: 0,05 m) | 36 | 22,5 | 13,42
+15 | auf der Erde | 80 | 6 | 10 | 4 | 24 m (erlaubte Abweichung: 0,05 m) | 480 | 48 | 53,67
+16 | auf der Erde | 45 | 5 | 10 | 3 | 15 m (erlaubte Abweichung: 0,05 m) | 225 | 22,5 | 33,54
+17 | auf dem Mond | 12,8 | 4 | 1,6 | 4 | 16 m (erlaubte Abweichung: 0,05 m) | 51,2 | 32 | 14,31
+18 | auf dem Mond | 12,8 | 5 | 1,6 | 4 | 20 m (erlaubte Abweichung: 0,05 m) | 64 | 40 | 17,89
+19 | auf dem Mond | 20 | 4 | 1,6 | 5 | 20 m (erlaubte Abweichung: 0,05 m) | 80 | 50 | 17,89
+20 | auf dem Mond | 7,2 | 8 | 1,6 | 3 | 24 m (erlaubte Abweichung: 0,05 m) | 57,6 | 36 | 21,47
+21 | auf dem Mars | 29,6 | 5 | 3,7 | 4 | 20 m (erlaubte Abweichung: 0,05 m) | 148 | 40 | 27,2
+22 | auf dem Mond | 20 | 8 | 1,6 | 5 | 40 m (erlaubte Abweichung: 0,05 m) | 160 | 100 | 35,78
+23 | auf der Erde | 80 | 3 | 10 | 4 | 12 m (erlaubte Abweichung: 0,05 m) | 240 | 24 | 26,83
+24 | auf dem Mond | 12,8 | 6 | 1,6 | 4 | 24 m (erlaubte Abweichung: 0,05 m) | 76,8 | 48 | 21,47
+25 | auf dem Mars | 29,6 | 4 | 3,7 | 4 | 16 m (erlaubte Abweichung: 0,05 m) | 118,4 | 32 | 21,76
+26 | auf dem Mond | 7,2 | 6 | 1,6 | 3 | 18 m (erlaubte Abweichung: 0,05 m) | 43,2 | 27 | 16,1
+27 | auf der Erde | 45 | 8 | 10 | 3 | 24 m (erlaubte Abweichung: 0,05 m) | 360 | 36 | 53,67
+28 | auf der Erde | 45 | 4 | 10 | 3 | 12 m (erlaubte Abweichung: 0,05 m) | 180 | 18 | 26,83
+29 | auf dem Mond | 12,8 | 3 | 1,6 | 4 | 12 m (erlaubte Abweichung: 0,05 m) | 38,4 | 24 | 10,73
+30 | auf dem Mond | 20 | 3 | 1,6 | 5 | 15 m (erlaubte Abweichung: 0,05 m) | 60 | 37,5 | 13,42
 ```

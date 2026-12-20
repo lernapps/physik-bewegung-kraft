@@ -43,9 +43,9 @@ Erklären, warum man an Kraft spart, aber an Weg zahlt: Kraft mal Weg bleibt gle
 
 ### Ausprobieren
 
-Nach dieser Seite kannst du erklären, warum man an Kraft spart, aber an Weg zahlt. Du kennst schon Hebel und Flaschenzug: Beide verkleinern die Kraft.
+Nach dieser Seite kannst du erklären, warum man an Kraft spart, aber an Weg zahlt. Du kennst schon Hebel und Flaschenzug: Beide verkleinern die Kraft, bei vier tragenden Seilen zum Beispiel auf ein Viertel der Last. Was kostet das?
 
-Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Der Pfeil „Zug“ zeigt deine Zugkraft. Das rechte Lineal misst den Handweg, das linke die Hubhöhe der Kiste. Die Marken auf dem Seil liegen 0,5 m auseinander. Unter der Zeichnung steht „Kraft · Weg“ an der Hand und an der Kiste. Stelle mit dem Regler „Tragende Seile“ 2 Seile ein und ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab. Vergleiche die beiden Zeilen „Kraft · Weg“. Wiederhole mit 3 und 4 Seilen.
+Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Der Pfeil „Zug“ zeigt deine Zugkraft. Das rechte Lineal misst den Handweg, das linke die Hubhöhe der Kiste. Die Marken auf dem Seil liegen 0,5 m auseinander. Unter der Zeichnung steht „Kraft · Weg“ an der Hand und an der Kiste. Die Zahlen auf den Seilstücken zählen die tragenden Seile. Stelle mit dem Regler „Tragende Seile“ 2 Seile ein und ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab. Vergleiche die beiden Zeilen „Kraft · Weg“. Wiederhole mit 3 und 4 Seilen.
 
 Interaktiv: Ein Flaschenzug mit einer Last von 600 N. Bei 4 tragenden Seilen ist die Zugkraft 150 N. Zieht man 2 m Seil, steigt die Kiste 0,5 m. Kraft mal Weg ist an der Hand 150 N · 2 m = 300 N·m und an der Kiste 600 N · 0,5 m = 300 N·m. Bei 2 Seilen: 300 N, 2 m Seil, 1 m Hub, je 600 N·m.
 
@@ -55,19 +55,19 @@ Mit mehr tragenden Seilen wird die Zugkraft kleiner, aber du ziehst mehr Seil. A
 
 $s_\text{Seil} = n \cdot h$
 
-Bei 4 Seilen, 600 N Last und 0,5 m Hub ziehst du mit 150 N über 2 m. An der Hand ist $150\ \text{N} \cdot 2\ \text{m} = 300\ \text{N·m}$, an der Kiste $600\ \text{N} \cdot 0{,}5\ \text{m} = 300\ \text{N·m}$. Das ist immer so (Reibung weggelassen).
+Bei 4 Seilen, 600 N Last und 0,5 m Hub ziehst du mit 150 N über 2 m. An der Hand ist $150\ \text{N} \cdot 2\ \text{m} = 300\ \text{N·m}$, an der Kiste $600\ \text{N} \cdot 0{,}5\ \text{m} = 300\ \text{N·m}$. Das ist immer so (Reibung weggelassen). Die Einheit N·m steht hier für Kraft mal Weg, nicht wie beim Hebelgesetz für Kraft mal Hebelarm.
 
 - **Goldene Regel der Mechanik**: Was man an Kraft spart, muss man an Weg zugeben. Kraft mal Weg, in N·m, ist an der Hand und an der Last gleich groß.
 
 $F_1 \cdot s_1 = F_2 \cdot s_2$
 
-Auch der Hebel folgt der Regel. Die Hand am längeren Kraftarm bewegt sich weiter als die Last. Die Wege verhalten sich wie die Hebelarme: $s_1 : s_2 = a_1 : a_2$. Im Bild ist der Kraftarm 1,5-mal so lang wie der Lastarm. Dein Weg ist 1,5-mal so lang wie der Weg der Last, deine Kraft ein Drittel kleiner als die Last.
+Auch der Hebel folgt der Regel. Die Hand am längeren Kraftarm bewegt sich weiter als die Last. Die Wege verhalten sich wie die Hebelarme: $s_1 : s_2 = a_1 : a_2$. Im Bild (es zeigt nur das Gleichgewicht, nichts bewegt sich) ist der Kraftarm 1,5-mal so lang wie der Lastarm. Dein Weg wäre 1,5-mal so lang wie der Weg der Last, deine Kraft aber nur zwei Drittel der Last.
 
 Interaktiv: Ein Hebel im Gleichgewicht: Last 60 N im Abstand 0,4 m, Kraft 40 N im Abstand 0,6 m. Kraft mal Hebelarm ist auf beiden Seiten 24 N·m. Hebt die Last 4 cm, geht die Hand 6 cm nach unten. Kraft mal Weg ist beide Male 2,4 N·m.
 
 **Merke: Merke**
 
-Keine Maschine spart Kraft und Weg zugleich. Wer Kraft spart, zahlt mit Weg.
+Keine Maschine spart Kraft und Weg zugleich.
 
 ### Übung
 
@@ -75,7 +75,7 @@ Keine Maschine spart Kraft und Weg zugleich. Wer Kraft spart, zahlt mit Weg.
 
 - Aufgabe `vier-seile-vergleich` (unten)
 
-- Aufgabe `halbe-kraft-halber-weg` (unten)
+- Aufgabe `messung-unmoeglich` (unten)
 
 - Aufgabe `seilweg-berechnen` (unten)
 
@@ -176,24 +176,29 @@ Nr. | angaben | Lösung | F8 | F9
 
 ### Aufgabe vier-seile-vergleich
 
-- Aufgabe: Mit einem Flaschenzug mit vier tragenden Seilen hebst du eine Kiste um 1 m. Was gilt im Vergleich zum Hochheben ohne Flaschenzug?
+- Aufgabe: Mit einem Flaschenzug mit fünf tragenden Seilen hebst du eine Kiste um 0,4 m. Was gilt im Vergleich zum Heben ohne Flaschenzug?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Du brauchst ein Viertel der Kraft und ein Viertel des Weges. – Eine Maschine spart nicht beides. Der Weg wird länger, nicht kürzer.
-  - ✗ Du brauchst ein Viertel der Kraft, ziehst aber nur so viel Seil, wie die Kiste steigt. – Jedes der vier Seile wird um 1 m kürzer. Die Hand muss 4 m Seil liefern.
-  - ✓ Du brauchst ein Viertel der Kraft und ziehst viermal so viel Seil. – Kraft mal Weg bleibt gleich. Das Viertel an Kraft zahlst du mit dem vierfachen Weg.
-  - ✗ Du brauchst die gleiche Kraft, ziehst aber viermal so viel Seil. – Dann wäre Kraft mal Weg bei der Hand viermal so groß wie an der Kiste. Das geht nicht.
-- Lösung: Du brauchst ein Viertel der Kraft und ziehst viermal so viel Seil.
-- Erklärung: Kraft mal Weg ist an der Hand und an der Kiste gleich. Weniger Kraft heißt mehr Weg.
+  - ✗ Du brauchst ein Fünftel der Kraft und ein Fünftel des Weges. – Eine Maschine spart nicht beides. Vergleiche Kraft mal Weg an Hand und Kiste.
+  - ✗ Du brauchst ein Fünftel der Kraft, ziehst aber nur so viel Seil, wie die Kiste steigt. – Jedes tragende Seil wird um die Hubhöhe kürzer. Wie viel Seil muss die Hand insgesamt nachliefern?
+  - ✗ Du brauchst die gleiche Kraft, ziehst aber fünfmal so viel Seil. – Dann wäre Kraft mal Weg an der Hand fünfmal so groß wie an der Kiste. Das geht nicht.
+  - ✓ Du brauchst ein Fünftel der Kraft und ziehst fünfmal so viel Seil, also 2 m. – Kraft mal Weg bleibt gleich. Was du an Kraft sparst, zahlst du mit Weg.
+- Lösung: Du brauchst ein Fünftel der Kraft und ziehst fünfmal so viel Seil, also 2 m.
+- Erklärung: Weniger Kraft heißt mehr Weg.
 - Link: [../?via=tutor#vier-seile-vergleich](../?via=tutor#vier-seile-vergleich)
 
-### Aufgabe halbe-kraft-halber-weg
+### Aufgabe messung-unmoeglich
 
-- Aufgabe: Ein Hebel braucht nur die halbe Kraft der Last. Dann bewegt sich die Hand nur halb so weit wie die Last.
-- Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
-- Lösung: Die Aussage stimmt nicht.
-- Erklärung: Es ist umgekehrt. Bei der halben Kraft ist der Weg der Hand doppelt so lang, denn Kraft mal Weg bleibt gleich.
-- Link: [../?via=tutor#halbe-kraft-halber-weg](../?via=tutor#halbe-kraft-halber-weg)
+- Aufgabe: Eine Kiste mit 600 N Last wird mit einem Flaschenzug 1 m hochgezogen. Vier Gruppen messen Zugkraft und Seilweg an der Hand. Reibung gibt es nicht. Welche Messung kann nicht stimmen?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ 300 N Zugkraft und 2 m Seil. – Kraft mal Weg ist hier 600 N·m, wie an der Kiste. Möglich.
+  - ✗ 200 N Zugkraft und 3 m Seil. – Kraft mal Weg ist hier 600 N·m, wie an der Kiste. Möglich.
+  - ✓ 150 N Zugkraft und 3 m Seil. – Die Hand liefert weniger Kraft mal Weg, als die Kiste bekommt.
+  - ✗ 100 N Zugkraft und 6 m Seil. – Kraft mal Weg ist hier 600 N·m, wie an der Kiste. Möglich.
+- Lösung: 150 N Zugkraft und 3 m Seil.
+- Erklärung: Kraft mal Weg ist an der Kiste 600 N·m. An der Hand müssen es auch 600 N·m sein, hier sind es nur 450 N·m.
+- Link: [../?via=tutor#messung-unmoeglich](../?via=tutor#messung-unmoeglich)
 
 ### Aufgabe seilweg-berechnen
 
@@ -297,70 +302,70 @@ Nr. | L | h | F | Lösung | F1 | F2 | F3
 ```
 Nr. | s | la | ka | Lösung | F1 | F2 | F3
 1 | 4 | 20 | 80 | 16 cm | 4 | 1 | 320
-2 | 8 | 10 | 40 | 32 cm | 8 | 2 | 320
+2 | 2 | 10 | 60 | 12 cm | 2 | 0,333333 | 120
 3 | 2 | 10 | 120 | 24 cm | 2 | 0,166667 | 240
 4 | 4 | 25 | 50 | 8 cm | 4 | 2 | 200
-5 | 4 | 10 | 90 | 36 cm | 4 | 0,444444 | 360
+5 | 5 | 20 | 80 | 20 cm | 5 | 1,25 | 400
 6 | 2 | 20 | 75 | 7,5 cm | 2 | 0,533333 | 150
 7 | 3 | 25 | 50 | 6 cm | 3 | 1,5 | 150
-8 | 10 | 15 | 75 | 50 cm | 10 | 2 | 750
-9 | 6 | 10 | 90 | 54 cm | 6 | 0,666667 | 540
-10 | 5 | 10 | 30 | 15 cm | 5 | 1,666667 | 150
-11 | 4 | 30 | 75 | 10 cm | 4 | 1,6 | 300
-12 | 3 | 40 | 100 | 7,5 cm | 3 | 1,2 | 300
-13 | 5 | 10 | 40 | 20 cm | 5 | 1,25 | 200
-14 | 5 | 10 | 120 | 60 cm | 5 | 0,416667 | 600
+8 | 4 | 15 | 30 | 8 cm | 4 | 2 | 120
+9 | 8 | 30 | 120 | 32 cm | 8 | 2 | 960
+10 | 2 | 20 | 60 | 6 cm | 2 | 0,666667 | 120
+11 | 2 | 25 | 90 | 7,2 cm | 2 | 0,555556 | 180
+12 | 4 | 30 | 75 | 10 cm | 4 | 1,6 | 300
+13 | 3 | 40 | 100 | 7,5 cm | 3 | 1,2 | 300
+14 | 2 | 20 | 80 | 8 cm | 2 | 0,5 | 160
 15 | 2 | 15 | 60 | 8 cm | 2 | 0,5 | 120
 16 | 6 | 25 | 120 | 28,8 cm | 6 | 1,25 | 720
-17 | 10 | 25 | 50 | 20 cm | 10 | 5 | 500
+17 | 6 | 20 | 120 | 36 cm | 6 | 1 | 720
 18 | 5 | 20 | 50 | 12,5 cm | 5 | 2 | 250
 19 | 3 | 10 | 30 | 9 cm | 3 | 1 | 90
-20 | 8 | 25 | 120 | 38,4 cm | 8 | 1,666667 | 960
+20 | 6 | 25 | 90 | 21,6 cm | 6 | 1,666667 | 540
 21 | 2 | 20 | 120 | 12 cm | 2 | 0,333333 | 240
 22 | 3 | 10 | 60 | 18 cm | 3 | 0,5 | 180
-23 | 4 | 10 | 75 | 30 cm | 4 | 0,533333 | 300
-24 | 6 | 15 | 80 | 32 cm | 6 | 1,125 | 480
+23 | 5 | 20 | 40 | 10 cm | 5 | 2,5 | 200
+24 | 3 | 15 | 120 | 24 cm | 3 | 0,375 | 360
 25 | 8 | 30 | 90 | 24 cm | 8 | 2,666667 | 720
-26 | 6 | 10 | 100 | 60 cm | 6 | 0,6 | 600
-27 | 5 | 15 | 90 | 30 cm | 5 | 0,833333 | 450
-28 | 8 | 20 | 80 | 32 cm | 8 | 2 | 640
+26 | 4 | 20 | 60 | 12 cm | 4 | 1,333333 | 240
+27 | 8 | 40 | 90 | 18 cm | 8 | 3,555556 | 720
+28 | 6 | 40 | 80 | 12 cm | 6 | 3 | 480
 29 | 2 | 10 | 80 | 16 cm | 2 | 0,25 | 160
-30 | 10 | 20 | 120 | 60 cm | 10 | 1,666667 | 1200
-31 | 3 | 20 | 100 | 15 cm | 3 | 0,6 | 300
-32 | 3 | 15 | 40 | 8 cm | 3 | 1,125 | 120
-33 | 5 | 20 | 100 | 25 cm | 5 | 1 | 500
-34 | 6 | 30 | 75 | 15 cm | 6 | 2,4 | 450
-35 | 4 | 25 | 60 | 9,6 cm | 4 | 1,666667 | 240
-36 | 4 | 10 | 120 | 48 cm | 4 | 0,333333 | 480
-37 | 2 | 40 | 100 | 5 cm | 2 | 0,8 | 200
-38 | 10 | 20 | 60 | 30 cm | 10 | 3,333333 | 600
-39 | 5 | 15 | 75 | 25 cm | 5 | 1 | 375
-40 | 6 | 10 | 75 | 45 cm | 6 | 0,8 | 450
-41 | 3 | 30 | 120 | 12 cm | 3 | 0,75 | 360
-42 | 3 | 15 | 60 | 12 cm | 3 | 0,75 | 180
-43 | 2 | 20 | 40 | 4 cm | 2 | 1 | 80
+30 | 3 | 20 | 100 | 15 cm | 3 | 0,6 | 300
+31 | 3 | 15 | 40 | 8 cm | 3 | 1,125 | 120
+32 | 5 | 20 | 100 | 25 cm | 5 | 1 | 500
+33 | 6 | 30 | 75 | 15 cm | 6 | 2,4 | 450
+34 | 4 | 25 | 60 | 9,6 cm | 4 | 1,666667 | 240
+35 | 2 | 40 | 90 | 4,5 cm | 2 | 0,888889 | 180
+36 | 2 | 40 | 100 | 5 cm | 2 | 0,8 | 200
+37 | 3 | 25 | 75 | 9 cm | 3 | 1 | 225
+38 | 6 | 20 | 50 | 15 cm | 6 | 2,4 | 300
+39 | 3 | 30 | 120 | 12 cm | 3 | 0,75 | 360
+40 | 3 | 15 | 60 | 12 cm | 3 | 0,75 | 180
+41 | 5 | 25 | 90 | 18 cm | 5 | 1,388889 | 450
+42 | 2 | 20 | 40 | 4 cm | 2 | 1 | 80
+43 | 5 | 25 | 75 | 15 cm | 5 | 1,666667 | 375
 44 | 6 | 20 | 40 | 12 cm | 6 | 3 | 240
 45 | 6 | 30 | 100 | 20 cm | 6 | 1,8 | 600
 46 | 4 | 40 | 90 | 9 cm | 4 | 1,777778 | 360
-47 | 4 | 10 | 60 | 24 cm | 4 | 0,666667 | 240
-48 | 4 | 15 | 30 | 8 cm | 4 | 2 | 120
-49 | 10 | 15 | 30 | 20 cm | 10 | 5 | 300
-50 | 2 | 25 | 50 | 4 cm | 2 | 1 | 100
-51 | 10 | 10 | 50 | 50 cm | 10 | 2 | 500
-52 | 8 | 20 | 40 | 16 cm | 8 | 4 | 320
-53 | 4 | 40 | 120 | 12 cm | 4 | 1,333333 | 480
-54 | 10 | 15 | 90 | 60 cm | 10 | 1,666667 | 900
-55 | 2 | 25 | 120 | 9,6 cm | 2 | 0,416667 | 240
-56 | 8 | 10 | 50 | 40 cm | 8 | 1,6 | 400
-57 | 3 | 10 | 50 | 15 cm | 3 | 0,6 | 150
-58 | 3 | 25 | 60 | 7,2 cm | 3 | 1,25 | 180
-59 | 3 | 20 | 50 | 7,5 cm | 3 | 1,2 | 150
-60 | 8 | 10 | 60 | 48 cm | 8 | 1,333333 | 480
-61 | 5 | 25 | 50 | 10 cm | 5 | 2,5 | 250
-62 | 6 | 40 | 90 | 13,5 cm | 6 | 2,666667 | 540
-63 | 5 | 30 | 75 | 12,5 cm | 5 | 2 | 375
-64 | 2 | 10 | 90 | 18 cm | 2 | 0,222222 | 180
-65 | 10 | 15 | 120 | 80 cm | 10 | 1,25 | 1200
-66 | 8 | 20 | 50 | 20 cm | 8 | 3,2 | 400
-67 | 2 | 15 | 120 | 16 cm | 2 | 0,25 | 240
+47 | 4 | 40 | 80 | 8 cm | 4 | 2 | 320
+48 | 4 | 20 | 40 | 8 cm | 4 | 2 | 160
+49 | 2 | 25 | 50 | 4 cm | 2 | 1 | 100
+50 | 2 | 20 | 90 | 9 cm | 2 | 0,444444 | 180
+51 | 4 | 40 | 120 | 12 cm | 4 | 1,333333 | 480
+52 | 2 | 25 | 120 | 9,6 cm | 2 | 0,416667 | 240
+53 | 3 | 10 | 50 | 15 cm | 3 | 0,6 | 150
+54 | 3 | 25 | 60 | 7,2 cm | 3 | 1,25 | 180
+55 | 3 | 20 | 120 | 18 cm | 3 | 0,5 | 360
+56 | 3 | 20 | 50 | 7,5 cm | 3 | 1,2 | 150
+57 | 3 | 10 | 90 | 27 cm | 3 | 0,333333 | 270
+58 | 5 | 25 | 50 | 10 cm | 5 | 2,5 | 250
+59 | 6 | 40 | 90 | 13,5 cm | 6 | 2,666667 | 540
+60 | 5 | 30 | 75 | 12,5 cm | 5 | 2 | 375
+61 | 2 | 10 | 90 | 18 cm | 2 | 0,222222 | 180
+62 | 2 | 15 | 120 | 16 cm | 2 | 0,25 | 240
+63 | 4 | 30 | 120 | 16 cm | 4 | 1 | 480
+64 | 4 | 20 | 50 | 10 cm | 4 | 1,6 | 200
+65 | 6 | 40 | 120 | 18 cm | 6 | 2 | 720
+66 | 5 | 30 | 90 | 15 cm | 5 | 1,666667 | 450
+67 | 6 | 20 | 75 | 22,5 cm | 6 | 1,6 | 450
 ```

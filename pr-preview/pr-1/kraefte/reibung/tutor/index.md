@@ -45,45 +45,43 @@ Reibungskräfte erkennen und erklären, wie sie Bewegungen bremsen.
 
 Nach dieser Seite kannst du Reibungskräfte erkennen und erklären, wie sie Bewegungen bremsen. Du kannst schon eine Kraft als Pfeil zeichnen und weißt, dass eine Kraft die Bewegung ändert.
 
-Ein Klotz von 4 kg gleitet mit 4 m/s nach rechts los. Danach zieht ihn nichts mehr. Die Auswahl „Boden“ stellt ein, worauf er gleitet. Die Kamera setzt alle 1 s einen Punkt. Der Pfeil „Reibung“ zeigt die Kraft des Bodens auf den Klotz. Wähle nacheinander alle Böden und drücke jedes Mal „Noch einmal ablaufen“. Achte auf die Punkte und den Pfeil: Wie weit kommt der Klotz, und was ändert sich am Pfeil?
+Ein Klotz von 4 kg gleitet mit 4 m/s nach rechts los. Danach zieht ihn nichts mehr. Die Auswahl „Boden“ stellt ein, worauf er gleitet. Die Kamera setzt alle 1 s einen Punkt. Der Pfeil „Reibung“ zeigt die Kraft des Bodens auf den Klotz. Sage vorher, auf welchem Boden er am weitesten kommt. Wähle dann nacheinander alle Böden und drücke jedes Mal „Noch einmal ablaufen“. Wie weit kommt der Klotz, und was ändert sich am Pfeil?
 
 Interaktiv: Ein Klotz von 4 kg gleitet mit 4 m/s los. Auf Holz hält er nach 1,6 s und 3,2 m an, die Reibung ist 10 N. Auf Eis hält er nach 8 s und 16 m an, die Reibung ist 2 N. Auf Gummi hält er nach etwa 0,7 s und 1,3 m an, die Reibung ist 24 N. Ohne Reibung gleitet er mit 4 m/s endlos weiter.
 
 ### Reibung bremst
 
-**Reibung** ist eine Kraft zwischen zwei Flächen, die sich berühren. Sie zeigt immer gegen die Bewegung und bremst sie. Wie groß sie ist, hängt vom Boden ab und davon, wie stark der Körper auf ihn drückt. Das ist seine Gewichtskraft $F_G$. Auf der Erde ist sie die Masse mal 10 N/kg. Jeder Boden hat eine Reibungszahl $\mu$ (sprich „mü“).
+**Reibung** ist eine Kraft zwischen zwei Flächen, die sich berühren. Gleitet ein Körper, zeigt sie gegen seine Bewegung und bremst ihn. Wie groß sie ist, hängt von zwei Dingen ab: vom Boden und davon, wie stark der Körper auf den Boden drückt. Ein rauer Boden bremst stärker als ein glatter. Ein schwerer Körper drückt stärker auf den Boden und wird darum stärker gebremst.
 
-$F_R = \mu \cdot F_G$
+Der Klotz von 4 kg mit 4 m/s auf drei Böden:
+- Boden | Reibung | Er hält an nach
+- Eis | 2 N | 16 m
+- Holz | 10 N | 3,2 m
+- Gummi | 24 N | 1,3 m
 
-Reibungszahlen von drei Böden:
-- Boden | Reibungszahl
-- Eis | 0,05
-- Holz | 0,25
-- Gummi | 0,6
-
-Beispiel: Der Klotz hat 4 kg, also $F_G = 40$ N. Auf Holz ist $F_R = 0{,}25 \cdot 40\ \text{N} = 10$ N. Das zeigt auch der Pfeil in der Zeichnung.
+Wie groß die Fläche ist, mit der ein Körper den Boden berührt, spielt keine Rolle. Ein Ziegel hat flach oder hochkant gleich viel Reibung.
 
 ### Ziehen und stehen bleiben
 
-Jetzt ziehst du den Klotz selbst. Die Pfeile: G ist die Gewichtskraft nach unten, N die Kraft des Bodens nach oben, Z dein Zug nach rechts und R die Reibung nach links. Die Regler „Zugkraft“, „Boden“ und „Masse“ stellen sie ein. Wähle Holz und 4 kg und erhöhe den Zug in Schritten von 5 N. Beobachte R. Drücke bei jedem Wert „Los“: Wann bewegt sich der Klotz?
+Jetzt ziehst du den Klotz selbst. Die Pfeile: G ist die Kraft, mit der die Erde den Klotz nach unten zieht, N die Kraft, mit der der Boden ihn nach oben drückt (hier ist N keine Einheit), Z dein Zug nach rechts und R die Reibung nach links. Die Regler „Zugkraft“, „Boden“ und „Masse“ stellen sie ein. Wähle Holz und 4 kg. Sage vorher, bei welchem Zug der Klotz losrutscht. Erhöhe dann den Zug in 5-N-Schritten und drücke jedes Mal „Los“.
 
 Interaktiv: Ein Klotz von 4 kg liegt auf Holz. G ist 40 N nach unten, N ist 40 N nach oben. Bei einem Zug Z von 5 N oder 10 N ist die Reibung R genauso groß wie Z, und der Klotz bleibt stehen. Ab 15 N ist R nur noch 10 N, und der Klotz setzt sich in Bewegung.
 
 **Merke: Merke**
 
-Der Klotz bleibt stehen, solange der Zug höchstens so groß ist wie die größte Reibung. Dann ist R so groß wie Z. Reibung gibt es also auch, wenn nichts gleitet.
+Der Klotz bleibt stehen, solange der Zug höchstens so groß ist wie die größte Reibung, die der Boden aufbringt. Dann gleichen sich Z und R aus: R ist so groß wie Z. Reibung gibt es also auch, wenn nichts gleitet.
 
-Reibung gibt es auf jedem Boden, auf Eis nur wenig. Wie groß die Fläche ist, spielt keine Rolle.
+Reibung gibt es auf jedem Boden, auf Eis nur wenig. Hier ist der Einfachheit halber die größte Reibung am ruhenden Klotz so groß wie am gleitenden, in Wirklichkeit ist sie etwas größer.
 
 ### Übung
 
 - Aufgabe `reibungspfeil` (unten)
 
-- Aufgabe `reibung-aussagen` (unten)
+- Aufgabe `flaeche-breit` (unten)
 
 - Aufgabe `schrank-steht` (unten)
 
-- Aufgabe `reibungskraft-berechnen` (unten)
+- Aufgabe `reibung-aussagen` (unten)
 
 ### Aufgabe reibungspfeil
 
@@ -176,72 +174,41 @@ Nr. | angaben | Lösung | F8 | F9
 67 | Ein Klotz von 10 kg gleitet auf Gummi nach rechts. Ein Kästchen sind 20 N. Pfeil A: 1,3 Kästchen nach links; Pfeil B: 1,3 Kästchen nach rechts; Pfeil C: 3 Kästchen nach rechts; Pfeil D: 3 Kästchen nach links. | Pfeil D | Pfeil C | Pfeil A
 ```
 
+### Aufgabe flaeche-breit
+
+- Aufgabe: Mia hat zwei Klötze gleicher Masse aus demselben Holz, einen breiten und einen schmalen. Beide liegen auf demselben Boden. Mia sagt, der breite habe mehr Reibung, weil mehr Fläche den Boden berührt. Was stimmt?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Mia hat recht. Mehr Fläche heißt mehr Reibung. – Die Reibung hängt vom Boden und davon ab, wie stark der Körper drückt. Die Größe der Fläche gehört nicht dazu.
+  - ✗ Mia irrt. Der schmale Klotz hat mehr Reibung, weil er auf kleinerer Fläche stärker drückt. – Beide Klötze drücken mit derselben Kraft auf den Boden, nur auf verschieden großer Fläche. Die Reibung ändert das nicht.
+  - ✓ Mia irrt. Boden und Masse sind gleich, also haben beide dieselbe Reibung. – Die Fläche ändert die Reibung nicht, wie der Ziegel flach oder hochkant zeigt.
+  - ✗ Das lässt sich nicht sagen, denn man müsste die Breite genau kennen. – Die Breite hat keinen Einfluss. Es genügen Boden und Masse.
+- Lösung: Mia irrt. Boden und Masse sind gleich, also haben beide dieselbe Reibung.
+- Erklärung: Die Reibung hängt vom Boden und von der Masse ab, nicht von der Größe der Fläche.
+- Link: [../?via=tutor#flaeche-breit](../?via=tutor#flaeche-breit)
+
+### Aufgabe schrank-steht
+
+- Aufgabe: Du schiebst einen schweren Schrank mit 100 N nach rechts. Er bewegt sich nicht. Nun schiebst du mit 120 N, und er bewegt sich immer noch nicht. Wie groß ist jetzt die Reibungskraft?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ 100 N nach links, denn die Reibung hat sich nicht geändert. – Die Reibung passt sich deinem Schieben an, solange der Schrank ruht. Beim Schieben mit 100 N war sie nur deshalb 100 N.
+  - ✗ 0 N, denn Reibung gibt es nur, wenn sich etwas bewegt. – Auch ein ruhender Körper erfährt Reibung. Sie hält den Schrank hier fest.
+  - ✓ 120 N nach links. – Der Schrank ruht, also gleichen sich die Kräfte auf ihn aus. Die Reibung ist so groß wie dein Schieben.
+  - ✗ 120 N nach rechts, in die Richtung des Schiebens. – Die Reibung zeigt dem Schieben entgegen, auch wenn der Schrank still steht.
+- Lösung: 120 N nach links.
+- Erklärung: Solange der Körper ruht, ist die Reibung so groß wie der Zug, bis zur größten Reibung des Bodens.
+- Link: [../?via=tutor#schrank-steht](../?via=tutor#schrank-steht)
+
 ### Aufgabe reibung-aussagen
 
 - Aufgabe: Welche Aussagen über Reibung stimmen?
 - Antwortformat: alle richtigen Antworten wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Ein Körper mit größerer Fläche am Boden hat mehr Reibung. – Die Reibungskraft hängt von der Gewichtskraft und vom Boden ab, nicht von der Größe der Fläche.
-  - ✓ Auf Eis gibt es Reibung, sie ist nur klein. – Der Klotz auf Eis wird langsamer und bleibt stehen. Ohne Reibung würde er immer weitergleiten.
-  - ✗ Die Reibung zeigt in die Richtung, in die sich der Körper bewegt. – Reibung bremst. Darum zeigt sie der Bewegung entgegen.
-  - ✓ Ein schwererer Klotz hat auf demselben Boden mehr Reibung. – Die Reibungskraft ist die Reibungszahl mal die Gewichtskraft. Mehr Masse heißt mehr Gewichtskraft.
-- Lösung: Auf Eis gibt es Reibung, sie ist nur klein.; Ein schwererer Klotz hat auf demselben Boden mehr Reibung.
-- Erklärung: Reibung hängt von Boden und Gewichtskraft ab. Sie wirkt gegen die Bewegung und gibt es auch auf Eis.
+  - ✓ Legst du einen zweiten Klotz obendrauf, wird die Reibung größer. – Beide Klötze zusammen drücken stärker auf den Boden.
+  - ✗ Auf Eis gibt es keine Reibung. – Der Klotz auf Eis hält irgendwann an. Die Reibung ist dort nur klein.
+  - ✗ Die Reibung zeigt in die Richtung, in die sich der Körper bewegt. – Sie bremst. Darum zeigt sie der Bewegung entgegen.
+  - ✓ Gummi bremst einen Klotz stärker als Holz. – Je rauer der Boden, desto größer die Reibung.
+- Lösung: Legst du einen zweiten Klotz obendrauf, wird die Reibung größer.; Gummi bremst einen Klotz stärker als Holz.
+- Erklärung: Die Reibung wächst mit dem Druck auf den Boden und mit der Rauheit. Sie wirkt gegen die Bewegung.
 - Link: [../?via=tutor#reibung-aussagen](../?via=tutor#reibung-aussagen)
-
-### Aufgabe schrank-steht
-
-- Aufgabe: Du schiebst einen schweren Schrank mit 100 N nach rechts. Er bewegt sich nicht. Welche Reibungskraft wirkt?
-- Antwortformat: eine Antwort wählen
-- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ 0 N, denn Reibung gibt es nur, wenn sich etwas bewegt. – Auch ein ruhender Körper erfährt Reibung. Sie hält den Schrank hier fest.
-  - ✓ 100 N nach links. – Der Schrank bleibt in Ruhe, weil die Reibung genauso groß ist wie dein Schieben.
-  - ✗ 100 N nach rechts, in die Richtung des Schiebens. – Reibung zeigt der Kraft entgegen, die den Körper bewegen will.
-  - ✗ Mehr als 100 N nach links, sonst bewegt sich der Schrank nicht. – Die Reibung passt sich deiner Kraft an. Sie ist nur dann größer, wenn du mehr als 100 N schieben würdest.
-- Lösung: 100 N nach links.
-- Erklärung: Bis zur größten Reibung ist die Reibung genauso groß wie die ziehende Kraft. Erst darüber setzt sich der Körper in Bewegung.
-- Link: [../?via=tutor#schrank-steht](../?via=tutor#schrank-steht)
-
-### Aufgabe reibungskraft-berechnen
-
-- Aufgabe: „Ein Klotz von {m} kg gleitet auf einem Boden mit der Reibungszahl {mu}. Wie groß ist die Reibungskraft in N? Rechne mit 10 N/kg.“
-- Antwortformat: eine Zahl eintippen (N)
-- Tipp der App: „Wie groß ist die Gewichtskraft des Klotzes?“
-- Lösungsweg:
-  - $F_G = {m}\ \text{kg} \cdot 10\ \text{N/kg}$, dann $F_R = {mu} \cdot F_G = {answer}$ N.
-- Typische Fehler und was die App sagt:
-  - F1: „Das ist die Gewichtskraft. Die Reibungskraft ist die Reibungszahl mal die Gewichtskraft.“
-  - F2: „Du hast die Masse statt der Gewichtskraft genommen. Rechne zuerst die Gewichtskraft aus, mit 10 N/kg.“
-- Link zu Nummer n: `../?reibungskraft-berechnen=n&via=tutor#reibungskraft-berechnen`
-- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
-
-```
-Nr. | m | mu | Lösung | F1 | F2
-1 | 9 | 0,05 | 4,5 N (erlaubte Abweichung: 0,05 N) | 90 | 0,45
-2 | 4 | 0,25 | 10 N (erlaubte Abweichung: 0,05 N) | 40 | 1
-3 | 5 | 0,25 | 12,5 N (erlaubte Abweichung: 0,05 N) | 50 | 1,25
-4 | 2 | 0,25 | 5 N (erlaubte Abweichung: 0,05 N) | 20 | 0,5
-5 | 8 | 0,6 | 48 N (erlaubte Abweichung: 0,05 N) | 80 | 4,8
-6 | 10 | 0,6 | 60 N (erlaubte Abweichung: 0,05 N) | 100 | 6
-7 | 7 | 0,25 | 17,5 N (erlaubte Abweichung: 0,05 N) | 70 | 1,75
-8 | 5 | 0,6 | 30 N (erlaubte Abweichung: 0,05 N) | 50 | 3
-9 | 5 | 0,05 | 2,5 N (erlaubte Abweichung: 0,05 N) | 50 | 0,25
-10 | 7 | 0,6 | 42 N (erlaubte Abweichung: 0,05 N) | 70 | 4,2
-11 | 10 | 0,05 | 5 N (erlaubte Abweichung: 0,05 N) | 100 | 0,5
-12 | 3 | 0,6 | 18 N (erlaubte Abweichung: 0,05 N) | 30 | 1,8
-13 | 3 | 0,05 | 1,5 N (erlaubte Abweichung: 0,05 N) | 30 | 0,15
-14 | 6 | 0,05 | 3 N (erlaubte Abweichung: 0,05 N) | 60 | 0,3
-15 | 6 | 0,6 | 36 N (erlaubte Abweichung: 0,05 N) | 60 | 3,6
-16 | 10 | 0,25 | 25 N (erlaubte Abweichung: 0,05 N) | 100 | 2,5
-17 | 2 | 0,05 | 1 N (erlaubte Abweichung: 0,05 N) | 20 | 0,1
-18 | 9 | 0,25 | 22,5 N (erlaubte Abweichung: 0,05 N) | 90 | 2,25
-19 | 8 | 0,05 | 4 N (erlaubte Abweichung: 0,05 N) | 80 | 0,4
-20 | 8 | 0,25 | 20 N (erlaubte Abweichung: 0,05 N) | 80 | 2
-21 | 9 | 0,6 | 54 N (erlaubte Abweichung: 0,05 N) | 90 | 5,4
-22 | 6 | 0,25 | 15 N (erlaubte Abweichung: 0,05 N) | 60 | 1,5
-23 | 2 | 0,6 | 12 N (erlaubte Abweichung: 0,05 N) | 20 | 1,2
-24 | 4 | 0,05 | 2 N (erlaubte Abweichung: 0,05 N) | 40 | 0,2
-25 | 7 | 0,05 | 3,5 N (erlaubte Abweichung: 0,05 N) | 70 | 0,35
-26 | 4 | 0,6 | 24 N (erlaubte Abweichung: 0,05 N) | 40 | 2,4
-27 | 3 | 0,25 | 7,5 N (erlaubte Abweichung: 0,05 N) | 30 | 0,75
-```

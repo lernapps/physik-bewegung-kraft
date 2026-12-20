@@ -1,6 +1,6 @@
-# Kraft und Geschwindigkeit – für deinen KI-Tutor
+# Kraft ändert die Geschwindigkeit – für deinen KI-Tutor
 
-Du hilfst einem Kind beim Lernen. Es arbeitet mit der Lern-App „Bewegung und Kraft“ von lernapps.net, gerade auf der Seite „Kraft und Geschwindigkeit“, und steckt dort in einer Aufgabe. Gelöst wird in der App, sie prüft die Antworten. Du erklärst.
+Du hilfst einem Kind beim Lernen. Es arbeitet mit der Lern-App „Bewegung und Kraft“ von lernapps.net, gerade auf der Seite „Kraft ändert die Geschwindigkeit“, und steckt dort in einer Aufgabe. Gelöst wird in der App, sie prüft die Antworten. Du erklärst.
 
 Eltern und Lehrkräfte sehen hier, was der Tutor bekommt. [Zur Seite](../)
 
@@ -37,57 +37,60 @@ Nennt die Adresse dieser Seite `bedarf=`, gilt jeder Abschnitt, den sie nennt, m
 - `klar-und-woertlich`: Schreib wörtlich: keine Ironie, keine Redewendungen. Im Gegensatz zu oben fragst du am Anfang mit zwei oder drei Antworten zur Auswahl und nennst immer „Abschnitt x von y“.
 - `rechnen-anschaulich`: Zeig Zahlen der Seite als Menge, z. B. „37 sind 3 Zehner und 7 Einer“, aber nie das Ergebnis einer Aufgabe. Ein Schritt pro Nachricht, nie Zeitdruck.
 
-## Kontext: die Seite „Kraft und Geschwindigkeit“
+## Kontext: die Seite „Kraft ändert die Geschwindigkeit“
 
 Erklären, wie eine Kraft in Bewegungsrichtung, gegen sie oder quer zu ihr Betrag und Richtung der Geschwindigkeit ändert.
 
 ### Ausprobieren
 
 Nach dieser Seite kannst du erklären, wie eine Kraft den Betrag und die Richtung der Geschwindigkeit ändert.
-Du weißt schon: Ein Kraftpfeil zeigt Betrag und Richtung einer Kraft, und eine Kraft kann eine Bewegung ändern.
+Du weißt schon: Ein Kraftpfeil zeigt Betrag und Richtung einer Kraft, und du kannst Kräfte zur Gesamtkraft zusammensetzen.
 
-Ein Wagen mit 2 kg fährt auf einer glatten Bahn nach rechts. Die Kamera setzt jede Sekunde einen Punkt, an jedem Punkt steht das Tempo in m/s. Der Pfeil nach unten ist die Gewichtskraft. Der Boden hält den Wagen, darum ändert sie hier nichts an der Fahrt.
+Ein Wagen mit 2 kg fährt mit 2 m/s auf einer glatten Bahn nach rechts. Die Kamera setzt jede Sekunde einen Punkt, an jedem Punkt steht das Tempo in m/s. Der Pfeil nach unten ist die Gewichtskraft. Der Boden hält den Wagen, darum ändert sie hier nichts an der Fahrt.
 Der Pfeil nach rechts ist der Zug. Der Regler „Zugkraft“ stellt ihn ein, „Noch einmal ablaufen“ zeigt die Spur in Echtzeit. Stelle 0 N, dann 4 N, dann 8 N ein und vergleiche, wie sich die Tempowerte von Punkt zu Punkt ändern.
 
 Interaktiv: Ein Wagen von 2 kg fährt mit 2 m/s auf einer glatten Bahn nach rechts, ein Zug zieht ihn nach rechts. Bei 0 N bleibt das Tempo an allen Punkten 2 m/s. Bei 4 N steigt es von Punkt zu Punkt um 2 m/s (2, 4, 6, 8, 10 m/s), bei 8 N um 4 m/s (2, 6, 10, 14, 18 m/s).
 
 ### Betrag und Richtung ändern
 
-Die Geschwindigkeit hat einen **Betrag**, das Tempo in m/s, und eine **Richtung**. Eine Kraft ändert den einen oder den anderen Teil, je nachdem, wie sie zur Bewegungsrichtung steht. Gemeint ist die Kraft, die insgesamt auf den Körper wirkt.
+Die Geschwindigkeit hat einen **Betrag**, das Tempo in m/s, und eine **Richtung**. Die Gesamtkraft (alle Kräfte zusammen) ändert den einen oder den anderen Teil, je nachdem, wie sie zur Bewegungsrichtung steht.
 
 Wie die Kraft zur Bewegung steht und was sich ändert:
 - Die Kraft | Die Geschwindigkeit
 - zeigt in Bewegungsrichtung | Das Tempo wächst, die Richtung bleibt.
 - zeigt gegen die Bewegungsrichtung | Das Tempo sinkt, die Richtung bleibt.
-- zeigt quer zur Bewegungsrichtung | Die Richtung ändert sich, die Bahn wird krumm.
-- fehlt insgesamt | Tempo und Richtung bleiben gleich.
+- zeigt quer zur Bewegungsrichtung | Die Richtung ändert sich, die Bahn wird krumm, das Tempo bleibt.
+- zeigt schräg zur Bewegungsrichtung | Tempo und Richtung ändern sich beide.
+- ist 0 N (keine Kraft, oder die Kräfte heben sich auf) | Tempo und Richtung ändern sich nicht. Warum, erklärt die nächste Seite.
 
-Gegen die Bewegungsrichtung: Der Wagen aus der Spur unten fährt mit 5 m/s über Holz. Die Reibung zeigt gegen die Fahrt. Von Punkt zu Punkt sinkt das Tempo, am Ende steht der Wagen.
+Gegen die Bewegungsrichtung: Der Wagen in der Spur unten fährt mit 5 m/s über Holz. Die Reibung zeigt gegen die Fahrt. Von Punkt zu Punkt sinkt das Tempo, am Ende steht der Wagen.
 
 Interaktiv: Ein Wagen von 4 kg fährt mit 5 m/s nach rechts über Holz. Die Reibung von 10 N zeigt nach links. Das Tempo an den Punkten nach 0, 1 und 2 s ist 5, 2,5 und 0 m/s: Nach 2 s steht der Wagen.
 
-Quer zur Bewegungsrichtung: Eine Kugel verlässt einen Tisch nach rechts. Die Gewichtskraft zeigt nach unten, quer dazu. Die dünnen Pfeile zeigen die Geschwindigkeit der Kugel: Sie biegen sich nach unten, die Bahn wird krumm. Zeigt eine Kraft ständig genau quer, zum Beispiel in einer Kurve, ändert sich nur die Richtung.
+Quer und schräg: Eine Kugel wird von einem Dach waagerecht nach rechts geworfen. Die Gewichtskraft zeigt nach unten, am Anfang quer zur Bewegung. Die dünnen Pfeile zeigen die Geschwindigkeit der Kugel: Sie biegen sich nach unten, die Bahn wird krumm. Später zeigt die Geschwindigkeit schräg nach unten, die Gewichtskraft steht dann schräg zur Bewegung, und die Pfeile werden auch länger. Nur eine Kraft, die ständig genau quer zeigt, zum Beispiel in einer Kurve, ändert allein die Richtung.
 
-Interaktiv: Eine Kugel verlässt einen 20 m hohen Tisch mit 4 m/s nach rechts. Die Gewichtskraft zeigt nach unten, quer zur Bewegung. Die Geschwindigkeitspfeile zeigen erst nach rechts und biegen dann immer mehr nach unten: Die Bahn wird krumm.
+Interaktiv: Eine Kugel wird von einem 20 m hohen Dach mit 4 m/s waagerecht nach rechts geworfen. Die Gewichtskraft zeigt nach unten, am Anfang quer zur Bewegung. Die Geschwindigkeitspfeile zeigen erst nach rechts, biegen dann immer mehr nach unten und werden länger: Die Bahn wird krumm, das Tempo wächst.
 
 **Merke: Merke**
 
-Eine Bewegung braucht keine Kraft in Bewegungsrichtung. Eine Kraft wirkt, wenn sich Tempo oder Richtung ändern. Bleibt beides gleich, wirkt insgesamt keine Kraft.
+Die Gesamtkraft zeigt dorthin, wohin sich die Geschwindigkeit ändert, nicht dorthin, wohin sich der Körper bewegt. Eine Bewegung braucht deshalb keine Kraft in Bewegungsrichtung.
 
 ### Übung
 
 - Aufgabe `kraft-aus-spur` (unten)
 
+- Aufgabe `kraftrichtung-zuordnen` (unten)
+
 - Aufgabe `ball-nach-oben` (unten)
 
 - Aufgabe `kurve-gleiches-tempo` (unten)
 
-- Aufgabe `kraftrichtung-zuordnen` (unten)
+- Aufgabe `kurve-und-schneller` (unten)
 
 ### Aufgabe kraft-aus-spur
 
-- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht einen Tisch. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
-- Aufgabe: „Ein Körper bewegt sich, die Kamera setzt Punkte. Welche Kraft wirkt insgesamt auf ihn? Lies es an der Spur ab, dann läuft die Bewegung ab. {angaben}“
+- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
+- Aufgabe: „Ein Körper bewegt sich, die Kamera setzt Punkte. Welche Kraft wirkt gleich am Anfang insgesamt auf ihn? Lies es an der Spur ab, dann läuft die Bewegung ab. {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -132,36 +135,49 @@ Nr. | angaben | Lösung | F4
 27 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
 ```
 
+### Aufgabe kraftrichtung-zuordnen
+
+- Aufgabe: Welche Gesamtkraft ändert die Bewegung in diesen Fällen? Ordne zu.
+- Antwortformat: jedem Eintrag links den passenden rechts zuordnen
+- Lösung: Eine Kugel an einer Schnur kreist auf glattem Tisch mit gleichem Tempo. – Kraft quer zur Bewegungsrichtung; Eine Kiste rutscht über den Boden und bleibt stehen. – Kraft gegen die Bewegungsrichtung; Ein Stein fällt und wird immer schneller. – Kraft in Bewegungsrichtung
+- Erklärung: Wird der Körper schneller, zeigt die Kraft mit der Bewegung. Wird er langsamer, zeigt sie dagegen. Ändert sich nur die Richtung, steht sie quer.
+- Link: [../?via=tutor#kraftrichtung-zuordnen](../?via=tutor#kraftrichtung-zuordnen)
+
 ### Aufgabe ball-nach-oben
 
 - Aufgabe: Ein Ball fliegt nach dem Wurf senkrecht nach oben und wird dabei langsamer. Die Hand hat ihn schon losgelassen. Welche Kraft wirkt auf ihn? Die Luft spielt keine Rolle.
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✗ Eine Kraft nach oben, die Wurfkraft aus der Hand, die sich langsam verbraucht. – Nach dem Loslassen drückt nichts mehr nach oben. Die Hand wirkt nur, solange sie den Ball berührt.
-  - ✗ Keine Kraft, der Ball fliegt von selbst weiter und wird nur langsamer. – Ohne Kraft bliebe das Tempo gleich. Ein sinkendes Tempo braucht eine Kraft.
+  - ✗ Keine Kraft, der Ball fliegt von selbst weiter und wird nur langsamer. – Was ändert sich am Tempo? Woher kommt eine solche Änderung?
+  - ✗ Die Gewichtskraft nach unten, aber erst vom höchsten Punkt an, wenn der Ball fällt. – Die Gewichtskraft wirkt auch beim Aufstieg. Was würde ohne sie mit dem Tempo geschehen?
   - ✓ Die Gewichtskraft nach unten, gegen die Bewegungsrichtung. – Eine Kraft gegen die Bewegungsrichtung macht den Ball langsamer, bis er oben stillsteht.
-  - ✗ Die Gewichtskraft nach unten, aber erst vom höchsten Punkt an, wenn der Ball fällt. – Die Gewichtskraft wirkt auch beim Aufstieg. Sie bremst den Ball schon dort.
 - Lösung: Die Gewichtskraft nach unten, gegen die Bewegungsrichtung.
 - Erklärung: Die Kraft zeigt gegen die Bewegung, darum sinkt das Tempo. Dass der Ball sich nach oben bewegt, braucht keine Kraft nach oben.
 - Link: [../?via=tutor#ball-nach-oben](../?via=tutor#ball-nach-oben)
 
 ### Aufgabe kurve-gleiches-tempo
 
-- Aufgabe: Ein Auto fährt mit gleichbleibenden 50 km/h durch eine Kurve. Was gilt?
+- Aufgabe: Ein Auto fährt mit gleichbleibenden 50 km/h durch eine Kurve. Welche Gesamtkraft wirkt auf das Auto?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Es wirkt keine Kraft, denn das Tempo bleibt gleich. – Das Tempo bleibt gleich, aber die Richtung ändert sich. Auch das braucht eine Kraft.
-  - ✓ Es wirkt eine Kraft quer zur Fahrtrichtung, zur Innenseite der Kurve. – Eine Kraft quer ändert nur die Richtung der Geschwindigkeit. Das Tempo bleibt gleich.
-  - ✗ Es wirkt eine Kraft in Fahrtrichtung, sonst würde das Auto langsamer. – Eine Kraft in Fahrtrichtung würde das Tempo erhöhen. Es bleibt aber gleich.
-  - ✗ Es wirkt eine Kraft gegen die Fahrtrichtung, die das Auto in die Kurve zwingt. – Eine Kraft gegen die Fahrtrichtung würde das Tempo senken. Es bleibt aber gleich.
-- Lösung: Es wirkt eine Kraft quer zur Fahrtrichtung, zur Innenseite der Kurve.
-- Erklärung: Die Richtung ändert sich, also wirkt eine Kraft, und sie steht quer zur Bewegung.
+  - ✗ Keine Gesamtkraft, denn das Tempo bleibt gleich. – Das Tempo bleibt gleich, aber die Richtung ändert sich. Auch das braucht eine Kraft.
+  - ✓ Eine Kraft quer zur Fahrtrichtung, zur Innenseite der Kurve. – Eine Kraft quer ändert nur die Richtung der Geschwindigkeit. Das Tempo bleibt gleich.
+  - ✗ Eine Kraft nach außen, die „Fliehkraft“, denn man wird im Auto nach außen gedrückt. – Prüfe, wohin sich die Richtung der Geschwindigkeit ändert. Dorthin zeigt die Gesamtkraft.
+  - ✗ Eine Kraft in Fahrtrichtung, sonst würde das Auto langsamer. – Eine Kraft in Fahrtrichtung würde das Tempo erhöhen. Es bleibt aber gleich.
+- Lösung: Eine Kraft quer zur Fahrtrichtung, zur Innenseite der Kurve.
+- Erklärung: Die Richtung ändert sich, also wirkt eine Gesamtkraft, und sie steht quer zur Bewegung.
 - Link: [../?via=tutor#kurve-gleiches-tempo](../?via=tutor#kurve-gleiches-tempo)
 
-### Aufgabe kraftrichtung-zuordnen
+### Aufgabe kurve-und-schneller
 
-- Aufgabe: Welche Kraft ändert die Bewegung in diesen Fällen? Ordne zu.
-- Antwortformat: jedem Eintrag links den passenden rechts zuordnen
-- Lösung: Ein Stein fällt und wird immer schneller. – Kraft in Bewegungsrichtung; Eine Rodel rutscht aus und bleibt stehen. – Kraft gegen die Bewegungsrichtung; Der Mond kreist mit gleichem Tempo um die Erde. – Kraft quer zur Bewegungsrichtung
-- Erklärung: Wird der Körper schneller, zeigt die Kraft mit der Bewegung. Wird er langsamer, zeigt sie dagegen. Ändert sich nur die Richtung, steht sie quer.
-- Link: [../?via=tutor#kraftrichtung-zuordnen](../?via=tutor#kraftrichtung-zuordnen)
+- Aufgabe: Eine Radfahrerin fährt in eine Kurve und tritt dabei kräftig in die Pedale. Sie wird schneller und ihre Richtung ändert sich. Wie zeigt die Gesamtkraft zur Fahrtrichtung?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✓ Schräg nach vorn, zur Innenseite der Kurve. – Ein Teil der Kraft zeigt in Fahrtrichtung, ein Teil quer dazu.
+  - ✗ Genau quer zur Fahrtrichtung, zur Innenseite. – Eine reine Querkraft ändert nur die Richtung. Was geschieht hier zusätzlich?
+  - ✗ Genau in Fahrtrichtung, denn sie tritt in die Pedale. – Eine reine Kraft in Fahrtrichtung ändert nur das Tempo. Was geschieht hier zusätzlich?
+  - ✗ Schräg gegen die Fahrtrichtung, zur Innenseite. – Eine Kraft gegen die Fahrtrichtung macht langsamer. Die Radfahrerin wird aber schneller.
+- Lösung: Schräg nach vorn, zur Innenseite der Kurve.
+- Erklärung: Das Tempo wächst, also hat die Gesamtkraft einen Teil in Fahrtrichtung. Die Richtung ändert sich, also hat sie auch einen Teil quer dazu.
+- Link: [../?via=tutor#kurve-und-schneller](../?via=tutor#kurve-und-schneller)

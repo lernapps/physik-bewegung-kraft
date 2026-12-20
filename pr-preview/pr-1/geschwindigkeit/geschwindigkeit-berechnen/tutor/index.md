@@ -44,7 +44,9 @@ Geschwindigkeit, Strecke oder Zeit aus den anderen beiden Größen berechnen und
 ### Los geht’s
 
 Nach dieser Seite kannst du Geschwindigkeit, Strecke oder Zeit aus den beiden anderen Größen berechnen und zwischen m/s und km/h
-umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke in einer Sekunde. Zuerst misst du sie mit zwei Lichtschranken.
+umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke pro Zeit. Zuerst misst du sie mit zwei Lichtschranken.
+Sie stehen an einer Bahn. Fährt ein Körper durch eine Schranke, hält ihre Uhr die Zeit seit dem Start fest. An der Skala steht
+der Ort jeder Schranke. Die Aufgabe zeigt dir beides in der Zeichnung.
 
 - Aufgabe `lichtschranke-lesen` (unten)
 
@@ -52,7 +54,7 @@ umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke in einer Sekunde
 
 Die Spur hat dir gezeigt: Die Geschwindigkeit $v$ ist die Strecke $s$ geteilt durch die Zeit $t$. Aus der Formel folgen die beiden
 anderen Größen. Die Strecke erhältst du, wenn du die Geschwindigkeit mit der Zeit multiplizierst. Die Zeit erhältst du, wenn du die
-Strecke durch die Geschwindigkeit teilst.
+Strecke durch die Geschwindigkeit teilst. Fährt ein Körper nicht gleichmäßig, ergibt $s : t$ seine Durchschnittsgeschwindigkeit.
 
 $v = \frac{s}{t} \qquad s = v \cdot t \qquad t = \frac{s}{v}$
 
@@ -75,15 +77,13 @@ Von m/s nach km/h multiplizierst du mit 3,6. Von km/h nach m/s teilst du durch 3
 
 - Aufgabe `laeufer-vergleichen` (unten)
 
-- Aufgabe `laeufer-vergleichen-b` (unten)
-
-- Aufgabe `zeit-aus-s-und-v` (unten)
+- Aufgabe `zeit-im-tunnel` (unten)
 
 - Aufgabe `v-aus-km-und-min` (unten)
 
 - Aufgabe `weg-aus-v-und-t` (unten)
 
-- Aufgabe `umrechnen-54` (unten)
+- Aufgabe `umrechnen-fehler` (unten)
 
 ### Aufgabe lichtschranke-lesen
 
@@ -174,132 +174,118 @@ Nr. | angaben | Lösung | F6
 
 ### Aufgabe laeufer-vergleichen
 
-- Aufgabe: „Läuferin A rennt mit {vm} m/s, Läufer B mit {kmh} km/h. Wer ist schneller?“
+- Aufgabe: „{e.text} Wer ist schneller? Wähle „gleich“, wenn beide gleich schnell sind.“
 - Antwortformat: eine Antwort wählen
-- Tipp der App: „Rechne die m/s von A in km/h um. Du multiplizierst mit 3,6.“
-- Typische Fehler und was die App sagt:
-  - F1: „Du hast die Zahlen verglichen. Die Einheiten sind verschieden. Rechne eine der beiden Geschwindigkeiten in die Einheit der anderen um.“
+- Tipp der App: „Die Einheiten sind verschieden, die Zahlen allein sagen nichts. Rechne eine der beiden Geschwindigkeiten in die Einheit der anderen um.“
+- Lösungsweg:
+  - {e.vm} m/s sind {e.vm} · 3,6 = {e.umgerechnet} km/h. Vergleiche das mit {e.kmh} km/h.
 - Link zu Nummer n: `../?laeufer-vergleichen=n&via=tutor#laeufer-vergleichen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
-Nr. | vm | kmh | Zur Wahl | Lösung | F1
-1 | 8 | 28 | A; B | A | B
-2 | 6 | 19 | A; B | A | B
-3 | 6 | 18 | A; B | A | B
-4 | 8 | 26 | A; B | A | B
-5 | 7 | 22 | A; B | A | B
-6 | 5 | 16 | A; B | A | B
-7 | 8 | 27 | A; B | A | B
-8 | 7 | 23 | A; B | A | B
-9 | 5 | 17 | A; B | A | B
-10 | 4 | 12 | A; B | A | B
-11 | 9 | 30 | A; B | A | B
-12 | 6 | 21 | A; B | A | B
-13 | 9 | 31 | A; B | A | B
-14 | 4 | 13 | A; B | A | B
-15 | 4 | 11 | A; B | A | B
-16 | 7 | 25 | A; B | A | B
-17 | 5 | 15 | A; B | A | B
-18 | 4 | 14 | A; B | A | B
-19 | 9 | 32 | A; B | A | B
-20 | 5 | 14 | A; B | A | B
-21 | 8 | 25 | A; B | A | B
-22 | 6 | 20 | A; B | A | B
-23 | 7 | 24 | A; B | A | B
-24 | 9 | 29 | A; B | A | B
+Nr. | e.text | e.vm | e.umgerechnet | e.kmh | Zur Wahl | Lösung
+1 | Läuferin A rennt mit 6 m/s, Läufer B mit 21,6 km/h. | 6 | 21,6 | 21,6 | A; B; gleich | gleich
+2 | Läuferin A rennt mit 29 km/h, Läufer B mit 9 m/s. | 9 | 32,4 | 29 | A; B; gleich | B
+3 | Läuferin A rennt mit 4 m/s, Läufer B mit 13 km/h. | 4 | 14,4 | 13 | A; B; gleich | A
+4 | Läuferin A rennt mit 7 m/s, Läufer B mit 23 km/h. | 7 | 25,2 | 23 | A; B; gleich | A
+5 | Läuferin A rennt mit 4 m/s, Läufer B mit 12 km/h. | 4 | 14,4 | 12 | A; B; gleich | A
+6 | Läuferin A rennt mit 5 m/s, Läufer B mit 17 km/h. | 5 | 18 | 17 | A; B; gleich | A
+7 | Läuferin A rennt mit 28 km/h, Läufer B mit 8 m/s. | 8 | 28,8 | 28 | A; B; gleich | B
+8 | Läuferin A rennt mit 4 m/s, Läufer B mit 11 km/h. | 4 | 14,4 | 11 | A; B; gleich | A
+9 | Läuferin A rennt mit 11 km/h, Läufer B mit 4 m/s. | 4 | 14,4 | 11 | A; B; gleich | B
+10 | Läuferin A rennt mit 15 km/h, Läufer B mit 5 m/s. | 5 | 18 | 15 | A; B; gleich | B
+11 | Läuferin A rennt mit 32,4 km/h, Läufer B mit 9 m/s. | 9 | 32,4 | 32,4 | A; B; gleich | gleich
+12 | Läuferin A rennt mit 4 m/s, Läufer B mit 14,4 km/h. | 4 | 14,4 | 14,4 | A; B; gleich | gleich
+13 | Läuferin A rennt mit 12 km/h, Läufer B mit 3 m/s. | 3 | 10,8 | 12 | A; B; gleich | A
+14 | Läuferin A rennt mit 5 m/s, Läufer B mit 19 km/h. | 5 | 18 | 19 | A; B; gleich | B
+15 | Läuferin A rennt mit 22 km/h, Läufer B mit 7 m/s. | 7 | 25,2 | 22 | A; B; gleich | B
+16 | Läuferin A rennt mit 7 m/s, Läufer B mit 24 km/h. | 7 | 25,2 | 24 | A; B; gleich | A
+17 | Läuferin A rennt mit 8 m/s, Läufer B mit 28 km/h. | 8 | 28,8 | 28 | A; B; gleich | A
+18 | Läuferin A rennt mit 18 km/h, Läufer B mit 5 m/s. | 5 | 18 | 18 | A; B; gleich | gleich
+19 | Läuferin A rennt mit 8 m/s, Läufer B mit 26 km/h. | 8 | 28,8 | 26 | A; B; gleich | A
+20 | Läuferin A rennt mit 14,4 km/h, Läufer B mit 4 m/s. | 4 | 14,4 | 14,4 | A; B; gleich | gleich
+21 | Läuferin A rennt mit 8 m/s, Läufer B mit 28,8 km/h. | 8 | 28,8 | 28,8 | A; B; gleich | gleich
+22 | Läuferin A rennt mit 17 km/h, Läufer B mit 5 m/s. | 5 | 18 | 17 | A; B; gleich | B
+23 | Läuferin A rennt mit 13 km/h, Läufer B mit 4 m/s. | 4 | 14,4 | 13 | A; B; gleich | B
+24 | Läuferin A rennt mit 3 m/s, Läufer B mit 10,8 km/h. | 3 | 10,8 | 10,8 | A; B; gleich | gleich
+25 | Läuferin A rennt mit 20 km/h, Läufer B mit 6 m/s. | 6 | 21,6 | 20 | A; B; gleich | B
+26 | Läuferin A rennt mit 27 km/h, Läufer B mit 8 m/s. | 8 | 28,8 | 27 | A; B; gleich | B
+27 | Läuferin A rennt mit 9 m/s, Läufer B mit 33 km/h. | 9 | 32,4 | 33 | A; B; gleich | B
+28 | Läuferin A rennt mit 21,6 km/h, Läufer B mit 6 m/s. | 6 | 21,6 | 21,6 | A; B; gleich | gleich
+29 | Läuferin A rennt mit 31 km/h, Läufer B mit 9 m/s. | 9 | 32,4 | 31 | A; B; gleich | B
+30 | Läuferin A rennt mit 15 km/h, Läufer B mit 4 m/s. | 4 | 14,4 | 15 | A; B; gleich | A
+31 | Läuferin A rennt mit 28,8 km/h, Läufer B mit 8 m/s. | 8 | 28,8 | 28,8 | A; B; gleich | gleich
+32 | Läuferin A rennt mit 12 km/h, Läufer B mit 4 m/s. | 4 | 14,4 | 12 | A; B; gleich | B
+33 | Läuferin A rennt mit 9 m/s, Läufer B mit 32,4 km/h. | 9 | 32,4 | 32,4 | A; B; gleich | gleich
+34 | Läuferin A rennt mit 8 m/s, Läufer B mit 27 km/h. | 8 | 28,8 | 27 | A; B; gleich | A
+35 | Läuferin A rennt mit 7 m/s, Läufer B mit 25,2 km/h. | 7 | 25,2 | 25,2 | A; B; gleich | gleich
+36 | Läuferin A rennt mit 23 km/h, Läufer B mit 7 m/s. | 7 | 25,2 | 23 | A; B; gleich | B
+37 | Läuferin A rennt mit 5 m/s, Läufer B mit 15 km/h. | 5 | 18 | 15 | A; B; gleich | A
+38 | Läuferin A rennt mit 6 m/s, Läufer B mit 20 km/h. | 6 | 21,6 | 20 | A; B; gleich | A
+39 | Läuferin A rennt mit 6 m/s, Läufer B mit 23 km/h. | 6 | 21,6 | 23 | A; B; gleich | B
+40 | Läuferin A rennt mit 8 m/s, Läufer B mit 30 km/h. | 8 | 28,8 | 30 | A; B; gleich | B
+41 | Läuferin A rennt mit 9 m/s, Läufer B mit 30 km/h. | 9 | 32,4 | 30 | A; B; gleich | A
+42 | Läuferin A rennt mit 25,2 km/h, Läufer B mit 7 m/s. | 7 | 25,2 | 25,2 | A; B; gleich | gleich
+43 | Läuferin A rennt mit 4 m/s, Läufer B mit 15 km/h. | 4 | 14,4 | 15 | A; B; gleich | B
+44 | Läuferin A rennt mit 33 km/h, Läufer B mit 9 m/s. | 9 | 32,4 | 33 | A; B; gleich | A
+45 | Läuferin A rennt mit 5 m/s, Läufer B mit 16 km/h. | 5 | 18 | 16 | A; B; gleich | A
+46 | Läuferin A rennt mit 9 m/s, Läufer B mit 29 km/h. | 9 | 32,4 | 29 | A; B; gleich | A
+47 | Läuferin A rennt mit 6 m/s, Läufer B mit 19 km/h. | 6 | 21,6 | 19 | A; B; gleich | A
+48 | Läuferin A rennt mit 24 km/h, Läufer B mit 7 m/s. | 7 | 25,2 | 24 | A; B; gleich | B
+49 | Läuferin A rennt mit 6 m/s, Läufer B mit 21 km/h. | 6 | 21,6 | 21 | A; B; gleich | A
+50 | Läuferin A rennt mit 16 km/h, Läufer B mit 5 m/s. | 5 | 18 | 16 | A; B; gleich | B
+51 | Läuferin A rennt mit 7 m/s, Läufer B mit 22 km/h. | 7 | 25,2 | 22 | A; B; gleich | A
+52 | Läuferin A rennt mit 7 m/s, Läufer B mit 26 km/h. | 7 | 25,2 | 26 | A; B; gleich | B
+53 | Läuferin A rennt mit 21 km/h, Läufer B mit 6 m/s. | 6 | 21,6 | 21 | A; B; gleich | B
+54 | Läuferin A rennt mit 9 m/s, Läufer B mit 31 km/h. | 9 | 32,4 | 31 | A; B; gleich | A
+55 | Läuferin A rennt mit 19 km/h, Läufer B mit 5 m/s. | 5 | 18 | 19 | A; B; gleich | A
+56 | Läuferin A rennt mit 26 km/h, Läufer B mit 7 m/s. | 7 | 25,2 | 26 | A; B; gleich | A
+57 | Läuferin A rennt mit 19 km/h, Läufer B mit 6 m/s. | 6 | 21,6 | 19 | A; B; gleich | B
+58 | Läuferin A rennt mit 26 km/h, Läufer B mit 8 m/s. | 8 | 28,8 | 26 | A; B; gleich | B
+59 | Läuferin A rennt mit 10,8 km/h, Läufer B mit 3 m/s. | 3 | 10,8 | 10,8 | A; B; gleich | gleich
+60 | Läuferin A rennt mit 23 km/h, Läufer B mit 6 m/s. | 6 | 21,6 | 23 | A; B; gleich | A
+61 | Läuferin A rennt mit 30 km/h, Läufer B mit 9 m/s. | 9 | 32,4 | 30 | A; B; gleich | B
+62 | Läuferin A rennt mit 3 m/s, Läufer B mit 12 km/h. | 3 | 10,8 | 12 | A; B; gleich | B
+63 | Läuferin A rennt mit 5 m/s, Läufer B mit 18 km/h. | 5 | 18 | 18 | A; B; gleich | gleich
+64 | Läuferin A rennt mit 30 km/h, Läufer B mit 8 m/s. | 8 | 28,8 | 30 | A; B; gleich | A
 ```
 
-### Aufgabe laeufer-vergleichen-b
+### Aufgabe zeit-im-tunnel
 
-- Aufgabe: „Läufer A rennt mit {kmh} km/h, Läuferin B mit {vm} m/s. Wer ist schneller?“
-- Antwortformat: eine Antwort wählen
-- Tipp der App: „Rechne die m/s von A in km/h um. Du multiplizierst mit 3,6.“
-- Typische Fehler und was die App sagt:
-  - F1: „Du hast die Zahlen verglichen. Die Einheiten sind verschieden. Rechne eine der beiden Geschwindigkeiten in die Einheit der anderen um.“
-- Link zu Nummer n: `../?laeufer-vergleichen-b=n&via=tutor#laeufer-vergleichen-b`
-- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
-
-```
-Nr. | kmh | vm | Zur Wahl | Lösung | F1
-1 | 14 | 5 | A; B | B | A
-2 | 17 | 5 | A; B | B | A
-3 | 15 | 5 | A; B | B | A
-4 | 32 | 9 | A; B | B | A
-5 | 20 | 6 | A; B | B | A
-6 | 18 | 6 | A; B | B | A
-7 | 19 | 6 | A; B | B | A
-8 | 27 | 8 | A; B | B | A
-9 | 13 | 4 | A; B | B | A
-10 | 16 | 5 | A; B | B | A
-11 | 21 | 6 | A; B | B | A
-12 | 25 | 8 | A; B | B | A
-13 | 24 | 7 | A; B | B | A
-14 | 31 | 9 | A; B | B | A
-15 | 28 | 8 | A; B | B | A
-16 | 23 | 7 | A; B | B | A
-17 | 26 | 8 | A; B | B | A
-18 | 14 | 4 | A; B | B | A
-19 | 12 | 4 | A; B | B | A
-20 | 29 | 9 | A; B | B | A
-21 | 30 | 9 | A; B | B | A
-22 | 25 | 7 | A; B | B | A
-23 | 22 | 7 | A; B | B | A
-24 | 11 | 4 | A; B | B | A
-```
-
-### Aufgabe zeit-aus-s-und-v
-
-- Aufgabe: „Ein Hund läuft mit {v} m/s. Wie lange braucht er für {s} m?“
+- Aufgabe: „Ein Zug fährt mit {v} km/h durch einen Tunnel von {s} km Länge. Die Länge des Zuges zählt nicht. Wie viele Sekunden braucht er?“
 - Antwortformat: eine Zahl eintippen (s)
-- Tipp der App: „In 1 s legt der Hund {v} m zurück. Wie viele solche Sekunden passen in {s} m?“
+- Tipp der App: „Die Zeit ist die Strecke geteilt durch die Geschwindigkeit. Die Einheiten müssen dazu passen.“
 - Lösungsweg:
-  - $t = \frac{s}{v} = \frac{{s}\ \text{m}}{{v}\ \text{m/s}} = {answer}$ s.
+  - {v} km/h sind {v} : 3,6 m/s. Der Tunnel hat {s} · 1000 m. Die Zeit ist die Strecke durch die Geschwindigkeit: {answer} s.
 - Typische Fehler und was die App sagt:
-  - F1: „Du hast die Strecke mit der Geschwindigkeit multipliziert. Die Zeit ist die Strecke geteilt durch die Geschwindigkeit.“
-  - F2: „Du hast die Größen vertauscht. Die Zeit ist die Strecke geteilt durch die Geschwindigkeit, nicht umgekehrt.“
-- Link zu Nummer n: `../?zeit-aus-s-und-v=n&via=tutor#zeit-aus-s-und-v`
+  - F1: „km geteilt durch km/h ergibt Stunden. Gefragt sind Sekunden.“
+  - F2: „Du hast m durch km/h geteilt. Rechne die Geschwindigkeit zuerst in m/s um.“
+- Link zu Nummer n: `../?zeit-im-tunnel=n&via=tutor#zeit-im-tunnel`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
 Nr. | v | s | Lösung | F1 | F2
-1 | 3 | 60 | 20 s | 180 | 0,05
-2 | 5 | 45 | 9 s | 225 | 0,111111
-3 | 4 | 12 | 3 s | 48 | 0,333333
-4 | 5 | 36 | 7,2 s | 180 | 0,138889
-5 | 9 | 45 | 5 s | 405 | 0,2
-6 | 5 | 30 | 6 s | 150 | 0,166667
-7 | 5 | 54 | 10,8 s | 270 | 0,092593
-8 | 4 | 18 | 4,5 s | 72 | 0,222222
-9 | 4 | 54 | 13,5 s | 216 | 0,074074
-10 | 3 | 24 | 8 s | 72 | 0,125
-11 | 10 | 54 | 5,4 s | 540 | 0,185185
-12 | 6 | 54 | 9 s | 324 | 0,111111
-13 | 6 | 18 | 3 s | 108 | 0,333333
-14 | 3 | 45 | 15 s | 135 | 0,066667
-15 | 9 | 36 | 4 s | 324 | 0,25
-16 | 3 | 36 | 12 s | 108 | 0,083333
-17 | 3 | 12 | 4 s | 36 | 0,25
-18 | 4 | 36 | 9 s | 144 | 0,111111
-19 | 4 | 60 | 15 s | 240 | 0,066667
-20 | 5 | 24 | 4,8 s | 120 | 0,208333
-21 | 10 | 45 | 4,5 s | 450 | 0,222222
-22 | 4 | 24 | 6 s | 96 | 0,166667
-23 | 3 | 18 | 6 s | 54 | 0,166667
-24 | 5 | 60 | 12 s | 300 | 0,083333
-25 | 6 | 60 | 10 s | 360 | 0,1
-26 | 6 | 36 | 6 s | 216 | 0,166667
-27 | 10 | 30 | 3 s | 300 | 0,333333
-28 | 6 | 30 | 5 s | 180 | 0,2
-29 | 3 | 30 | 10 s | 90 | 0,1
-30 | 10 | 60 | 6 s | 600 | 0,166667
-31 | 10 | 36 | 3,6 s | 360 | 0,277778
-32 | 5 | 18 | 3,6 s | 90 | 0,277778
-33 | 4 | 30 | 7,5 s | 120 | 0,133333
-34 | 3 | 54 | 18 s | 162 | 0,055556
-35 | 6 | 24 | 4 s | 144 | 0,25
-36 | 9 | 54 | 6 s | 486 | 0,166667
-37 | 6 | 45 | 7,5 s | 270 | 0,133333
+1 | 72 | 4,5 | 225 s | 0,0625 | 62,5
+2 | 90 | 1 | 40 s | 0,011111 | 11,111111
+3 | 72 | 3 | 150 s | 0,041667 | 41,666667
+4 | 144 | 1 | 25 s | 0,006944 | 6,944444
+5 | 72 | 2 | 100 s | 0,027778 | 27,777778
+6 | 144 | 4,5 | 112,5 s | 0,03125 | 31,25
+7 | 144 | 3 | 75 s | 0,020833 | 20,833333
+8 | 90 | 1,5 | 60 s | 0,016667 | 16,666667
+9 | 54 | 3 | 200 s | 0,055556 | 55,555556
+10 | 108 | 3 | 100 s | 0,027778 | 27,777778
+11 | 144 | 1,5 | 37,5 s | 0,010417 | 10,416667
+12 | 90 | 4,5 | 180 s | 0,05 | 50
+13 | 108 | 4,5 | 150 s | 0,041667 | 41,666667
+14 | 108 | 1,5 | 50 s | 0,013889 | 13,888889
+15 | 72 | 1 | 50 s | 0,013889 | 13,888889
+16 | 144 | 2 | 50 s | 0,013889 | 13,888889
+17 | 72 | 1,5 | 75 s | 0,020833 | 20,833333
+18 | 54 | 4,5 | 300 s | 0,083333 | 83,333333
+19 | 54 | 1,5 | 100 s | 0,027778 | 27,777778
+20 | 90 | 2 | 80 s | 0,022222 | 22,222222
+21 | 90 | 3 | 120 s | 0,033333 | 33,333333
 ```
 
 ### Aufgabe v-aus-km-und-min
@@ -412,15 +398,15 @@ Nr. | t | v | Lösung | F1 | F2
 30 | 20 | 90 | 500 m | 1800 | 25
 ```
 
-### Aufgabe umrechnen-54
+### Aufgabe umrechnen-fehler
 
-- Aufgabe: Ein Auto fährt mit 54 km/h. Wie viele Meter legt es in einer Sekunde zurück?
+- Aufgabe: Jonas rechnet: 15 m/s sind 15 : 3,6 = 4,2 km/h. Was ist an seiner Rechnung falsch?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ 194,4 m, denn man rechnet 54 · 3,6. – Mit 3,6 multiplizierst du, wenn du von m/s nach km/h rechnest. Hier ist es umgekehrt.
-  - ✗ 900 m, denn 54 km sind 54 000 m und eine Stunde hat 60 s. – Eine Stunde hat 3600 s, nicht 60 s. Außerdem fragt die Aufgabe nach einer Sekunde.
-  - ✗ 0,9 m, denn 54 : 60. – Das wären Kilometer in einer Minute. Die Frage verlangt Meter in einer Sekunde.
-  - ✓ 15 m, denn 54 : 3,6. – 54 km/h sind 54 000 m in 3600 s, also 15 m in 1 s.
-- Lösung: 15 m, denn 54 : 3,6.
-- Erklärung: Von km/h nach m/s teilst du durch 3,6. 54 : 3,6 = 15.
-- Link: [../?via=tutor#umrechnen-54](../?via=tutor#umrechnen-54)
+  - ✗ Nichts. Ein Kilometer ist größer als ein Meter, deshalb muss die Zahl in km/h kleiner werden. – Auch die Stunde ist größer als die Sekunde. In einer Stunde legt der Körper viel mehr Strecke zurück als in einer Sekunde.
+  - ✗ Er muss mit 3600 multiplizieren, denn eine Stunde hat 3600 Sekunden. Das ergibt 54 000 km/h. – Eine Stunde hat 3600 s. Aber die Strecke wird auch von Metern in Kilometer umgerechnet. Beides wirkt zusammen.
+  - ✓ Er muss mit 3,6 multiplizieren, denn von m/s nach km/h wird die Zahl größer. – In einer Stunde legt der Körper 3600 mal so viel Strecke in Metern zurück wie in einer Sekunde. In Kilometern ist das 3,6 mal so viel.
+  - ✗ Er muss mit 60 multiplizieren, denn eine Minute hat 60 Sekunden. Das ergibt 900 km/h. – Mal 60 ergibt Meter pro Minute, nicht km/h. Auch die Meter müssen in Kilometer umgerechnet werden.
+- Lösung: Er muss mit 3,6 multiplizieren, denn von m/s nach km/h wird die Zahl größer.
+- Erklärung: Von m/s nach km/h multiplizierst du mit 3,6, denn 1 m/s sind 3,6 km/h.
+- Link: [../?via=tutor#umrechnen-fehler](../?via=tutor#umrechnen-fehler)

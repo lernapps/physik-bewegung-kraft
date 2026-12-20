@@ -44,10 +44,10 @@ Mit dem Trägheitsprinzip erklären, wie sich ein Körper bewegt, wenn keine Kra
 ### Ausprobieren
 
 Nach dieser Seite kannst du mit dem Trägheitsprinzip erklären, wie sich ein Körper bewegt, wenn keine Kraft oder ein Kräftegleichgewicht auf ihn wirkt.
-Du weißt schon: Eine Kraft ändert Tempo oder Richtung, und du kannst Kräfte zur Gesamtkraft zusammensetzen.
+Du weißt schon: Eine Gesamtkraft ändert Tempo oder Richtung. Ist sie 0 N, ändert sich beides nicht.
 
 Ein Puck von 2 kg gleitet mit 6 m/s nach rechts. Die Kamera setzt jede Sekunde einen Punkt, an jedem Punkt steht das Tempo in m/s. Die Auswahl „Boden“ stellt ein, wie stark der Boden bremst, von „ohne Reibung“ bis Gummi. Der Pfeil nach links ist die Reibung.
-Wähle alle vier Böden nacheinander. Achte darauf, wie sich das Tempo ändert, wenn kein Pfeil nach links zu sehen ist.
+Wähle alle vier Böden nacheinander. Nach jeder Wahl zeigt „Noch einmal ablaufen“ die Bewegung in Echtzeit. Achte darauf, wie sich das Tempo ändert, wenn kein Pfeil nach links zu sehen ist.
 
 Interaktiv: Ein Puck von 2 kg gleitet mit 6 m/s nach rechts. Ohne Reibung bleibt das Tempo an allen Punkten 6 m/s. Auf Eis (Reibung 1 N) sinkt es langsam, jede Sekunde um 0,5 m/s. Auf Holz (5 N) sinkt es um 2,5 m/s je Sekunde, der Puck steht nach 2,4 s. Auf Gummi (12 N) steht er nach 1 s.
 
@@ -62,7 +62,7 @@ Beispiel Bus: Er bremst, ein Fahrgast ohne Halt rutscht nach vorn. Auf den Fahrg
 
 **Merke: Merke**
 
-Kräftegleichgewicht heißt nicht Stillstand. Die Kräfte wirken, ihre Gesamtkraft ist 0 N. Ein ruhender Körper bleibt dann in Ruhe, ein bewegter behält sein Tempo.
+Kräftegleichgewicht heißt nicht Stillstand. Die Kräfte wirken, ihre Gesamtkraft ist 0 N.
 
 ### Gleichgewicht in Bewegung
 
@@ -70,26 +70,26 @@ Ein Klotz von 4 kg gleitet über Holz. Der Regler „Zugkraft“ stellt den Zug 
 
 Interaktiv: Ein Klotz von 4 kg gleitet mit 4 m/s über Holz, die Reibung ist 10 N. Ohne Zug steht er nach 1,6 s. Bei 10 N Zug sind Zug und Reibung gleich groß, die Gesamtkraft ist 0 N, und das Tempo bleibt an allen Punkten 4 m/s. Bei mehr als 10 N Zug wird der Klotz schneller.
 
-Beim Tauziehen ist es genauso. Stelle zwei gleiche Kräfte ein und drücke „Los“. Das Seil bleibt in Ruhe. Mache dann eine Kraft größer.
+Auch am Seil von der Seite davor siehst du es. Stelle zwei gleiche Kräfte ein: Die Gesamtkraft an der Seilmitte ist 0 N, die Kräfte heben sich auf. Mache dann eine Kraft größer: Die Gesamtkraft ist nicht mehr 0 N, und die Geschwindigkeit der Seilmitte würde sich ändern.
 
-Interaktiv: Mannschaft A zieht mit 300 N nach links, Mannschaft B mit 300 N nach rechts. Die Gesamtkraft ist 0 N, die Seilmitte bleibt in Ruhe. Zieht B mit 400 N, ist die Gesamtkraft 100 N nach rechts, und die Seilmitte wandert in 3 s etwa 1,1 m nach rechts.
+Interaktiv: Mannschaft A zieht mit 300 N nach links, Mannschaft B mit 300 N nach rechts. Die Gesamtkraft an der Seilmitte ist 0 N, die Kräfte heben sich auf. Zieht B mit 400 N, ist die Gesamtkraft 100 N nach rechts.
 
 ### Übung
 
 - Aufgabe `kraft-aus-spur-traegheit` (unten)
 
-- Aufgabe `bus-bremst` (unten)
+- Aufgabe `ball-im-bus` (unten)
 
 - Aufgabe `auto-gleichbleibend` (unten)
 
-- Aufgabe `eisstock-strecke` (unten)
+- Aufgabe `schlitten-loslassen` (unten)
 
-- Aufgabe `gleichgewicht-keine-kraft` (unten)
+- Aufgabe `warum-geschwindigkeit-gleich` (unten)
 
 ### Aufgabe kraft-aus-spur-traegheit
 
-- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht einen Tisch. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
-- Aufgabe: „Die Kamera zeigt die Bewegung eines Körpers. Welche Kraft wirkt insgesamt auf ihn? Lies es an der Spur ab, dann läuft die Bewegung ab. {angaben}“
+- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
+- Aufgabe: „Die Kamera zeigt die Bewegung eines Körpers. Welche Kraft wirkt gleich am Anfang insgesamt auf ihn? Lies es an der Spur ab, dann läuft die Bewegung ab. {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -134,84 +134,49 @@ Nr. | angaben | Lösung | F4
 27 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
 ```
 
-### Aufgabe bus-bremst
+### Aufgabe ball-im-bus
 
-- Aufgabe: Ein Bus bremst. Ein Fahrgast ohne Halt rutscht nach vorn. Warum?
+- Aufgabe: Ein Ball liegt auf dem glatten Boden eines Busses. Der Bus fährt an. Reibung zwischen Ball und Boden lassen wir weg. Wie bewegt sich der Ball, von der Straße aus gesehen?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Eine Kraft schiebt ihn nach vorn, denn er wird mit der Bewegung des Busses mitgenommen. – Eine Kraft nach vorn würde ihn schneller machen. Er wird aber nicht schneller, sondern behält sein Tempo.
-  - ✗ Der Fahrgast bleibt in Ruhe, weil keine Kraft auf ihn wirkt, und der Bus fährt unter ihm weg. – Der Fahrgast war vorher in Bewegung. Ohne Kraft behält ein bewegter Körper sein Tempo, er bleibt nicht stehen.
-  - ✓ Er behält sein Tempo, weil keine bremsende Kraft auf ihn wirkt. Der Bus wird langsamer. – Der Bus wird gebremst, der Fahrgast nicht. Darum bewegt er sich relativ zum Bus nach vorn.
-  - ✗ Der Bus zieht ihn beim Bremsen mit seinen Bremskräften nach vorn. – Die Bremskräfte wirken am Bus, nicht am Fahrgast. Eine Kraft nach vorn am Fahrgast gibt es nicht.
-- Lösung: Er behält sein Tempo, weil keine bremsende Kraft auf ihn wirkt. Der Bus wird langsamer.
-- Erklärung: Ohne Kraft ändert sich die Geschwindigkeit nicht. Der Fahrgast ist deshalb schneller als der gebremste Bus.
-- Link: [../?via=tutor#bus-bremst](../?via=tutor#bus-bremst)
+  - ✗ Er rollt nach hinten, denn eine Kraft zieht ihn nach hinten. – Welcher Körper sollte den Ball nach hinten ziehen? Welche Kräfte wirken waagerecht auf ihn?
+  - ✗ Er fährt mit dem Bus mit, denn er liegt im Bus. – Mitfahren heißt schneller werden. Was braucht ein ruhender Körper, damit sich seine Geschwindigkeit ändert?
+  - ✓ Er bleibt, wo er ist. Der Bus fährt unter ihm weg. – Waagerecht wirkt keine Kraft auf den Ball. Also bleibt seine Geschwindigkeit gleich.
+  - ✗ Er rollt nach vorn, denn die Bewegung des Busses geht auf ihn über. – Eine Bewegung „geht nicht über“. Eine Geschwindigkeitsänderung braucht eine Kraft. Wirkt sie hier?
+- Lösung: Er bleibt, wo er ist. Der Bus fährt unter ihm weg.
+- Erklärung: Auf den Ball wirkt waagerecht keine Kraft. Er behält seine Geschwindigkeit, hier 0 m/s. Im Bus sieht es so aus, als rolle er nach hinten.
+- Link: [../?via=tutor#ball-im-bus](../?via=tutor#ball-im-bus)
 
 ### Aufgabe auto-gleichbleibend
 
 - Aufgabe: Ein Auto fährt auf gerader Straße mit gleichbleibenden 20 m/s. Der Motor zieht es mit 900 N nach vorn. Reibung und Luftwiderstand bremsen es zusammen mit 900 N. Was folgt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Das Auto wird schneller, denn der Motor wirkt die ganze Zeit nach vorn. – Die Bremskräfte sind genauso groß wie der Antrieb. Die Gesamtkraft ist 0 N, also ändert sich das Tempo nicht.
-  - ✗ Das Auto bleibt bald stehen, denn bei Kräftegleichgewicht ruht ein Körper. – Kräftegleichgewicht heißt nur Gesamtkraft 0 N. Ein bewegtes Auto behält dann sein Tempo.
-  - ✓ Das Auto behält Tempo und Richtung, denn die Gesamtkraft ist 0 N. – Antrieb und Bremskräfte heben ihre Wirkung auf. Nach dem Trägheitsprinzip bleibt die Geschwindigkeit gleich.
-  - ✗ Das Auto fährt nur weiter, wenn der Motor etwas mehr als 900 N aufbringt. – Mehr Antrieb als Bremskräfte würde das Auto beschleunigen. Zum Weiterfahren genügt ein Gleichgewicht.
-- Lösung: Das Auto behält Tempo und Richtung, denn die Gesamtkraft ist 0 N.
+  - ✗ Das Auto wird schneller, denn der Motor wirkt die ganze Zeit nach vorn. – Vergleiche den Antrieb mit den bremsenden Kräften.
+  - ✓ Das Auto behält Tempo und Richtung, denn Antrieb und Bremskräfte gleichen sich aus. – Die Kräfte wirken, aber ihre Wirkung hebt sich auf. Die Geschwindigkeit bleibt gleich.
+  - ✗ Das Auto bleibt bald stehen, denn bei Kräftegleichgewicht ruht ein Körper. – Was sagt das Trägheitsprinzip über einen bewegten Körper im Gleichgewicht?
+  - ✗ Das Auto fährt nur weiter, wenn der Motor etwas mehr als 900 N aufbringt. – Was würde mehr Antrieb als Bremskraft mit dem Tempo machen?
+- Lösung: Das Auto behält Tempo und Richtung, denn Antrieb und Bremskräfte gleichen sich aus.
 - Erklärung: Gleiche Kräfte in entgegengesetzter Richtung geben die Gesamtkraft 0 N. Die Geschwindigkeit bleibt gleich.
 - Link: [../?via=tutor#auto-gleichbleibend](../?via=tutor#auto-gleichbleibend)
 
-### Aufgabe eisstock-strecke
+### Aufgabe schlitten-loslassen
 
-- Aufgabe: „Ein Eisstock gleitet auf sehr glattem Eis mit {v} km/h. Die Reibung ist so klein, dass du sie weglassen kannst. Wie viele Meter legt er in {t} s zurück?“
-- Antwortformat: eine Zahl eintippen (m)
-- Tipp der App: „Ohne Kraft bleibt das Tempo gleich. Rechne die km/h in m/s um und multipliziere mit der Zeit.“
-- Lösungsweg:
-  - {v} km/h : 3,6 sind {v} / 3,6 m/s. Das Tempo bleibt gleich. Mal {t} s ergibt die Strecke: {answer} m.
-- Typische Fehler und was die App sagt:
-  - F1: „Ein bewegter Körper bleibt ohne bremsende Kraft nicht stehen. Er behält sein Tempo.“
-  - F2: „Ohne Kraft sinkt das Tempo nicht. Du darfst nicht mit einem mittleren Tempo rechnen.“
-  - F3: „Das Tempo ist in km/h, die Zeit in s. Rechne das Tempo erst in m/s um.“
-- Link zu Nummer n: `../?eisstock-strecke=n&via=tutor#eisstock-strecke`
-- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
+- Aufgabe: Ein Kind zieht einen Schlitten über festen Schnee. Er gleitet mit gleichbleibendem Tempo. Dann lässt das Kind das Seil los. Was geschieht, und warum?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Er gleitet mit demselben Tempo weiter, denn ohne Zug wirkt keine Kraft. – Gibt es auf dem Schnee noch eine Kraft, die waagerecht wirkt?
+  - ✗ Er bleibt sofort stehen, denn ohne Zug kann sich nichts bewegen. – Die Bewegung braucht keine Kraft in Bewegungsrichtung. Was bremst ihn dann?
+  - ✗ Er wird zuerst schneller, denn vorher waren die Kräfte im Gleichgewicht. – Wirkt nach dem Loslassen eine Kraft in Bewegungsrichtung?
+  - ✓ Er wird langsamer, denn nun wirkt nur noch die Reibung gegen die Bewegung. – Vorher hob der Zug die Reibung auf. Ohne Zug bleibt eine Gesamtkraft gegen die Bewegung.
+- Lösung: Er wird langsamer, denn nun wirkt nur noch die Reibung gegen die Bewegung.
+- Erklärung: Vor dem Loslassen war die Gesamtkraft 0 N, der Zug glich die Reibung aus. Danach bleibt nur die Reibung und bremst den Schlitten.
+- Link: [../?via=tutor#schlitten-loslassen](../?via=tutor#schlitten-loslassen)
 
-```
-Nr. | v | t | Lösung | F1 | F2 | F3
-1 | 72 | 3 | 60 m | 0 | 30 | 216
-2 | 18 | 2 | 10 m | 0 | 5 | 36
-3 | 72 | 4 | 80 m | 0 | 40 | 288
-4 | 90 | 6 | 150 m | 0 | 75 | 540
-5 | 90 | 8 | 200 m | 0 | 100 | 720
-6 | 54 | 6 | 90 m | 0 | 45 | 324
-7 | 90 | 4 | 100 m | 0 | 50 | 360
-8 | 54 | 2 | 30 m | 0 | 15 | 108
-9 | 18 | 8 | 40 m | 0 | 20 | 144
-10 | 72 | 6 | 120 m | 0 | 60 | 432
-11 | 36 | 4 | 40 m | 0 | 20 | 144
-12 | 54 | 5 | 75 m | 0 | 37,5 | 270
-13 | 90 | 2 | 50 m | 0 | 25 | 180
-14 | 18 | 5 | 25 m | 0 | 12,5 | 90
-15 | 18 | 3 | 15 m | 0 | 7,5 | 54
-16 | 36 | 2 | 20 m | 0 | 10 | 72
-17 | 54 | 4 | 60 m | 0 | 30 | 216
-18 | 36 | 3 | 30 m | 0 | 15 | 108
-19 | 72 | 8 | 160 m | 0 | 80 | 576
-20 | 18 | 6 | 30 m | 0 | 15 | 108
-21 | 90 | 3 | 75 m | 0 | 37,5 | 270
-22 | 36 | 5 | 50 m | 0 | 25 | 180
-23 | 54 | 8 | 120 m | 0 | 60 | 432
-24 | 72 | 5 | 100 m | 0 | 50 | 360
-25 | 72 | 2 | 40 m | 0 | 20 | 144
-26 | 36 | 6 | 60 m | 0 | 30 | 216
-27 | 36 | 8 | 80 m | 0 | 40 | 288
-28 | 54 | 3 | 45 m | 0 | 22,5 | 162
-29 | 18 | 4 | 20 m | 0 | 10 | 72
-30 | 90 | 5 | 125 m | 0 | 62,5 | 450
-```
+### Aufgabe warum-geschwindigkeit-gleich
 
-### Aufgabe gleichgewicht-keine-kraft
-
-- Aufgabe: Auf einen Körper im Kräftegleichgewicht wirken keine Kräfte.
-- Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
-- Lösung: Die Aussage stimmt nicht.
-- Erklärung: Es wirken Kräfte, aber ihre Gesamtkraft ist 0 N. Darum ändert sich die Geschwindigkeit nicht.
-- Link: [../?via=tutor#gleichgewicht-keine-kraft](../?via=tutor#gleichgewicht-keine-kraft)
+- Aufgabe: Die Geschwindigkeit bleibt in diesen Fällen gleich. Ordne den Grund zu.
+- Antwortformat: jedem Eintrag links den passenden rechts zuordnen
+- Lösung: Ein Fallschirmspringer sinkt mit gleichbleibendem Tempo. – Gewichtskraft und Luftwiderstand heben sich auf.; Ein Puck gleitet auf sehr glattem Eis. – In Bewegungsrichtung wirkt (fast) keine Kraft.; Ein Wagen ruht, zwei Kinder ziehen gleich stark von beiden Seiten. – Die beiden Zugkräfte ergeben die Gesamtkraft 0 N.
+- Erklärung: Bleibt die Geschwindigkeit gleich, ist die Gesamtkraft 0 N. Dazu braucht es keine Kraft in Bewegungsrichtung.
+- Link: [../?via=tutor#warum-geschwindigkeit-gleich](../?via=tutor#warum-geschwindigkeit-gleich)

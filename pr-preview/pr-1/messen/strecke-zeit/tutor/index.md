@@ -43,35 +43,39 @@ Länge mit dem Maßband und Zeit mit der Stoppuhr messen, ablesen und in passend
 
 ### Ausprobieren
 
-Nach dieser Seite kannst du Strecken und Zeiten messen und in passenden Einheiten angeben. Ein Lineal und eine Uhr kennst du schon aus dem Alltag.
+Nach dieser Seite kannst du Strecken und Zeiten messen und in passenden Einheiten angeben.
 
-Hier siehst du ein Maßband. Seine Einheit ist Zentimeter (cm). Ein Gegenstand liegt daran, er beginnt nicht bei 0. Der Regler „Ende des Gegenstands“ schiebt sein rechtes Ende. Der Anfang bleibt stehen. Unter dem Band steht, von wo bis wo der Gegenstand reicht. Schiebe den Regler. Wie lang ist der Gegenstand jedes Mal?
+Hier siehst du ein Maßband in Zentimetern (cm). Ein Gegenstand liegt daran, er beginnt nicht bei 0. Der Regler „Ende des Gegenstands“ schiebt sein rechtes Ende, der Anfang bleibt stehen. Unter dem Band steht, von wo bis wo der Gegenstand reicht. Schiebe den Regler. Wie lang ist der Gegenstand jedes Mal?
 
 Interaktiv: Ein Maßband in Zentimetern. Ein Gegenstand liegt daran. Sein Anfang steht bei 23 cm, sein Ende bei 61 cm. Er ist 61 − 23 = 38 cm lang. Schiebt man das Ende auf 50 cm, ist er 27 cm lang.
 
 ### Länge und Zeit angeben
 
-Eine **Strecke** misst du in Metern (m), Zentimetern (cm) oder Millimetern (mm). Nimm die Einheit, die zur Sache passt. Beginnt der Gegenstand bei 23 cm und endet bei 61 cm, ist er $61 - 23 = 38$ cm lang. Die Länge ist der Unterschied zwischen Ende und Anfang.
+Eine **Strecke** misst du in Metern (m), Zentimetern (cm) oder Millimetern (mm). Beginnt der Gegenstand bei 23 cm und endet bei 61 cm, ist er $61 - 23 = 38$ cm lang. Die Länge ist der Unterschied zwischen Ende und Anfang.
 
 Einheiten für Strecke und Zeit:
 - Größe | Umrechnung
 - Strecke | 1 m = 100 cm
 - Strecke | 1 cm = 10 mm
+- Strecke | 1 km = 1000 m
 - Zeit | 1 min = 60 s
+- Zeit | 1 h = 60 min
 
-Eine **Zeit** misst du in Sekunden (s) und Minuten (min). Die Stoppuhr zeigt „1:35,4“. Das heißt 1 min, 35 s und 4 Zehntelsekunden. In Sekunden sind das $60 + 35 = 95$ s und 0,4 s dazu, also 95,4 s.
+Den Wert eines Strichs rechnest du aus. Nimm zwei Zahlen nebeneinander, zum Beispiel 10 cm und 11 cm, und zähle die Striche dazwischen, hier 9. Neun Striche teilen die Strecke in 10 gleiche Stücke, ein Strich ist also $1\ \text{cm} : 10 = 1\ \text{mm}$ wert. Es gibt immer ein Stück mehr als Striche.
+
+Eine **Zeit** misst du in Sekunden (s) und Minuten (min). Die Stoppuhr zeigt „1:35,4“. Das heißt 1 min, 35 s und 4 Zehntelsekunden. In Sekunden sind das $60 + 35 + 0{,}4 = 95{,}4$ s.
 
 **Merke: Merke**
 
-Die Zahl am Ende des Gegenstands ist nicht seine Länge, wenn das Band nicht bei 0 beginnt. Eine Minute hat 60 Sekunden, nicht 100. Nach 1:59 kommt 2:00.
+Die Zahl am Ende des Gegenstands ist nicht seine Länge, wenn das Band nicht bei 0 beginnt. Eine Minute hat 60 Sekunden, nicht 100. Der Zeiger der Stoppuhr zeigt nur die Sekunden der laufenden Minute.
 
 ### Stoppuhr und Spur
 
-Das ist eine Stoppuhr. Der Regler „Zeit“ stellt eine Zeit ein, „Start“ lässt die Uhr in echter Zeit laufen, „Stopp“ hält sie an und „Auf 0 stellen“ setzt sie zurück. Stelle 1:35,4 ein und vergleiche mit dem Text oben.
+Das ist eine Stoppuhr mit Zeiger und Digitalanzeige. Der Zeiger macht in 60 s eine Runde, die Zahlen am Rand sind Sekunden. Die Minuten stehen nur in der Digitalanzeige. Der Regler „Zeit“ stellt eine Zeit ein, „Start“, „Stopp“ und „Auf 0 stellen“ steuern die Uhr. Stelle erst 1:35,4 ein und sieh nach, wo der Zeiger steht. Stelle dann 2:35,4 ein. Was bleibt gleich, was ändert sich?
 
 Interaktiv: Eine Stoppuhr zeigt 1:35,4. Das sind 1 min, 35 s und 4 Zehntelsekunden, zusammen 95,4 s.
 
-Auch Bewegungen misst du mit Strecke und Zeit. Eine Kamera blitzt in gleichen Zeitabständen. Jeder Punkt zeigt, wo ein Auto bei einem Blitz war. Alle Punkte zusammen heißen **Bewegungsspur**. Unter jedem Punkt steht die Zeit, darunter die Skala in Metern. Der Regler „Takt“ stellt ein, wie viele Sekunden zwischen zwei Blitzen vergehen. Das Auto fährt immer gleich. Wie ändern sich die Punkte, wenn du den Takt änderst?
+Eine Kamera blitzt in gleichen Zeitabständen, so misst man Bewegungen. Jeder Punkt zeigt, wo ein Auto bei einem Blitz war. Alle Punkte zusammen heißen **Bewegungsspur**. Unter jedem Punkt steht die Zeit. Der Regler „Takt“ stellt ein, wie viele Sekunden zwischen zwei Blitzen vergehen. Sage vorher, wie weit die Punkte bei einem Takt von 2 s auseinander liegen, und stelle ihn dann ein.
 
 Interaktiv: Ein Auto fährt nach rechts. Die Kamera blitzt alle 1 s. Die Punkte liegen bei 0 m, 4 m, 8 m, 12 m und so weiter, unter ihnen stehen die Zeiten 0 s, 1 s, 2 s und so weiter. Bei einem Takt von 2 s liegen die Punkte bei 0 m, 8 m, 16 m. Die Strecke zwischen zwei Punkten ist der Unterschied ihrer Orte.
 
@@ -81,9 +85,11 @@ Interaktiv: Ein Auto fährt nach rechts. Die Kamera blitzt alle 1 s. Die Punkte 
 
 - Aufgabe `stoppuhr-lesen` (unten)
 
-- Aufgabe `zeit-in-sekunden` (unten)
+Interaktiv: Eine Stoppuhr, nur das Zifferblatt ohne Digitalanzeige. Der Zeiger steht genau auf 23 Sekunden.
 
-- Aufgabe `faden-rest-mm` (unten)
+- Aufgabe `zeiger-ohne-minuten` (unten)
+
+- Aufgabe `strich-wert` (unten)
 
 Interaktiv: Ein Auto fährt nach rechts, die Kamera blitzt alle 2 s. Die fünf Punkte liegen bei 0 m, 8 m, 16 m, 24 m und 32 m. Unter ihnen stehen die Zeiten 0 s, 2 s, 4 s, 6 s und 8 s.
 
@@ -94,7 +100,7 @@ Interaktiv: Ein Auto fährt nach rechts, die Kamera blitzt alle 2 s. Die fünf P
 ### Aufgabe massband-lesen
 
 - Was zu tun ist: Ein Maßband in cm oder m, Ausschnitt ohne Null. Ein Gegenstand liegt von einer Marke zur anderen. Das Kind liest beide Marken ab und gibt die Länge in der anderen Einheit an (cm in m oder m in cm). Oder: Eine Stoppuhr mit Zeiger und Digitalanzeige „m:ss,z“. Das Kind gibt die Zeit in s an. Nach „Prüfen“ läuft die Uhr die letzten Sekunden in Echtzeit. Oder: Eine Zeigerwaage in kg oder g, oder eine Balkenwaage mit Gewichtsstücken in g. Das Kind gibt die Masse in der anderen Einheit an. Oder: Ein Federkraftmesser mit ungewöhnlicher Teilung (zum Beispiel 4 Striche auf 5 N). Das Kind gibt die Kraft in N an. Oder: Eine Bahn mit zwei Lichtschranken. An den Schranken stehen zwei Uhrzeiten, der Ort an der Skala. Das Kind gibt das Tempo in m/s an; danach fährt der Körper in Echtzeit durch.
-- Aufgabe: „Wie lang ist der Gegenstand am Maßband? Gib die Länge in der Einheit an, die unter dem Feld steht. {angaben}“
+- Aufgabe: „Wie lang ist der Gegenstand am Maßband? Rechne in die Einheit um, die über dem Eingabefeld steht. {angaben}“
 - Antwortformat: Eine Zahl in der Einheit, nach der gefragt ist (Komma oder Punkt); danach „Prüfen“.
 - Was als richtig zählt: Richtig ist der Wert, den das gezeigte Gerät anzeigt, umgerechnet in die gefragte Einheit, innerhalb der Toleranz der Aufgabe (ein Viertel Teilstrich bei Zeigern, etwa ein halbes Zentimeter beim Maßband).
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -265,145 +271,43 @@ Nr. | angaben | Lösung | F2 | F3
 67 | Die Stoppuhr zeigt 3:20,7 (Minuten, Sekunden, Zehntelsekunden). | 200,7 s | 3,2 s | 320 s
 ```
 
-### Aufgabe zeit-in-sekunden
+### Aufgabe zeiger-ohne-minuten
 
-- Aufgabe: „Eine Läuferin braucht für die Runde {m}:{s} min. Wie viele Sekunden sind das?“
-- Antwortformat: eine Zahl eintippen (s)
-- Tipp der App: „Wie viele Sekunden sind {m} Minuten?“
-- Lösungsweg:
-  - {m} min sind {m} · 60 s. Dazu kommen {s} s. Zusammen sind das {answer} s.
-- Typische Fehler und was die App sagt:
-  - F1: „Eine Minute hat 60 Sekunden, nicht 100. Du hast „{m}:{s}“ wie eine Dezimalzahl gelesen.“
-  - F2: „Du hast Minuten und Sekunden einfach addiert. Rechne die Minuten zuerst in Sekunden um.“
-- Link zu Nummer n: `../?zeit-in-sekunden=n&via=tutor#zeit-in-sekunden`
-- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
+- Aufgabe: Von der Stoppuhr über dieser Frage ist nur das Zifferblatt zu sehen, die Digitalanzeige ist verdeckt. Welche Anzeigen sind möglich?
+- Antwortformat: alle richtigen Antworten wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ 2:32,0 – Minuten und Sekunden sind vertauscht. Der Zeiger gibt die Sekunden an. Lies ab, wo er steht.
+  - ✓ 1:23,0 – Der Zeiger hat eine Runde gemacht und steht wieder bei den Sekunden. Eine Runde sind 60 s.
+  - ✓ 0:23,0 – Der Zeiger zeigt die Sekunden der laufenden Minute. Wie viele Minuten schon vergangen sind, sieht man am Zeiger nicht.
+  - ✗ 1:03,0 – Bei dieser Anzeige stünde der Zeiger an einer anderen Stelle. Vergleiche die Sekunden mit dem Zeiger.
+  - ✓ 2:23,0 – Auch nach zwei Runden steht der Zeiger an derselben Stelle.
+- Lösung: 1:23,0; 0:23,0; 2:23,0
+- Erklärung: Der Zeiger zeigt nur die Sekunden. Die Minuten zeigt allein die Digitalanzeige.
+- Link: [../?via=tutor#zeiger-ohne-minuten](../?via=tutor#zeiger-ohne-minuten)
 
-```
-Nr. | m | s | Lösung | F1 | F2
-1 | 1 | 25 | 85 s | 125 | 26
-2 | 4 | 15 | 255 s | 415 | 19
-3 | 3 | 10 | 190 s | 310 | 13
-4 | 3 | 40 | 220 s | 340 | 43
-5 | 2 | 45 | 165 s | 245 | 47
-6 | 4 | 10 | 250 s | 410 | 14
-7 | 2 | 40 | 160 s | 240 | 42
-8 | 1 | 15 | 75 s | 115 | 16
-9 | 3 | 45 | 225 s | 345 | 48
-10 | 2 | 55 | 175 s | 255 | 57
-11 | 2 | 25 | 145 s | 225 | 27
-12 | 1 | 40 | 100 s | 140 | 41
-13 | 3 | 30 | 210 s | 330 | 33
-14 | 1 | 20 | 80 s | 120 | 21
-15 | 2 | 15 | 135 s | 215 | 17
-16 | 2 | 10 | 130 s | 210 | 12
-17 | 1 | 30 | 90 s | 130 | 31
-18 | 3 | 20 | 200 s | 320 | 23
-19 | 4 | 35 | 275 s | 435 | 39
-20 | 4 | 50 | 290 s | 450 | 54
-21 | 2 | 35 | 155 s | 235 | 37
-22 | 4 | 45 | 285 s | 445 | 49
-23 | 4 | 55 | 295 s | 455 | 59
-24 | 4 | 20 | 260 s | 420 | 24
-25 | 4 | 25 | 265 s | 425 | 29
-26 | 3 | 50 | 230 s | 350 | 53
-27 | 3 | 15 | 195 s | 315 | 18
-28 | 3 | 25 | 205 s | 325 | 28
-29 | 4 | 40 | 280 s | 440 | 44
-30 | 2 | 50 | 170 s | 250 | 52
-31 | 1 | 50 | 110 s | 150 | 51
-32 | 2 | 30 | 150 s | 230 | 32
-33 | 4 | 30 | 270 s | 430 | 34
-34 | 1 | 35 | 95 s | 135 | 36
-35 | 1 | 45 | 105 s | 145 | 46
-36 | 1 | 10 | 70 s | 110 | 11
-37 | 2 | 20 | 140 s | 220 | 22
-38 | 1 | 55 | 115 s | 155 | 56
-39 | 3 | 55 | 235 s | 355 | 58
-40 | 3 | 35 | 215 s | 335 | 38
-```
+### Aufgabe strich-wert
 
-### Aufgabe faden-rest-mm
-
-- Aufgabe: „Ein Faden ist {cm} cm lang. Du schneidest {mm} mm ab. Wie viele Millimeter bleiben übrig?“
+- Aufgabe: „Auf einem Maßband stehen die Zahlen alle {d} cm. Zwischen zwei Zahlen liegen {n} Striche. Wie viele Millimeter ist der Abstand von einem Strich zum nächsten?“
 - Antwortformat: eine Zahl eintippen (mm)
-- Tipp der App: „Rechne zuerst die Zentimeter in Millimeter um.“
+- Tipp der App: „Zwei Zahlen sind {d} cm voneinander entfernt. Wie viele Stücke liegen dazwischen, wenn {n} Striche sie teilen?“
 - Lösungsweg:
-  - {cm} cm sind {cm} · 10 mm. Davon gehen {mm} mm ab. Es bleiben {answer} mm.
+  - {n} Striche teilen die {d} cm in {n} + 1 gleiche Stücke. {d} cm sind {d} · 10 mm. Ein Stück ist {answer} mm.
 - Typische Fehler und was die App sagt:
-  - F1: „Ein Zentimeter hat 10 Millimeter, nicht 100.“
-  - F2: „Du hast cm und mm ohne Umrechnen abgezogen. Rechne beide in dieselbe Einheit.“
-- Link zu Nummer n: `../?faden-rest-mm=n&via=tutor#faden-rest-mm`
+  - F1: „Du hast durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich lange Stücke entstehen zwischen den beiden Zahlen?“
+  - F2: „Das ist der Abstand in cm. Gefragt sind mm.“
+- Link zu Nummer n: `../?strich-wert=n&via=tutor#strich-wert`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | cm | mm | Lösung | F1 | F2
-1 | 29 | 20 | 270 mm | 2880 | 9
-2 | 15 | 75 | 75 mm | 1425 | −60
-3 | 26 | 75 | 185 mm | 2525 | −49
-4 | 19 | 20 | 170 mm | 1880 | −1
-5 | 28 | 65 | 215 mm | 2735 | −37
-6 | 30 | 40 | 260 mm | 2960 | −10
-7 | 16 | 35 | 125 mm | 1565 | −19
-8 | 30 | 45 | 255 mm | 2955 | −15
-9 | 26 | 35 | 225 mm | 2565 | −9
-10 | 13 | 50 | 80 mm | 1250 | −37
-11 | 12 | 50 | 70 mm | 1150 | −38
-12 | 14 | 85 | 55 mm | 1315 | −71
-13 | 26 | 40 | 220 mm | 2560 | −14
-14 | 24 | 70 | 170 mm | 2330 | −46
-15 | 20 | 65 | 135 mm | 1935 | −45
-16 | 14 | 30 | 110 mm | 1370 | −16
-17 | 14 | 50 | 90 mm | 1350 | −36
-18 | 22 | 50 | 170 mm | 2150 | −28
-19 | 23 | 60 | 170 mm | 2240 | −37
-20 | 25 | 20 | 230 mm | 2480 | 5
-21 | 21 | 75 | 135 mm | 2025 | −54
-22 | 17 | 25 | 145 mm | 1675 | −8
-23 | 24 | 25 | 215 mm | 2375 | −1
-24 | 13 | 30 | 100 mm | 1270 | −17
-25 | 21 | 65 | 145 mm | 2035 | −44
-26 | 19 | 25 | 165 mm | 1875 | −6
-27 | 13 | 90 | 40 mm | 1210 | −77
-28 | 25 | 65 | 185 mm | 2435 | −40
-29 | 28 | 25 | 255 mm | 2775 | 3
-30 | 15 | 20 | 130 mm | 1480 | −5
-31 | 16 | 70 | 90 mm | 1530 | −54
-32 | 18 | 80 | 100 mm | 1720 | −62
-33 | 29 | 40 | 250 mm | 2860 | −11
-34 | 17 | 65 | 105 mm | 1635 | −48
-35 | 12 | 20 | 100 mm | 1180 | −8
-36 | 25 | 45 | 205 mm | 2455 | −20
-37 | 19 | 70 | 120 mm | 1830 | −51
-38 | 28 | 50 | 230 mm | 2750 | −22
-39 | 15 | 25 | 125 mm | 1475 | −10
-40 | 27 | 60 | 210 mm | 2640 | −33
-41 | 15 | 40 | 110 mm | 1460 | −25
-42 | 17 | 90 | 80 mm | 1610 | −73
-43 | 22 | 35 | 185 mm | 2165 | −13
-44 | 28 | 35 | 245 mm | 2765 | −7
-45 | 21 | 80 | 130 mm | 2020 | −59
-46 | 30 | 70 | 230 mm | 2930 | −40
-47 | 12 | 40 | 80 mm | 1160 | −28
-48 | 21 | 20 | 190 mm | 2080 | 1
-49 | 13 | 65 | 65 mm | 1235 | −52
-50 | 18 | 40 | 140 mm | 1760 | −22
-51 | 12 | 85 | 35 mm | 1115 | −73
-52 | 24 | 45 | 195 mm | 2355 | −21
-53 | 28 | 20 | 260 mm | 2780 | 8
-54 | 22 | 75 | 145 mm | 2125 | −53
-55 | 22 | 20 | 200 mm | 2180 | 2
-56 | 28 | 45 | 235 mm | 2755 | −17
-57 | 30 | 50 | 250 mm | 2950 | −20
-58 | 13 | 45 | 85 mm | 1255 | −32
-59 | 19 | 80 | 110 mm | 1820 | −61
-60 | 22 | 90 | 130 mm | 2110 | −68
-61 | 14 | 80 | 60 mm | 1320 | −66
-62 | 14 | 75 | 65 mm | 1325 | −61
-63 | 20 | 75 | 125 mm | 1925 | −55
-64 | 17 | 85 | 85 mm | 1615 | −68
-65 | 28 | 40 | 240 mm | 2760 | −12
-66 | 22 | 65 | 155 mm | 2135 | −43
-67 | 13 | 60 | 70 mm | 1240 | −47
+Nr. | d | n | Lösung | F1 | F2
+1 | 1 | 4 | 2 mm | 2,5 | 0,2
+2 | 10 | 4 | 20 mm | 25 | 2
+3 | 5 | 4 | 10 mm | 12,5 | 1
+4 | 2 | 4 | 4 mm | 5 | 0,4
+5 | 5 | 9 | 5 mm | 5,555556 | 0,5
+6 | 2 | 9 | 2 mm | 2,222222 | 0,2
+7 | 1 | 9 | 1 mm | 1,111111 | 0,1
+8 | 10 | 9 | 10 mm | 11,111111 | 1
 ```
 
 ### Aufgabe spur-strecke

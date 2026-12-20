@@ -55,13 +55,15 @@ Interaktiv: Ein Kraftmesser mit einer Feder und einer Skala von 0 bis 5 N. Zwisc
 
 ### Der Kraftpfeil
 
-Ein Kraftpfeil zeigt drei Dinge. Sein Fuß steht dort, wo die Kraft angreift (**Angriffspunkt**). Die Spitze zeigt die **Richtung**. Die Länge zeigt den **Betrag**, das ist die Größe der Kraft in N. Wie lang der Pfeil für einen Betrag ist, legt der Maßstab fest.
+Ein Kraftpfeil zeigt drei Dinge. Sein Fuß steht dort, wo die Kraft angreift (**Angriffspunkt**). Die Spitze zeigt die **Richtung**. Die Länge zeigt den **Betrag**, das ist die Größe der Kraft in N. Wie lang der Pfeil für einen Betrag ist, legt der Maßstab fest: Er sagt, für wie viel N ein Kästchen oder 1 cm steht.
 
 $\text{Länge} = \frac{F}{\text{Maßstab}}$
 
 Beispiel: Ein Kästchen sind 2 N. Eine Kraft von 6 N ist dann $\frac{6\ \text{N}}{2\ \text{N je Kästchen}} = 3$ Kästchen lang. Bei einem anderen Maßstab, zum Beispiel 3 N je Kästchen, sind es nur 2 Kästchen.
 
 Beim Kraftmesser liest du die Kraft an der Skala ab. Zähle nicht einfach die Striche. Schau, wie viel N zwischen zwei Zahlen liegen und in wie viele Teile die Striche diesen Abstand teilen. Daraus folgt, wie viel N ein Strich ist.
+
+Prüfe vor dem Messen den Zeiger: Ohne Kraft muss er auf 0 stehen. Steht er daneben, ziehst du diesen Wert vom Ergebnis ab. Halte den Kraftmesser in der Richtung, in der die Kraft wirkt.
 
 **Merke: Merke**
 
@@ -71,11 +73,13 @@ Die Zahl der Newton ist nicht die Länge des Pfeils. Die Länge folgt aus der Za
 
 - Aufgabe `kraftmesser-ablesen` (unten)
 
-- Aufgabe `massstaebe-vergleichen` (unten)
-
 - Aufgabe `pfeil-zeichnen` (unten)
 
-- Aufgabe `pfeillaenge-berechnen` (unten)
+- Aufgabe `nullpunkt` (unten)
+
+- Aufgabe `angriffspunkt` (unten)
+
+- Aufgabe `kraft-aus-pfeil` (unten)
 
 ### Aufgabe kraftmesser-ablesen
 
@@ -163,19 +167,6 @@ Nr. | angaben | Lösung | F5
 66 | Die Skala geht bis 10 N, die Zahlen stehen alle 2 N, ein Strich ist 0,4 N. Der Zeiger steht bei 1,2 N. | 1,2 N | 3 N
 67 | Die Skala geht bis 10 N, die Zahlen stehen alle 2 N, ein Strich ist 0,4 N. Der Zeiger steht bei 2,4 N. | 2,4 N | 6 N
 ```
-
-### Aufgabe massstaebe-vergleichen
-
-- Aufgabe: Zwei Kraftpfeile: Pfeil A ist 3 cm lang, der Maßstab ist 1 cm für 10 N. Pfeil B ist 2 cm lang, der Maßstab ist 1 cm für 20 N. Welche Kraft ist größer?
-- Antwortformat: eine Antwort wählen
-- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Kraft A, weil ihr Pfeil länger ist. – Pfeile mit verschiedenem Maßstab darfst du nicht nach der Länge vergleichen. Rechne erst jede Länge in N um.
-  - ✗ Die Kräfte sind gleich groß. – Beide Pfeile sind nur ähnlich lang. Der Maßstab verändert, wie viel N zu einem Zentimeter gehören.
-  - ✓ Kraft B, weil ein Zentimeter in ihrer Zeichnung mehr N bedeutet. – A sind 3 · 10 N = 30 N, B sind 2 · 20 N = 40 N.
-  - ✗ Das lässt sich nicht sagen, weil die Pfeile verschieden lang sind. – Man kann sie vergleichen. Länge mal Maßstab gibt für jeden Pfeil den Betrag.
-- Lösung: Kraft B, weil ein Zentimeter in ihrer Zeichnung mehr N bedeutet.
-- Erklärung: Der Betrag ist Länge mal Maßstab. Erst dann lassen sich Pfeile aus verschiedenen Zeichnungen vergleichen.
-- Link: [../?via=tutor#massstaebe-vergleichen](../?via=tutor#massstaebe-vergleichen)
 
 ### Aufgabe pfeil-zeichnen
 
@@ -268,68 +259,85 @@ Nr. | angaben | Lösung | F1
 67 | Die Kraft ist 8 N. Ein Kästchen sind 2 N. | 4 Kästchen | 8 Kästchen
 ```
 
-### Aufgabe pfeillaenge-berechnen
+### Aufgabe nullpunkt
 
-- Aufgabe: „Eine Kraft von {F} N soll als Pfeil gezeichnet werden. Der Maßstab ist 1 cm für {M} N. Wie lang ist der Pfeil in cm?“
-- Antwortformat: eine Zahl eintippen (cm)
-- Tipp der App: „Wie oft passen {M} N in {F} N?“
+- Aufgabe: Ein Kraftmesser zeigt ohne Kraft schon 0,5 N an. Du hängst einen Körper an, und der Zeiger steht bei 3,5 N. Wie groß ist die Kraft, die an der Feder zieht?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ 3,5 N, denn das zeigt der Zeiger. – Der Zeiger zeigt hier 0,5 N zu viel an, weil er ohne Kraft nicht auf 0 steht.
+  - ✗ 4 N, denn der Wert ohne Kraft kommt zum abgelesenen Wert dazu. – Der Wert ohne Kraft steckt schon in der Anzeige und macht sie zu groß. Er kommt nicht dazu.
+  - ✗ 0,5 N, denn nur der Wert, bei dem der Zeiger schon steht, ist die Kraft des Körpers. – Der Zeiger stand schon vor dem Anhängen dort. Die Kraft des Körpers ist der Teil, um den der Zeiger weiterwandert.
+  - ✓ 3 N, denn die Anzeige ohne Kraft wird abgezogen. – Der Zeiger ist um 0,5 N vom Nullpunkt verschoben. Nur der Weg von dort bis 3,5 N gehört zur Kraft.
+- Lösung: 3 N, denn die Anzeige ohne Kraft wird abgezogen.
+- Erklärung: Ohne Kraft muss der Zeiger auf 0 stehen. Steht er daneben, gehört nur der Weg von diesem Wert an zur Kraft.
+- Link: [../?via=tutor#nullpunkt](../?via=tutor#nullpunkt)
+
+### Aufgabe angriffspunkt
+
+- Aufgabe: Eine Person steht rechts von einem Wagen und zieht ihn mit einem Seil nach rechts. Du zeichnest die Kraft auf den Wagen als Pfeil. Wo steht der Fuß des Pfeils, und wohin zeigt die Spitze?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Der Fuß steht an der Hand der Person, die Spitze zeigt zum Wagen. – Die Kraft auf den Wagen greift am Wagen an, nicht an der Hand. Der Fuß steht dort, wo die Kraft angreift.
+  - ✓ Der Fuß steht am Wagen, die Spitze zeigt nach rechts, zur Person. – Der Angriffspunkt ist am Wagen. Die Spitze zeigt in die Richtung, in die die Kraft den Wagen zieht.
+  - ✗ Der Fuß steht am Wagen, die Spitze zeigt nach links, vom Seil weg. – Die Spitze zeigt in die Richtung der Kraft, nicht in die Richtung, in die sich das Seil entfernt.
+  - ✗ Der Fuß steht in der Mitte des Seils, die Spitze zeigt nach rechts. – Das Seil wirkt auf den Wagen dort, wo es am Wagen befestigt ist. Dort steht der Fuß.
+- Lösung: Der Fuß steht am Wagen, die Spitze zeigt nach rechts, zur Person.
+- Erklärung: Der Pfeil beginnt dort, wo die Kraft angreift, und zeigt in ihre Richtung.
+- Link: [../?via=tutor#angriffspunkt](../?via=tutor#angriffspunkt)
+
+### Aufgabe kraft-aus-pfeil
+
+- Aufgabe: „Anna hat eine Kraft als Pfeil gezeichnet. Der Pfeil ist {L} cm lang, der Maßstab ist 1 cm für {M} N. Wie groß ist die Kraft?“
+- Antwortformat: eine Zahl eintippen (N)
+- Tipp der App: „Wie viel N sind 1 cm? Wie viele cm hat der Pfeil?“
 - Lösungsweg:
-  - Je {M} N ist der Pfeil 1 cm lang. Die Länge ist $\frac{{F}\ \text{N}}{{M}\ \text{N je cm}} = {answer}$ cm.
+  - Jeder Zentimeter steht für {M} N. Bei {L} cm ist die Kraft $F = {L} \cdot {M}\ \text{N} = {answer}$ N.
 - Typische Fehler und was die App sagt:
-  - F1: „Du hast die Zahl der Newton als Länge genommen. Der Maßstab sagt, wie viel N ein Zentimeter ist.“
-  - F2: „Du hast mit dem Maßstab malgenommen. Ein Zentimeter steht für mehrere N, also brauchst du weniger cm als N.“
-- Link zu Nummer n: `../?pfeillaenge-berechnen=n&via=tutor#pfeillaenge-berechnen`
+  - F1: „Du hast die Zahl der Zentimeter als Newton genommen. Der Maßstab sagt, wie viel N ein Zentimeter ist.“
+  - F2: „Du hast durch den Maßstab geteilt. Das macht man, um aus der Kraft die Länge zu berechnen.“
+- Link zu Nummer n: `../?kraft-aus-pfeil=n&via=tutor#kraft-aus-pfeil`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | F | M | Lösung | F1 | F2
-1 | 90 | 20 | 4,5 cm (erlaubte Abweichung: 0,05 cm) | 90 | 1800
-2 | 60 | 5 | 12 cm (erlaubte Abweichung: 0,05 cm) | 60 | 300
-3 | 65 | 25 | 2,6 cm (erlaubte Abweichung: 0,05 cm) | 65 | 1625
-4 | 30 | 10 | 3 cm (erlaubte Abweichung: 0,05 cm) | 30 | 300
-5 | 50 | 20 | 2,5 cm (erlaubte Abweichung: 0,05 cm) | 50 | 1000
-6 | 55 | 25 | 2,2 cm (erlaubte Abweichung: 0,05 cm) | 55 | 1375
-7 | 30 | 25 | 1,2 cm (erlaubte Abweichung: 0,05 cm) | 30 | 750
-8 | 90 | 25 | 3,6 cm (erlaubte Abweichung: 0,05 cm) | 90 | 2250
-9 | 50 | 10 | 5 cm (erlaubte Abweichung: 0,05 cm) | 50 | 500
-10 | 20 | 20 | 1 cm (erlaubte Abweichung: 0,05 cm) | 20 | 400
-11 | 80 | 25 | 3,2 cm (erlaubte Abweichung: 0,05 cm) | 80 | 2000
-12 | 80 | 20 | 4 cm (erlaubte Abweichung: 0,05 cm) | 80 | 1600
-13 | 20 | 5 | 4 cm (erlaubte Abweichung: 0,05 cm) | 20 | 100
-14 | 35 | 25 | 1,4 cm (erlaubte Abweichung: 0,05 cm) | 35 | 875
-15 | 85 | 25 | 3,4 cm (erlaubte Abweichung: 0,05 cm) | 85 | 2125
-16 | 50 | 5 | 10 cm (erlaubte Abweichung: 0,05 cm) | 50 | 250
-17 | 40 | 25 | 1,6 cm (erlaubte Abweichung: 0,05 cm) | 40 | 1000
-18 | 70 | 20 | 3,5 cm (erlaubte Abweichung: 0,05 cm) | 70 | 1400
-19 | 80 | 10 | 8 cm (erlaubte Abweichung: 0,05 cm) | 80 | 800
-20 | 30 | 20 | 1,5 cm (erlaubte Abweichung: 0,05 cm) | 30 | 600
-21 | 45 | 5 | 9 cm (erlaubte Abweichung: 0,05 cm) | 45 | 225
-22 | 20 | 4 | 5 cm (erlaubte Abweichung: 0,05 cm) | 20 | 80
-23 | 75 | 10 | 7,5 cm (erlaubte Abweichung: 0,05 cm) | 75 | 750
-24 | 85 | 10 | 8,5 cm (erlaubte Abweichung: 0,05 cm) | 85 | 850
-25 | 45 | 10 | 4,5 cm (erlaubte Abweichung: 0,05 cm) | 45 | 450
-26 | 40 | 4 | 10 cm (erlaubte Abweichung: 0,05 cm) | 40 | 160
-27 | 65 | 10 | 6,5 cm (erlaubte Abweichung: 0,05 cm) | 65 | 650
-28 | 25 | 5 | 5 cm (erlaubte Abweichung: 0,05 cm) | 25 | 125
-29 | 40 | 20 | 2 cm (erlaubte Abweichung: 0,05 cm) | 40 | 800
-30 | 40 | 10 | 4 cm (erlaubte Abweichung: 0,05 cm) | 40 | 400
-31 | 40 | 5 | 8 cm (erlaubte Abweichung: 0,05 cm) | 40 | 200
-32 | 30 | 5 | 6 cm (erlaubte Abweichung: 0,05 cm) | 30 | 150
-33 | 60 | 10 | 6 cm (erlaubte Abweichung: 0,05 cm) | 60 | 600
-34 | 55 | 5 | 11 cm (erlaubte Abweichung: 0,05 cm) | 55 | 275
-35 | 30 | 4 | 7,5 cm (erlaubte Abweichung: 0,05 cm) | 30 | 120
-36 | 25 | 10 | 2,5 cm (erlaubte Abweichung: 0,05 cm) | 25 | 250
-37 | 75 | 25 | 3 cm (erlaubte Abweichung: 0,05 cm) | 75 | 1875
-38 | 25 | 25 | 1 cm (erlaubte Abweichung: 0,05 cm) | 25 | 625
-39 | 50 | 25 | 2 cm (erlaubte Abweichung: 0,05 cm) | 50 | 1250
-40 | 55 | 10 | 5,5 cm (erlaubte Abweichung: 0,05 cm) | 55 | 550
-41 | 70 | 25 | 2,8 cm (erlaubte Abweichung: 0,05 cm) | 70 | 1750
-42 | 60 | 25 | 2,4 cm (erlaubte Abweichung: 0,05 cm) | 60 | 1500
-43 | 20 | 10 | 2 cm (erlaubte Abweichung: 0,05 cm) | 20 | 200
-44 | 60 | 20 | 3 cm (erlaubte Abweichung: 0,05 cm) | 60 | 1200
-45 | 35 | 5 | 7 cm (erlaubte Abweichung: 0,05 cm) | 35 | 175
-46 | 90 | 10 | 9 cm (erlaubte Abweichung: 0,05 cm) | 90 | 900
-47 | 35 | 10 | 3,5 cm (erlaubte Abweichung: 0,05 cm) | 35 | 350
-48 | 70 | 10 | 7 cm (erlaubte Abweichung: 0,05 cm) | 70 | 700
-49 | 45 | 25 | 1,8 cm (erlaubte Abweichung: 0,05 cm) | 45 | 1125
+Nr. | L | M | Lösung | F1 | F2
+1 | 4,5 | 25 | 112,5 N (erlaubte Abweichung: 0,05 N) | 4,5 | 0,18
+2 | 2,5 | 50 | 125 N (erlaubte Abweichung: 0,05 N) | 2,5 | 0,05
+3 | 2,5 | 25 | 62,5 N (erlaubte Abweichung: 0,05 N) | 2,5 | 0,1
+4 | 4 | 10 | 40 N (erlaubte Abweichung: 0,05 N) | 4 | 0,4
+5 | 4 | 50 | 200 N (erlaubte Abweichung: 0,05 N) | 4 | 0,08
+6 | 3,5 | 50 | 175 N (erlaubte Abweichung: 0,05 N) | 3,5 | 0,07
+7 | 3,5 | 20 | 70 N (erlaubte Abweichung: 0,05 N) | 3,5 | 0,175
+8 | 5 | 25 | 125 N (erlaubte Abweichung: 0,05 N) | 5 | 0,2
+9 | 3,5 | 40 | 140 N (erlaubte Abweichung: 0,05 N) | 3,5 | 0,0875
+10 | 2 | 20 | 40 N (erlaubte Abweichung: 0,05 N) | 2 | 0,1
+11 | 3 | 10 | 30 N (erlaubte Abweichung: 0,05 N) | 3 | 0,3
+12 | 3,5 | 10 | 35 N (erlaubte Abweichung: 0,05 N) | 3,5 | 0,35
+13 | 2,5 | 10 | 25 N (erlaubte Abweichung: 0,05 N) | 2,5 | 0,25
+14 | 4,5 | 50 | 225 N (erlaubte Abweichung: 0,05 N) | 4,5 | 0,09
+15 | 5 | 10 | 50 N (erlaubte Abweichung: 0,05 N) | 5 | 0,5
+16 | 3 | 50 | 150 N (erlaubte Abweichung: 0,05 N) | 3 | 0,06
+17 | 4 | 20 | 80 N (erlaubte Abweichung: 0,05 N) | 4 | 0,2
+18 | 4,5 | 10 | 45 N (erlaubte Abweichung: 0,05 N) | 4,5 | 0,45
+19 | 1,5 | 10 | 15 N (erlaubte Abweichung: 0,05 N) | 1,5 | 0,15
+20 | 2,5 | 20 | 50 N (erlaubte Abweichung: 0,05 N) | 2,5 | 0,125
+21 | 3 | 40 | 120 N (erlaubte Abweichung: 0,05 N) | 3 | 0,075
+22 | 2 | 40 | 80 N (erlaubte Abweichung: 0,05 N) | 2 | 0,05
+23 | 3 | 20 | 60 N (erlaubte Abweichung: 0,05 N) | 3 | 0,15
+24 | 4 | 25 | 100 N (erlaubte Abweichung: 0,05 N) | 4 | 0,16
+25 | 2,5 | 40 | 100 N (erlaubte Abweichung: 0,05 N) | 2,5 | 0,0625
+26 | 3,5 | 25 | 87,5 N (erlaubte Abweichung: 0,05 N) | 3,5 | 0,14
+27 | 1,5 | 20 | 30 N (erlaubte Abweichung: 0,05 N) | 1,5 | 0,075
+28 | 4 | 40 | 160 N (erlaubte Abweichung: 0,05 N) | 4 | 0,1
+29 | 1,5 | 40 | 60 N (erlaubte Abweichung: 0,05 N) | 1,5 | 0,0375
+30 | 5 | 20 | 100 N (erlaubte Abweichung: 0,05 N) | 5 | 0,25
+31 | 2 | 50 | 100 N (erlaubte Abweichung: 0,05 N) | 2 | 0,04
+32 | 1,5 | 50 | 75 N (erlaubte Abweichung: 0,05 N) | 1,5 | 0,03
+33 | 3 | 25 | 75 N (erlaubte Abweichung: 0,05 N) | 3 | 0,12
+34 | 4,5 | 40 | 180 N (erlaubte Abweichung: 0,05 N) | 4,5 | 0,1125
+35 | 5 | 40 | 200 N (erlaubte Abweichung: 0,05 N) | 5 | 0,125
+36 | 4,5 | 20 | 90 N (erlaubte Abweichung: 0,05 N) | 4,5 | 0,225
+37 | 5 | 50 | 250 N (erlaubte Abweichung: 0,05 N) | 5 | 0,1
+38 | 2 | 25 | 50 N (erlaubte Abweichung: 0,05 N) | 2 | 0,08
+39 | 2 | 10 | 20 N (erlaubte Abweichung: 0,05 N) | 2 | 0,2
+40 | 1,5 | 25 | 37,5 N (erlaubte Abweichung: 0,05 N) | 1,5 | 0,06
 ```

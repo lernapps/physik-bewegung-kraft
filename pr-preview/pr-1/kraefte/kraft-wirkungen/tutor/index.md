@@ -20,11 +20,11 @@ Eltern und Lehrkräfte sehen hier, was der Tutor bekommt. [Zur Seite](../)
 
 ## Wo das Kind gerade ist
 
-- Die erste Nachricht des Kindes nennt diese Seite und je Aufgabe die Nummer, die das Kind gerade vor sich hat, z. B. `?feder-dehnung=12`. Schlag die Nummern unten bei den Aufgaben nach. Kommt das Kind mit „Hilfe“, nennt `uebung=` die Aufgabe und `abschnitt=` ihren Abschnitt.
+- Die erste Nachricht des Kindes nennt diese Seite und je Aufgabe die Nummer, die das Kind gerade vor sich hat, z. B. `?feder-laenge=12`. Schlag die Nummern unten bei den Aufgaben nach. Kommt das Kind mit „Hilfe“, nennt `uebung=` die Aufgabe und `abschnitt=` ihren Abschnitt.
 - Steht in der Nachricht „Die App sagt: …“, hat die App das zur Eingabe des Kindes gemeldet. Setz dort an, ohne es zu wiederholen.
 - Eine Zeile wie „…, Nr. 16: richtig im 2. Versuch.“ kommt von „Zurück“ in der App: Aufgabe, Nummer und wie weit das Kind damit kam.
 - „Ich habe auf … geübt:“ kommt von „Zurück zum Tutor“: diese Seite mit den Nummern, dann je geübter Aufgabe, wie es lief, bei einer falschen mit Eingabe und Meldung der App. Setz bei den falschen an, eine nach der anderen.
-- Jede Nummer hat einen Link: die Adresse der Seite, also dieser Tutor-Seite ohne `tutor/` und ohne `?…`, mit der Nummer und `via=tutor`, z. B. `…/kraefte/kraft-wirkungen/?feder-dehnung=12&via=tutor#feder-dehnung`. Schick ihn immer als volle Adresse, mit Schema und Host dieser Tutor-Seite (z. B. `https://`). Zum Weiterüben nimm eine andere Nummer der Aufgabe und nenn ihren Text. Sag dazu: „Löse sie in der App und drück dann ‚Zurück‘. Füg die Zeile hier ein.“
+- Jede Nummer hat einen Link: die Adresse der Seite, also dieser Tutor-Seite ohne `tutor/` und ohne `?…`, mit der Nummer und `via=tutor`, z. B. `…/kraefte/kraft-wirkungen/?feder-laenge=12&via=tutor#feder-laenge`. Schick ihn immer als volle Adresse, mit Schema und Host dieser Tutor-Seite (z. B. `https://`). Zum Weiterüben nimm eine andere Nummer der Aufgabe und nenn ihren Text. Sag dazu: „Löse sie in der App und drück dann ‚Zurück‘. Füg die Zeile hier ein.“
 
 ## Besondere Anforderungen
 
@@ -43,155 +43,169 @@ Erklären, dass eine Kraft einen Körper verformen oder seine Bewegung ändern k
 
 ### Ausprobieren
 
-Nach dieser Seite kannst du erklären, dass eine Kraft einen Körper verformen oder seine Bewegung ändern kann. Du weißt schon, wie sich Tempo und Richtung einer Bewegung ändern. Jetzt suchst du die Ursache.
+Nach dieser Seite kannst du erklären, dass eine Kraft einen Körper verformen oder seine Bewegung ändern kann. Du weißt schon, wie sich Tempo und Richtung ändern. Jetzt suchst du die Ursache.
 
-Die erste Zeichnung zeigt eine Feder, die links an einer Wand hängt. Rechts zieht eine Kraft an ihr. Eine Kraft misst man in Newton (N). Der Pfeil zeigt, in welche Richtung sie zieht. Der Regler „Kraft“ stellt sie von 0 bis 10 N ein. Die Skala unter der Feder zeigt in cm, wie weit sich die Feder dehnt. Stelle verschiedene Kräfte ein und vergleiche die Dehnung.
+Die erste Zeichnung zeigt eine Feder, die links an einer Wand hängt. Rechts zieht eine Kraft an ihr. Eine Kraft misst man in Newton (N). Der Pfeil zeigt, in welche Richtung sie zieht. Der Regler „Kraft“ stellt sie von 0 bis 10 N ein. Die Skala unter der Feder zeigt in cm, wie weit sich die Feder dehnt. Diese **Dehnung** ist die Verlängerung gegenüber der Feder ohne Zug. Stelle verschiedene Kräfte ein und vergleiche die Dehnung.
 
 Interaktiv: Eine Feder ist links an einer Wand befestigt, rechts zieht eine Kraft an ihr. Bei 6 N dehnt sie sich um 3 cm, bei 4 N um 2 cm, bei 10 N um 5 cm. Je 2 N wird sie 1 cm länger.
 
-Die zweite Zeichnung zeigt einen Klotz auf einem glatten Boden ohne Reibung. Der Regler „Zugkraft“ stellt ein, mit wie viel Newton eine Kraft ihn nach rechts zieht, und zwar nur in den ersten 2 s. Alle 1 s setzt die Kamera einen Punkt und schreibt das Tempo dazu. Stelle eine Kraft ein, drücke „Los“ und lies die Tempo-Werte von links nach rechts. Wann ändern sie sich, und was geschieht nach den 2 s?
+Die zweite Zeichnung zeigt einen Klotz auf einem glatten Boden ohne Reibung. Der Klotz hat 4 kg. Der Regler „Zugkraft“ stellt ein, mit wie viel Newton eine Kraft ihn nach rechts zieht, und zwar nur in den ersten 2 s. Alle 1 s setzt die Kamera einen Punkt und schreibt das Tempo dazu. Sage vorher, wie sich die Tempo-Werte ändern. Stelle dann eine Kraft ein, drücke „Noch einmal ablaufen“ und lies die Werte von links nach rechts. Wann ändern sie sich, und was geschieht nach den 2 s?
 
-Interaktiv: Ein Klotz von 2 kg liegt auf einem Boden ohne Reibung. 2 s lang zieht ihn eine Kraft von 4 N nach rechts. Die Punkte im Takt von 1 s liegen bei 0 m, 1 m, 4 m, 8 m, 12 m, 16 m und 20 m. Das Tempo an den Punkten ist 0, 2, 4, 4, 4, 4 und 4 m/s. Während der Zug wirkt, wächst das Tempo. Danach bleibt es gleich.
+Interaktiv: Ein Klotz von 4 kg liegt auf einem Boden ohne Reibung. 2 s lang zieht ihn eine Kraft von 8 N nach rechts. Die Punkte im Takt von 1 s liegen bei 0 m, 1 m, 4 m, 8 m, 12 m, 16 m und 20 m. Das Tempo an den Punkten ist 0, 2, 4, 4, 4, 4 und 4 m/s. Während der Zug wirkt, wächst das Tempo. Danach bleibt es gleich.
 
 ### Was eine Kraft bewirkt
 
 - **Kraft**: Eine Kraft ist die Einwirkung eines Körpers auf einen anderen. Du erkennst sie an ihrer Wirkung. Das Formelzeichen ist $F$, die Einheit Newton (N).
 
-Eine Kraft kann zwei Dinge bewirken. Sie kann einen Körper **verformen**: Die Feder wird länger, ein Schwamm wird zusammengedrückt. Sie kann auch die **Bewegung ändern**: das Tempo, die Richtung oder beides. Am Klotz siehst du: Solange der Zug wirkt, wächst das Tempo. Nach 2 s zieht nichts mehr, und das Tempo bleibt, wie es ist.
+Eine Kraft kann zwei Dinge bewirken. Sie kann einen Körper **verformen**: Die Feder wird länger, ein Schwamm wird zusammengedrückt. Sie kann auch die **Bewegung ändern**: das Tempo, die Richtung oder beides. Am Klotz siehst du: Solange der Zug wirkt, wächst das Tempo. Nach 2 s zieht nichts mehr, und das Tempo bleibt auf diesem glatten Boden, wie es ist.
 
-Bei der Feder gehört zu doppelter Kraft die doppelte Dehnung. Das gilt nicht für jeden Körper, aber für Federn und viele Gummibänder.
+Bei der Feder gehört zu doppelter Kraft die doppelte Dehnung. Das gilt nicht für jeden Körper, aber für Federn, solange man sie nicht überdehnt.
 
 **Merke: Merke**
 
-Eine Kraft ändert eine Bewegung. Eine Bewegung braucht keine Kraft, die sie am Laufen hält. Im Alltag bremst die Reibung, darum rollt ein Wagen nicht ewig (siehe Seite „Reibung“).
+Ändern sich Tempo oder Richtung, wirkt eine Kraft. Im Alltag bremst meist die Reibung, darum rollt ein Wagen nicht ewig (siehe Seite „Reibung“).
 
-Eine Kraft ist auch keine Energie. Sie steckt nicht in einem Körper und wird nicht aufgebraucht. Sie ist da, solange ein Körper auf einen anderen einwirkt.
+Eine Kraft ist keine Energie. Sie steckt nicht in einem Körper und wird nicht aufgebraucht.
 
 ### Übung
 
 - Aufgabe `wirkungen-zuordnen` (unten)
 
+- Aufgabe `zug-kuerzer` (unten)
+
 - Aufgabe `klotz-gleitet` (unten)
 
 - Aufgabe `kraft-aussagen` (unten)
 
-- Aufgabe `feder-dehnung` (unten)
+- Aufgabe `feder-laenge` (unten)
 
 ### Aufgabe wirkungen-zuordnen
 
 - Aufgabe: Ordne jeder Lage zu, was sich ändert.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
-- Lösung: Eine Radfahrerin tritt an und fährt aus dem Stand los. – Das Tempo wird größer.; Ein Auto bremst vor einer roten Ampel. – Das Tempo wird kleiner.; Ein Hammerwerfer lässt die Kugel an der Kette gleichmäßig kreisen. – Die Richtung ändert sich, das Tempo bleibt.; Ein Schwamm wird zusammengedrückt. – Der Körper wird verformt.; Eine Raumsonde fliegt weit weg von allen Planeten geradeaus mit gleichem Tempo. – Es ändert sich nichts, dafür braucht sie keine Kraft.
-- Erklärung: Tempo, Richtung und Form ändern sich nur durch eine Kraft. Bleibt alles gleich, ist keine Kraft nötig.
+- Lösung: Eine Radfahrerin tritt an und fährt aus dem Stand los. – Das Tempo wird größer.; Ein Auto bremst vor einer roten Ampel. – Das Tempo wird kleiner.; Ein Hammerwerfer lässt die Kugel an der Kette gleichmäßig kreisen. – Die Richtung ändert sich, das Tempo bleibt.; Ein Schwamm wird zusammengedrückt. – Der Körper wird verformt.; Ein Auto fährt in eine Kurve und wird dabei langsamer. – Richtung und Tempo ändern sich.
+- Erklärung: Eine Kraft verformt einen Körper oder ändert Tempo und Richtung.
 - Link: [../?via=tutor#wirkungen-zuordnen](../?via=tutor#wirkungen-zuordnen)
+
+### Aufgabe zug-kuerzer
+
+- Aufgabe: Im Versuch zieht die Kraft den Klotz 2 s lang. Jetzt zieht dieselbe Kraft nur 1 s lang, sonst bleibt alles gleich. Was zeigen die Tempo-Werte?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Das Tempo wächst 1 s lang und sinkt danach wieder auf 0, weil nichts mehr zieht. – Auf dem glatten Boden bremst nichts. Im Versuch blieb das Tempo nach dem Zug gleich.
+  - ✗ Das Tempo erreicht denselben Endwert wie im Versuch, nur früher. – Die Kraft wirkt nur halb so lange, also wächst das Tempo auch nur halb so lange.
+  - ✓ Das Tempo wächst 1 s lang und bleibt dann auf dem erreichten Wert, der kleiner ist als im Versuch. – Das Tempo ändert sich nur, solange die Kraft wirkt.
+  - ✗ Das Tempo wächst weiter, nur langsamer, solange der Klotz sich bewegt. – Zieht nichts mehr, ändert sich das Tempo nicht. Im Versuch stehen nach 2 s gleiche Werte.
+- Lösung: Das Tempo wächst 1 s lang und bleibt dann auf dem erreichten Wert, der kleiner ist als im Versuch.
+- Erklärung: Das Tempo wächst nur, solange die Kraft wirkt.
+- Link: [../?via=tutor#zug-kuerzer](../?via=tutor#zug-kuerzer)
 
 ### Aufgabe klotz-gleitet
 
-- Aufgabe: Ein Klotz gleitet auf einem Boden ohne Reibung und ohne Luft nach rechts. Die Punkte seiner Spur haben immer denselben Abstand. Was gilt?
+- Aufgabe: Nach den 2 s zieht nichts mehr am Klotz. Er gleitet mit gleichem Tempo weiter, die Punkte haben denselben Abstand. Wie erklärst du das?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Eine Kraft nach rechts hält ihn in Bewegung. – Am Klotz mit dem 2 s langen Zug blieb das Tempo auch ohne Zug gleich. Eine Kraft ändert die Bewegung, sie hält sie nicht am Laufen.
-  - ✗ Eine Kraft hat ihn angestoßen und ist jetzt aufgebraucht. – Eine Kraft ist kein Vorrat im Körper. Sie wirkt nur, solange ein anderer Körper auf ihn einwirkt.
-  - ✗ Ohne Kraft müsste er sofort stehen bleiben. – Er bleibt nicht stehen, sondern gleich schnell. Stehen bleiben ist selbst eine Änderung des Tempos.
-  - ✓ Solange Tempo und Richtung gleich bleiben, braucht er keine Kraft. – Nur eine Änderung von Tempo oder Richtung braucht eine Kraft.
-- Lösung: Solange Tempo und Richtung gleich bleiben, braucht er keine Kraft.
-- Erklärung: Eine Kraft ändert das Tempo oder die Richtung. Bleiben beide gleich, wirkt keine Kraft auf den Klotz in Bewegungsrichtung.
+  - ✗ Die Kraft hat ihm einen Vorrat an Kraft mitgegeben, der ihn jetzt weiterschiebt. – Eine Kraft ist kein Vorrat im Körper.
+  - ✗ Eine kleinere Kraft zieht ihn weiter, sie ist nur in der Zeichnung nicht zu sehen. – Nach 2 s steht in der Zeichnung kein Zug mehr, und der Boden hat keine Reibung.
+  - ✓ Die Kraft hat sein Tempo erhöht, solange sie zog. Danach ändert nichts sein Tempo, also bleibt es. – Eine Kraft ändert die Bewegung. Sie hält sie nicht am Laufen.
+  - ✗ Das kann nicht stimmen. Ohne Kraft müsste der Klotz sofort stehen bleiben. – Stehen bleiben wäre selbst eine Änderung des Tempos. Der Versuch zeigt gleiche Werte.
+- Lösung: Die Kraft hat sein Tempo erhöht, solange sie zog. Danach ändert nichts sein Tempo, also bleibt es.
+- Erklärung: Eine Kraft ändert das Tempo. Sie hält die Bewegung nicht am Laufen.
 - Link: [../?via=tutor#klotz-gleitet](../?via=tutor#klotz-gleitet)
 
 ### Aufgabe kraft-aussagen
 
-- Aufgabe: Welche Aussagen stimmen?
+- Aufgabe: Du trittst einen Fußball. Welche Aussagen stimmen?
 - Antwortformat: alle richtigen Antworten wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Eine Kraft kann die Richtung einer Bewegung ändern, auch wenn das Tempo gleich bleibt. – Die kreisende Kugel an der Kette zeigt das. Richtung und Tempo können sich unabhängig ändern.
-  - ✗ Ein Körper bewegt sich nur, solange eine Kraft in Bewegungsrichtung an ihm wirkt. – Der Klotz bewegt sich nach dem Zug weiter. Die Kraft hat nur sein Tempo geändert.
-  - ✗ Eine Kraft ist ein Vorrat in einem Körper, der sich beim Bewegen aufbraucht. – Eine Kraft ist die Einwirkung eines Körpers auf einen anderen, kein Vorrat.
-  - ✓ Eine Kraft kann einen Körper verformen, ohne ihn zu bewegen. – Die Feder an der Wand dehnt sich, obwohl sie an ihrem Platz bleibt.
-- Lösung: Eine Kraft kann die Richtung einer Bewegung ändern, auch wenn das Tempo gleich bleibt.; Eine Kraft kann einen Körper verformen, ohne ihn zu bewegen.
-- Erklärung: Verformen und Bewegung ändern sind die zwei Wirkungen. Eine Kraft ist weder ein Vorrat noch nötig, damit eine Bewegung weitergeht.
+  - ✓ Der Ball wird kurz verformt und bekommt ein anderes Tempo. – Dieselbe Kraft kann beide Wirkungen haben, verformen und die Bewegung ändern.
+  - ✗ Eine Kraft gibt es nur dort, wo sich etwas bewegt. – Die Feder an der Wand dehnt sich, obwohl sie an ihrem Platz bleibt.
+  - ✓ Bei doppelter Kraft dehnt sich eine Feder doppelt so weit. – Bei einer Feder wächst die Dehnung im gleichen Verhältnis wie die Kraft.
+  - ✗ Nach dem Tritt steckt die Kraft des Fußes im Ball und treibt ihn weiter an. – Eine Kraft ist kein Vorrat. Sie wirkt nur, solange der Fuß den Ball berührt.
+- Lösung: Der Ball wird kurz verformt und bekommt ein anderes Tempo.; Bei doppelter Kraft dehnt sich eine Feder doppelt so weit.
+- Erklärung: Verformen und die Bewegung ändern sind die zwei Wirkungen.
 - Link: [../?via=tutor#kraft-aussagen](../?via=tutor#kraft-aussagen)
 
-### Aufgabe feder-dehnung
+### Aufgabe feder-laenge
 
-- Aufgabe: „Eine Feder dehnt sich bei {F1} N um {d1} cm. Um wie viel cm dehnt sich dieselbe Feder bei {F2} N?“
+- Aufgabe: „Eine Feder ist ohne Zug {L0} cm lang. Bei {F1} N ist sie {L1} cm lang. Wie lang ist dieselbe Feder bei {F2} N?“
 - Antwortformat: eine Zahl eintippen (cm)
-- Tipp der App: „Wie viel cm gehören zu 1 N?“
+- Tipp der App: „Wie viel cm wird die Feder bei {F1} N länger?“
 - Lösungsweg:
-  - Bei {F1} N sind es {d1} cm. Die Kraft wird mit $\frac{{F2}}{{F1}}$ malgenommen, die Dehnung ebenso: {answer} cm.
+  - Die Dehnung bei {F1} N ist {L1} cm − {L0} cm. Bei {F2} N wird sie mit $\frac{{F2}}{{F1}}$ malgenommen. Dazu kommen {L0} cm: {answer} cm.
 - Typische Fehler und was die App sagt:
-  - F1: „Du hast die Zahl der Newton als Zentimeter genommen. Die Dehnung hängt von der Feder ab.“
-  - F2: „Du hast den Unterschied der Kräfte zur Dehnung addiert. Die Dehnung wächst im gleichen Verhältnis wie die Kraft.“
-  - F3: „Du hast malgenommen. Doppelte Kraft heißt doppelte Dehnung, also wird die Dehnung im Verhältnis der Kräfte größer.“
-- Link zu Nummer n: `../?feder-dehnung=n&via=tutor#feder-dehnung`
+  - F1: „Du hast die ganze Länge im Verhältnis der Kräfte vergrößert. Im Verhältnis der Kräfte wächst nur die Dehnung, nicht die Länge ohne Zug.“
+  - F2: „Das ist nur die Dehnung. Gefragt ist die Länge der Feder.“
+- Link zu Nummer n: `../?feder-laenge=n&via=tutor#feder-laenge`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | F1 | d1 | F2 | Lösung | F1 | F2 | F3
-1 | 2 | 9 | 8 | 36 cm (erlaubte Abweichung: 0,05 cm) | 8 | 15 | 72
-2 | 5 | 4 | 10 | 8 cm (erlaubte Abweichung: 0,05 cm) | 10 | 9 | 40
-3 | 2 | 10 | 9 | 45 cm (erlaubte Abweichung: 0,05 cm) | 9 | 17 | 90
-4 | 2 | 5 | 9 | 22,5 cm (erlaubte Abweichung: 0,05 cm) | 9 | 12 | 45
-5 | 2 | 12 | 10 | 60 cm (erlaubte Abweichung: 0,05 cm) | 10 | 20 | 120
-6 | 6 | 12 | 8 | 16 cm (erlaubte Abweichung: 0,05 cm) | 8 | 14 | 96
-7 | 3 | 6 | 10 | 20 cm (erlaubte Abweichung: 0,05 cm) | 10 | 13 | 60
-8 | 4 | 8 | 10 | 20 cm (erlaubte Abweichung: 0,05 cm) | 10 | 14 | 80
-9 | 4 | 3 | 8 | 6 cm (erlaubte Abweichung: 0,05 cm) | 8 | 7 | 24
-10 | 3 | 10 | 9 | 30 cm (erlaubte Abweichung: 0,05 cm) | 9 | 16 | 90
-11 | 2 | 3 | 9 | 13,5 cm (erlaubte Abweichung: 0,05 cm) | 9 | 10 | 27
-12 | 2 | 8 | 7 | 28 cm (erlaubte Abweichung: 0,05 cm) | 7 | 13 | 56
-13 | 6 | 9 | 8 | 12 cm (erlaubte Abweichung: 0,05 cm) | 8 | 11 | 72
-14 | 5 | 9 | 7 | 12,6 cm (erlaubte Abweichung: 0,05 cm) | 7 | 11 | 63
-15 | 2 | 8 | 10 | 40 cm (erlaubte Abweichung: 0,05 cm) | 10 | 16 | 80
-16 | 2 | 12 | 9 | 54 cm (erlaubte Abweichung: 0,05 cm) | 9 | 19 | 108
-17 | 3 | 12 | 9 | 36 cm (erlaubte Abweichung: 0,05 cm) | 9 | 18 | 108
-18 | 2 | 5 | 7 | 17,5 cm (erlaubte Abweichung: 0,05 cm) | 7 | 10 | 35
-19 | 3 | 6 | 8 | 16 cm (erlaubte Abweichung: 0,05 cm) | 8 | 11 | 48
-20 | 5 | 4 | 8 | 6,4 cm (erlaubte Abweichung: 0,05 cm) | 8 | 7 | 32
-21 | 4 | 6 | 10 | 15 cm (erlaubte Abweichung: 0,05 cm) | 10 | 12 | 60
-22 | 2 | 4 | 7 | 14 cm (erlaubte Abweichung: 0,05 cm) | 7 | 9 | 28
-23 | 3 | 9 | 10 | 30 cm (erlaubte Abweichung: 0,05 cm) | 10 | 16 | 90
-24 | 6 | 3 | 7 | 3,5 cm (erlaubte Abweichung: 0,05 cm) | 7 | 4 | 21
-25 | 5 | 9 | 8 | 14,4 cm (erlaubte Abweichung: 0,05 cm) | 8 | 12 | 72
-26 | 6 | 9 | 10 | 15 cm (erlaubte Abweichung: 0,05 cm) | 10 | 13 | 90
-27 | 3 | 5 | 9 | 15 cm (erlaubte Abweichung: 0,05 cm) | 9 | 11 | 45
-28 | 4 | 8 | 9 | 18 cm (erlaubte Abweichung: 0,05 cm) | 9 | 13 | 72
-29 | 5 | 3 | 9 | 5,4 cm (erlaubte Abweichung: 0,05 cm) | 9 | 7 | 27
-30 | 5 | 6 | 8 | 9,6 cm (erlaubte Abweichung: 0,05 cm) | 8 | 9 | 48
-31 | 2 | 6 | 7 | 21 cm (erlaubte Abweichung: 0,05 cm) | 7 | 11 | 42
-32 | 2 | 6 | 10 | 30 cm (erlaubte Abweichung: 0,05 cm) | 10 | 14 | 60
-33 | 4 | 8 | 7 | 14 cm (erlaubte Abweichung: 0,05 cm) | 7 | 11 | 56
-34 | 5 | 12 | 9 | 21,6 cm (erlaubte Abweichung: 0,05 cm) | 9 | 16 | 108
-35 | 5 | 3 | 7 | 4,2 cm (erlaubte Abweichung: 0,05 cm) | 7 | 5 | 21
-36 | 5 | 3 | 8 | 4,8 cm (erlaubte Abweichung: 0,05 cm) | 8 | 6 | 24
-37 | 2 | 12 | 7 | 42 cm (erlaubte Abweichung: 0,05 cm) | 7 | 17 | 84
-38 | 5 | 6 | 9 | 10,8 cm (erlaubte Abweichung: 0,05 cm) | 9 | 10 | 54
-39 | 5 | 12 | 8 | 19,2 cm (erlaubte Abweichung: 0,05 cm) | 8 | 15 | 96
-40 | 5 | 6 | 10 | 12 cm (erlaubte Abweichung: 0,05 cm) | 10 | 11 | 60
-41 | 2 | 8 | 9 | 36 cm (erlaubte Abweichung: 0,05 cm) | 9 | 15 | 72
-42 | 2 | 5 | 8 | 20 cm (erlaubte Abweichung: 0,05 cm) | 8 | 11 | 40
-43 | 2 | 9 | 7 | 31,5 cm (erlaubte Abweichung: 0,05 cm) | 7 | 14 | 63
-44 | 4 | 10 | 10 | 25 cm (erlaubte Abweichung: 0,05 cm) | 10 | 16 | 100
-45 | 4 | 5 | 8 | 10 cm (erlaubte Abweichung: 0,05 cm) | 8 | 9 | 40
-46 | 2 | 4 | 10 | 20 cm (erlaubte Abweichung: 0,05 cm) | 10 | 12 | 40
-47 | 5 | 6 | 7 | 8,4 cm (erlaubte Abweichung: 0,05 cm) | 7 | 8 | 42
-48 | 3 | 9 | 9 | 27 cm (erlaubte Abweichung: 0,05 cm) | 9 | 15 | 81
-49 | 5 | 9 | 10 | 18 cm (erlaubte Abweichung: 0,05 cm) | 10 | 14 | 90
-50 | 2 | 3 | 7 | 10,5 cm (erlaubte Abweichung: 0,05 cm) | 7 | 8 | 21
-51 | 2 | 4 | 9 | 18 cm (erlaubte Abweichung: 0,05 cm) | 9 | 11 | 36
-52 | 4 | 6 | 9 | 13,5 cm (erlaubte Abweichung: 0,05 cm) | 9 | 11 | 54
-53 | 4 | 12 | 8 | 24 cm (erlaubte Abweichung: 0,05 cm) | 8 | 16 | 96
-54 | 2 | 8 | 8 | 32 cm (erlaubte Abweichung: 0,05 cm) | 8 | 14 | 64
-55 | 6 | 4 | 9 | 6 cm (erlaubte Abweichung: 0,05 cm) | 9 | 7 | 36
-56 | 2 | 9 | 9 | 40,5 cm (erlaubte Abweichung: 0,05 cm) | 9 | 16 | 81
-57 | 2 | 3 | 10 | 15 cm (erlaubte Abweichung: 0,05 cm) | 10 | 11 | 30
-58 | 6 | 12 | 7 | 14 cm (erlaubte Abweichung: 0,05 cm) | 7 | 13 | 84
-59 | 2 | 6 | 8 | 24 cm (erlaubte Abweichung: 0,05 cm) | 8 | 12 | 48
-60 | 3 | 9 | 8 | 24 cm (erlaubte Abweichung: 0,05 cm) | 8 | 14 | 72
-61 | 4 | 5 | 10 | 12,5 cm (erlaubte Abweichung: 0,05 cm) | 10 | 11 | 50
-62 | 6 | 9 | 7 | 10,5 cm (erlaubte Abweichung: 0,05 cm) | 7 | 10 | 63
-63 | 5 | 4 | 9 | 7,2 cm (erlaubte Abweichung: 0,05 cm) | 9 | 8 | 36
-64 | 2 | 12 | 8 | 48 cm (erlaubte Abweichung: 0,05 cm) | 8 | 18 | 96
-65 | 2 | 5 | 10 | 25 cm (erlaubte Abweichung: 0,05 cm) | 10 | 13 | 50
-66 | 6 | 12 | 10 | 20 cm (erlaubte Abweichung: 0,05 cm) | 10 | 16 | 120
-67 | 4 | 9 | 10 | 22,5 cm (erlaubte Abweichung: 0,05 cm) | 10 | 15 | 90
+Nr. | L0 | F1 | L1 | F2 | Lösung | F1 | F2
+1 | 10 | 2 | 14 | 5 | 20 cm (erlaubte Abweichung: 0,05 cm) | 35 | 10
+2 | 20 | 5 | 25 | 4 | 24 cm (erlaubte Abweichung: 0,05 cm) | 20 | 4
+3 | 15 | 3 | 22 | 6 | 29 cm (erlaubte Abweichung: 0,05 cm) | 44 | 14
+4 | 10 | 2 | 13 | 9 | 23,5 cm (erlaubte Abweichung: 0,05 cm) | 58,5 | 13,5
+5 | 15 | 4 | 21 | 9 | 28,5 cm (erlaubte Abweichung: 0,05 cm) | 47,25 | 13,5
+6 | 10 | 3 | 15 | 6 | 20 cm (erlaubte Abweichung: 0,05 cm) | 30 | 10
+7 | 20 | 2 | 25 | 8 | 40 cm (erlaubte Abweichung: 0,05 cm) | 100 | 20
+8 | 10 | 5 | 17 | 8 | 21,2 cm (erlaubte Abweichung: 0,05 cm) | 27,2 | 11,2
+9 | 15 | 5 | 23 | 9 | 29,4 cm (erlaubte Abweichung: 0,05 cm) | 41,4 | 14,4
+10 | 15 | 2 | 23 | 3 | 27 cm (erlaubte Abweichung: 0,05 cm) | 34,5 | 12
+11 | 15 | 5 | 21 | 8 | 24,6 cm (erlaubte Abweichung: 0,05 cm) | 33,6 | 9,6
+12 | 15 | 5 | 17 | 8 | 18,2 cm (erlaubte Abweichung: 0,05 cm) | 27,2 | 3,2
+13 | 12 | 2 | 16 | 9 | 30 cm (erlaubte Abweichung: 0,05 cm) | 72 | 18
+14 | 10 | 2 | 16 | 3 | 19 cm (erlaubte Abweichung: 0,05 cm) | 24 | 9
+15 | 10 | 5 | 18 | 10 | 26 cm (erlaubte Abweichung: 0,05 cm) | 36 | 16
+16 | 20 | 2 | 28 | 3 | 32 cm (erlaubte Abweichung: 0,05 cm) | 42 | 12
+17 | 10 | 4 | 16 | 5 | 17,5 cm (erlaubte Abweichung: 0,05 cm) | 20 | 7,5
+18 | 12 | 4 | 18 | 10 | 27 cm (erlaubte Abweichung: 0,05 cm) | 45 | 15
+19 | 15 | 5 | 20 | 9 | 24 cm (erlaubte Abweichung: 0,05 cm) | 36 | 9
+20 | 10 | 2 | 16 | 6 | 28 cm (erlaubte Abweichung: 0,05 cm) | 48 | 18
+21 | 20 | 5 | 22 | 3 | 21,2 cm (erlaubte Abweichung: 0,05 cm) | 13,2 | 1,2
+22 | 15 | 2 | 22 | 3 | 25,5 cm (erlaubte Abweichung: 0,05 cm) | 33 | 10,5
+23 | 15 | 4 | 19 | 9 | 24 cm (erlaubte Abweichung: 0,05 cm) | 42,75 | 9
+24 | 10 | 2 | 14 | 9 | 28 cm (erlaubte Abweichung: 0,05 cm) | 63 | 18
+25 | 12 | 4 | 20 | 8 | 28 cm (erlaubte Abweichung: 0,05 cm) | 40 | 16
+26 | 12 | 4 | 14 | 3 | 13,5 cm (erlaubte Abweichung: 0,05 cm) | 10,5 | 1,5
+27 | 10 | 5 | 15 | 4 | 14 cm (erlaubte Abweichung: 0,05 cm) | 12 | 4
+28 | 12 | 4 | 15 | 8 | 18 cm (erlaubte Abweichung: 0,05 cm) | 30 | 6
+29 | 20 | 4 | 28 | 9 | 38 cm (erlaubte Abweichung: 0,05 cm) | 63 | 18
+30 | 15 | 5 | 17 | 10 | 19 cm (erlaubte Abweichung: 0,05 cm) | 34 | 4
+31 | 10 | 4 | 16 | 3 | 14,5 cm (erlaubte Abweichung: 0,05 cm) | 12 | 4,5
+32 | 20 | 5 | 23 | 8 | 24,8 cm (erlaubte Abweichung: 0,05 cm) | 36,8 | 4,8
+33 | 12 | 2 | 17 | 5 | 24,5 cm (erlaubte Abweichung: 0,05 cm) | 42,5 | 12,5
+34 | 10 | 5 | 17 | 3 | 14,2 cm (erlaubte Abweichung: 0,05 cm) | 10,2 | 4,2
+35 | 20 | 5 | 25 | 6 | 26 cm (erlaubte Abweichung: 0,05 cm) | 30 | 6
+36 | 15 | 4 | 17 | 5 | 17,5 cm (erlaubte Abweichung: 0,05 cm) | 21,25 | 2,5
+37 | 10 | 2 | 14 | 8 | 26 cm (erlaubte Abweichung: 0,05 cm) | 56 | 16
+38 | 12 | 3 | 15 | 5 | 17 cm (erlaubte Abweichung: 0,05 cm) | 25 | 5
+39 | 20 | 2 | 23 | 8 | 32 cm (erlaubte Abweichung: 0,05 cm) | 92 | 12
+40 | 20 | 4 | 26 | 6 | 29 cm (erlaubte Abweichung: 0,05 cm) | 39 | 9
+41 | 20 | 4 | 23 | 10 | 27,5 cm (erlaubte Abweichung: 0,05 cm) | 57,5 | 7,5
+42 | 12 | 5 | 16 | 10 | 20 cm (erlaubte Abweichung: 0,05 cm) | 32 | 8
+43 | 20 | 4 | 26 | 9 | 33,5 cm (erlaubte Abweichung: 0,05 cm) | 58,5 | 13,5
+44 | 20 | 2 | 28 | 5 | 40 cm (erlaubte Abweichung: 0,05 cm) | 70 | 20
+45 | 20 | 5 | 28 | 6 | 29,6 cm (erlaubte Abweichung: 0,05 cm) | 33,6 | 9,6
+46 | 20 | 5 | 27 | 10 | 34 cm (erlaubte Abweichung: 0,05 cm) | 54 | 14
+47 | 15 | 4 | 23 | 9 | 33 cm (erlaubte Abweichung: 0,05 cm) | 51,75 | 18
+48 | 20 | 5 | 28 | 10 | 36 cm (erlaubte Abweichung: 0,05 cm) | 56 | 16
+49 | 20 | 2 | 23 | 9 | 33,5 cm (erlaubte Abweichung: 0,05 cm) | 103,5 | 13,5
+50 | 12 | 2 | 19 | 8 | 40 cm (erlaubte Abweichung: 0,05 cm) | 76 | 28
+51 | 15 | 2 | 18 | 5 | 22,5 cm (erlaubte Abweichung: 0,05 cm) | 45 | 7,5
+52 | 12 | 5 | 20 | 10 | 28 cm (erlaubte Abweichung: 0,05 cm) | 40 | 16
+53 | 15 | 3 | 21 | 4 | 23 cm (erlaubte Abweichung: 0,05 cm) | 28 | 8
+54 | 12 | 4 | 15 | 6 | 16,5 cm (erlaubte Abweichung: 0,05 cm) | 22,5 | 4,5
+55 | 10 | 2 | 17 | 3 | 20,5 cm (erlaubte Abweichung: 0,05 cm) | 25,5 | 10,5
+56 | 20 | 4 | 26 | 3 | 24,5 cm (erlaubte Abweichung: 0,05 cm) | 19,5 | 4,5
+57 | 15 | 2 | 21 | 4 | 27 cm (erlaubte Abweichung: 0,05 cm) | 42 | 12
+58 | 12 | 2 | 19 | 3 | 22,5 cm (erlaubte Abweichung: 0,05 cm) | 28,5 | 10,5
+59 | 12 | 5 | 20 | 6 | 21,6 cm (erlaubte Abweichung: 0,05 cm) | 24 | 9,6
+60 | 12 | 4 | 20 | 3 | 18 cm (erlaubte Abweichung: 0,05 cm) | 15 | 6
+61 | 10 | 4 | 18 | 5 | 20 cm (erlaubte Abweichung: 0,05 cm) | 22,5 | 10
+62 | 10 | 5 | 16 | 3 | 13,6 cm (erlaubte Abweichung: 0,05 cm) | 9,6 | 3,6
+63 | 10 | 2 | 18 | 5 | 30 cm (erlaubte Abweichung: 0,05 cm) | 45 | 20
+64 | 12 | 5 | 14 | 6 | 14,4 cm (erlaubte Abweichung: 0,05 cm) | 16,8 | 2,4
+65 | 10 | 3 | 13 | 8 | 18 cm (erlaubte Abweichung: 0,05 cm) | 34,666667 | 8
+66 | 20 | 5 | 26 | 6 | 27,2 cm (erlaubte Abweichung: 0,05 cm) | 31,2 | 7,2
+67 | 10 | 2 | 16 | 9 | 37 cm (erlaubte Abweichung: 0,05 cm) | 72 | 27
 ```

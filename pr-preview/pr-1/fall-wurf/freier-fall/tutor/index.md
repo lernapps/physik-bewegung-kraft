@@ -43,20 +43,21 @@ Den freien Fall mit der Fallbeschleunigung g beschreiben: Tempo und Fallstrecke 
 
 ### Ausprobieren
 
-Nach dieser Seite kannst du ausrechnen, wie schnell und wie weit ein fallender Körper nach einer Zeit ist.
+Nach dieser Seite kannst du ausrechnen, wie schnell und wie weit ein fallender Körper nach einer Zeit ist und wie lange er aus einer Höhe fällt.
 Du kennst die Beschleunigung und die Gewichtskraft, die jeden Körper nach unten zieht.
 
 Eine Kugel fällt aus der Ruhe. Die Kamera setzt alle 0,5 s einen Punkt. Die Skala links zeigt die Höhe in m.
 Der Regler „Höhe“ stellt die Starthöhe ein, die Auswahl „Ort“ Erde, Mond oder Mars. „Los“ lässt die Kugel fallen.
 Nach dem Aufprall steht unter der Bühne das Tempo am Ende. Lass die Kugel aus 20 m auf der Erde und auf dem Mond fallen.
-Zähle die Punkte (je 0,5 s) und vergleiche Fallzeit und Tempo am Ende.
+An jedem Punkt steht die Zeit. Vergleiche Fallzeit und Tempo am Ende.
 
 Interaktiv: Eine Kugel fällt aus 20 m Höhe aus der Ruhe, alle 0,5 s setzt die Kamera einen Punkt. Auf der Erde fällt sie 2 s und ist am Ende 20 m/s schnell. Auf dem Mond fällt sie 5 s und ist am Ende 8 m/s schnell. Auf dem Mars fällt sie etwa 3,3 s und ist am Ende etwa 12 m/s schnell.
 
 ### Fallen mit g
 
-Beim **freien Fall** wirkt nur die Gewichtskraft, die Luft spielt keine Rolle. Das Tempo wächst gleichmäßig: Der Körper beschleunigt.
-Diese Beschleunigung heißt **Fallbeschleunigung** $g$. Sie hängt nur vom Ort ab, nicht vom Körper. Es sind dieselben Zahlen wie beim Ortsfaktor, nur in m/s² (gerundet).
+Beim **freien Fall** wirkt nur die Gewichtskraft. Wir lassen die Luft weg, sie spielt auf dieser Seite keine Rolle. Das Tempo wächst gleichmäßig: Der Körper beschleunigt.
+Diese Beschleunigung heißt **Fallbeschleunigung** $g$. Sie hängt nur vom Ort ab, nicht vom Körper.
+Ihre Zahlen sind dieselben wie beim Ortsfaktor, nur in m/s² statt in N/kg (gerundet): Ein schwerer Körper wird stärker angezogen, ist aber auch träger, und beides gleicht sich aus.
 
 Die Fallbeschleunigung g an drei Orten:
 - Ort | g in m/s²
@@ -79,7 +80,6 @@ Ist die Höhe gegeben, stellst du um: $t^2 = \frac{2 \cdot s}{g}$. Aus 20 m auf 
 
 Die Masse kommt in keiner Formel vor. Im luftleeren Fallturm und auf dem Mond fallen ein Hammer und eine Feder gleich schnell.
 Auf der Erde bremst die Luft die Feder stärker.
-Wegen $t^2$ braucht die vierfache Höhe nur die doppelte Fallzeit.
 
 ### Übung
 
@@ -91,23 +91,25 @@ Wegen $t^2$ braucht die vierfache Höhe nur die doppelte Fallzeit.
 
 - Aufgabe `aufprall-tempo` (unten)
 
+- Aufgabe `vierfache-hoehe` (unten)
+
 ### Aufgabe hammer-feder
 
-- Aufgabe: Auf dem Mond lässt ein Astronaut einen Hammer und eine Feder zugleich los. Beide kommen gleichzeitig unten an. Auf der Erde fällt die Feder langsamer. Warum?
+- Aufgabe: Im luftleeren Fallturm lässt jemand auf der Erde einen Hammer und eine Feder zugleich los. Die Gewichtskraft des Hammers ist viel größer als die der Feder. Trotzdem kommen beide zugleich unten an. Warum?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Auf dem Mond ist g für alle Körper gleich, auf der Erde hat jeder Körper ein anderes g. – Auch auf der Erde ist g für alle Körper gleich. Den Unterschied macht etwas anderes.
-  - ✓ Auf der Erde bremst die Luft die Feder stärker als den Hammer. Auf dem Mond gibt es keine Luft. – Ohne Luft wirkt nur die Gewichtskraft, und g ist für beide gleich.
-  - ✗ Schwere Körper fallen schneller. Auf dem Mond ist der Unterschied nur zu klein, um ihn zu sehen. – Der Unterschied ist nicht klein, es gibt ihn ohne Luft nicht. g hängt nicht von der Masse ab.
-  - ✗ Die Erde zieht den Hammer stärker als die Feder, der Mond zieht beide gleich stark. – Der Hammer wird stärker gezogen, ist aber auch schwerer zu beschleunigen. Beides gleicht sich aus.
-- Lösung: Auf der Erde bremst die Luft die Feder stärker als den Hammer. Auf dem Mond gibt es keine Luft.
-- Erklärung: Ohne Luft fallen alle Körper gleich. Auf der Erde ändert der Luftwiderstand die Fallzeit leichter Körper.
+  - ✗ Ohne Luft wirkt auf die Feder dieselbe Gewichtskraft wie auf den Hammer. – Die Gewichtskraft hängt von der Masse ab. Das sagt schon die Aufgabe.
+  - ✓ Der Hammer wird stärker angezogen, ist aber auch träger. Beides gleicht sich aus, g ist für beide gleich. – Die Fallbeschleunigung hängt nur vom Ort ab, nicht von der Masse.
+  - ✗ Die Feder fällt in Wahrheit langsamer, der Unterschied ist nur zu klein, um ihn zu sehen. – Prüfe, ob g von der Masse abhängt. Messen und Fotos zeigen keinen Unterschied.
+  - ✗ Ohne Luft wirkt auf keinen der beiden Körper eine Gewichtskraft. – Die Gewichtskraft kommt von der Erde, nicht von der Luft. Beide Körper fallen ja nach unten.
+- Lösung: Der Hammer wird stärker angezogen, ist aber auch träger. Beides gleicht sich aus, g ist für beide gleich.
+- Erklärung: Auf einen schweren Körper wirkt mehr Gewichtskraft, aber er ist auch träger. Ohne Luft fallen darum alle Körper gleich.
 - Link: [../?via=tutor#hammer-feder](../?via=tutor#hammer-feder)
 
 ### Aufgabe fallzeit-bestimmen
 
-- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht einen Tisch. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
-- Aufgabe: „Eine Kugel fällt aus der Ruhe. Wie lange fällt sie? Höhe und Ort stehen in der Bühne. {angaben}“
+- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
+- Aufgabe: „Eine Kugel fällt aus der Ruhe. Wie lange fällt sie? Höhe und Ort stehen in der Bühne, g steht in der Tabelle der Seite. {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -133,52 +135,43 @@ Nr. | angaben | Lösung | F7
 
 ### Aufgabe fallstrecke-berechnen
 
-- Aufgabe: „Ein Stein fällt {e.ort} {t} s lang frei. Wie weit ist er gefallen? Die Luft spielt keine Rolle.“
+- Aufgabe: „Ein Stein fällt {e.ort} {t} s lang frei. Wie weit ist er gefallen? Die Luft lassen wir weg.“
 - Antwortformat: eine Zahl eintippen (m)
 - Tipp der App: „Nimm g des Ortes aus der Tabelle: Erde 10, Mond 1,6, Mars 3,7 (m/s²).“
 - Lösungsweg:
   - $g = {e.g}\ \text{m/s}^2$ gilt {e.ort}.
   - $s = \frac{1}{2} \cdot {e.g} \cdot {t}^2 = {answer}\ \text{m}$.
 - Typische Fehler und was die App sagt:
-  - F1: „Das ist das Tempo am Ende, in m/s. Die Strecke ist mittleres Tempo mal Zeit.“
-  - F2: „Du hast die Zeit nicht quadriert. Die Strecke wächst mit $t^2$.“
-  - F3: „Es fehlt der Faktor ½: Das Tempo ist im Mittel nur halb so groß wie am Ende.“
+  - F1: „Das ist das Tempo am Ende, in m/s, und keine Strecke. Prüfe die Einheit deines Ergebnisses.“
+  - F2: „Prüfe die Formel für die Strecke: Wie oft kommt die Zeit darin vor?“
+  - F3: „Prüfe die Formel: Während des Falls ist das Tempo nicht überall so groß wie am Ende.“
 - Link zu Nummer n: `../?fallstrecke-berechnen=n&via=tutor#fallstrecke-berechnen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
 Nr. | e.ort | t | e.g | Lösung | F1 | F2 | F3
-1 | auf dem Mond | 8 | 1,6 | 51,2 m (erlaubte Abweichung: 0,05 m) | 12,8 | 6,4 | 102,4
-2 | auf dem Mond | 4 | 1,6 | 12,8 m (erlaubte Abweichung: 0,05 m) | 6,4 | 3,2 | 25,6
-3 | auf dem Mond | 6 | 1,6 | 28,8 m (erlaubte Abweichung: 0,05 m) | 9,6 | 4,8 | 57,6
-4 | auf der Erde | 8 | 10 | 320 m (erlaubte Abweichung: 0,05 m) | 80 | 40 | 640
-5 | auf dem Mond | 7 | 1,6 | 39,2 m (erlaubte Abweichung: 0,05 m) | 11,2 | 5,6 | 78,4
-6 | auf der Erde | 7 | 10 | 245 m (erlaubte Abweichung: 0,05 m) | 70 | 35 | 490
-7 | auf dem Mond | 3 | 1,6 | 7,2 m (erlaubte Abweichung: 0,05 m) | 4,8 | 2,4 | 14,4
-8 | auf dem Mars | 5 | 3,7 | 46,25 m (erlaubte Abweichung: 0,05 m) | 18,5 | 9,25 | 92,5
-9 | auf dem Mars | 8 | 3,7 | 118,4 m (erlaubte Abweichung: 0,05 m) | 29,6 | 14,8 | 236,8
-10 | auf dem Mars | 3 | 3,7 | 16,65 m (erlaubte Abweichung: 0,05 m) | 11,1 | 5,55 | 33,3
-11 | auf der Erde | 3 | 10 | 45 m (erlaubte Abweichung: 0,05 m) | 30 | 15 | 90
-12 | auf dem Mars | 6 | 3,7 | 66,6 m (erlaubte Abweichung: 0,05 m) | 22,2 | 11,1 | 133,2
-13 | auf dem Mond | 5 | 1,6 | 20 m (erlaubte Abweichung: 0,05 m) | 8 | 4 | 40
-14 | auf der Erde | 6 | 10 | 180 m (erlaubte Abweichung: 0,05 m) | 60 | 30 | 360
-15 | auf der Erde | 5 | 10 | 125 m (erlaubte Abweichung: 0,05 m) | 50 | 25 | 250
-16 | auf der Erde | 4 | 10 | 80 m (erlaubte Abweichung: 0,05 m) | 40 | 20 | 160
-17 | auf dem Mars | 4 | 3,7 | 29,6 m (erlaubte Abweichung: 0,05 m) | 14,8 | 7,4 | 59,2
-18 | auf dem Mars | 7 | 3,7 | 90,65 m (erlaubte Abweichung: 0,05 m) | 25,9 | 12,95 | 181,3
+1 | auf dem Mond | 5 | 1,6 | 20 m (erlaubte Abweichung: 0,05 m) | 8 | 4 | 40
+2 | auf dem Mond | 3 | 1,6 | 7,2 m (erlaubte Abweichung: 0,05 m) | 4,8 | 2,4 | 14,4
+3 | auf dem Mond | 4 | 1,6 | 12,8 m (erlaubte Abweichung: 0,05 m) | 6,4 | 3,2 | 25,6
+4 | auf der Erde | 5 | 10 | 125 m (erlaubte Abweichung: 0,05 m) | 50 | 25 | 250
+5 | auf dem Mars | 4 | 3,7 | 29,6 m (erlaubte Abweichung: 0,05 m) | 14,8 | 7,4 | 59,2
+6 | auf dem Mars | 5 | 3,7 | 46,25 m (erlaubte Abweichung: 0,05 m) | 18,5 | 9,25 | 92,5
+7 | auf dem Mars | 3 | 3,7 | 16,65 m (erlaubte Abweichung: 0,05 m) | 11,1 | 5,55 | 33,3
+8 | auf der Erde | 3 | 10 | 45 m (erlaubte Abweichung: 0,05 m) | 30 | 15 | 90
+9 | auf der Erde | 4 | 10 | 80 m (erlaubte Abweichung: 0,05 m) | 40 | 20 | 160
 ```
 
 ### Aufgabe aufprall-tempo
 
 - Aufgabe: „Ein Stein fällt {e.ort} aus {e.h} m Höhe frei. Wie schnell ist er beim Aufprall in m/s?“
 - Antwortformat: eine Zahl eintippen (m/s)
-- Tipp der App: „Suche mit $t^2 = \frac{2 \cdot s}{g}$ die Fallzeit und rechne dann das Tempo aus.“
+- Tipp der App: „Für $v = g \cdot t$ brauchst du die Fallzeit. Wie kommst du von der Höhe zur Zeit?“
 - Lösungsweg:
   - $t^2 = \frac{2 \cdot {e.h}}{{e.g}}$ gibt die Fallzeit $t = {e.t}$ s.
   - $v = {e.g} \cdot {e.t} = {answer}\ \text{m/s}$.
 - Typische Fehler und was die App sagt:
   - F1: „Du hast g mit der Höhe malgenommen. In $v = g \cdot t$ steht die Zeit. Suche zuerst die Fallzeit.“
-  - F2: „Das ist das mittlere Tempo. Beim Aufprall ist der Stein doppelt so schnell.“
+  - F2: „Das ist das mittlere Tempo, Höhe durch Zeit. Gefragt ist das Tempo am Ende des Falls.“
 - Link zu Nummer n: `../?aufprall-tempo=n&via=tutor#aufprall-tempo`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
@@ -195,3 +188,16 @@ Nr. | e.ort | e.h | e.g | e.t | Lösung | F1 | F2
 9 | auf dem Mond | 12,8 | 1,6 | 4 | 6,4 m/s (erlaubte Abweichung: 0,05 m/s) | 20,48 | 3,2
 10 | auf dem Mars | 7,4 | 3,7 | 2 | 7,4 m/s (erlaubte Abweichung: 0,05 m/s) | 27,38 | 3,7
 ```
+
+### Aufgabe vierfache-hoehe
+
+- Aufgabe: Ein Stein fällt aus 5 m Höhe und trifft mit dem Tempo v auf. Nun fällt er am selben Ort aus 20 m, ohne Luft. Wie groß ist sein Tempo beim Aufprall?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Viermal so groß, denn die Höhe ist viermal so groß. – Die Höhe geht nicht direkt ins Tempo ein. Das Tempo hängt von der Fallzeit ab. Wie ändert sich die Fallzeit?
+  - ✗ Gleich groß, denn g ist an beiden Höhen gleich. – g ist gleich, aber der Stein beschleunigt länger. Prüfe die Fallzeit.
+  - ✓ Doppelt so groß, denn die Fallzeit ist doppelt so lang und das Tempo wächst mit ihr. – Aus $s = \frac{1}{2} g t^2$ folgt, dass die vierfache Höhe die doppelte Fallzeit gibt. Dann gilt $v = g \cdot t$.
+  - ✗ Viermal so groß, denn das Tempo wächst mit $t^2$. – $t^2$ steht in der Formel für die Strecke. Für das Tempo gilt eine andere Formel.
+- Lösung: Doppelt so groß, denn die Fallzeit ist doppelt so lang und das Tempo wächst mit ihr.
+- Erklärung: Aus der Formel für die Strecke folgt, dass die vierfache Höhe die doppelte Fallzeit braucht. Das Tempo $g \cdot t$ ist dann auch doppelt so groß.
+- Link: [../?via=tutor#vierfache-hoehe](../?via=tutor#vierfache-hoehe)

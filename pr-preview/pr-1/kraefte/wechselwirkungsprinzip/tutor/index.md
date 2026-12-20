@@ -45,7 +45,7 @@ Kraft und Gegenkraft zwischen zwei Körpern erkennen und beschreiben.
 
 Nach dieser Seite kannst du Kraft und Gegenkraft zwischen zwei Körpern erkennen und beschreiben. Du kannst schon eine Kraft als Pfeil zeichnen und weißt, dass der Pfeil Betrag, Richtung und Angriffspunkt zeigt.
 
-Die Zeichnung zeigt zwei Körper A und B, die sich berühren. A drückt B nach rechts. Der Regler „Kraft“ stellt ein, wie stark. Die Regler „Masse von A“ und „Masse von B“ stellen ein, wie schwer die Körper sind. Die Größe der Körper wächst mit ihrer Masse. Zwei Pfeile sitzen am Berührpunkt: Der eine ist die Kraft auf B, der andere die Kraft auf A. Stelle die Massen sehr verschieden ein und vergleiche die Pfeile. Was bleibt gleich, was ändert sich?
+Die Zeichnung zeigt zwei Körper A und B, die sich berühren. A drückt B nach rechts. Der Regler „Kraft“ stellt ein, wie stark. Die Regler „Masse von A“ und „Masse von B“ stellen ein, wie schwer die Körper sind. Die Größe der Körper wächst mit ihrer Masse. Zwei Pfeile sitzen am Berührpunkt: Der eine ist die Kraft auf B, der andere die Kraft auf A. Sage vorher, welcher Pfeil länger ist, wenn B viel schwerer ist als A. Stelle dann die Massen sehr verschieden ein und vergleiche die Pfeile.
 
 Interaktiv: Zwei Körper A (2 kg) und B (6 kg) berühren sich. A drückt B mit 30 N nach rechts. B drückt A mit 30 N nach links zurück. Beide Pfeile sind gleich lang. Der eine greift an B an, der andere an A. Mit anderen Massen oder einer anderen Kraft bleiben die beiden Pfeile gleich lang.
 
@@ -67,7 +67,9 @@ Sie heben sich nicht gegenseitig auf. Jede wirkt auf einen anderen Körper und k
 
 - Aufgabe `gegenkraft-betrag` (unten)
 
-- Aufgabe `gegenkraft-angriff` (unten)
+- Aufgabe `rollschuh-wand` (unten)
+
+- Aufgabe `jonas-tisch` (unten)
 
 - Aufgabe `kraftpaare` (unten)
 
@@ -76,12 +78,12 @@ Sie heben sich nicht gegenseitig auf. Jede wirkt auf einen anderen Körper und k
 - Aufgabe: Ein schwerer Lkw fährt gegen ein Fahrrad und schiebt es weg. Was gilt in diesem Moment für die Kraft des Lkw auf das Fahrrad und die Kraft des Fahrrads auf den Lkw?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Beide Kräfte sind gleich groß. – Das Fahrrad wird stark verformt, weil es leichter nachgibt. Die Kräfte sind trotzdem gleich.
-  - ✗ Der Lkw drückt stärker, denn er ist viel schwerer. – Die Masse bestimmt nicht, wie groß die Kraft ist. Kraft und Gegenkraft haben denselben Betrag.
-  - ✗ Das Fahrrad übt keine Kraft aus, es wird nur geschoben. – Wer eine Kraft erfährt, übt immer auch eine aus. Das Fahrrad drückt auf den Lkw zurück.
-  - ✗ Die Kräfte heben sich auf, also bleibt das Fahrrad stehen. – Beide Kräfte greifen an verschiedenen Körpern an. Die Kraft auf das Fahrrad wird nicht von der Kraft auf den Lkw aufgehoben.
-- Lösung: Beide Kräfte sind gleich groß.
-- Erklärung: Kraft und Gegenkraft sind immer gleich groß, auch bei sehr verschiedenen Körpern. Sie greifen an zwei Körpern an.
+  - ✗ Der Lkw drückt stärker, denn er ist viel schwerer. – Die Masse bestimmt nicht, wie groß die Kraft ist.
+  - ✓ Beide Kräfte sind gleich groß. Das Fahrrad wird stärker verformt, weil es weniger stabil ist. – Die Verformung zeigt, wie stabil ein Körper ist, nicht wie groß die Kraft ist.
+  - ✗ Die Kräfte heben sich auf, also bleibt das Fahrrad stehen. – Die beiden Kräfte greifen an verschiedenen Körpern an.
+  - ✗ Das Fahrrad übt keine Kraft aus, es wird nur geschoben. – Wer eine Kraft erfährt, übt immer auch eine aus.
+- Lösung: Beide Kräfte sind gleich groß. Das Fahrrad wird stärker verformt, weil es weniger stabil ist.
+- Erklärung: Kraft und Gegenkraft sind gleich groß, auch bei sehr verschiedenen Körpern.
 - Link: [../?via=tutor#lkw-fahrrad](../?via=tutor#lkw-fahrrad)
 
 ### Aufgabe gegenkraft-betrag
@@ -175,106 +177,41 @@ Nr. | angaben | Lösung | F6
 67 | Körper A hat 1 kg, Körper B 4 kg. B drückt A mit 80 N. Gesucht ist die Gegenkraft. | 80 N | 20 N
 ```
 
-### Aufgabe gegenkraft-angriff
+### Aufgabe rollschuh-wand
 
-- Was zu tun ist: Eine Kraft in N steht an einem Körper, im Bild steht der Maßstab (1 Kästchen sind soundso viele N). Das Kind stellt mit „+“ und „−“ die Länge des Pfeils in Kästchen ein. Oder: Zwei bis drei Kräfte ziehen in einer Linie an einem Körper, jeder Pfeil trägt seinen Betrag. Das Kind gibt die Gesamtkraft an: Betrag in N und Richtung (rechts oder links). Nach „Prüfen“ läuft der Körper in Echtzeit los. Oder: Ein Körper ruht, an ihm greifen Kräfte an, eine ist nur als gestrichelter Pfeil mit Richtung gezeigt. Das Kind gibt den Betrag der fehlenden Kraft in N an. Oder: Zwei Körper mit verschiedener Masse berühren sich, einer drückt den anderen mit einer Kraft. Das Kind gibt den Betrag der Gegenkraft in N an. Oder: Zwei Körper mit verschiedener Masse berühren sich, einer drückt den anderen. Das Kind wählt, an welchem Körper die Gegenkraft angreift. Oder: Ein Klotz gleitet über einen Boden. Vier Pfeile (A bis D) zeigen verschiedene Richtungen und Längen. Das Kind wählt die Reibungskraft. Nach „Prüfen“ gleitet der Klotz in Echtzeit bis zum Halt. Oder: Zwei Kräfte im rechten Winkel auf einem Raster, an jedem Pfeil steht sein Betrag. Das Kind gibt den Betrag der Gesamtkraft in N an.
-- Aufgabe: „Ein Körper drückt auf einen anderen. An welchem Körper greift die Gegenkraft an? {angaben}“
-- Antwortformat: Eine Zahl (Länge in Kästchen, Betrag in N, bei der Gesamtkraft mit Richtung) oder eine Auswahl; danach „Prüfen“.
-- Was als richtig zählt: Richtig ist, was die Rechnung für die gezeigte Zeichnung ergibt: Länge = Kraft : Maßstab, Gesamtkraft = Unterschied der Kräfte in einer Linie, Gegenkraft gleich groß am anderen Körper, Reibung = Reibungszahl · Gewichtskraft gegen die Bewegung, Diagonale des Kräfterechtecks.
-- Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Die Zahl der Newton als Länge in Kästchen genommen: den Maßstab nicht beachtet.
-  - F2: Die größte Kraft als Gesamtkraft genommen: „wer stärker zieht, gewinnt mit seiner ganzen Kraft“.
-  - F3: Alle Beträge addiert, ohne auf die Richtung der Kräfte zu achten.
-  - F4: „Der Körper ruht, also wirkt keine Kraft“: für die fehlende Kraft 0 N angegeben.
-  - F5: Die Beträge aller gezeigten Kräfte addiert, statt die fehlende Kraft als Ausgleich der Gesamtkraft zu bestimmen.
-  - F6: „Der größere Körper drückt stärker“: die Gegenkraft nach der Masse der Körper verteilt.
-  - F7: „Die Gegenkraft hebt die Kraft auf“: sie am selben Körper angesetzt, an dem die Kraft schon angreift.
-  - F8: Den Reibungspfeil in Bewegungsrichtung gewählt, statt gegen sie.
-  - F9: Die Richtung gegen die Bewegung gewählt, aber die Länge eines anderen Bodens: die Reibungszahl des Bodens nicht beachtet.
-  - F10: Die Beträge der zwei Kräfte addiert, als zeigten sie in dieselbe Richtung.
-- Link zu Nummer n: `../?gegenkraft-angriff=n&via=tutor#gegenkraft-angriff`
-- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
+- Aufgabe: Du stehst auf Rollschuhen vor einer festen Wand und drückst mit den Händen gegen sie. Was passiert, und warum?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Nichts, denn die Wand ist fest und gibt keine Kraft ab. – Auch eine feste Wand übt eine Kraft aus. Sie gibt nur kaum nach.
+  - ✓ Du rollst von der Wand weg, denn die Wand drückt mit gleicher Kraft auf deine Hände zurück. – Die Gegenkraft greift an dir an und ändert dein Tempo.
+  - ✗ Du rollst zur Wand hin, denn deine Kraft zieht dich mit. – Deine Kraft greift an der Wand an, nicht an dir.
+  - ✗ Du rollst nicht, denn deine Kraft und die Gegenkraft heben sich auf. – Die Kraft der Wand wirkt auf dich allein.
+- Lösung: Du rollst von der Wand weg, denn die Wand drückt mit gleicher Kraft auf deine Hände zurück.
+- Erklärung: Die Gegenkraft der Wand greift an dir an.
+- Link: [../?via=tutor#rollschuh-wand](../?via=tutor#rollschuh-wand)
 
-```
-Nr. | angaben | Lösung | F7
-1 | Körper A hat 2 kg, Körper B 1 kg. A drückt B mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-2 | Körper A hat 2 kg, Körper B 1 kg. B drückt A mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-3 | Körper A hat 1 kg, Körper B 2 kg. A drückt B mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-4 | Körper A hat 3 kg, Körper B 6 kg. A drückt B mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-5 | Körper A hat 4 kg, Körper B 1 kg. A drückt B mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-6 | Körper A hat 3 kg, Körper B 1 kg. A drückt B mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-7 | Körper A hat 3 kg, Körper B 1 kg. A drückt B mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-8 | Körper A hat 1 kg, Körper B 3 kg. B drückt A mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-9 | Körper A hat 2 kg, Körper B 6 kg. B drückt A mit 60 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-10 | Körper A hat 2 kg, Körper B 6 kg. B drückt A mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-11 | Körper A hat 2 kg, Körper B 4 kg. B drückt A mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-12 | Körper A hat 1 kg, Körper B 2 kg. B drückt A mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-13 | Körper A hat 3 kg, Körper B 6 kg. B drückt A mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-14 | Körper A hat 4 kg, Körper B 1 kg. B drückt A mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-15 | Körper A hat 1 kg, Körper B 4 kg. A drückt B mit 60 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-16 | Körper A hat 1 kg, Körper B 2 kg. B drückt A mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-17 | Körper A hat 2 kg, Körper B 6 kg. A drückt B mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-18 | Körper A hat 2 kg, Körper B 4 kg. B drückt A mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-19 | Körper A hat 2 kg, Körper B 4 kg. B drückt A mit 60 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-20 | Körper A hat 3 kg, Körper B 6 kg. B drückt A mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-21 | Körper A hat 4 kg, Körper B 2 kg. A drückt B mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-22 | Körper A hat 3 kg, Körper B 1 kg. B drückt A mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-23 | Körper A hat 2 kg, Körper B 4 kg. A drückt B mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-24 | Körper A hat 1 kg, Körper B 4 kg. A drückt B mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-25 | Körper A hat 2 kg, Körper B 1 kg. B drückt A mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-26 | Körper A hat 1 kg, Körper B 4 kg. B drückt A mit 60 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-27 | Körper A hat 1 kg, Körper B 3 kg. A drückt B mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-28 | Körper A hat 4 kg, Körper B 2 kg. A drückt B mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-29 | Körper A hat 3 kg, Körper B 6 kg. B drückt A mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-30 | Körper A hat 1 kg, Körper B 3 kg. A drückt B mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-31 | Körper A hat 1 kg, Körper B 4 kg. B drückt A mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-32 | Körper A hat 1 kg, Körper B 3 kg. A drückt B mit 60 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-33 | Körper A hat 6 kg, Körper B 2 kg. A drückt B mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-34 | Körper A hat 2 kg, Körper B 1 kg. A drückt B mit 60 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-35 | Körper A hat 2 kg, Körper B 1 kg. B drückt A mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-36 | Körper A hat 4 kg, Körper B 1 kg. B drückt A mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-37 | Körper A hat 1 kg, Körper B 2 kg. A drückt B mit 60 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-38 | Körper A hat 1 kg, Körper B 4 kg. A drückt B mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-39 | Körper A hat 3 kg, Körper B 6 kg. B drückt A mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-40 | Körper A hat 2 kg, Körper B 4 kg. B drückt A mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-41 | Körper A hat 1 kg, Körper B 4 kg. A drückt B mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-42 | Körper A hat 2 kg, Körper B 6 kg. B drückt A mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-43 | Körper A hat 2 kg, Körper B 6 kg. A drückt B mit 60 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-44 | Körper A hat 4 kg, Körper B 2 kg. B drückt A mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-45 | Körper A hat 3 kg, Körper B 6 kg. A drückt B mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-46 | Körper A hat 6 kg, Körper B 2 kg. A drückt B mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-47 | Körper A hat 1 kg, Körper B 3 kg. A drückt B mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-48 | Körper A hat 3 kg, Körper B 1 kg. A drückt B mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-49 | Körper A hat 2 kg, Körper B 1 kg. A drückt B mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-50 | Körper A hat 4 kg, Körper B 2 kg. B drückt A mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-51 | Körper A hat 1 kg, Körper B 3 kg. B drückt A mit 60 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-52 | Körper A hat 2 kg, Körper B 1 kg. B drückt A mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-53 | Körper A hat 2 kg, Körper B 4 kg. A drückt B mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-54 | Körper A hat 2 kg, Körper B 1 kg. A drückt B mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-55 | Körper A hat 1 kg, Körper B 2 kg. A drückt B mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-56 | Körper A hat 2 kg, Körper B 6 kg. A drückt B mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-57 | Körper A hat 4 kg, Körper B 2 kg. A drückt B mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-58 | Körper A hat 4 kg, Körper B 1 kg. B drückt A mit 60 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-59 | Körper A hat 3 kg, Körper B 1 kg. B drückt A mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-60 | Körper A hat 4 kg, Körper B 2 kg. B drückt A mit 20 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-61 | Körper A hat 2 kg, Körper B 4 kg. A drückt B mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-62 | Körper A hat 1 kg, Körper B 2 kg. B drückt A mit 40 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-63 | Körper A hat 6 kg, Körper B 2 kg. A drückt B mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-64 | Körper A hat 3 kg, Körper B 6 kg. A drückt B mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-65 | Körper A hat 1 kg, Körper B 2 kg. B drückt A mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-66 | Körper A hat 3 kg, Körper B 1 kg. A drückt B mit 30 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper A | Körper B
-67 | Körper A hat 1 kg, Körper B 4 kg. B drückt A mit 80 N. Gesucht ist der Körper, an dem die Gegenkraft angreift. | Körper B | Körper A
-```
+### Aufgabe jonas-tisch
+
+- Aufgabe: Ein Stein liegt auf einem Tisch. Die Erde zieht ihn nach unten, der Tisch drückt ihn nach oben. Jonas sagt, das seien Kraft und Gegenkraft, denn beide sind gleich groß und zeigen in entgegengesetzte Richtungen. Stimmt das?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Ja, mehr als gleicher Betrag und entgegengesetzte Richtung braucht ein Paar nicht. – Die Kräfte müssen an zwei verschiedenen Körpern angreifen.
+  - ✓ Nein, denn beide Kräfte greifen am Stein an. Ein Paar greift an zwei Körpern an. – Zur Kraft der Erde auf den Stein gehört die Kraft des Steins auf die Erde.
+  - ✗ Nein, denn der Tisch drückt stärker als die Erde zieht. – Die beiden sind gleich groß, bilden aber kein Paar.
+  - ✗ Ja, denn der Stein ruht, also müssen es Kraft und Gegenkraft sein. – Dass der Stein ruht, sagt nichts darüber, ob die Kräfte ein Paar sind.
+- Lösung: Nein, denn beide Kräfte greifen am Stein an. Ein Paar greift an zwei Körpern an.
+- Erklärung: Zwei Kräfte am selben Körper sind kein Paar.
+- Link: [../?via=tutor#jonas-tisch](../?via=tutor#jonas-tisch)
 
 ### Aufgabe kraftpaare
 
-- Aufgabe: Welche zwei Kräfte sind Kraft und Gegenkraft?
+- Aufgabe: Welche Aussagen beschreiben Kraft und Gegenkraft?
 - Antwortformat: alle richtigen Antworten wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Die Erde zieht einen Stein nach unten. Der Stein zieht die Erde nach oben. – Die Erde wirkt auf den Stein, der Stein wirkt auf die Erde. Die Kräfte sind gleich groß.
-  - ✗ Die Erde zieht einen Stein nach unten. Der Tisch, auf dem der Stein liegt, drückt ihn nach oben. – Beide Kräfte greifen am Stein an. Die Gegenkraft zur Kraft der Erde greift an der Erde an.
-  - ✓ Ein Schläger drückt gegen einen Ball. Der Ball drückt gegen den Schläger. – Schläger und Ball wirken aufeinander. Die Kräfte haben denselben Betrag und entgegengesetzte Richtungen.
-  - ✗ Der Motor schiebt ein Auto nach vorn. Die Luft bremst das Auto. – Beide Kräfte greifen am Auto an. Kraft und Gegenkraft greifen an zwei Körpern an.
-- Lösung: Die Erde zieht einen Stein nach unten. Der Stein zieht die Erde nach oben.; Ein Schläger drückt gegen einen Ball. Der Ball drückt gegen den Schläger.
-- Erklärung: Kraft und Gegenkraft haben zwei Körper und zwei Angriffspunkte. Zwei Kräfte an einem Körper sind kein Paar.
+  - ✗ Ein Seil zieht einen Schlitten nach vorn. Die Reibung bremst den Schlitten. – Beide Kräfte greifen am Schlitten an.
+  - ✓ Ein Magnet zieht eine Büroklammer an. Die Büroklammer zieht den Magneten an. – Magnet und Büroklammer wirken aufeinander.
+  - ✓ Der Wind drückt ein Segel nach rechts. Das Segel drückt den Wind nach links. – Die zweite Kraft greift am Wind an.
+  - ✗ Ein Spieler schießt einen Ball nach vorn. Der Rasen bremst den Ball. – Beide Kräfte greifen am Ball an.
+- Lösung: Ein Magnet zieht eine Büroklammer an. Die Büroklammer zieht den Magneten an.; Der Wind drückt ein Segel nach rechts. Das Segel drückt den Wind nach links.
+- Erklärung: Kraft und Gegenkraft greifen an zwei Körpern an.
 - Link: [../?via=tutor#kraftpaare](../?via=tutor#kraftpaare)

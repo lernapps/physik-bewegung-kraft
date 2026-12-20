@@ -45,9 +45,9 @@ Masse als Eigenschaft eines Körpers erklären und mit der Waage messen, in kg u
 
 Nach dieser Seite kannst du erklären, was die Masse eines Körpers ist, und sie mit einer Waage messen. Eine Küchenwaage und eine Tüte Mehl kennst du aus dem Alltag.
 
-Hier siehst du eine Zeigerwaage. Ihre Skala geht bis 5 Kilogramm (kg). Der Regler „Masse“ legt etwas Schwereres oder Leichteres auf die Waage. Der Zeiger zeigt die Masse. Unter der Waage steht, was sie anzeigt. Schiebe den Regler und achte auf die Striche zwischen den Zahlen.
+Hier siehst du eine Zeigerwaage. Ihre Skala geht bis 5 Kilogramm (kg). Der Regler „Masse“ legt etwas Schwereres oder Leichteres auf die Waage. Der Zeiger zeigt die Masse. Unter der Waage steht, was sie anzeigt. Schiebe den Regler. Wie viele Striche liegen zwischen zwei Zahlen? Wie viel ist ein Strich wert?
 
-Interaktiv: Eine Zeigerwaage mit einer Skala bis 5 kg. Der Zeiger steht bei 3,4 kg. Zwischen zwei Zahlen liegen mehrere Striche. 0,5 kg sind 500 g.
+Interaktiv: Eine Zeigerwaage mit einer Skala bis 5 kg. Der Zeiger steht bei 3,4 kg. Zwischen zwei Zahlen liegen 4 Striche, ein Strich ist 0,1 kg. 0,5 kg sind 500 g.
 
 ### Masse messen
 
@@ -60,7 +60,9 @@ Masse umrechnen:
 - 0,75 | 750
 - 0,05 | 50
 
-Von g nach kg teilst du durch 1000, von kg nach g malnimmst du mit 1000. Drückst du einen Körper zusammen, bleibt seine Masse gleich. Bei der **Balkenwaage** liegen links der Körper und rechts Gewichtsstücke. Die Masse des Körpers ist so groß wie die Summe der Stücke, wenn der Balken waagerecht steht.
+Von g nach kg teilst du durch 1000, von kg nach g multiplizierst du mit 1000. Wie viel ein Strich auf der Zeigerwaage wert ist, rechnest du aus: Nimm zwei Zahlen nebeneinander und zähle die Striche dazwischen. Es gibt immer ein Stück mehr als Striche. Auf der Waage oben stehen die Zahlen 0,5 kg auseinander, dazwischen liegen 4 Striche. Das sind 5 Stücke, ein Strich ist also $0{,}5\ \text{kg} : 5 = 0{,}1\ \text{kg}$ wert.
+
+Bei der **Balkenwaage** liegen links der Körper und rechts Gewichtsstücke. Die Masse des Körpers ist so groß wie die Summe der Stücke, wenn der Balken waagerecht steht. Sinkt die Seite mit dem Körper, hat er mehr Masse als die Stücke. Sinkt die Seite mit den Stücken, hat er weniger.
 
 **Merke: Merke**
 
@@ -68,24 +70,28 @@ Von g nach kg teilst du durch 1000, von kg nach g malnimmst du mit 1000. Drücks
 
 ### Balkenwaage
 
-Hier siehst du eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke in Gramm. Der Regler „Masse“ ändert den Körper, die Stücke passen sich an. Unter der Waage steht die Summe der Stücke. Zähle selbst nach.
+Hier siehst du eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke in Gramm. Jedes Stück trägt seine Masse als Zahl. Der Regler „Masse“ ändert den Körper, die Stücke passen sich an. Unter der Waage steht die Summe der Stücke. Zähle selbst nach: Passt deine Summe zur Anzeige? Stelle auch größere Massen ein.
 
-Interaktiv: Eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke. Zusammen sind sie 870 g schwer. Der Körper hat eine Masse von 870 g, das sind 0,87 kg.
+Interaktiv: Eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke. Zusammen haben sie eine Masse von 870 g. Der Körper hat eine Masse von 870 g, das sind 0,87 kg.
 
 ### Übung
 
 - Aufgabe `waage-lesen` (unten)
 
-- Aufgabe `g-in-kg` (unten)
+- Aufgabe `waage-strich` (unten)
 
 - Aufgabe `kaese-aepfel` (unten)
 
-- Aufgabe `watte-druecken` (unten)
+- Aufgabe `balken-kippt` (unten)
+
+Interaktiv: Eine Balkenwaage im Gleichgewicht. Links liegt eine Kugel aus Knete, rechts liegen Gewichtsstücke von zusammen 350 g.
+
+- Aufgabe `knete-wurst` (unten)
 
 ### Aufgabe waage-lesen
 
 - Was zu tun ist: Ein Maßband in cm oder m, Ausschnitt ohne Null. Ein Gegenstand liegt von einer Marke zur anderen. Das Kind liest beide Marken ab und gibt die Länge in der anderen Einheit an (cm in m oder m in cm). Oder: Eine Stoppuhr mit Zeiger und Digitalanzeige „m:ss,z“. Das Kind gibt die Zeit in s an. Nach „Prüfen“ läuft die Uhr die letzten Sekunden in Echtzeit. Oder: Eine Zeigerwaage in kg oder g, oder eine Balkenwaage mit Gewichtsstücken in g. Das Kind gibt die Masse in der anderen Einheit an. Oder: Ein Federkraftmesser mit ungewöhnlicher Teilung (zum Beispiel 4 Striche auf 5 N). Das Kind gibt die Kraft in N an. Oder: Eine Bahn mit zwei Lichtschranken. An den Schranken stehen zwei Uhrzeiten, der Ort an der Skala. Das Kind gibt das Tempo in m/s an; danach fährt der Körper in Echtzeit durch.
-- Aufgabe: „Wie groß ist die Masse des Körpers? Gib sie in der Einheit an, die unter dem Feld steht. {angaben}“
+- Aufgabe: „Wie groß ist die Masse des Körpers? Rechne in die Einheit um, die über dem Eingabefeld steht. {angaben}“
 - Antwortformat: Eine Zahl in der Einheit, nach der gefragt ist (Komma oder Punkt); danach „Prüfen“.
 - Was als richtig zählt: Richtig ist der Wert, den das gezeigte Gerät anzeigt, umgerechnet in die gefragte Einheit, innerhalb der Toleranz der Aufgabe (ein Viertel Teilstrich bei Zeigern, etwa ein halbes Zentimeter beim Maßband).
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -169,28 +175,27 @@ Nr. | angaben | Lösung | F4
 67 | Die Balkenwaage ist im Gleichgewicht. Auf der rechten Schale liegen Gewichtsstücke mit zusammen 475 g. | 0,475 kg | 475 kg
 ```
 
-### Aufgabe g-in-kg
+### Aufgabe waage-strich
 
-- Aufgabe: „Ein Paket hat eine Masse von {g} g. Wie viele Kilogramm sind das?“
-- Antwortformat: eine Zahl eintippen (kg)
-- Tipp der App: „Wie viele Gramm hat 1 kg?“
+- Aufgabe: „Auf einer Zeigerwaage stehen die Zahlen alle {d} kg. Zwischen zwei Zahlen liegen {n} Striche. Wie viele Gramm ist ein Strich wert?“
+- Antwortformat: eine Zahl eintippen (g)
+- Tipp der App: „Zwei Zahlen sind {d} kg voneinander entfernt. Wie viele Stücke liegen dazwischen, wenn {n} Striche sie teilen?“
 - Lösungsweg:
-  - 1 kg sind 1000 g. Also sind {g} g gleich {g} : 1000 = {answer} kg.
+  - {n} Striche teilen die {d} kg in {n} + 1 gleiche Stücke. {d} kg sind {d} · 1000 g. Ein Stück ist {answer} g.
 - Typische Fehler und was die App sagt:
-  - F1: „Ein Kilogramm hat 1000 Gramm, nicht 100.“
-  - F2: „Du hast mit 1000 malgenommen. Von g nach kg teilst du.“
-- Link zu Nummer n: `../?g-in-kg=n&via=tutor#g-in-kg`
+  - F1: „Du hast durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich große Stücke entstehen zwischen den beiden Zahlen?“
+  - F2: „Das ist der Wert in kg. Gefragt sind Gramm.“
+- Link zu Nummer n: `../?waage-strich=n&via=tutor#waage-strich`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | g | Lösung | F1 | F2
-1 | 2400 | 2,4 kg (erlaubte Abweichung: 0,0005 kg) | 24 | 2 400 000
-2 | 1750 | 1,75 kg (erlaubte Abweichung: 0,0005 kg) | 17,5 | 1 750 000
-3 | 650 | 0,65 kg (erlaubte Abweichung: 0,0005 kg) | 6,5 | 650 000
-4 | 750 | 0,75 kg (erlaubte Abweichung: 0,0005 kg) | 7,5 | 750 000
-5 | 1250 | 1,25 kg (erlaubte Abweichung: 0,0005 kg) | 12,5 | 1 250 000
-6 | 350 | 0,35 kg (erlaubte Abweichung: 0,0005 kg) | 3,5 | 350 000
-7 | 450 | 0,45 kg (erlaubte Abweichung: 0,0005 kg) | 4,5 | 450 000
+Nr. | d | n | Lösung | F1 | F2
+1 | 2 | 4 | 400 g | 500 | 0,4
+2 | 1 | 4 | 200 g | 250 | 0,2
+3 | 0,5 | 4 | 100 g | 125 | 0,1
+4 | 2 | 9 | 200 g | 222,222222 | 0,2
+5 | 1 | 9 | 100 g | 111,111111 | 0,1
+6 | 0,5 | 9 | 50 g | 55,555556 | 0,05
 ```
 
 ### Aufgabe kaese-aepfel
@@ -226,15 +231,28 @@ Nr. | a | b | Lösung | F1 | F2
 16 | 750 | 2,5 | 3,25 kg | 752,5 | 10
 ```
 
-### Aufgabe watte-druecken
+### Aufgabe balken-kippt
 
-- Aufgabe: Eine Tüte Watte hat eine Masse von 200 g und füllt einen Karton. Du drückst sie fest zusammen, bis sie in eine Tasse passt. Nichts geht verloren. Welche Masse zeigt die Waage danach?
+- Aufgabe: Auf der linken Schale einer Balkenwaage liegt ein Apfel, rechts liegen die Stücke 100 g, 50 g und 20 g. Der Balken senkt sich nach rechts. Du nimmst das 20-g-Stück weg. Nun senkt sich der Balken nach links. Was weißt du über die Masse des Apfels?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Weniger als 200 g, weil die Watte jetzt weniger Platz braucht. – Wie viel Platz ein Körper braucht, ändert seine Masse nicht.
-  - ✗ Mehr als 200 g, weil die Watte jetzt dichter ist. – Drückt man etwas zusammen, ändert das nur die Form. Die Masse bleibt.
-  - ✗ Die Waage kann das nicht messen, weil die Watte zu leicht ist. – Jede Waage mit passender Skala misst auch kleine Massen.
-  - ✓ 200 g, weil die Masse zum Körper gehört und nicht zu seiner Form. – Die Masse ist eine Eigenschaft des Körpers. Zusammendrücken ändert sie nicht.
-- Lösung: 200 g, weil die Masse zum Körper gehört und nicht zu seiner Form.
-- Erklärung: Die Masse bleibt gleich, auch wenn sich Form und Platzbedarf ändern.
-- Link: [../?via=tutor#watte-druecken](../?via=tutor#watte-druecken)
+  - ✗ Der Apfel hat genau 150 g. – Bei genau 150 g auf beiden Seiten stünde der Balken waagerecht. Er senkt sich aber nach links.
+  - ✗ Der Apfel hat mehr als 170 g, weil die linke Seite zuletzt gesunken ist. – Mit 170 g rechts war die rechte Seite gesunken. Dann hat der Apfel weniger als diese Masse.
+  - ✓ Der Apfel hat mehr als 150 g und weniger als 170 g. – Rechts mit 170 g sinkt die Seite der Stücke, der Apfel hat weniger. Rechts mit 150 g sinkt die Seite des Apfels, er hat mehr.
+  - ✗ Der Apfel hat genau 170 g, weil der Balken zuerst nach rechts sank. – Bei genau 170 g rechts stünde der Balken waagerecht. Er senkte sich aber.
+- Lösung: Der Apfel hat mehr als 150 g und weniger als 170 g.
+- Erklärung: Die Seite mit der größeren Masse sinkt. Beide Wägungen zusammen schließen die Masse des Apfels zwischen zwei Werte ein.
+- Link: [../?via=tutor#balken-kippt](../?via=tutor#balken-kippt)
+
+### Aufgabe knete-wurst
+
+- Aufgabe: Auf der linken Schale der Waage über dieser Frage liegt eine Kugel aus Knete. Du rollst die Kugel zu einer langen dünnen Wurst und legst sie wieder links auf. Nichts geht verloren. Was zeigt der Balken?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ Er senkt sich nach links, weil die Wurst länger ist und mehr Platz braucht. – Wie viel Platz ein Körper braucht, sagt nichts über seine Masse. Die Waage vergleicht Massen.
+  - ✗ Er senkt sich nach rechts, weil die dünne Wurst weniger Knete hat als die dicke Kugel. – Beim Rollen wird die Knete nur umgeformt. Überlege, ob dabei etwas dazukommt oder wegfällt.
+  - ✓ Er bleibt waagerecht, denn es ist dieselbe Knete, nur in anderer Form. – Die Masse hängt an der Knete selbst, nicht an ihrer Form.
+  - ✗ Er schwankt und bleibt irgendwo stehen, denn die Form ändert die Masse ein wenig. – Die Form ändert die Masse nicht, auch nicht ein wenig.
+- Lösung: Er bleibt waagerecht, denn es ist dieselbe Knete, nur in anderer Form.
+- Erklärung: Die Masse gehört zum Körper und ändert sich nicht mit der Form.
+- Link: [../?via=tutor#knete-wurst](../?via=tutor#knete-wurst)

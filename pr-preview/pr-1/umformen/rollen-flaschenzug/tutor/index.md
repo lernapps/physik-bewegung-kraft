@@ -43,40 +43,42 @@ Erklären, wie feste und lose Rollen und Flaschenzüge Kräfte umlenken und verk
 
 ### Ausprobieren
 
-Nach dieser Seite kannst du erklären, wie feste und lose Rollen und Flaschenzüge Kräfte umlenken und verkleinern. Du weißt schon: Um eine Kiste ruhig zu halten, brauchst du eine Kraft nach oben, die so groß ist wie ihre Last.
+Nach dieser Seite kannst du erklären, wie feste und lose Rollen und Flaschenzüge Kräfte umlenken und verkleinern. Du weißt schon: Um eine Kiste anzuheben, ziehst du nach oben mit mindestens so viel Kraft, wie die Last (die Gewichtskraft der Kiste) groß ist.
 
-Eine Kiste hängt an einem Seil. Es läuft über eine **feste Rolle** an der Decke, die sich nur dreht. Du ziehst am freien Seilende. Der Pfeil „Zug“ zeigt deine Zugkraft in N. Die Marken auf dem Seil liegen 0,5 m auseinander. Das rechte Lineal misst den Handweg (das gezogene Seil), das linke die Hubhöhe der Kiste. Ziehe mit dem Regler „Seil ziehen“ 1 m Seil und lies Hubhöhe und Zug ab. Wähle dann bei „Zugrichtung“ die Einstellung „schräg nach unten“.
+Eine Kiste hängt an einem Seil über einer **festen Rolle** an der Decke, die sich nur dreht. Du ziehst am freien Seilende. Der Pfeil „Zug“ zeigt deine Zugkraft in N, die Marken liegen 0,5 m auseinander. Das rechte Lineal misst den Handweg (das gezogene Seil), das linke die Hubhöhe der Kiste. Die Zeilen „Kraft · Weg“ erklärt die nächste Seite. Ziehe mit dem Regler „Seil ziehen“ 1 m Seil und lies Hubhöhe und Zug ab. Wähle dann bei „Zugrichtung“ „schräg nach unten“.
 
 Interaktiv: Eine Kiste mit 200 N hängt an einer festen Rolle. Zieht man 1 m Seil, steigt die Kiste 1 m. Die Zugkraft ist 200 N, senkrecht und auch schräg nach unten gezogen. Die Marken auf dem Seil liegen 0,5 m auseinander, ein Lineal misst den Handweg, ein zweites die Hubhöhe.
 
 ### Tragende Seile zählen
 
-Die feste Rolle **lenkt** die Kraft nur **um**. Du ziehst nach unten, die Kiste steigt. Zugkraft und Last sind gleich, Handweg und Hubhöhe auch.
-Bei der **losen Rolle** hängt die Kiste an der Rolle. Das Seil ist an der Decke befestigt, läuft unter der Rolle durch und nach oben zur Hand. Zwei Seilstücke ziehen die Kiste nach oben. Sie heißen **tragende Seile**.
+Die feste Rolle **lenkt** die Kraft nur **um**. Zugkraft und Last sind gleich, Handweg und Hubhöhe auch.
+Bei der **losen Rolle** hängt die Kiste an der Rolle. Das Seil ist an der Decke befestigt, läuft unter der Rolle durch und nach oben zur Hand. Zwei Seilstücke ziehen die Kiste nach oben: die **tragenden Seile**. Im Bild zählen Zahlen sie durch.
 
-- **Tragende Seile**: Die Seilstücke, die an der beweglichen Rolle oder an der Kiste ziehen. Das Stück, das nur zu deiner Hand läuft, trägt nichts.
+- **Tragende Seile**: Die Seilstücke, die an der beweglichen Rolle oder an der Kiste ziehen. Das Stück, das nur zu deiner Hand läuft, trägt nichts (wenn du nach unten ziehst).
 
 $F_\text{Zug} = \frac{F_\text{Last}}{n}$
 
-$n$ ist die Zahl der tragenden Seile. Die lose Rolle hat $n = 2$, also ist die Zugkraft nur halb so groß wie die Last. Ein **Flaschenzug** hat mehrere Rollen in zwei Blöcken, oben und unten. Auch hier zählst du die tragenden Seile, nicht die Rollen. Bei 600 N Last und 4 tragenden Seilen ziehst du mit $600\ \text{N} : 4 = 150\ \text{N}$. Reibung und das Gewicht der Rollen lassen wir weg.
+$n$ ist die Zahl der tragenden Seile. Die lose Rolle hat $n = 2$, also ist die Zugkraft nur halb so groß wie die Last. Ein **Flaschenzug** hat mehrere Rollen in zwei Blöcken. Auch hier zählst du tragende Seile, nicht Rollen. Bei 600 N Last und 4 tragenden Seilen ziehst du mit $600\ \text{N} : 4 = 150\ \text{N}$. Eine Kiste mit 1 kg Masse hat 10 N Last (g = 10 N/kg). Reibung und das Gewicht der Rollen lassen wir weg.
 
 **Merke: Merke**
 
-Nicht jede Rolle spart Kraft. Die feste Rolle ändert nur die Richtung. Es zählen die tragenden Seile.
+Nicht jede Rolle spart Kraft. Es zählen die tragenden Seile.
 
 ### Lose Rolle und Flaschenzug
 
-Die Kiste hängt an der losen Rolle. Ziehe 1 m Seil und vergleiche Zug, Handweg und Hubhöhe mit der festen Rolle.
+Ziehe bei der losen Rolle 1 m Seil und vergleiche mit der festen Rolle.
 
 Interaktiv: Eine Kiste mit 200 N hängt an einer losen Rolle, zwei Seile tragen sie. Die Zugkraft ist 100 N. Zieht man 1 m Seil, steigt die Kiste nur 0,5 m.
 
-Nun der Flaschenzug mit Last 600 N. Der Regler „Tragende Seile“ stellt die Zahl der tragenden Seile ein. Stelle nacheinander 1, 2, 3 und 4 Seile ein und ziehe jedes Mal 2 m Seil. Wie hängen Zugkraft und Hubhöhe mit den Seilen zusammen?
+Nun der Flaschenzug mit 600 N Last. Der Regler „Tragende Seile“ stellt die Zahl der tragenden Seile ein. Stelle 1, 2, 3 und 4 Seile ein und ziehe jedes Mal 2 m Seil. Wie hängen Zugkraft und Hubhöhe mit den Seilen zusammen?
 
 Interaktiv: Ein Flaschenzug mit einer Last von 600 N. Bei 1 tragenden Seil ist die Zugkraft 600 N, bei 2 Seilen 300 N, bei 3 Seilen 200 N und bei 4 Seilen 150 N. Zieht man 2 m Seil, steigt die Last bei 1 Seil 2 m, bei 2 Seilen 1 m, bei 3 Seilen etwa 0,67 m und bei 4 Seilen 0,5 m.
 
 ### Übung
 
 - Aufgabe `rolle-kraft` (unten)
+
+- Aufgabe `umhaengen` (unten)
 
 - Aufgabe `vier-rollen` (unten)
 
@@ -152,6 +154,19 @@ Nr. | angaben | Lösung | F10 | F11 | F12
 42 | Die Last ist 250 N. Die Rolle ist fest, gezogen wird schräg nach unten. | So groß wie die Last | Halb so groß wie die Last | Das hängt davon ab, in welche Richtung man zieht | –
 ```
 
+### Aufgabe umhaengen
+
+- Aufgabe: Eine Kiste hängt an einer festen Rolle, du ziehst mit 200 N. Du hängst dieselbe Kiste jetzt an eine lose Rolle (zwei tragende Seile), und sie steigt gleich hoch. Was ändert sich?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✓ Du ziehst mit 100 N, musst aber doppelt so viel Seil ziehen, wie die Kiste steigt. – Zwei Seilstücke tragen, und beide werden kürzer.
+  - ✗ Du ziehst mit 100 N und ziehst nur so viel Seil, wie die Kiste steigt. – Jedes tragende Seil wird um die Hubhöhe kürzer. Schau auf die Lineale: Wie viel Seil muss deine Hand nachliefern?
+  - ✗ Du ziehst weiter mit 200 N, nur die Richtung des Zugs ist anders. – Das gilt für die feste Rolle. Wie viele Seilstücke tragen hier die Kiste?
+  - ✗ Du ziehst mit 400 N, denn zwei Seile müssen bewegt werden. – Mehr Seile verteilen die Last, sie machen die Kraft nicht größer.
+- Lösung: Du ziehst mit 100 N, musst aber doppelt so viel Seil ziehen, wie die Kiste steigt.
+- Erklärung: Zugkraft = Last : tragende Seile. Mit 2 Seilen ist sie halb so groß, dafür ist der Handweg doppelt so lang wie die Hubhöhe.
+- Link: [../?via=tutor#umhaengen](../?via=tutor#umhaengen)
+
 ### Aufgabe vier-rollen
 
 - Aufgabe: Ein Flaschenzug hat zwei Rollen oben und zwei unten. Das freie Seilende läuft von der oberen Rolle nach unten zur Hand. Mia sagt: Jede Rolle halbiert die Kraft. Dann ziehe ich nur noch ein Sechzehntel der Last. Was stimmt?
@@ -159,74 +174,75 @@ Nr. | angaben | Lösung | F10 | F11 | F12
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✗ Mia hat recht, denn vier Rollen halbieren die Kraft viermal. – Nicht die Rollen werden gezählt. Eine Rolle halbiert nichts, wenn nur ein Seil an ihr zieht.
   - ✗ Es ist die Hälfte der Last, denn die beiden unteren Rollen sind lose. – Eine lose Rolle halbiert die Kraft nur, weil zwei Seile an ihr ziehen. Hier ziehen mehr Seile an den unteren Rollen.
-  - ✓ Es ist ein Viertel der Last, denn vier Seile tragen die Kiste. – Zähle die Seilstücke zwischen den Blöcken. Die Last teilt sich auf sie auf.
+  - ✓ Es ist ein Viertel der Last, denn vier Seile tragen die Last. – Zähle die Seilstücke zwischen den Blöcken. Die Last teilt sich auf sie auf.
   - ✗ Es ist die ganze Last, denn die oberen Rollen sind fest und ändern die Kraft nicht. – Die festen Rollen ändern nur die Richtung. Aber die Seilstücke zwischen den Blöcken tragen die Kiste gemeinsam.
-- Lösung: Es ist ein Viertel der Last, denn vier Seile tragen die Kiste.
+- Lösung: Es ist ein Viertel der Last, denn vier Seile tragen die Last.
 - Erklärung: Die Zugkraft ist die Last geteilt durch die Zahl der tragenden Seile, hier 4.
 - Link: [../?via=tutor#vier-rollen](../?via=tutor#vier-rollen)
 
 ### Aufgabe zugkraft-aus-seilen
 
-- Aufgabe: „Eine Kiste mit einer Last von {L} N hängt an einem Flaschenzug mit {n} tragenden Seilen. Mit welcher Kraft ziehst du am freien Seilende, wenn die Kiste ruhig hängt? Reibung und das Gewicht der Rollen lassen wir weg.“
+- Aufgabe: „Eine Kiste mit {m} kg Masse hängt ruhig an einem Flaschenzug mit {n} tragenden Seilen. Mit welcher Kraft ziehst du am freien Seilende? Rechne mit g = 10 N/kg. Reibung und das Gewicht der Rollen lassen wir weg.“
 - Antwortformat: eine Zahl eintippen (N)
-- Tipp der App: „Die Last teilt sich gleichmäßig auf die tragenden Seile auf.“
+- Tipp der App: „Rechne zuerst die Masse in die Last in N um. Die Last teilt sich gleichmäßig auf die tragenden Seile auf.“
 - Lösungsweg:
-  - $F = \frac{{L}\ \text{N}}{{n}} = {answer}\ \text{N}$
+  - Last: ${m}\ \text{kg} \cdot 10\ \text{N/kg}$. Dann $F = \frac{\text{Last}}{{n}} = {answer}\ \text{N}$.
 - Typische Fehler und was die App sagt:
   - F1: „Du hast nur halbiert. Nur die lose Rolle allein halbiert die Kraft. Hier teilst du durch die Zahl der tragenden Seile.“
-  - F2: „Du hast mit der Zahl der Seile malgenommen. Mehr tragende Seile heißen weniger Zugkraft.“
-  - F3: „Du hast ein tragendes Seil nicht mitgezählt. Zähle alle Seilstücke, die an der unteren Rolle oder an der Kiste ziehen.“
+  - F2: „Du hast die Masse in kg geteilt. Die Last, an der die Seile ziehen, ist die Gewichtskraft in N.“
+  - F3: „Du hast mit der Zahl der Seile malgenommen. Mehr tragende Seile heißen weniger Zugkraft.“
+  - F4: „Du hast ein tragendes Seil nicht mitgezählt. Zähle alle Seilstücke, die an der unteren Rolle oder an der Kiste ziehen.“
 - Link zu Nummer n: `../?zugkraft-aus-seilen=n&via=tutor#zugkraft-aus-seilen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | L | n | Lösung | F1 | F2 | F3
-1 | 720 | 5 | 144 N | 360 | 3600 | 180
-2 | 300 | 6 | 50 N | 150 | 1800 | 60
-3 | 360 | 3 | 120 N | 180 | 1080 | 180
-4 | 240 | 6 | 40 N | 120 | 1440 | 48
-5 | 300 | 4 | 75 N | 150 | 1200 | 100
-6 | 120 | 3 | 40 N | 60 | 360 | 60
-7 | 120 | 6 | 20 N | 60 | 720 | 24
-8 | 240 | 5 | 48 N | 120 | 1200 | 60
-9 | 300 | 5 | 60 N | 150 | 1500 | 75
-10 | 420 | 6 | 70 N | 210 | 2520 | 84
-11 | 480 | 6 | 80 N | 240 | 2880 | 96
-12 | 360 | 6 | 60 N | 180 | 2160 | 72
-13 | 540 | 4 | 135 N | 270 | 2160 | 180
-14 | 120 | 5 | 24 N | 60 | 600 | 30
-15 | 540 | 6 | 90 N | 270 | 3240 | 108
-16 | 600 | 3 | 200 N | 300 | 1800 | 300
-17 | 360 | 5 | 72 N | 180 | 1800 | 90
-18 | 600 | 5 | 120 N | 300 | 3000 | 150
-19 | 480 | 3 | 160 N | 240 | 1440 | 240
-20 | 420 | 5 | 84 N | 210 | 2100 | 105
-21 | 180 | 5 | 36 N | 90 | 900 | 45
-22 | 120 | 4 | 30 N | 60 | 480 | 40
-23 | 180 | 6 | 30 N | 90 | 1080 | 36
-24 | 360 | 4 | 90 N | 180 | 1440 | 120
-25 | 180 | 4 | 45 N | 90 | 720 | 60
-26 | 720 | 4 | 180 N | 360 | 2880 | 240
-27 | 240 | 4 | 60 N | 120 | 960 | 80
-28 | 300 | 3 | 100 N | 150 | 900 | 150
-29 | 540 | 3 | 180 N | 270 | 1620 | 270
-30 | 720 | 6 | 120 N | 360 | 4320 | 144
-31 | 180 | 3 | 60 N | 90 | 540 | 90
-32 | 480 | 4 | 120 N | 240 | 1920 | 160
-33 | 600 | 6 | 100 N | 300 | 3600 | 120
-34 | 600 | 4 | 150 N | 300 | 2400 | 200
-35 | 720 | 3 | 240 N | 360 | 2160 | 360
-36 | 420 | 4 | 105 N | 210 | 1680 | 140
-37 | 540 | 5 | 108 N | 270 | 2700 | 135
-38 | 420 | 3 | 140 N | 210 | 1260 | 210
-39 | 480 | 5 | 96 N | 240 | 2400 | 120
-40 | 240 | 3 | 80 N | 120 | 720 | 120
+Nr. | m | n | Lösung | F1 | F2 | F3 | F4
+1 | 72 | 5 | 144 N | 360 | 14,4 | 3600 | 180
+2 | 30 | 6 | 50 N | 150 | 5 | 1800 | 60
+3 | 36 | 3 | 120 N | 180 | 12 | 1080 | 180
+4 | 24 | 6 | 40 N | 120 | 4 | 1440 | 48
+5 | 30 | 4 | 75 N | 150 | 7,5 | 1200 | 100
+6 | 12 | 3 | 40 N | 60 | 4 | 360 | 60
+7 | 12 | 6 | 20 N | 60 | 2 | 720 | 24
+8 | 24 | 5 | 48 N | 120 | 4,8 | 1200 | 60
+9 | 30 | 5 | 60 N | 150 | 6 | 1500 | 75
+10 | 42 | 6 | 70 N | 210 | 7 | 2520 | 84
+11 | 48 | 6 | 80 N | 240 | 8 | 2880 | 96
+12 | 36 | 6 | 60 N | 180 | 6 | 2160 | 72
+13 | 54 | 4 | 135 N | 270 | 13,5 | 2160 | 180
+14 | 12 | 5 | 24 N | 60 | 2,4 | 600 | 30
+15 | 54 | 6 | 90 N | 270 | 9 | 3240 | 108
+16 | 60 | 3 | 200 N | 300 | 20 | 1800 | 300
+17 | 36 | 5 | 72 N | 180 | 7,2 | 1800 | 90
+18 | 60 | 5 | 120 N | 300 | 12 | 3000 | 150
+19 | 48 | 3 | 160 N | 240 | 16 | 1440 | 240
+20 | 42 | 5 | 84 N | 210 | 8,4 | 2100 | 105
+21 | 18 | 5 | 36 N | 90 | 3,6 | 900 | 45
+22 | 12 | 4 | 30 N | 60 | 3 | 480 | 40
+23 | 18 | 6 | 30 N | 90 | 3 | 1080 | 36
+24 | 36 | 4 | 90 N | 180 | 9 | 1440 | 120
+25 | 18 | 4 | 45 N | 90 | 4,5 | 720 | 60
+26 | 72 | 4 | 180 N | 360 | 18 | 2880 | 240
+27 | 24 | 4 | 60 N | 120 | 6 | 960 | 80
+28 | 30 | 3 | 100 N | 150 | 10 | 900 | 150
+29 | 54 | 3 | 180 N | 270 | 18 | 1620 | 270
+30 | 72 | 6 | 120 N | 360 | 12 | 4320 | 144
+31 | 18 | 3 | 60 N | 90 | 6 | 540 | 90
+32 | 48 | 4 | 120 N | 240 | 12 | 1920 | 160
+33 | 60 | 6 | 100 N | 300 | 10 | 3600 | 120
+34 | 60 | 4 | 150 N | 300 | 15 | 2400 | 200
+35 | 72 | 3 | 240 N | 360 | 24 | 2160 | 360
+36 | 42 | 4 | 105 N | 210 | 10,5 | 1680 | 140
+37 | 54 | 5 | 108 N | 270 | 10,8 | 2700 | 135
+38 | 42 | 3 | 140 N | 210 | 14 | 1260 | 210
+39 | 48 | 5 | 96 N | 240 | 9,6 | 2400 | 120
+40 | 24 | 3 | 80 N | 120 | 8 | 720 | 120
 ```
 
 ### Aufgabe seile-noetig
 
 - Was zu tun ist: Eine Zeichnung zu Wippe, Hebel, Rolle oder Flaschenzug mit den Zahlen darin (Masse, Platz, Last, Hebelarm, Zugkraft). Das Kind liest sie ab und gibt Platz, Kraft, Zahl der Seile, Seilweg oder eine Auswahl an. Nach „Prüfen“ läuft der Vorgang in Echtzeit mit seiner Antwort.
-- Aufgabe: „Wie viele Seile müssen die Kiste mindestens tragen? {angaben}“
+- Aufgabe: „Wie viele Seile müssen die Kiste mindestens tragen? Reibung und das Gewicht der Rollen lassen wir weg. {angaben}“
 - Antwortformat: Ein Platz von 1 bis 5, eine Zahl oder eine Auswahl; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus WandlerRechnung.ts für die gezeigte Zeichnung ergibt: Masse mal Platz gleich, Kraft mal Hebelarm gleich, Zugkraft gleich Last durch Seile, Seilweg gleich Seile mal Hubhöhe.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -247,60 +263,60 @@ Nr. | L | n | Lösung | F1 | F2 | F3
 
 ```
 Nr. | angaben | Lösung | F6 | F7
-1 | Die Kiste wiegt 95 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
-2 | Die Kiste wiegt 180 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seile | 1 Seile
+1 | Die Kiste wiegt 95 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
+2 | Die Kiste wiegt 180 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seil | 1 Seil
 3 | Die Kiste wiegt 315 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 4 | Die Kiste wiegt 680 N. Das Kind schafft höchstens 200 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 5 | Die Kiste wiegt 575 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 6 | Die Kiste wiegt 570 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-7 | Die Kiste wiegt 30 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
-8 | Die Kiste wiegt 65 N. Das Kind schafft höchstens 60 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seile | 1 Seile
+7 | Die Kiste wiegt 30 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
+8 | Die Kiste wiegt 65 N. Das Kind schafft höchstens 60 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seil | 1 Seil
 9 | Die Kiste wiegt 145 N. Das Kind schafft höchstens 60 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 10 | Die Kiste wiegt 360 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 11 | Die Kiste wiegt 460 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 12 | Die Kiste wiegt 410 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-13 | Die Kiste wiegt 90 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
-14 | Die Kiste wiegt 120 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seile | 1 Seile
+13 | Die Kiste wiegt 90 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
+14 | Die Kiste wiegt 120 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seil | 1 Seil
 15 | Die Kiste wiegt 160 N. Das Kind schafft höchstens 60 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 16 | Die Kiste wiegt 410 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 17 | Die Kiste wiegt 565 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 18 | Die Kiste wiegt 465 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-19 | Die Kiste wiegt 35 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
-20 | Die Kiste wiegt 195 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seile | 1 Seile
+19 | Die Kiste wiegt 35 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
+20 | Die Kiste wiegt 195 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seil | 1 Seil
 21 | Die Kiste wiegt 210 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 22 | Die Kiste wiegt 395 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 23 | Die Kiste wiegt 235 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 24 | Die Kiste wiegt 425 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-25 | Die Kiste wiegt 85 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
-26 | Die Kiste wiegt 160 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seile | 1 Seile
+25 | Die Kiste wiegt 85 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
+26 | Die Kiste wiegt 160 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seil | 1 Seil
 27 | Die Kiste wiegt 225 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 28 | Die Kiste wiegt 310 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 29 | Die Kiste wiegt 265 N. Das Kind schafft höchstens 60 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 30 | Die Kiste wiegt 1020 N. Das Kind schafft höchstens 200 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-31 | Die Kiste wiegt 110 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
-32 | Die Kiste wiegt 135 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seile | 1 Seile
+31 | Die Kiste wiegt 110 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
+32 | Die Kiste wiegt 135 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seil | 1 Seil
 33 | Die Kiste wiegt 280 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 34 | Die Kiste wiegt 385 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 35 | Die Kiste wiegt 205 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 36 | Die Kiste wiegt 1140 N. Das Kind schafft höchstens 200 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-37 | Die Kiste wiegt 80 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
-38 | Die Kiste wiegt 165 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seile | 1 Seile
+37 | Die Kiste wiegt 80 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
+38 | Die Kiste wiegt 165 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seil | 1 Seil
 39 | Die Kiste wiegt 130 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 40 | Die Kiste wiegt 735 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 41 | Die Kiste wiegt 625 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-42 | Die Kiste wiegt 180 N. Das Kind schafft höchstens 200 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
-43 | Die Kiste wiegt 270 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seile | 1 Seile
+42 | Die Kiste wiegt 180 N. Das Kind schafft höchstens 200 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
+43 | Die Kiste wiegt 270 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seil | 1 Seil
 44 | Die Kiste wiegt 115 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 45 | Die Kiste wiegt 170 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 46 | Die Kiste wiegt 530 N. Das Kind schafft höchstens 120 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 47 | Die Kiste wiegt 885 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-48 | Die Kiste wiegt 65 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
-49 | Die Kiste wiegt 180 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seile | 1 Seile
+48 | Die Kiste wiegt 65 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
+49 | Die Kiste wiegt 180 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seil | 1 Seil
 50 | Die Kiste wiegt 125 N. Das Kind schafft höchstens 60 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 51 | Die Kiste wiegt 205 N. Das Kind schafft höchstens 60 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 52 | Die Kiste wiegt 220 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 53 | Die Kiste wiegt 350 N. Das Kind schafft höchstens 60 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-54 | Die Kiste wiegt 60 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
+54 | Die Kiste wiegt 60 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
 55 | Die Kiste wiegt 330 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 56 | Die Kiste wiegt 340 N. Das Kind schafft höchstens 100 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 57 | Die Kiste wiegt 385 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
@@ -308,10 +324,10 @@ Nr. | angaben | Lösung | F6 | F7
 59 | Die Kiste wiegt 585 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 60 | Die Kiste wiegt 240 N. Das Kind schafft höchstens 50 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 61 | Die Kiste wiegt 305 N. Das Kind schafft höchstens 60 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-62 | Die Kiste wiegt 130 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seile | 1 Seile
+62 | Die Kiste wiegt 130 N. Das Kind schafft höchstens 80 N. Der Flaschenzug darf bis zu sechs Seile haben. | 2 Seile | 1 Seil | 1 Seil
 63 | Die Kiste wiegt 390 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 3 Seile | 2 Seile | 2 Seile
 64 | Die Kiste wiegt 510 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 4 Seile | 2 Seile | 3 Seile
 65 | Die Kiste wiegt 645 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 5 Seile | 3 Seile | 4 Seile
 66 | Die Kiste wiegt 325 N. Das Kind schafft höchstens 60 N. Der Flaschenzug darf bis zu sechs Seile haben. | 6 Seile | 3 Seile | 5 Seile
-67 | Die Kiste wiegt 105 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seile | 0 Seile | 0 Seile
+67 | Die Kiste wiegt 105 N. Das Kind schafft höchstens 150 N. Der Flaschenzug darf bis zu sechs Seile haben. | 1 Seil | 0 Seile | 0 Seile
 ```
