@@ -182,8 +182,20 @@ const reibKraft = computed(() => (props.art === "boden" ? REIBUNGSZAHL[boden.val
 const pfeilLaenge = (f: number) => Math.min(70, Math.max(10, f * 1.6));
 // Beschriftungen in zwei Reihen: liegt ein Punkt zu nah am vorigen, kommt seine Marke in die andere Reihe; passt keine, entfällt sie
 const gestaffelt = computed(() => {
-  const letzte = [-1e9, -1e9];
   const liste: { p: (typeof sichtbar.value)[number]; reihe: number }[] = [];
+  if (props.art === "wurf") {
+    // beim Wurf liegen die Punkte auch übereinander (freier Fall): die Marken stehen neben dem Punkt, mit Abstand in der Fläche
+    let vorher: { x: number; y: number } | undefined;
+    for (const p of sichtbar.value) {
+      const x = px(p.x);
+      const y = py(p.y);
+      if (vorher !== undefined && Math.hypot(x - vorher.x, y - vorher.y) < 26) continue;
+      vorher = { x, y };
+      liste.push({ p, reihe: 0 });
+    }
+    return liste;
+  }
+  const letzte = [-1e9, -1e9];
   for (const p of sichtbar.value) {
     const x = px(p.x);
     const bevorzugt = letzte[0]! <= letzte[1]! ? 0 : 1;
@@ -329,9 +341,9 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
         <text
           v-for="(m, i) in gestaffelt"
           :key="'t' + i"
-          :x="px(m.p.x)"
-          :y="py(m.p.y) - (art === 'boden' ? 22 : 10) - m.reihe * 24"
-          text-anchor="middle"
+          :x="art === 'wurf' ? px(m.p.x) + 9 : px(m.p.x)"
+          :y="art === 'wurf' ? py(m.p.y) + 4 : py(m.p.y) - 22 - m.reihe * 24"
+          :text-anchor="art === 'wurf' ? 'start' : 'middle'"
           class="klein"
         >
           {{ zahl(m.p.t, 1) }} s

@@ -45,3 +45,34 @@ Funde (Stand vor der Überarbeitung), nach Art:
 
 Die Überarbeitung (Runde 4) ersetzt schwache Aufgaben durch Fehler finden, Vorhersage mit Begründung und Aufgaben, die die
 Darstellung der Seite brauchen, und schreibt Rückmeldungen um. Der Stand danach steht unten.
+
+## Runde 4 (ganze App nach der Überarbeitung): vier frische Laien-Prüfer
+
+Dieselbe Methode (nur Reiter „Übung“, je Generator die Aufgaben 1 bis 5, danach die Seite bei 1280 und 360 px). Rohberichte:
+`/tmp/physik-bk/laientest-A.md` bis `-D.md` (Runde 4), `laientest-runde1-A.md` bis `-D.md` (Runde 3).
+
+**Im ersten Versuch falsch, weil nur die Seite die Antwort liefert (Soll-Zustand):** `tacho-kurve`, `aenderungen-finden`
+(Geschwindigkeit hat auch eine Richtung), `wippe-vorhersage` (Produkt statt „gleich weit“), `umhaengen` und `vier-rollen`
+(Seile, nicht Rollen, zählen), `kraft-aus-spur` Nr. 2 und 5 („ohne Änderung keine Kraft“), `kurve-gleiches-tempo`
+(Fliehkraft), `bremsen-beschleunigung` (Vorzeichen), `vierfache-hoehe` (Wurzel), `fallstrecke-berechnen` Nr. 1 (g · t statt
+½ · g · t²). Die Aufgaben `fallzeit-bestimmen`, `fallstrecke-berechnen` und `aufprall-tempo` waren ohne die Formeln der Seite
+nicht lösbar.
+
+**Offene Funde (Aufgabe ohne die Seite lösbar), mit Begründung, warum sie bleiben:**
+
+| Aufgaben | Grund |
+|---|---|
+| `massband-lesen`, `stoppuhr-lesen`, `waage-lesen`, `waage-strich`, `strich-wert`, `kraftmesser-ablesen`, `weg-ablesen`, `tempo-ablesen`, `spur-strecke`, `spur-zeit`, `tempo-lesen` | Der Baustein ist das Ablesen selbst („Ich kann Strecken und Zeiten messen“, „darstellen und ablesen“). Die Zeichnung erklärt sich beim Hinsehen. Die Seite liefert die Einheit und das Verfahren, nicht ein Wissen, das man nicht erraten kann. |
+| `spuren-vergleichen`, `laeufer-vergleichen`, `v-aus-km-und-min`, `weg-aus-v-und-t`, `zeit-im-tunnel`, `beschleunigung-berechnen`, `-kmh`, `-lesen` | „Strecke durch Zeit“ kennt man aus km/h. Die Seiten prüfen Rollen der Größen und Umrechnen. Ein Laie mit Dreisatz löst sie mit etwas Aufwand. |
+| `wippe-platz`, `hebel-kraft`, `brecheisen-kraft`, `hebel-weg`, `seilweg-lesen`, `seilweg-berechnen`, `zugkraft-aus-seilen`, `seile-noetig` | Die Wippen- und Flaschenzug-Regeln lassen sich aus „Verhältnis umkehren“ ableiten. Die Seiten prüfen die Anwendung. |
+| `gesamtkraft-ablesen`, `fehlende-kraft`, `vierte-kraft` | Tauziehen-Alltag; Einstiegsaufgaben. |
+| `gesamtkraft-im-winkel` | Braucht Pythagoras aus der Mathematik; dass die Diagonale die Gesamtkraft ist, sagt nur die Seite. |
+| `stoppuhr-lesen` | Die Digitalanzeige nennt die Zeit schon. Offen: Digitalanzeige in einem Teil der Aufgaben weglassen. |
+
+Die Rückmeldungen nach falscher Antwort nennen in dieser Runde den Fehler und den Weg, nicht die Lösung (Ausnahmen:
+`flaeche-breit`, `lena-waagerecht`: der Satz sagt fast die Lösung). Schrift in den Zeichnungen: 11,1 px und mehr bei 360 px,
+nur in den kleinen Auswahl-Diagrammen vorher 9,9 px (jetzt 14 px). Offen: Beschriftungen überlappen bei einzelnen Seeds im
+Kraefteplan und Kraftwandler bei 360 px; die Auswahl des KI-Tutors ragt 7 px über den Rand (Laufzeit des Explainers).
+
+**Fazit:** Kein Fund aus dem Bereich „Fehlvorstellung“ ist offen; offen bleiben die Aufgaben, die Ablesen und Rechnen
+selbst prüfen. Der Owner entscheidet, ob er sie akzeptiert oder die Seiten dafür umbauen lässt.

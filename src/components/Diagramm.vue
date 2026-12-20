@@ -336,6 +336,10 @@ svg.bild {
   font-size: 12px;
   fill: currentColor;
 }
+/* in den kleinen Auswahl-Diagrammen ist das Bild schmaler: die Schrift muss größer sein */
+.klein .klein-schrift {
+  font-size: 14px;
+}
 .fett {
   font-weight: 700;
 }

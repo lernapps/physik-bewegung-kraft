@@ -2,7 +2,7 @@
 # Read by the hooks, the review, the evals. Schema: @lernapps/tooling/guidance/plan-front-matter.v1.schema.json
 # Written by `lernapps plan` and the hooks: never change a key or a value by hand.
 archetype: explainer
-phase: code
+phase: commit
 prePushFailures: 0
 failedChecks: { checks-pass: 2 }
 ---
@@ -34,6 +34,7 @@ Lernende der Klassen 5 bis 10 messen Bewegungen an einer Bewegungsspur (Strobosk
 - Keine Geschichte: die Bewegungsspur trägt die Seiten.
 - Rechenkern `src/components/Mechanik.ts` (der Auftrag nennt `mechanik.ts`; Komponentendateien sind PascalCase).
 - Kein `scope` in `src/app.yaml`: die App hat keine `open-task` und folgt keinem eigenen Material, der Tutor braucht ihn nicht.
+- Keine Selbsteinschätzung (`selfAssessment`) in der ersten Version: Der Owner verlangte Probestück, Komponenten und Laientest; sie ist optional und kommt in einer Folgeversion. (guess)
 
 ## Notes
 
@@ -229,10 +230,10 @@ page, which a link. -->
 <!-- tasks: pages (6 added): the other pages or screens, after the pattern -->
 - [x] Update the content guide so that it describes the app as built (`app-content-matches`).
 - [x] Run `npx --no -- lernapps check` until it passes.
-- [ ] Look at every screen and state, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
+- [x] Look at every screen and state, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
       Compare each with its sketch.
-- [ ] Do the whole-app check of skill `lernapps-learner-check`. Fix what it finds; write under "Notes" what.
-- [ ] Do the subject check of skill `lernapps-learner-check` on all pages. Fix what it finds; write under "Notes" what.
+- [x] Do the whole-app check of skill `lernapps-learner-check`. Fix what it finds; write under "Notes" what.
+- [x] Do the subject check of skill `lernapps-learner-check` on all pages. Fix what it finds; write under "Notes" what.
 
 ## Commit
 
@@ -244,10 +245,10 @@ page, which a link. -->
 
 ### Tasks
 
-- [ ] Load skill `lernapps-explainer-self-assessment`. Add the self-assessment as it says, or write under "Key
+- [x] Load skill `lernapps-explainer-self-assessment`. Add the self-assessment as it says, or write under "Key
       decisions" why the app has none. Commit.
-- [ ] Load skill `lernapps-github`. Set up the repository and Pages as it says.
-- [ ] Push `work`, open the preview pull request and see its checks to green, as skill `lernapps-github` says.
+- [x] Load skill `lernapps-github`. Set up the repository and Pages as it says.
+- [x] Push `work`, open the preview pull request and see its checks to green, as skill `lernapps-github` says.
 - [ ] **Checkpoint:** publish. Show what the app does and the preview link from the comment "Vorschau der App". Ask
       whether it may go online. Stop and wait for the yes.
 - [ ] Load skill `lernapps-commit`. Publish as skill `lernapps-github` says, and confirm at the address it names that
@@ -265,6 +266,26 @@ page, which a link. -->
 <!-- YAML valid against the entry schema the listing skill names. Only known values, never invented. -->
 
 ```yaml
+# yaml-language-server: $schema=https://lernapps.net/apps/schemas/entry.v1.schema.json
+title: Bewegung und Kraft
+subject: physik
+grades: [5, 6, 7, 8, 9, 10]
+summary: >-
+  Du misst Bewegungen an einer Bewegungsspur und siehst, was Kräfte bewirken. Du sagst vorher, wo eine Kugel landet,
+  wie schnell ein Auto ist oder wie viele Seile eine Kiste tragen, und siehst nach, ob es stimmt. Mit Hebel,
+  Flaschenzug, freiem Fall und waagerechtem Wurf zum Ausprobieren.
+url: https://lernapps.net/physik-bewegung-kraft/
+keywords: [Geschwindigkeit, Kraft, Gewichtskraft, Reibung, Trägheit, Hebel, Flaschenzug, freier Fall, Wurf, Beschleunigung, Mechanik]
+strand: physik/mechanik
+creator: { name: "Oliver (@mrsimpson)", url: "https://github.com/mrsimpson" }
+source: https://github.com/lernapps/physik-bewegung-kraft
+commit: <volle Id des Merge-Commits auf main, erst nach dem Zusammenführen von PR 1>
+fitness:
+  account: false
+  install: false
+  storage: device
+  thirdParty: none
+  checked: false
 ```
 
 ## Retrospective
@@ -273,12 +294,16 @@ page, which a link. -->
 
 ### Phases reached
 
-<!-- Last phase completed, checkpoints passed. E.g. "commit; confirmed, published". -->
+Explore, Plan, Code, Commit bis zum Checkpoint „publish“. Bestätigt: Plan (durch den Auftrag), Musterseite (Owner, mit vier Änderungen: Echtzeit, Auflösung in Echtzeit, Standbild bei reduzierter Bewegung, Zahlen nur in der Zeichnung). Der Owner hat die Start-Pushes auf `main` und `gh-pages` selbst gemacht; veröffentlicht ist noch nichts.
 
 ### Creator turns after the plan
 
-<!-- Number of creator messages after the confirmation, topic of each. Target: at most 3. -->
+Zwei: die Antwort zum Muster-Checkpoint (vier Änderungen) und die Meldung zu den Start-Pushes.
 
 ### Where I had to guess
 
-<!-- Each gap in plan, skills, messages or answers, and your choice. "None" if none. -->
+- Reihenfolge der Kapitel: „Kräfte umformen“ nach „Kräfte erkennen und zeichnen“, „Beschleunigung, Fall und Wurf“ nach „Masse und Gewichtskraft“ (der freie Fall verlangt die Gewichtskraft).
+- Ortsfaktor g = 10, 1,6 und 3,7 N/kg, gerundet.
+- Keine Selbsteinschätzung in der ersten Version.
+- Prüfer waren Sub-Agenten: zwei Runden Laientest über alle Seiten und ein Fachcheck. Aufgaben, die Ablesen oder Rechnen prüfen, löst ein Laie ohne die Seite; sie stehen mit Begründung in `.vibe/laientest.md`.
+- Auf der Karte fehlen ein Baustein für die mechanische Arbeit und kleine Kanten (Issue #679).
