@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Kraft und Geschwindigkeit
+description: "Erklären, wie eine Kraft in Bewegungsrichtung, gegen sie oder quer zu ihr Betrag und Richtung der Geschwindigkeit ändert."
+competencies: [kraft-aendert-geschwindigkeit]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, wie eine Kraft den Betrag und die Richtung der Geschwindigkeit ändert.
+          Du weißt schon: Ein Kraftpfeil zeigt Betrag und Richtung einer Kraft, und eine Kraft kann eine Bewegung ändern.
+
+          Ein Wagen mit 2 kg fährt auf einer glatten Bahn nach rechts. Die Kamera setzt jede Sekunde einen Punkt, an jedem Punkt steht das Tempo in m/s. Der Pfeil nach unten ist die Gewichtskraft. Der Boden hält den Wagen, darum ändert sie hier nichts an der Fahrt.
+          Der Pfeil nach rechts ist der Zug. Der Regler „Zugkraft“ stellt ihn ein, „Noch einmal ablaufen“ zeigt die Spur in Echtzeit. Stelle 0 N, dann 4 N, dann 8 N ein und vergleiche, wie sich die Tempowerte von Punkt zu Punkt ändern.
+      - type: vue-component
+        id: zug-ausprobieren
+        component: Bewegungsbuehne
+        props:
+          name: Ein Wagen fährt nach rechts, die Kamera setzt jede Sekunde einen Punkt mit dem Tempo. Pfeile zeigen Gewichtskraft und Zug.
+          art: boden
+          form: auto
+          boden: ohne
+          masse: 2
+          tempo: 2
+          zug: 4
+          takt: 1
+          dauer: 4
+          weite: 40
+          zugMax: 8
+          fertig: true
+          stellbar: [zug]
+          zeigen: [gewicht, zug, tempoWerte]
+        nojs: |
+          Ein Wagen von 2 kg fährt mit 2 m/s auf einer glatten Bahn nach rechts, ein Zug zieht ihn nach rechts. Bei 0 N bleibt das Tempo an allen Punkten 2 m/s.
+          Bei 4 N steigt es von Punkt zu Punkt um 2 m/s (2, 4, 6, 8, 10 m/s), bei 8 N um 4 m/s (2, 6, 10, 14, 18 m/s).
+  - type: section
+    id: erklaerung
+    title: Betrag und Richtung ändern
+    blocks:
+      - type: text
+        text: |
+          Die Geschwindigkeit hat einen **Betrag**, das Tempo in m/s, und eine **Richtung**. Eine Kraft ändert den einen oder den anderen Teil, je nachdem, wie sie zur Bewegungsrichtung steht. Gemeint ist die Kraft, die insgesamt auf den Körper wirkt.
+      - type: table
+        caption: Wie die Kraft zur Bewegung steht und was sich ändert
+        header: ["Die Kraft", "Die Geschwindigkeit"]
+        rows:
+          - ["zeigt in Bewegungsrichtung", "Das Tempo wächst, die Richtung bleibt."]
+          - ["zeigt gegen die Bewegungsrichtung", "Das Tempo sinkt, die Richtung bleibt."]
+          - ["zeigt quer zur Bewegungsrichtung", "Die Richtung ändert sich, die Bahn wird krumm."]
+          - ["fehlt insgesamt", "Tempo und Richtung bleiben gleich."]
+      - type: text
+        text: |
+          Gegen die Bewegungsrichtung: Der Wagen aus der Spur unten fährt mit 5 m/s über Holz. Die Reibung zeigt gegen die Fahrt. Von Punkt zu Punkt sinkt das Tempo, am Ende steht der Wagen.
+      - type: vue-component
+        id: bremsen-spur
+        component: Bewegungsbuehne
+        props:
+          name: Ein Wagen fährt nach rechts über Holz, die Reibung zeigt nach links, das Tempo an den Punkten sinkt.
+          art: boden
+          form: auto
+          boden: holz
+          masse: 4
+          tempo: 5
+          takt: 1
+          dauer: 4
+          weite: 10
+          fertig: true
+          zeigen: [reibung, tempoWerte]
+        nojs: |
+          Ein Wagen von 4 kg fährt mit 5 m/s nach rechts über Holz. Die Reibung von 10 N zeigt nach links. Das Tempo an den Punkten nach 0, 1 und 2 s ist 5, 2,5 und 0 m/s: Nach 2 s steht der Wagen.
+      - type: text
+        text: |
+          Quer zur Bewegungsrichtung: Eine Kugel verlässt einen Tisch nach rechts. Die Gewichtskraft zeigt nach unten, quer dazu. Die dünnen Pfeile zeigen die Geschwindigkeit der Kugel: Sie biegen sich nach unten, die Bahn wird krumm. Zeigt eine Kraft ständig genau quer, zum Beispiel in einer Kurve, ändert sich nur die Richtung.
+      - type: vue-component
+        id: querkraft-spur
+        component: Bewegungsbuehne
+        props:
+          name: Eine Kugel verlässt einen Tisch nach rechts, die Gewichtskraft zeigt nach unten, Geschwindigkeitspfeile biegen sich nach unten.
+          art: wurf
+          form: kugel
+          masse: 3
+          hoehe: 20
+          tempo: 4
+          takt: 0.5
+          dauer: 3
+          fertig: true
+          zeigen: [gewicht, geschwindigkeit]
+        nojs: |
+          Eine Kugel verlässt einen 20 m hohen Tisch mit 4 m/s nach rechts. Die Gewichtskraft zeigt nach unten, quer zur Bewegung. Die Geschwindigkeitspfeile zeigen erst nach rechts und biegen dann immer mehr nach unten: Die Bahn wird krumm.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Eine Bewegung braucht keine Kraft in Bewegungsrichtung. Eine Kraft wirkt, wenn sich Tempo oder Richtung ändern. Bleibt beides gleich, wirkt insgesamt keine Kraft.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: kraft-aus-spur
+        component: BuehneAufgabe
+        props:
+          art: kraft
+          frage: Ein Körper bewegt sich, die Kamera setzt Punkte. Welche Kraft wirkt insgesamt auf ihn? Lies es an der Spur ab, dann läuft die Bewegung ab.
+        examples:
+          accepted:
+            - { answer: gegen, seed: 1 }
+            - { answer: mit, seed: 3 }
+          rejected:
+            - { answer: mit, seed: 1 }
+            - { answer: mit, seed: 2 }
+      - type: single-choice
+        id: ball-nach-oben
+        text: Ein Ball fliegt nach dem Wurf senkrecht nach oben und wird dabei langsamer. Die Hand hat ihn schon losgelassen. Welche Kraft wirkt auf ihn? Die Luft spielt keine Rolle.
+        options:
+          - text: Eine Kraft nach oben, die Wurfkraft aus der Hand, die sich langsam verbraucht.
+            correct: false
+            info: Nach dem Loslassen drückt nichts mehr nach oben. Die Hand wirkt nur, solange sie den Ball berührt.
+          - text: Keine Kraft, der Ball fliegt von selbst weiter und wird nur langsamer.
+            correct: false
+            info: Ohne Kraft bliebe das Tempo gleich. Ein sinkendes Tempo braucht eine Kraft.
+          - text: Die Gewichtskraft nach unten, gegen die Bewegungsrichtung.
+            correct: true
+            info: Eine Kraft gegen die Bewegungsrichtung macht den Ball langsamer, bis er oben stillsteht.
+          - text: Die Gewichtskraft nach unten, aber erst vom höchsten Punkt an, wenn der Ball fällt.
+            correct: false
+            info: Die Gewichtskraft wirkt auch beim Aufstieg. Sie bremst den Ball schon dort.
+        explanation: Die Kraft zeigt gegen die Bewegung, darum sinkt das Tempo. Dass der Ball sich nach oben bewegt, braucht keine Kraft nach oben.
+      - type: single-choice
+        id: kurve-gleiches-tempo
+        text: Ein Auto fährt mit gleichbleibenden 50 km/h durch eine Kurve. Was gilt?
+        options:
+          - text: Es wirkt keine Kraft, denn das Tempo bleibt gleich.
+            correct: false
+            info: Das Tempo bleibt gleich, aber die Richtung ändert sich. Auch das braucht eine Kraft.
+          - text: Es wirkt eine Kraft quer zur Fahrtrichtung, zur Innenseite der Kurve.
+            correct: true
+            info: Eine Kraft quer ändert nur die Richtung der Geschwindigkeit. Das Tempo bleibt gleich.
+          - text: Es wirkt eine Kraft in Fahrtrichtung, sonst würde das Auto langsamer.
+            correct: false
+            info: Eine Kraft in Fahrtrichtung würde das Tempo erhöhen. Es bleibt aber gleich.
+          - text: Es wirkt eine Kraft gegen die Fahrtrichtung, die das Auto in die Kurve zwingt.
+            correct: false
+            info: Eine Kraft gegen die Fahrtrichtung würde das Tempo senken. Es bleibt aber gleich.
+        explanation: Die Richtung ändert sich, also wirkt eine Kraft, und sie steht quer zur Bewegung.
+      - type: matching
+        id: kraftrichtung-zuordnen
+        text: Welche Kraft ändert die Bewegung in diesen Fällen? Ordne zu.
+        pairs:
+          - left: Ein Stein fällt und wird immer schneller.
+            right: Kraft in Bewegungsrichtung
+          - left: Eine Rodel rutscht aus und bleibt stehen.
+            right: Kraft gegen die Bewegungsrichtung
+          - left: Der Mond kreist mit gleichem Tempo um die Erde.
+            right: Kraft quer zur Bewegungsrichtung
+        distractors:
+          - Es wirkt keine Kraft.
+        explanation: Wird der Körper schneller, zeigt die Kraft mit der Bewegung. Wird er langsamer, zeigt sie dagegen. Ändert sich nur die Richtung, steht sie quer.

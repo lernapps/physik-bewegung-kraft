@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Masse und Gewichtskraft
+summary: Du unterscheidest Masse und Gewichtskraft und berechnest die Gewichtskraft mit dem Ortsfaktor.
+pages: [gewichtskraft, gewichtskraft-berechnen]

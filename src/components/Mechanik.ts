@@ -133,7 +133,8 @@ export function simuliere(s: Szene): Lauf {
     if (!amBoden && y <= EPS && vy < 0) {
       // der Körper kommt genau auf dem Boden an
       y = 0;
-      punkte.push({ t, x, y, vx, vy, ax: 0, ay: 0 });
+      if (punkte[punkte.length - 1]!.t < t - 1e-9) punkte.push({ t, x, y, vx, vy, ax: 0, ay: 0 });
+      else punkte[punkte.length - 1] = { t, x, y, vx, vy, ax: 0, ay: 0 };
       endeArt = "landung";
       break;
     }
@@ -157,7 +158,8 @@ export function simuliere(s: Szene): Lauf {
         vy += b.ay * tau;
         y = 0;
         t += tau;
-        punkte.push({ t, x, y, vx, vy, ax: 0, ay: 0 });
+        if (punkte[punkte.length - 1]!.t < t - 1e-9) punkte.push({ t, x, y, vx, vy, ax: 0, ay: 0 });
+        else punkte[punkte.length - 1] = { t, x, y, vx, vy, ax: 0, ay: 0 };
         endeArt = "landung";
         break;
       }

@@ -635,7 +635,7 @@ svg {
   stroke-width: 1;
 }
 .klein {
-  font-size: 11px;
+  font-size: 12px;
   fill: currentColor;
 }
 .koerper {

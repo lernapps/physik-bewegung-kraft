@@ -391,7 +391,7 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
           class="pfeil punktiert"
         />
         <path :d="pfeilKopf(px(aktuell.x) - pfeilLaenge(reibKraft), Y0 - 3, -1, 0)" class="pfeil kopf" />
-        <text :x="px(aktuell.x) - pfeilLaenge(reibKraft)" :y="Y0 - 7" class="klein">
+        <text :x="px(aktuell.x) - pfeilLaenge(reibKraft)" :y="zg('orte') ? Y0 - 7 : Y0 + 14" class="klein">
           Reibung {{ zahl(reibKraft) }} N
         </text>
       </g>
@@ -500,7 +500,7 @@ svg.tippbar {
   opacity: 0.6;
 }
 .klein {
-  font-size: 11px;
+  font-size: 12px;
   fill: currentColor;
 }
 .punkt {

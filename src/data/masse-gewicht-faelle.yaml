@@ -1,0 +1,20 @@
+# Körper am Kraftmesser auf Mond und Mars: Ortsfaktor g in N/kg, Masse in kg, Gewichtskraft in N (Kraft = Masse · g)
+- { ort: "auf dem Mond", g: 1.6, masse: 5, kraft: 8 }
+- { ort: "auf dem Mond", g: 1.6, masse: 7.5, kraft: 12 }
+- { ort: "auf dem Mond", g: 1.6, masse: 10, kraft: 16 }
+- { ort: "auf dem Mond", g: 1.6, masse: 12.5, kraft: 20 }
+- { ort: "auf dem Mond", g: 1.6, masse: 15, kraft: 24 }
+- { ort: "auf dem Mond", g: 1.6, masse: 20, kraft: 32 }
+- { ort: "auf dem Mars", g: 3.7, masse: 2, kraft: 7.4 }
+- { ort: "auf dem Mars", g: 3.7, masse: 5, kraft: 18.5 }
+- { ort: "auf dem Mars", g: 3.7, masse: 10, kraft: 37 }
+- { ort: "auf dem Mars", g: 3.7, masse: 20, kraft: 74 }
+- { ort: "auf dem Mond", g: 1.6, masse: 4, kraft: 6.4 }
+- { ort: "auf dem Mond", g: 1.6, masse: 6, kraft: 9.6 }
+- { ort: "auf dem Mond", g: 1.6, masse: 8, kraft: 12.8 }
+- { ort: "auf dem Mond", g: 1.6, masse: 25, kraft: 40 }
+- { ort: "auf dem Mars", g: 3.7, masse: 4, kraft: 14.8 }
+- { ort: "auf dem Mars", g: 3.7, masse: 6, kraft: 22.2 }
+- { ort: "auf dem Mars", g: 3.7, masse: 8, kraft: 29.6 }
+- { ort: "auf dem Mars", g: 3.7, masse: 15, kraft: 55.5 }
+- { ort: "auf dem Mars", g: 3.7, masse: 30, kraft: 111 }

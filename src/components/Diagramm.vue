@@ -333,7 +333,7 @@ svg.bild {
   stroke-width: 2;
 }
 .klein-schrift {
-  font-size: 11px;
+  font-size: 12px;
   fill: currentColor;
 }
 .fett {

@@ -19,7 +19,7 @@ blocks:
           name: Ein Wagen fährt auf glattem Boden nach rechts, die Kamera setzt Punkte mit Zeit und Ort.
           art: boden
           form: auto
-          boden: eis
+          boden: ohne
           masse: 2
           tempo: 4
           zug: 0

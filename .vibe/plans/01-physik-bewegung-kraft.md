@@ -220,15 +220,15 @@ page, which a link. -->
 - [x] **Checkpoint:** the pattern page. Show the creator the page and ask whether the others may follow it. Stop
       and wait. A change: change the pattern first.
       Creator: Owner: Muster ok; Änderungen: Echtzeit-Animation, Auflösung in Echtzeit mit stehender Lösung, reduced-motion Standbild, keine Zahlen im Aufgabentext (an Spur und Skala ablesen).
-- [ ] Komponenten Kraefteplan, Messgeraet, Diagramm, Kraftwandler (Anzeige und Aufgabe) mit Tests
-- [ ] Kapitel messen und geschwindigkeit/geschwindigkeit-berechnen: Seiten strecke-zeit, masse, geschwindigkeit-berechnen
-- [ ] Kapitel darstellen und kraefte: vier plus zwei Seiten
-- [ ] Kapitel umformen: hebel, rollen-flaschenzug, goldene-regel
-- [ ] Kapitel bewegung-kraft, masse-gewicht, fall-wurf: acht Seiten
-- [ ] Test mit naivem Löser je generated-Block; Laientest-Bericht in .vibe/laientest.md
+- [x] Komponenten Kraefteplan, Messgeraet, Diagramm, Kraftwandler (Anzeige und Aufgabe) mit Tests
+- [x] Kapitel messen und geschwindigkeit/geschwindigkeit-berechnen: Seiten strecke-zeit, masse, geschwindigkeit-berechnen
+- [x] Kapitel darstellen und kraefte: vier plus zwei Seiten
+- [x] Kapitel umformen: hebel, rollen-flaschenzug, goldene-regel
+- [x] Kapitel bewegung-kraft, masse-gewicht, fall-wurf: acht Seiten
+- [x] Test mit naivem Löser je generated-Block; Laientest-Bericht in .vibe/laientest.md
 <!-- tasks: pages (6 added): the other pages or screens, after the pattern -->
-- [ ] Update the content guide so that it describes the app as built (`app-content-matches`).
-- [ ] Run `npx --no -- lernapps check` until it passes.
+- [x] Update the content guide so that it describes the app as built (`app-content-matches`).
+- [x] Run `npx --no -- lernapps check` until it passes.
 - [ ] Look at every screen and state, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
       Compare each with its sketch.
 - [ ] Do the whole-app check of skill `lernapps-learner-check`. Fix what it finds; write under "Notes" what.
