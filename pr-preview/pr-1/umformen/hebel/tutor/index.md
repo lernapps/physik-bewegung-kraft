@@ -286,11 +286,11 @@ Nr. | angaben | Lösung | F3 | F4 | F5
 - Aufgabe: Ein Hebel hält eine Last von 90 N im Abstand 0,2 m vom Drehpunkt. Tom drückt auf der anderen Seite im Abstand 0,5 m. Er rechnet: F = 90 N · 0,5 m : 0,2 m = 225 N. Ohne nachzurechnen: Warum kann das nicht stimmen?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Tom hat die Hebelarme vertauscht. Sein Arm ist länger als der der Last, also müsste die Kraft kleiner als 90 N sein. – Der längere Hebelarm braucht die kleinere Kraft.
-  - ✗ Nichts, denn ein Hebel macht die Kraft immer größer. 225 N ist plausibel. – Ein langer Kraftarm kann die Kraft kleiner machen als die Last. Auf welcher Seite ist der Arm hier länger?
-  - ✗ Tom hätte die Hebelarme erst in cm umrechnen müssen. – Die Einheit der Arme ändert nichts, solange beide gleich sind. Es geht um die Größe des Ergebnisses.
-  - ✗ Tom hätte die beiden Hebelarme addieren müssen, 0,2 m + 0,5 m. – Das Hebelgesetz vergleicht Produkte aus Kraft und Hebelarm. Eine Summe der Arme kommt darin nicht vor.
-- Lösung: Tom hat die Hebelarme vertauscht. Sein Arm ist länger als der der Last, also müsste die Kraft kleiner als 90 N sein.
+  - ✓ Sein Arm ist länger als der der Last, also müsste die Kraft kleiner als 90 N sein. – Der längere Hebelarm braucht die kleinere Kraft.
+  - ✗ Nichts, denn ein Hebel macht die Kraft immer größer, 225 N ist plausibel. – Ein langer Kraftarm kann die Kraft kleiner machen als die Last. Auf welcher Seite ist der Arm hier länger?
+  - ✗ Tom hätte die Hebelarme erst in cm umrechnen müssen, dann stimmt es. – Die Einheit der Arme ändert nichts, solange beide gleich sind. Es geht um die Größe des Ergebnisses.
+  - ✗ Tom hätte die beiden Hebelarme addieren müssen, also 0,2 m + 0,5 m. – Das Hebelgesetz vergleicht Produkte aus Kraft und Hebelarm. Eine Summe der Arme kommt darin nicht vor.
+- Lösung: Sein Arm ist länger als der der Last, also müsste die Kraft kleiner als 90 N sein.
 - Erklärung: Der Kraftarm (0,5 m) ist länger als der Lastarm (0,2 m). Darum ist die Kraft kleiner als die Last.
 - Link: [../?via=tutor#toms-rechnung](../?via=tutor#toms-rechnung)
 

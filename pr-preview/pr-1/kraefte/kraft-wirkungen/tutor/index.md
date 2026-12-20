@@ -92,11 +92,11 @@ Eine Kraft ist keine Energie. Sie steckt nicht in einem Körper und wird nicht a
 - Aufgabe: Im Versuch zieht die Kraft den Klotz 2 s lang. Jetzt zieht dieselbe Kraft nur 1 s lang, sonst bleibt alles gleich. Was zeigen die Tempo-Werte?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Das Tempo wächst 1 s lang und sinkt danach wieder auf 0, weil nichts mehr zieht. – Auf dem glatten Boden bremst nichts. Im Versuch blieb das Tempo nach dem Zug gleich.
-  - ✗ Das Tempo erreicht denselben Endwert wie im Versuch, nur früher. – Die Kraft wirkt nur halb so lange, also wächst das Tempo auch nur halb so lange.
-  - ✓ Das Tempo wächst 1 s lang und bleibt dann auf dem erreichten Wert, der kleiner ist als im Versuch. – Das Tempo ändert sich nur, solange die Kraft wirkt.
-  - ✗ Das Tempo wächst weiter, nur langsamer, solange der Klotz sich bewegt. – Zieht nichts mehr, ändert sich das Tempo nicht. Im Versuch stehen nach 2 s gleiche Werte.
-- Lösung: Das Tempo wächst 1 s lang und bleibt dann auf dem erreichten Wert, der kleiner ist als im Versuch.
+  - ✗ Das Tempo wächst 1 s lang und sinkt danach auf 0, weil nichts mehr zieht. – Auf dem glatten Boden bremst nichts. Im Versuch blieb das Tempo nach dem Zug gleich.
+  - ✗ Das Tempo erreicht trotzdem denselben Endwert wie im Versuch, nur früher. – Die Kraft wirkt nur halb so lange. Vergleiche, wie lange das Tempo dann wachsen kann.
+  - ✗ Das Tempo wächst nach dem Zug langsamer weiter, solange der Klotz gleitet. – Zieht nichts mehr, ändert sich das Tempo nicht. Im Versuch stehen nach 2 s gleiche Werte.
+  - ✓ Das Tempo wächst 1 s lang und bleibt dann gleich, auf einem kleineren Wert. – Das Tempo ändert sich nur, solange die Kraft wirkt.
+- Lösung: Das Tempo wächst 1 s lang und bleibt dann gleich, auf einem kleineren Wert.
 - Erklärung: Das Tempo wächst nur, solange die Kraft wirkt.
 - Link: [../?via=tutor#zug-kuerzer](../?via=tutor#zug-kuerzer)
 
@@ -105,11 +105,11 @@ Eine Kraft ist keine Energie. Sie steckt nicht in einem Körper und wird nicht a
 - Aufgabe: Nach den 2 s zieht nichts mehr am Klotz. Er gleitet mit gleichem Tempo weiter, die Punkte haben denselben Abstand. Wie erklärst du das?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Die Kraft hat ihm einen Vorrat an Kraft mitgegeben, der ihn jetzt weiterschiebt. – Eine Kraft ist kein Vorrat im Körper.
+  - ✓ Das Tempo ändert sich nur, wenn eine Kraft wirkt. Jetzt wirkt keine, also bleibt es gleich. – Eine Kraft ändert die Bewegung. Sie hält sie nicht am Laufen.
+  - ✗ Die Kraft wirkt noch nach und klingt langsam ab, darum gleitet er weiter. – Würde die Kraft abklingen, würde das Tempo noch wachsen. Die Werte nach 2 s sind gleich.
   - ✗ Eine kleinere Kraft zieht ihn weiter, sie ist nur in der Zeichnung nicht zu sehen. – Nach 2 s steht in der Zeichnung kein Zug mehr, und der Boden hat keine Reibung.
-  - ✓ Die Kraft hat sein Tempo erhöht, solange sie zog. Danach ändert nichts sein Tempo, also bleibt es. – Eine Kraft ändert die Bewegung. Sie hält sie nicht am Laufen.
-  - ✗ Das kann nicht stimmen. Ohne Kraft müsste der Klotz sofort stehen bleiben. – Stehen bleiben wäre selbst eine Änderung des Tempos. Der Versuch zeigt gleiche Werte.
-- Lösung: Die Kraft hat sein Tempo erhöht, solange sie zog. Danach ändert nichts sein Tempo, also bleibt es.
+  - ✗ Das kann nicht stimmen. Ohne Zug müsste der Klotz sofort stehen bleiben, weil jede Bewegung eine Kraft braucht. – Stehen bleiben wäre selbst eine Änderung des Tempos. Der Versuch zeigt gleiche Werte.
+- Lösung: Das Tempo ändert sich nur, wenn eine Kraft wirkt. Jetzt wirkt keine, also bleibt es gleich.
 - Erklärung: Eine Kraft ändert das Tempo. Sie hält die Bewegung nicht am Laufen.
 - Link: [../?via=tutor#klotz-gleitet](../?via=tutor#klotz-gleitet)
 

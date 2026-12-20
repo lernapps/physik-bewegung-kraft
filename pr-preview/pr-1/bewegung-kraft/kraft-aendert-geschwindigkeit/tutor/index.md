@@ -61,7 +61,7 @@ Wie die Kraft zur Bewegung steht und was sich ändert:
 - zeigt gegen die Bewegungsrichtung | Das Tempo sinkt, die Richtung bleibt.
 - zeigt quer zur Bewegungsrichtung | Die Richtung ändert sich, die Bahn wird krumm, das Tempo bleibt.
 - zeigt schräg zur Bewegungsrichtung | Tempo und Richtung ändern sich beide.
-- ist 0 N (keine Kraft, oder die Kräfte heben sich auf) | Tempo und Richtung ändern sich nicht. Warum, erklärt die nächste Seite.
+- ist 0 N (keine Kraft, oder die Kräfte heben sich auf) | Tempo und Richtung ändern sich nicht, auch bei einem Auto, das gleichmäßig fährt: Motor und Reibung heben sich auf. Warum das so ist, erklärt die nächste Seite „Trägheitsprinzip“.
 
 Gegen die Bewegungsrichtung: Der Wagen in der Spur unten fährt mit 5 m/s über Holz. Die Reibung zeigt gegen die Fahrt. Von Punkt zu Punkt sinkt das Tempo, am Ende steht der Wagen.
 

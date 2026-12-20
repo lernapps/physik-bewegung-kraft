@@ -82,20 +82,20 @@ Ist die Masse in g angegeben, rechne sie zuerst in kg um: 1000 g sind 1 kg.</p>
 <li>Antwortformat: eine Antwort wählen</li>
 <li>Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):<ul>
 <li>✗ Nichts. Es fehlt nur die Einheit, 2,5 ist die richtige Zahl. – Prüfe die Einheit von kg : (N/kg). Kommt dabei N heraus?</li>
-<li>✓ Sie hätte nicht teilen, sondern multiplizieren müssen. Dann bleibt als Einheit N. – kg mal N/kg gibt N, denn kg und kg kürzen sich.</li>
 <li>✗ Auf dem Mond gilt der Ortsfaktor der Erde, also 10 N/kg. – Der Ortsfaktor hängt vom Ort ab. Auf dem Mond gilt der Wert des Mondes.</li>
 <li>✗ Sie muss die Masse zuerst durch 6 teilen, weil der Mond schwächer zieht. – Die Masse ändert sich nicht, nur der Ortsfaktor. Er steckt schon in Lenas Rechnung.</li>
+<li>✓ Sie hätte multiplizieren statt teilen müssen. Dann ergibt sich N. – kg mal N/kg gibt N, denn kg und kg kürzen sich.</li>
 </ul>
 </li>
-<li>Lösung: Sie hätte nicht teilen, sondern multiplizieren müssen. Dann bleibt als Einheit N.</li>
+<li>Lösung: Sie hätte multiplizieren statt teilen müssen. Dann ergibt sich N.</li>
 <li>Erklärung: Die Gewichtskraft ist Masse mal Ortsfaktor. Die Einheit zeigt es. Wer durch N/kg teilt, bekommt keine Kraft.</li>
 <li>Link: <a href="../?via=tutor#lena-rechnet">../?via=tutor#lena-rechnet</a></li>
 </ul>
 <h3>Aufgabe gewichtskraft-ort</h3>
 <ul>
-<li>Aufgabe: „Eine Kiste hat {m} kg Masse. Wie groß ist ihre Gewichtskraft {o.ort}?“</li>
+<li>Aufgabe: „Eine Kiste hat {m} kg Masse. Wie groß ist ihre Gewichtskraft {o.ort}? Rechne {o.ort} mit {o.g} N/kg.“</li>
 <li>Antwortformat: eine Zahl eintippen (N)</li>
-<li>Tipp der App: „Nimm g des Ortes: Erde 10, Mond 1,6, Mars 3,7 (N/kg).“</li>
+<li>Tipp der App: „Prüfe die Einheiten: Welche Rechnung macht aus kg und N/kg die Einheit N?“</li>
 <li>Lösungsweg:<ul>
 <li>$F = m \cdot g = {m}\ \text{kg} \cdot {o.g}\ \text{N/kg} = {answer}\ \text{N}$</li>
 </ul>
@@ -103,117 +103,111 @@ Ist die Masse in g angegeben, rechne sie zuerst in kg um: 1000 g sind 1 kg.</p>
 <li>Typische Fehler und was die App sagt:<ul>
 <li>F1: „Du hast die Masse als Kraft genommen. Die Gewichtskraft ist die Masse mal der Ortsfaktor, in N.“</li>
 <li>F2: „Du hast durch den Ortsfaktor geteilt. Prüfe die Einheit: kg durch N/kg ergibt keine Kraft.“</li>
+<li>F3: „Du hast mit dem Ortsfaktor der Erde gerechnet, 10 N/kg. Hier gilt der Wert aus der Aufgabe.“</li>
+<li>F4: „Dein Ergebnis ist zehnmal so groß wie m mal g. Prüfe das Komma in deiner Rechnung.“</li>
 </ul>
 </li>
 <li>Link zu Nummer n: <code>../?gewichtskraft-ort=n&amp;via=tutor#gewichtskraft-ort</code></li>
 <li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. <code>{answer}</code> ist die Lösung.</li>
 </ul>
-<pre><code>Nr. | m | o.ort | o.g | Lösung | F1 | F2
-1 | 28 | auf dem Mond | 1,6 | 44,8 N (erlaubte Abweichung: 0,05 N) | 28 | 17,5
-2 | 26 | auf dem Mond | 1,6 | 41,6 N (erlaubte Abweichung: 0,05 N) | 26 | 16,3
-3 | 15 | auf dem Mars | 3,7 | 55,5 N (erlaubte Abweichung: 0,05 N) | 15 | 4,1
-4 | 20 | auf dem Mars | 3,7 | 74 N (erlaubte Abweichung: 0,05 N) | 20 | 5,4
-5 | 8 | auf dem Mond | 1,6 | 12,8 N (erlaubte Abweichung: 0,05 N) | 8 | 5
-6 | 15 | auf dem Mond | 1,6 | 24 N (erlaubte Abweichung: 0,05 N) | 15 | 9,4
-7 | 17 | auf dem Mond | 1,6 | 27,2 N (erlaubte Abweichung: 0,05 N) | 17 | 10,6
-8 | 11 | auf dem Mond | 1,6 | 17,6 N (erlaubte Abweichung: 0,05 N) | 11 | 6,9
-9 | 4 | auf dem Mars | 3,7 | 14,8 N (erlaubte Abweichung: 0,05 N) | 4 | 1,1
-10 | 25 | auf dem Mars | 3,7 | 92,5 N (erlaubte Abweichung: 0,05 N) | 25 | 6,8
-11 | 6 | auf dem Mars | 3,7 | 22,2 N (erlaubte Abweichung: 0,05 N) | 6 | 1,6
-12 | 8 | auf der Erde | 10 | 80 N (erlaubte Abweichung: 0,05 N) | 8 | 0,8
-13 | 13 | auf der Erde | 10 | 130 N (erlaubte Abweichung: 0,05 N) | 13 | 1,3
-14 | 12 | auf dem Mond | 1,6 | 19,2 N (erlaubte Abweichung: 0,05 N) | 12 | 7,5
-15 | 9 | auf dem Mond | 1,6 | 14,4 N (erlaubte Abweichung: 0,05 N) | 9 | 5,6
-16 | 5 | auf der Erde | 10 | 50 N (erlaubte Abweichung: 0,05 N) | 5 | 0,5
-17 | 27 | auf dem Mars | 3,7 | 99,9 N (erlaubte Abweichung: 0,05 N) | 27 | 7,3
-18 | 20 | auf dem Mond | 1,6 | 32 N (erlaubte Abweichung: 0,05 N) | 20 | 12,5
-19 | 22 | auf dem Mond | 1,6 | 35,2 N (erlaubte Abweichung: 0,05 N) | 22 | 13,8
-20 | 14 | auf dem Mond | 1,6 | 22,4 N (erlaubte Abweichung: 0,05 N) | 14 | 8,8
-21 | 7 | auf dem Mond | 1,6 | 11,2 N (erlaubte Abweichung: 0,05 N) | 7 | 4,4
-22 | 26 | auf dem Mars | 3,7 | 96,2 N (erlaubte Abweichung: 0,05 N) | 26 | 7
-23 | 21 | auf dem Mars | 3,7 | 77,7 N (erlaubte Abweichung: 0,05 N) | 21 | 5,7
-24 | 11 | auf der Erde | 10 | 110 N (erlaubte Abweichung: 0,05 N) | 11 | 1,1
-25 | 17 | auf dem Mars | 3,7 | 62,9 N (erlaubte Abweichung: 0,05 N) | 17 | 4,6
-26 | 26 | auf der Erde | 10 | 260 N (erlaubte Abweichung: 0,05 N) | 26 | 2,6
-27 | 3 | auf der Erde | 10 | 30 N (erlaubte Abweichung: 0,05 N) | 3 | 0,3
-28 | 13 | auf dem Mars | 3,7 | 48,1 N (erlaubte Abweichung: 0,05 N) | 13 | 3,5
-29 | 30 | auf dem Mond | 1,6 | 48 N (erlaubte Abweichung: 0,05 N) | 30 | 18,8
-30 | 25 | auf dem Mond | 1,6 | 40 N (erlaubte Abweichung: 0,05 N) | 25 | 15,6
-31 | 15 | auf der Erde | 10 | 150 N (erlaubte Abweichung: 0,05 N) | 15 | 1,5
-32 | 27 | auf der Erde | 10 | 270 N (erlaubte Abweichung: 0,05 N) | 27 | 2,7
-33 | 3 | auf dem Mars | 3,7 | 11,1 N (erlaubte Abweichung: 0,05 N) | 3 | 0,8
-34 | 23 | auf der Erde | 10 | 230 N (erlaubte Abweichung: 0,05 N) | 23 | 2,3
-35 | 19 | auf dem Mond | 1,6 | 30,4 N (erlaubte Abweichung: 0,05 N) | 19 | 11,9
-36 | 27 | auf dem Mond | 1,6 | 43,2 N (erlaubte Abweichung: 0,05 N) | 27 | 16,9
-37 | 12 | auf der Erde | 10 | 120 N (erlaubte Abweichung: 0,05 N) | 12 | 1,2
-38 | 22 | auf dem Mars | 3,7 | 81,4 N (erlaubte Abweichung: 0,05 N) | 22 | 5,9
-39 | 24 | auf dem Mond | 1,6 | 38,4 N (erlaubte Abweichung: 0,05 N) | 24 | 15
-40 | 10 | auf dem Mars | 3,7 | 37 N (erlaubte Abweichung: 0,05 N) | 10 | 2,7
-41 | 24 | auf dem Mars | 3,7 | 88,8 N (erlaubte Abweichung: 0,05 N) | 24 | 6,5
-42 | 17 | auf der Erde | 10 | 170 N (erlaubte Abweichung: 0,05 N) | 17 | 1,7
-43 | 21 | auf der Erde | 10 | 210 N (erlaubte Abweichung: 0,05 N) | 21 | 2,1
-44 | 29 | auf dem Mond | 1,6 | 46,4 N (erlaubte Abweichung: 0,05 N) | 29 | 18,1
-45 | 18 | auf dem Mond | 1,6 | 28,8 N (erlaubte Abweichung: 0,05 N) | 18 | 11,3
-46 | 18 | auf der Erde | 10 | 180 N (erlaubte Abweichung: 0,05 N) | 18 | 1,8
-47 | 10 | auf dem Mond | 1,6 | 16 N (erlaubte Abweichung: 0,05 N) | 10 | 6,3
-48 | 23 | auf dem Mars | 3,7 | 85,1 N (erlaubte Abweichung: 0,05 N) | 23 | 6,2
-49 | 6 | auf der Erde | 10 | 60 N (erlaubte Abweichung: 0,05 N) | 6 | 0,6
-50 | 23 | auf dem Mond | 1,6 | 36,8 N (erlaubte Abweichung: 0,05 N) | 23 | 14,4
-51 | 9 | auf der Erde | 10 | 90 N (erlaubte Abweichung: 0,05 N) | 9 | 0,9
-52 | 11 | auf dem Mars | 3,7 | 40,7 N (erlaubte Abweichung: 0,05 N) | 11 | 3
-53 | 7 | auf dem Mars | 3,7 | 25,9 N (erlaubte Abweichung: 0,05 N) | 7 | 1,9
-54 | 14 | auf dem Mars | 3,7 | 51,8 N (erlaubte Abweichung: 0,05 N) | 14 | 3,8
-55 | 2 | auf der Erde | 10 | 20 N (erlaubte Abweichung: 0,05 N) | 2 | 0,2
-56 | 4 | auf der Erde | 10 | 40 N (erlaubte Abweichung: 0,05 N) | 4 | 0,4
-57 | 19 | auf der Erde | 10 | 190 N (erlaubte Abweichung: 0,05 N) | 19 | 1,9
-58 | 5 | auf dem Mars | 3,7 | 18,5 N (erlaubte Abweichung: 0,05 N) | 5 | 1,4
-59 | 12 | auf dem Mars | 3,7 | 44,4 N (erlaubte Abweichung: 0,05 N) | 12 | 3,2
-60 | 16 | auf dem Mars | 3,7 | 59,2 N (erlaubte Abweichung: 0,05 N) | 16 | 4,3
-61 | 13 | auf dem Mond | 1,6 | 20,8 N (erlaubte Abweichung: 0,05 N) | 13 | 8,1
-62 | 28 | auf dem Mars | 3,7 | 103,6 N (erlaubte Abweichung: 0,05 N) | 28 | 7,6
-63 | 5 | auf dem Mond | 1,6 | 8 N (erlaubte Abweichung: 0,05 N) | 5 | 3,1
-64 | 29 | auf dem Mars | 3,7 | 107,3 N (erlaubte Abweichung: 0,05 N) | 29 | 7,8
-65 | 22 | auf der Erde | 10 | 220 N (erlaubte Abweichung: 0,05 N) | 22 | 2,2
-66 | 29 | auf der Erde | 10 | 290 N (erlaubte Abweichung: 0,05 N) | 29 | 2,9
-67 | 10 | auf der Erde | 10 | 100 N (erlaubte Abweichung: 0,05 N) | 10 | 1
+<pre><code>Nr. | m | o.ort | o.g | Lösung | F1 | F2 | F3 | F4
+1 | 28 | auf dem Mars | 3,7 | 103,6 N (erlaubte Abweichung: 0,05 N) | 28 | 7,6 | 280 | 1036
+2 | 26 | auf dem Mond | 1,6 | 41,6 N (erlaubte Abweichung: 0,05 N) | 26 | 16,3 | 260 | 416
+3 | 15 | auf dem Mars | 3,7 | 55,5 N (erlaubte Abweichung: 0,05 N) | 15 | 4,1 | 150 | 555
+4 | 20 | auf dem Mars | 3,7 | 74 N (erlaubte Abweichung: 0,05 N) | 20 | 5,4 | 200 | 740
+5 | 8 | auf dem Mond | 1,6 | 12,8 N (erlaubte Abweichung: 0,05 N) | 8 | 5 | 80 | 128
+6 | 15 | auf dem Mond | 1,6 | 24 N (erlaubte Abweichung: 0,05 N) | 15 | 9,4 | 150 | 240
+7 | 8 | auf dem Mars | 3,7 | 29,6 N (erlaubte Abweichung: 0,05 N) | 8 | 2,2 | 80 | 296
+8 | 17 | auf dem Mond | 1,6 | 27,2 N (erlaubte Abweichung: 0,05 N) | 17 | 10,6 | 170 | 272
+9 | 11 | auf dem Mond | 1,6 | 17,6 N (erlaubte Abweichung: 0,05 N) | 11 | 6,9 | 110 | 176
+10 | 4 | auf dem Mars | 3,7 | 14,8 N (erlaubte Abweichung: 0,05 N) | 4 | 1,1 | 40 | 148
+11 | 25 | auf dem Mars | 3,7 | 92,5 N (erlaubte Abweichung: 0,05 N) | 25 | 6,8 | 250 | 925
+12 | 6 | auf dem Mars | 3,7 | 22,2 N (erlaubte Abweichung: 0,05 N) | 6 | 1,6 | 60 | 222
+13 | 13 | auf dem Mond | 1,6 | 20,8 N (erlaubte Abweichung: 0,05 N) | 13 | 8,1 | 130 | 208
+14 | 12 | auf dem Mond | 1,6 | 19,2 N (erlaubte Abweichung: 0,05 N) | 12 | 7,5 | 120 | 192
+15 | 9 | auf dem Mars | 3,7 | 33,3 N (erlaubte Abweichung: 0,05 N) | 9 | 2,4 | 90 | 333
+16 | 5 | auf dem Mond | 1,6 | 8 N (erlaubte Abweichung: 0,05 N) | 5 | 3,1 | 50 | 80
+17 | 27 | auf dem Mars | 3,7 | 99,9 N (erlaubte Abweichung: 0,05 N) | 27 | 7,3 | 270 | 999
+18 | 22 | auf dem Mars | 3,7 | 81,4 N (erlaubte Abweichung: 0,05 N) | 22 | 5,9 | 220 | 814
+19 | 14 | auf dem Mond | 1,6 | 22,4 N (erlaubte Abweichung: 0,05 N) | 14 | 8,8 | 140 | 224
+20 | 7 | auf dem Mars | 3,7 | 25,9 N (erlaubte Abweichung: 0,05 N) | 7 | 1,9 | 70 | 259
+21 | 26 | auf dem Mars | 3,7 | 96,2 N (erlaubte Abweichung: 0,05 N) | 26 | 7 | 260 | 962
+22 | 21 | auf dem Mars | 3,7 | 77,7 N (erlaubte Abweichung: 0,05 N) | 21 | 5,7 | 210 | 777
+23 | 17 | auf dem Mars | 3,7 | 62,9 N (erlaubte Abweichung: 0,05 N) | 17 | 4,6 | 170 | 629
+24 | 3 | auf dem Mond | 1,6 | 4,8 N (erlaubte Abweichung: 0,05 N) | 3 | 1,9 | 30 | 48
+25 | 13 | auf dem Mars | 3,7 | 48,1 N (erlaubte Abweichung: 0,05 N) | 13 | 3,5 | 130 | 481
+26 | 9 | auf dem Mond | 1,6 | 14,4 N (erlaubte Abweichung: 0,05 N) | 9 | 5,6 | 90 | 144
+27 | 30 | auf dem Mond | 1,6 | 48 N (erlaubte Abweichung: 0,05 N) | 30 | 18,8 | 300 | 480
+28 | 27 | auf dem Mond | 1,6 | 43,2 N (erlaubte Abweichung: 0,05 N) | 27 | 16,9 | 270 | 432
+29 | 22 | auf dem Mond | 1,6 | 35,2 N (erlaubte Abweichung: 0,05 N) | 22 | 13,8 | 220 | 352
+30 | 3 | auf dem Mars | 3,7 | 11,1 N (erlaubte Abweichung: 0,05 N) | 3 | 0,8 | 30 | 111
+31 | 23 | auf dem Mond | 1,6 | 36,8 N (erlaubte Abweichung: 0,05 N) | 23 | 14,4 | 230 | 368
+32 | 19 | auf dem Mond | 1,6 | 30,4 N (erlaubte Abweichung: 0,05 N) | 19 | 11,9 | 190 | 304
+33 | 24 | auf dem Mars | 3,7 | 88,8 N (erlaubte Abweichung: 0,05 N) | 24 | 6,5 | 240 | 888
+34 | 10 | auf dem Mars | 3,7 | 37 N (erlaubte Abweichung: 0,05 N) | 10 | 2,7 | 100 | 370
+35 | 11 | auf dem Mars | 3,7 | 40,7 N (erlaubte Abweichung: 0,05 N) | 11 | 3 | 110 | 407
+36 | 21 | auf dem Mond | 1,6 | 33,6 N (erlaubte Abweichung: 0,05 N) | 21 | 13,1 | 210 | 336
+37 | 29 | auf dem Mond | 1,6 | 46,4 N (erlaubte Abweichung: 0,05 N) | 29 | 18,1 | 290 | 464
+38 | 18 | auf dem Mars | 3,7 | 66,6 N (erlaubte Abweichung: 0,05 N) | 18 | 4,9 | 180 | 666
+39 | 18 | auf dem Mond | 1,6 | 28,8 N (erlaubte Abweichung: 0,05 N) | 18 | 11,3 | 180 | 288
+40 | 10 | auf dem Mond | 1,6 | 16 N (erlaubte Abweichung: 0,05 N) | 10 | 6,3 | 100 | 160
+41 | 23 | auf dem Mars | 3,7 | 85,1 N (erlaubte Abweichung: 0,05 N) | 23 | 6,2 | 230 | 851
+42 | 6 | auf dem Mond | 1,6 | 9,6 N (erlaubte Abweichung: 0,05 N) | 6 | 3,8 | 60 | 96
+43 | 29 | auf dem Mars | 3,7 | 107,3 N (erlaubte Abweichung: 0,05 N) | 29 | 7,8 | 290 | 1073
+44 | 14 | auf dem Mars | 3,7 | 51,8 N (erlaubte Abweichung: 0,05 N) | 14 | 3,8 | 140 | 518
+45 | 2 | auf dem Mond | 1,6 | 3,2 N (erlaubte Abweichung: 0,05 N) | 2 | 1,3 | 20 | 32
+46 | 4 | auf dem Mond | 1,6 | 6,4 N (erlaubte Abweichung: 0,05 N) | 4 | 2,5 | 40 | 64
+47 | 5 | auf dem Mars | 3,7 | 18,5 N (erlaubte Abweichung: 0,05 N) | 5 | 1,4 | 50 | 185
+48 | 12 | auf dem Mars | 3,7 | 44,4 N (erlaubte Abweichung: 0,05 N) | 12 | 3,2 | 120 | 444
+49 | 16 | auf dem Mars | 3,7 | 59,2 N (erlaubte Abweichung: 0,05 N) | 16 | 4,3 | 160 | 592
+50 | 30 | auf dem Mars | 3,7 | 111 N (erlaubte Abweichung: 0,05 N) | 30 | 8,1 | 300 | 1110
+51 | 19 | auf dem Mars | 3,7 | 70,3 N (erlaubte Abweichung: 0,05 N) | 19 | 5,1 | 190 | 703
+52 | 24 | auf dem Mond | 1,6 | 38,4 N (erlaubte Abweichung: 0,05 N) | 24 | 15 | 240 | 384
+53 | 20 | auf dem Mond | 1,6 | 32 N (erlaubte Abweichung: 0,05 N) | 20 | 12,5 | 200 | 320
+54 | 16 | auf dem Mond | 1,6 | 25,6 N (erlaubte Abweichung: 0,05 N) | 16 | 10 | 160 | 256
+55 | 2 | auf dem Mars | 3,7 | 7,4 N (erlaubte Abweichung: 0,05 N) | 2 | 0,5 | 20 | 74
+56 | 7 | auf dem Mond | 1,6 | 11,2 N (erlaubte Abweichung: 0,05 N) | 7 | 4,4 | 70 | 112
+57 | 25 | auf dem Mond | 1,6 | 40 N (erlaubte Abweichung: 0,05 N) | 25 | 15,6 | 250 | 400
+58 | 28 | auf dem Mond | 1,6 | 44,8 N (erlaubte Abweichung: 0,05 N) | 28 | 17,5 | 280 | 448
 </code></pre>
 <h3>Aufgabe masse-aus-kraft</h3>
 <ul>
-<li>Aufgabe: „Ein Kraftmesser zeigt {e.kraft} N, wenn ein Körper {e.ort} an ihm hängt. Welche Masse hat der Körper?“</li>
+<li>Aufgabe: „Ein Kraftmesser zeigt {e.kraft} N, wenn ein Körper {e.ort} an ihm hängt. Welche Masse hat der Körper? Rechne {e.ort} mit {e.g} N/kg.“</li>
 <li>Antwortformat: eine Zahl eintippen (kg)</li>
-<li>Tipp der App: „Stelle $F = m \cdot g$ nach $m$ um. Der Ortsfaktor des Mondes ist 1,6 N/kg, der des Mars 3,7 N/kg.“</li>
+<li>Tipp der App: „Stelle $F = m \cdot g$ nach $m$ um.“</li>
 <li>Lösungsweg:<ul>
 <li>$m = \frac{F}{g} = \frac{{e.kraft}\ \text{N}}{{e.g}\ \text{N/kg}} = {answer}\ \text{kg}$</li>
 </ul>
 </li>
 <li>Typische Fehler und was die App sagt:<ul>
 <li>F1: „Du hast die Kraft als Masse genommen. N und kg sind verschiedene Größen. Stelle die Formel nach m um.“</li>
-<li>F2: „Du hast mit dem Ortsfaktor der Erde gerechnet. Hier gilt der Ortsfaktor des Ortes aus der Aufgabe.“</li>
+<li>F2: „Du hast mit dem Ortsfaktor der Erde gerechnet. Hier gilt der Wert aus der Aufgabe.“</li>
+<li>F3: „Du hast die Kraft mit dem Ortsfaktor malgenommen. Prüfe die Einheit deines Ergebnisses: N mal N/kg ergibt keine Masse in kg.“</li>
 </ul>
 </li>
 <li>Link zu Nummer n: <code>../?masse-aus-kraft=n&amp;via=tutor#masse-aus-kraft</code></li>
 <li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. <code>{answer}</code> ist die Lösung.</li>
 </ul>
-<pre><code>Nr. | e.kraft | e.ort | e.g | Lösung | F1 | F2
-1 | 12,8 | auf dem Mond | 1,6 | 8 kg (erlaubte Abweichung: 0,05 kg) | 12,8 | 1,3
-2 | 24 | auf dem Mond | 1,6 | 15 kg (erlaubte Abweichung: 0,05 kg) | 24 | 2,4
-3 | 32 | auf dem Mond | 1,6 | 20 kg (erlaubte Abweichung: 0,05 kg) | 32 | 3,2
-4 | 40 | auf dem Mond | 1,6 | 25 kg (erlaubte Abweichung: 0,05 kg) | 40 | 4
-5 | 29,6 | auf dem Mars | 3,7 | 8 kg (erlaubte Abweichung: 0,05 kg) | 29,6 | 3
-6 | 7,4 | auf dem Mars | 3,7 | 2 kg (erlaubte Abweichung: 0,05 kg) | 7,4 | 0,7
-7 | 9,6 | auf dem Mond | 1,6 | 6 kg (erlaubte Abweichung: 0,05 kg) | 9,6 | 1
-8 | 6,4 | auf dem Mond | 1,6 | 4 kg (erlaubte Abweichung: 0,05 kg) | 6,4 | 0,6
-9 | 111 | auf dem Mars | 3,7 | 30 kg (erlaubte Abweichung: 0,05 kg) | 111 | 11,1
-10 | 16 | auf dem Mond | 1,6 | 10 kg (erlaubte Abweichung: 0,05 kg) | 16 | 1,6
-11 | 22,2 | auf dem Mars | 3,7 | 6 kg (erlaubte Abweichung: 0,05 kg) | 22,2 | 2,2
-12 | 8 | auf dem Mond | 1,6 | 5 kg (erlaubte Abweichung: 0,05 kg) | 8 | 0,8
-13 | 20 | auf dem Mond | 1,6 | 12,5 kg (erlaubte Abweichung: 0,05 kg) | 20 | 2
-14 | 14,8 | auf dem Mars | 3,7 | 4 kg (erlaubte Abweichung: 0,05 kg) | 14,8 | 1,5
-15 | 74 | auf dem Mars | 3,7 | 20 kg (erlaubte Abweichung: 0,05 kg) | 74 | 7,4
-16 | 37 | auf dem Mars | 3,7 | 10 kg (erlaubte Abweichung: 0,05 kg) | 37 | 3,7
-17 | 55,5 | auf dem Mars | 3,7 | 15 kg (erlaubte Abweichung: 0,05 kg) | 55,5 | 5,6
-18 | 12 | auf dem Mond | 1,6 | 7,5 kg (erlaubte Abweichung: 0,05 kg) | 12 | 1,2
-19 | 18,5 | auf dem Mars | 3,7 | 5 kg (erlaubte Abweichung: 0,05 kg) | 18,5 | 1,9
+<pre><code>Nr. | e.kraft | e.ort | e.g | Lösung | F1 | F2 | F3
+1 | 12,8 | auf dem Mond | 1,6 | 8 kg (erlaubte Abweichung: 0,05 kg) | 12,8 | 1,3 | 20,5
+2 | 24 | auf dem Mond | 1,6 | 15 kg (erlaubte Abweichung: 0,05 kg) | 24 | 2,4 | 38,4
+3 | 32 | auf dem Mond | 1,6 | 20 kg (erlaubte Abweichung: 0,05 kg) | 32 | 3,2 | 51,2
+4 | 40 | auf dem Mond | 1,6 | 25 kg (erlaubte Abweichung: 0,05 kg) | 40 | 4 | 64
+5 | 29,6 | auf dem Mars | 3,7 | 8 kg (erlaubte Abweichung: 0,05 kg) | 29,6 | 3 | 109,5
+6 | 7,4 | auf dem Mars | 3,7 | 2 kg (erlaubte Abweichung: 0,05 kg) | 7,4 | 0,7 | 27,4
+7 | 9,6 | auf dem Mond | 1,6 | 6 kg (erlaubte Abweichung: 0,05 kg) | 9,6 | 1 | 15,4
+8 | 6,4 | auf dem Mond | 1,6 | 4 kg (erlaubte Abweichung: 0,05 kg) | 6,4 | 0,6 | 10,2
+9 | 111 | auf dem Mars | 3,7 | 30 kg (erlaubte Abweichung: 0,05 kg) | 111 | 11,1 | 410,7
+10 | 16 | auf dem Mond | 1,6 | 10 kg (erlaubte Abweichung: 0,05 kg) | 16 | 1,6 | 25,6
+11 | 22,2 | auf dem Mars | 3,7 | 6 kg (erlaubte Abweichung: 0,05 kg) | 22,2 | 2,2 | 82,1
+12 | 8 | auf dem Mond | 1,6 | 5 kg (erlaubte Abweichung: 0,05 kg) | 8 | 0,8 | 12,8
+13 | 20 | auf dem Mond | 1,6 | 12,5 kg (erlaubte Abweichung: 0,05 kg) | 20 | 2 | 32
+14 | 14,8 | auf dem Mars | 3,7 | 4 kg (erlaubte Abweichung: 0,05 kg) | 14,8 | 1,5 | 54,8
+15 | 74 | auf dem Mars | 3,7 | 20 kg (erlaubte Abweichung: 0,05 kg) | 74 | 7,4 | 273,8
+16 | 37 | auf dem Mars | 3,7 | 10 kg (erlaubte Abweichung: 0,05 kg) | 37 | 3,7 | 136,9
+17 | 55,5 | auf dem Mars | 3,7 | 15 kg (erlaubte Abweichung: 0,05 kg) | 55,5 | 5,6 | 205,4
+18 | 12 | auf dem Mond | 1,6 | 7,5 kg (erlaubte Abweichung: 0,05 kg) | 12 | 1,2 | 19,2
+19 | 18,5 | auf dem Mars | 3,7 | 5 kg (erlaubte Abweichung: 0,05 kg) | 18,5 | 1,9 | 68,5
 </code></pre>
 <h3>Aufgabe ortsfaktor-bestimmen</h3>
 <ul>

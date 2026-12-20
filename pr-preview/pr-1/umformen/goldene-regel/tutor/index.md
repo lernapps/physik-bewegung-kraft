@@ -45,7 +45,7 @@ Erklären, warum man an Kraft spart, aber an Weg zahlt: Kraft mal Weg bleibt gle
 
 Nach dieser Seite kannst du erklären, warum man an Kraft spart, aber an Weg zahlt. Du kennst schon Hebel und Flaschenzug: Beide verkleinern die Kraft, bei vier tragenden Seilen zum Beispiel auf ein Viertel der Last. Was kostet das?
 
-Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Der Pfeil „Zug“ zeigt deine Zugkraft. Das rechte Lineal misst den Handweg, das linke die Hubhöhe der Kiste. Die Marken auf dem Seil liegen 0,5 m auseinander. Unter der Zeichnung steht „Kraft · Weg“ an der Hand und an der Kiste. Die Zahlen auf den Seilstücken zählen die tragenden Seile. Stelle mit dem Regler „Tragende Seile“ 2 Seile ein und ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab. Vergleiche die beiden Zeilen „Kraft · Weg“. Wiederhole mit 3 und 4 Seilen.
+Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Der Pfeil „Zug“ zeigt deine Zugkraft. Das rechte Lineal misst den Handweg, das linke die Hubhöhe der Kiste. Die Marken auf dem Seil liegen 0,5 m auseinander. Unter der Zeichnung steht „Kraft · Weg“ an der Hand und an der Kiste. Die Zahlen auf den Seilstücken zählen die tragenden Seile. Der Regler „Tragende Seile“ steht auf 2 Seilen. Ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab und vergleiche die beiden Zeilen „Kraft · Weg“. Stelle dann mit „Tragende Seile“ 3 und 4 Seile ein und wiederhole.
 
 Interaktiv: Ein Flaschenzug mit einer Last von 600 N. Bei 4 tragenden Seilen ist die Zugkraft 150 N. Zieht man 2 m Seil, steigt die Kiste 0,5 m. Kraft mal Weg ist an der Hand 150 N · 2 m = 300 N·m und an der Kiste 600 N · 0,5 m = 300 N·m. Bei 2 Seilen: 300 N, 2 m Seil, 1 m Hub, je 600 N·m.
 
@@ -179,25 +179,25 @@ Nr. | angaben | Lösung | F8 | F9
 - Aufgabe: Mit einem Flaschenzug mit fünf tragenden Seilen hebst du eine Kiste um 0,4 m. Was gilt im Vergleich zum Heben ohne Flaschenzug?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Du brauchst ein Fünftel der Kraft und ein Fünftel des Weges. – Eine Maschine spart nicht beides. Vergleiche Kraft mal Weg an Hand und Kiste.
-  - ✗ Du brauchst ein Fünftel der Kraft, ziehst aber nur so viel Seil, wie die Kiste steigt. – Jedes tragende Seil wird um die Hubhöhe kürzer. Wie viel Seil muss die Hand insgesamt nachliefern?
-  - ✗ Du brauchst die gleiche Kraft, ziehst aber fünfmal so viel Seil. – Dann wäre Kraft mal Weg an der Hand fünfmal so groß wie an der Kiste. Das geht nicht.
-  - ✓ Du brauchst ein Fünftel der Kraft und ziehst fünfmal so viel Seil, also 2 m. – Kraft mal Weg bleibt gleich. Was du an Kraft sparst, zahlst du mit Weg.
-- Lösung: Du brauchst ein Fünftel der Kraft und ziehst fünfmal so viel Seil, also 2 m.
-- Erklärung: Weniger Kraft heißt mehr Weg.
+  - ✗ Ein Fünftel der Kraft und ein Fünftel des Wegs. – Eine Maschine spart nicht beides. Vergleiche Kraft mal Weg an Hand und Kiste.
+  - ✓ Ein Fünftel der Kraft und fünfmal so viel Seil. – Kraft mal Weg bleibt gleich. Was du an Kraft sparst, zahlst du mit Weg.
+  - ✗ Dieselbe Kraft wie sonst, aber fünfmal so viel Seil. – Dann wäre Kraft mal Weg an der Hand fünfmal so groß wie an der Kiste. Das geht nicht.
+  - ✗ Ein Fünftel der Kraft und so viel Seil wie die Hubhöhe. – Jedes tragende Seil wird um die Hubhöhe kürzer. Wie viel Seil muss die Hand insgesamt nachliefern?
+- Lösung: Ein Fünftel der Kraft und fünfmal so viel Seil.
+- Erklärung: Bei fünf Seilen ziehst du mit einem Fünftel der Kraft über 5 · 0,4 m = 2 m Seil. Weniger Kraft heißt mehr Weg.
 - Link: [../?via=tutor#vier-seile-vergleich](../?via=tutor#vier-seile-vergleich)
 
 ### Aufgabe messung-unmoeglich
 
-- Aufgabe: Eine Kiste mit 600 N Last wird mit einem Flaschenzug 1 m hochgezogen. Vier Gruppen messen Zugkraft und Seilweg an der Hand. Reibung gibt es nicht. Welche Messung kann nicht stimmen?
+- Aufgabe: Vier Gruppen heben je eine Kiste mit einem Flaschenzug und messen Zugkraft und Seilweg. Reibung und das Gewicht der Rollen lassen wir weg. Welche Messung kann nicht stimmen?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ 300 N Zugkraft und 2 m Seil. – Kraft mal Weg ist hier 600 N·m, wie an der Kiste. Möglich.
-  - ✗ 200 N Zugkraft und 3 m Seil. – Kraft mal Weg ist hier 600 N·m, wie an der Kiste. Möglich.
-  - ✓ 150 N Zugkraft und 3 m Seil. – Die Hand liefert weniger Kraft mal Weg, als die Kiste bekommt.
-  - ✗ 100 N Zugkraft und 6 m Seil. – Kraft mal Weg ist hier 600 N·m, wie an der Kiste. Möglich.
-- Lösung: 150 N Zugkraft und 3 m Seil.
-- Erklärung: Kraft mal Weg ist an der Kiste 600 N·m. An der Hand müssen es auch 600 N·m sein, hier sind es nur 450 N·m.
+  - ✓ Last 400 N, 2 m hoch: 100 N Zug und 6 m Seil. – An der Kiste sind es 800 N·m, an der Hand nur 600 N·m.
+  - ✗ Last 400 N, 1,5 m hoch: 200 N Zug und 3 m Seil. – Kiste 600 N·m, Hand 600 N·m: möglich.
+  - ✗ Last 480 N, 0,5 m hoch: 80 N Zug und 3 m Seil. – Kiste 240 N·m, Hand 240 N·m: möglich.
+  - ✗ Last 300 N, 1,5 m hoch: 100 N Zug und 4,5 m Seil. – Kiste 450 N·m, Hand 450 N·m: möglich.
+- Lösung: Last 400 N, 2 m hoch: 100 N Zug und 6 m Seil.
+- Erklärung: Kraft mal Weg ist an Hand und Kiste gleich.
 - Link: [../?via=tutor#messung-unmoeglich](../?via=tutor#messung-unmoeglich)
 
 ### Aufgabe seilweg-berechnen

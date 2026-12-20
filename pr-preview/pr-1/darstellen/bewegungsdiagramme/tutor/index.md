@@ -45,13 +45,13 @@ Eine Bewegung im Weg-Zeit- und im Geschwindigkeit-Zeit-Diagramm darstellen und a
 
 Nach dieser Seite kannst du eine Bewegung in einem Weg-Zeit-Diagramm und in einem Geschwindigkeit-Zeit-Diagramm ablesen. Du weißt schon, wie du aus Strecke und Zeit das Tempo berechnest.
 
-Ein Fahrrad fährt 3 s mit 4 m/s, steht 2 s und fährt dann 4 s mit 2 m/s weiter. Es bremst und fährt der Einfachheit halber ohne Übergang an. Oben steht das **Weg-Zeit-Diagramm** (s-t): waagerecht die Zeit $t$ in s, senkrecht der Weg $s$ in m, also wie weit das Fahrrad vom Start entfernt ist. Darunter steht das **Geschwindigkeit-Zeit-Diagramm** (v-t): senkrecht das Tempo $v$ in m/s. Unter beiden liegt die Bahn als gerade Linie mit dem Wagen. Der Regler „Zeit t“ schiebt die Zeit. Schiebe ihn langsam und achte auf beide Linien.
+Ein Fahrrad fährt 3 s mit 4 m/s, steht dann 2 s still und fährt danach 4 s mit 2 m/s weiter. Das Tempo springt bei jedem Wechsel sofort auf den neuen Wert, ein Übergang wird nicht gezeichnet. Oben steht das **Weg-Zeit-Diagramm** (s-t): waagerecht die Zeit $t$ in s, senkrecht der Weg $s$ in m, also wie weit das Fahrrad vom Start entfernt ist. Darunter steht das **Geschwindigkeit-Zeit-Diagramm** (v-t): senkrecht das Tempo $v$ in m/s. Unter beiden liegt die Bahn als gerade Linie mit dem Wagen. Der Regler „Zeit t“ schiebt die Zeit. Schiebe ihn langsam und achte auf beide Linien.
 
 Interaktiv: Ein Fahrrad fährt 3 s mit 4 m/s, steht 2 s und fährt dann 4 s mit 2 m/s. Das Weg-Zeit-Diagramm hat die Punkte (0 s | 0 m), (3 s | 12 m), (5 s | 12 m) und (9 s | 20 m). Das Geschwindigkeit-Zeit-Diagramm zeigt nacheinander 4 m/s, 0 m/s und 2 m/s.
 
 ### So liest du die Diagramme
 
-Ein Punkt im s-t-Diagramm sagt: Zu dieser Zeit ist das Fahrrad so weit vom Start entfernt. Das Tempo siehst du am Anstieg der Linie. Die gestrichelten Linien $\Delta t$ (Zeit) und $\Delta s$ (Weg) zeigen, wie viele Meter das Fahrrad in wie vielen Sekunden schafft. Wird die Linie steiler, wird das Fahrrad schneller. Wird sie flacher, wird es langsamer.
+Ein Punkt im s-t-Diagramm sagt: Zu dieser Zeit ist das Fahrrad so weit vom Start entfernt. Das Tempo siehst du am Anstieg der Linie. Die gestrichelten Linien $\Delta t$ (Zeit) und $\Delta s$ (Weg) zeigen, wie viele Meter das Fahrrad in wie vielen Sekunden schafft. Wird die Linie steiler, wird das Fahrrad schneller. Wird sie flacher, wird es langsamer. Das Bild zeigt die Linie des ersten Abschnitts, in dem das Fahrrad 3 s lang mit gleichem Tempo fährt.
 
 Interaktiv: Das Weg-Zeit-Diagramm des Fahrrads. Im ersten Abschnitt steigt die Linie in 3 s um 12 m. Die Linien zeigen 12 m in 3 s, das sind 4 m/s.
 
@@ -256,11 +256,11 @@ Nr. | angaben | Lösung | F2
 - Aufgabe: Lena sieht das Geschwindigkeit-Zeit-Diagramm eines Fahrrads. Die Linie liegt zwischen 2 s und 6 s waagerecht bei 3 m/s. Lena sagt: „Da steht das Fahrrad, die Linie bleibt ja waagerecht.“ Was stimmt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Lena hat recht, denn waagerecht heißt, dass sich nichts ändert. – Im v-t steht die Höhe der Linie für das Tempo. Was sich nicht ändert, ist das Tempo.
-  - ✓ Lena verwechselt die Diagramme. Das Fahrrad fährt in dieser Zeit mit 3 m/s weiter. – Im s-t wäre waagerecht Stehen. Im v-t liegt Stehen auf der Linie bei 0 m/s.
+  - ✗ Lena hat recht, denn waagerecht heißt, dass sich nichts ändert. – Prüfe, was auf der senkrechten Achse des v-t steht. Lies damit ab, was die Höhe der Linie bedeutet.
+  - ✓ Lena irrt: Das Fahrrad fährt in dieser Zeit mit 3 m/s weiter. – Im s-t wäre waagerecht Stehen. Im v-t liegt Stehen auf der Linie bei 0 m/s.
   - ✗ Lena hat recht, denn der Weg wächst in dieser Zeit nicht mehr. – Bei 3 m/s legt das Fahrrad in jeder Sekunde 3 m zurück. Der Weg wächst also.
-  - ✗ Lena irrt sich, denn das Fahrrad wird in dieser Zeit schneller. – Wird das Fahrrad schneller, steigt die Linie im v-t. Hier bleibt sie auf gleicher Höhe.
-- Lösung: Lena verwechselt die Diagramme. Das Fahrrad fährt in dieser Zeit mit 3 m/s weiter.
+  - ✗ Lena irrt: Das Fahrrad wird in dieser Zeit immer schneller. – Wird das Fahrrad schneller, steigt die Linie im v-t. Hier bleibt sie auf gleicher Höhe.
+- Lösung: Lena irrt: Das Fahrrad fährt in dieser Zeit mit 3 m/s weiter.
 - Erklärung: Im v-t zeigt die Höhe das Tempo. Eine waagerechte Linie über 0 heißt gleiches Tempo.
 - Link: [../?via=tutor#lena-waagerecht](../?via=tutor#lena-waagerecht)
 
@@ -441,10 +441,10 @@ Nr. | angaben | Lösung | F4
 - Aufgabe: Zwei Fahrräder starten am selben Punkt. Das zweite startet 2 s später als das erste. Im Weg-Zeit-Diagramm schneiden sich die beiden Linien bei 4 s und 16 m. Das Diagramm des zweiten Fahrrads ist steiler. Was bedeutet das?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Beide fahren ab 4 s gleich schnell. – Der Schnittpunkt sagt etwas über den Weg, nicht über das Tempo. Das Tempo siehst du am Anstieg der Linien, und der ist verschieden.
-  - ✗ Das erste Fahrrad ist schneller, denn seine Linie beginnt früher. – Wie früh eine Linie beginnt, sagt nichts über ihr Tempo. Vergleiche die Anstiege.
-  - ✓ Bei 4 s sind beide 16 m vom Start entfernt. Das zweite ist schneller und holt das erste ein. – Am Schnittpunkt haben beide denselben Weg. Danach liegt die steilere Linie vorn.
-  - ✗ Bei 4 s bleiben beide Fahrräder stehen. – Stehen wäre eine waagerechte Linie. Beide Linien steigen weiter.
-- Lösung: Bei 4 s sind beide 16 m vom Start entfernt. Das zweite ist schneller und holt das erste ein.
+  - ✓ Bei 4 s sind beide gleich weit weg. Das zweite fährt schneller und liegt danach vorn. – Am Schnittpunkt haben beide denselben Weg. Danach liegt die steilere Linie vorn.
+  - ✗ Bei 4 s sind beide 16 m vom Start entfernt, also fahren sie ab dann gleich schnell. – Prüfe, was am Schnittpunkt gleich ist und woran du das Tempo erkennst. Vergleiche mit der Angabe zum Anstieg.
+  - ✗ Das zweite Fahrrad hat die steilere Linie, also ist es bei 4 s schon vor dem ersten. – Prüfe, was der Schnittpunkt über den Weg beider Fahrräder bei 4 s aussagt.
+  - ✗ Das erste Fahrrad hatte 2 s Vorsprung, also ist es das schnellere der beiden. – Wie früh eine Linie beginnt, sagt nichts über ihr Tempo. Vergleiche die Anstiege.
+- Lösung: Bei 4 s sind beide gleich weit weg. Das zweite fährt schneller und liegt danach vorn.
 - Erklärung: Am Schnittpunkt sind beide gleich weit vom Start. Die steilere Linie ist das schnellere Fahrrad.
 - Link: [../?via=tutor#schnittpunkt](../?via=tutor#schnittpunkt)

@@ -98,18 +98,18 @@ Auf der Erde bremst die Luft die Feder stärker.
 - Aufgabe: Im luftleeren Fallturm lässt jemand auf der Erde einen Hammer und eine Feder zugleich los. Die Gewichtskraft des Hammers ist viel größer als die der Feder. Trotzdem kommen beide zugleich unten an. Warum?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✓ Der Hammer wird stärker angezogen, ist aber träger. Beides gleicht sich aus. – Die Fallbeschleunigung hängt nur vom Ort ab, nicht von der Masse.
   - ✗ Ohne Luft wirkt auf die Feder dieselbe Gewichtskraft wie auf den Hammer. – Die Gewichtskraft hängt von der Masse ab. Das sagt schon die Aufgabe.
-  - ✓ Der Hammer wird stärker angezogen, ist aber auch träger. Beides gleicht sich aus, g ist für beide gleich. – Die Fallbeschleunigung hängt nur vom Ort ab, nicht von der Masse.
   - ✗ Die Feder fällt in Wahrheit langsamer, der Unterschied ist nur zu klein, um ihn zu sehen. – Prüfe, ob g von der Masse abhängt. Messen und Fotos zeigen keinen Unterschied.
   - ✗ Ohne Luft wirkt auf keinen der beiden Körper eine Gewichtskraft. – Die Gewichtskraft kommt von der Erde, nicht von der Luft. Beide Körper fallen ja nach unten.
-- Lösung: Der Hammer wird stärker angezogen, ist aber auch träger. Beides gleicht sich aus, g ist für beide gleich.
+- Lösung: Der Hammer wird stärker angezogen, ist aber träger. Beides gleicht sich aus.
 - Erklärung: Auf einen schweren Körper wirkt mehr Gewichtskraft, aber er ist auch träger. Ohne Luft fallen darum alle Körper gleich.
 - Link: [../?via=tutor#hammer-feder](../?via=tutor#hammer-feder)
 
 ### Aufgabe fallzeit-bestimmen
 
 - Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
-- Aufgabe: „Eine Kugel fällt aus der Ruhe. Wie lange fällt sie? Höhe und Ort stehen in der Bühne, g steht in der Tabelle der Seite. {angaben}“
+- Aufgabe: „Eine Kugel fällt aus der Ruhe. Wie lange fällt sie? Höhe und Ort stehen in der Bühne. g in m/s²: Erde 10, Mond 1,6, Mars 3,7. {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -194,10 +194,10 @@ Nr. | e.ort | e.h | e.g | e.t | Lösung | F1 | F2
 - Aufgabe: Ein Stein fällt aus 5 m Höhe und trifft mit dem Tempo v auf. Nun fällt er am selben Ort aus 20 m, ohne Luft. Wie groß ist sein Tempo beim Aufprall?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Viermal so groß, denn die Höhe ist viermal so groß. – Die Höhe geht nicht direkt ins Tempo ein. Das Tempo hängt von der Fallzeit ab. Wie ändert sich die Fallzeit?
-  - ✗ Gleich groß, denn g ist an beiden Höhen gleich. – g ist gleich, aber der Stein beschleunigt länger. Prüfe die Fallzeit.
-  - ✓ Doppelt so groß, denn die Fallzeit ist doppelt so lang und das Tempo wächst mit ihr. – Aus $s = \frac{1}{2} g t^2$ folgt, dass die vierfache Höhe die doppelte Fallzeit gibt. Dann gilt $v = g \cdot t$.
-  - ✗ Viermal so groß, denn das Tempo wächst mit $t^2$. – $t^2$ steht in der Formel für die Strecke. Für das Tempo gilt eine andere Formel.
-- Lösung: Doppelt so groß, denn die Fallzeit ist doppelt so lang und das Tempo wächst mit ihr.
+  - ✗ Viermal so groß, denn bei vierfacher Höhe ist auch das Tempo vierfach. – Die Höhe geht nicht direkt ins Tempo ein. Das Tempo hängt von der Fallzeit ab. Wie ändert sich die Fallzeit?
+  - ✗ Gleich groß, denn die Fallbeschleunigung g ist in beiden Fällen gleich. – g ist gleich, aber der Stein beschleunigt länger. Prüfe die Fallzeit.
+  - ✗ Viermal so groß, denn das Tempo wächst mit dem Quadrat der Zeit. – $t^2$ steht in der Formel für die Strecke. Für das Tempo gilt eine andere Formel.
+  - ✓ Doppelt so groß, denn der Stein fällt doppelt so lange wie zuvor. – Aus $s = \frac{1}{2} g t^2$ folgt, dass die vierfache Höhe die doppelte Fallzeit gibt. Dann gilt $v = g \cdot t$.
+- Lösung: Doppelt so groß, denn der Stein fällt doppelt so lange wie zuvor.
 - Erklärung: Aus der Formel für die Strecke folgt, dass die vierfache Höhe die doppelte Fallzeit braucht. Das Tempo $g \cdot t$ ist dann auch doppelt so groß.
 - Link: [../?via=tutor#vierfache-hoehe](../?via=tutor#vierfache-hoehe)

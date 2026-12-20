@@ -45,7 +45,7 @@ Erklären, wie feste und lose Rollen und Flaschenzüge Kräfte umlenken und verk
 
 Nach dieser Seite kannst du erklären, wie feste und lose Rollen und Flaschenzüge Kräfte umlenken und verkleinern. Du weißt schon: Um eine Kiste anzuheben, ziehst du nach oben mit mindestens so viel Kraft, wie die Last (die Gewichtskraft der Kiste) groß ist.
 
-Eine Kiste hängt an einem Seil über einer **festen Rolle** an der Decke, die sich nur dreht. Du ziehst am freien Seilende. Der Pfeil „Zug“ zeigt deine Zugkraft in N, die Marken liegen 0,5 m auseinander. Das rechte Lineal misst den Handweg (das gezogene Seil), das linke die Hubhöhe der Kiste. Die Zeilen „Kraft · Weg“ erklärt die nächste Seite. Ziehe mit dem Regler „Seil ziehen“ 1 m Seil und lies Hubhöhe und Zug ab. Wähle dann bei „Zugrichtung“ „schräg nach unten“.
+Eine Kiste hängt an einem Seil über einer **festen Rolle** an der Decke, die sich nur dreht. Du ziehst am freien Seilende. Der Pfeil „Zug“ zeigt deine Zugkraft in N, die Marken liegen 0,5 m auseinander. Das rechte Lineal misst den Handweg (das gezogene Seil), das linke die Hubhöhe der Kiste. Ziehe mit dem Regler „Seil ziehen“ 1 m Seil und lies Hubhöhe und Zug ab. Wähle dann bei „Zugrichtung“ „schräg nach unten“.
 
 Interaktiv: Eine Kiste mit 200 N hängt an einer festen Rolle. Zieht man 1 m Seil, steigt die Kiste 1 m. Die Zugkraft ist 200 N, senkrecht und auch schräg nach unten gezogen. Die Marken auf dem Seil liegen 0,5 m auseinander, ein Lineal misst den Handweg, ein zweites die Hubhöhe.
 
@@ -159,11 +159,11 @@ Nr. | angaben | Lösung | F10 | F11 | F12
 - Aufgabe: Eine Kiste hängt an einer festen Rolle, du ziehst mit 200 N. Du hängst dieselbe Kiste jetzt an eine lose Rolle (zwei tragende Seile), und sie steigt gleich hoch. Was ändert sich?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Du ziehst mit 100 N, musst aber doppelt so viel Seil ziehen, wie die Kiste steigt. – Zwei Seilstücke tragen, und beide werden kürzer.
-  - ✗ Du ziehst mit 100 N und ziehst nur so viel Seil, wie die Kiste steigt. – Jedes tragende Seil wird um die Hubhöhe kürzer. Schau auf die Lineale: Wie viel Seil muss deine Hand nachliefern?
-  - ✗ Du ziehst weiter mit 200 N, nur die Richtung des Zugs ist anders. – Das gilt für die feste Rolle. Wie viele Seilstücke tragen hier die Kiste?
+  - ✓ Du ziehst mit 100 N, aber doppelt so viel Seil wie die Kiste steigt. – Zwei Seilstücke tragen, und beide werden kürzer.
+  - ✗ Du ziehst mit 100 N und nur so viel Seil, wie die Kiste steigt. – Jedes tragende Seil wird um die Hubhöhe kürzer. Schau auf die Lineale: Wie viel Seil muss deine Hand nachliefern?
+  - ✗ Du ziehst weiter mit 200 N, nur die Richtung des Zugs ändert sich. – Das gilt für die feste Rolle. Wie viele Seilstücke tragen hier die Kiste?
   - ✗ Du ziehst mit 400 N, denn zwei Seile müssen bewegt werden. – Mehr Seile verteilen die Last, sie machen die Kraft nicht größer.
-- Lösung: Du ziehst mit 100 N, musst aber doppelt so viel Seil ziehen, wie die Kiste steigt.
+- Lösung: Du ziehst mit 100 N, aber doppelt so viel Seil wie die Kiste steigt.
 - Erklärung: Zugkraft = Last : tragende Seile. Mit 2 Seilen ist sie halb so groß, dafür ist der Handweg doppelt so lang wie die Hubhöhe.
 - Link: [../?via=tutor#umhaengen](../?via=tutor#umhaengen)
 

@@ -78,11 +78,11 @@ Sie heben sich nicht gegenseitig auf. Jede wirkt auf einen anderen Körper und k
 - Aufgabe: Ein schwerer Lkw fährt gegen ein Fahrrad und schiebt es weg. Was gilt in diesem Moment für die Kraft des Lkw auf das Fahrrad und die Kraft des Fahrrads auf den Lkw?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Der Lkw drückt stärker, denn er ist viel schwerer. – Die Masse bestimmt nicht, wie groß die Kraft ist.
-  - ✓ Beide Kräfte sind gleich groß. Das Fahrrad wird stärker verformt, weil es weniger stabil ist. – Die Verformung zeigt, wie stabil ein Körper ist, nicht wie groß die Kraft ist.
-  - ✗ Die Kräfte heben sich auf, also bleibt das Fahrrad stehen. – Die beiden Kräfte greifen an verschiedenen Körpern an.
-  - ✗ Das Fahrrad übt keine Kraft aus, es wird nur geschoben. – Wer eine Kraft erfährt, übt immer auch eine aus.
-- Lösung: Beide Kräfte sind gleich groß. Das Fahrrad wird stärker verformt, weil es weniger stabil ist.
+  - ✗ Der Lkw drückt stärker auf das Fahrrad als umgekehrt, darum wird das Fahrrad verformt. – Die Masse bestimmt nicht, wie groß die Kraft ist.
+  - ✗ Die Kräfte heben sich auf, darum bleibt das Fahrrad an seinem Platz stehen. – Die beiden Kräfte greifen an verschiedenen Körpern an.
+  - ✓ Beide Kräfte sind gleich groß, doch das Fahrrad gibt nach und wird verformt. – Die Verformung zeigt, wie stabil ein Körper ist, nicht wie groß die Kraft ist.
+  - ✗ Das Fahrrad drückt nicht zurück, darum wird es nur geschoben und nicht verformt. – Wer eine Kraft erfährt, übt immer auch eine aus.
+- Lösung: Beide Kräfte sind gleich groß, doch das Fahrrad gibt nach und wird verformt.
 - Erklärung: Kraft und Gegenkraft sind gleich groß, auch bei sehr verschiedenen Körpern.
 - Link: [../?via=tutor#lkw-fahrrad](../?via=tutor#lkw-fahrrad)
 
@@ -182,11 +182,11 @@ Nr. | angaben | Lösung | F6
 - Aufgabe: Du stehst auf Rollschuhen vor einer festen Wand und drückst mit den Händen gegen sie. Was passiert, und warum?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Nichts, denn die Wand ist fest und gibt keine Kraft ab. – Auch eine feste Wand übt eine Kraft aus. Sie gibt nur kaum nach.
-  - ✓ Du rollst von der Wand weg, denn die Wand drückt mit gleicher Kraft auf deine Hände zurück. – Die Gegenkraft greift an dir an und ändert dein Tempo.
-  - ✗ Du rollst zur Wand hin, denn deine Kraft zieht dich mit. – Deine Kraft greift an der Wand an, nicht an dir.
+  - ✗ Nichts passiert, denn eine feste Wand gibt keine Kraft ab. – Auch eine feste Wand übt eine Kraft aus. Sie gibt nur kaum nach.
+  - ✓ Du rollst weg, denn die Wand drückt mit gleicher Kraft zurück. – Die Gegenkraft greift an dir an und ändert dein Tempo.
+  - ✗ Du rollst zur Wand hin, denn deine eigene Kraft zieht dich mit. – Deine Kraft greift an der Wand an, nicht an dir.
   - ✗ Du rollst nicht, denn deine Kraft und die Gegenkraft heben sich auf. – Die Kraft der Wand wirkt auf dich allein.
-- Lösung: Du rollst von der Wand weg, denn die Wand drückt mit gleicher Kraft auf deine Hände zurück.
+- Lösung: Du rollst weg, denn die Wand drückt mit gleicher Kraft zurück.
 - Erklärung: Die Gegenkraft der Wand greift an dir an.
 - Link: [../?via=tutor#rollschuh-wand](../?via=tutor#rollschuh-wand)
 
@@ -195,11 +195,11 @@ Nr. | angaben | Lösung | F6
 - Aufgabe: Ein Stein liegt auf einem Tisch. Die Erde zieht ihn nach unten, der Tisch drückt ihn nach oben. Jonas sagt, das seien Kraft und Gegenkraft, denn beide sind gleich groß und zeigen in entgegengesetzte Richtungen. Stimmt das?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Ja, mehr als gleicher Betrag und entgegengesetzte Richtung braucht ein Paar nicht. – Die Kräfte müssen an zwei verschiedenen Körpern angreifen.
-  - ✓ Nein, denn beide Kräfte greifen am Stein an. Ein Paar greift an zwei Körpern an. – Zur Kraft der Erde auf den Stein gehört die Kraft des Steins auf die Erde.
-  - ✗ Nein, denn der Tisch drückt stärker als die Erde zieht. – Die beiden sind gleich groß, bilden aber kein Paar.
+  - ✗ Ja, beide haben denselben Betrag und entgegengesetzte Richtungen, mehr braucht ein Paar nicht. – Prüfe, woran die beiden Kräfte angreifen.
+  - ✗ Nein, denn die Erde ist viel schwerer als der Tisch, also sind die Kräfte nicht gleich groß. – Die beiden sind gleich groß, bilden aber kein Paar. Die Masse legt den Betrag nicht fest.
   - ✗ Ja, denn der Stein ruht, also müssen es Kraft und Gegenkraft sein. – Dass der Stein ruht, sagt nichts darüber, ob die Kräfte ein Paar sind.
-- Lösung: Nein, denn beide Kräfte greifen am Stein an. Ein Paar greift an zwei Körpern an.
+  - ✓ Nein, denn beide Kräfte greifen am Stein an, ein Paar braucht zwei verschiedene Körper. – Zur Kraft der Erde auf den Stein gehört die Kraft des Steins auf die Erde.
+- Lösung: Nein, denn beide Kräfte greifen am Stein an, ein Paar braucht zwei verschiedene Körper.
 - Erklärung: Zwei Kräfte am selben Körper sind kein Paar.
 - Link: [../?via=tutor#jonas-tisch](../?via=tutor#jonas-tisch)
 

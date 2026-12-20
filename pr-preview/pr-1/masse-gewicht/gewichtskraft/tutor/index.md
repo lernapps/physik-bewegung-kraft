@@ -53,7 +53,7 @@ Interaktiv: Ein Körper von 5 kg hängt an einem Kraftmesser. Auf der Erde (10 N
 
 ### Zwei verschiedene Größen
 
-Die **Masse** ist ein Maß für die Trägheit und die Schwere eines Körpers: Je größer sie ist, desto mehr Kraft braucht es, um sein Tempo zu ändern, und desto stärker zieht ihn ein Himmelskörper an. Du gibst sie in kg an und misst sie mit einer Waage. Sie ist überall gleich: auf der Erde, auf dem Mond und im All.
+Die **Masse** eines Körpers hat zwei Wirkungen. Die **Trägheit**: Je größer die Masse ist, desto mehr Kraft braucht es, um sein Tempo zu ändern. Die **Schwere**: Je größer die Masse ist, desto stärker zieht ihn ein Himmelskörper an. Du gibst die Masse in kg an und misst sie mit einer Waage. Sie ist überall gleich: auf der Erde, auf dem Mond und im All.
 Die **Gewichtskraft** ist die Kraft, mit der ein Himmelskörper einen Körper anzieht. Du gibst sie in N an und misst sie mit einem Kraftmesser. Wie stark der Ort zieht, sagt der **Ortsfaktor** $g$ in N je kg.
 
 Masse und Gewichtskraft:
@@ -68,9 +68,9 @@ Der Ortsfaktor g (gerundet):
 - Mond | 1,6
 - Mars | 3,7
 
-Dieselbe Kiste mit 2 kg steht auf dem Mond. Die Balkenwaage vergleicht sie mit Wägestücken. Sie zeigt dort dasselbe wie auf der Erde: 2 kg. Der Kraftmesser zeigt auf dem Mond nur 3,2 N, auf der Erde wären es 20 N.
+Dieselbe Kiste mit 2 kg steht auf dem Mond. Die Balkenwaage vergleicht sie mit Gewichtsstücken. Sie zeigt dort dasselbe wie auf der Erde: 2 kg. Der Kraftmesser zeigt auf dem Mond nur 3,2 N, auf der Erde wären es 20 N.
 
-Interaktiv: Eine Balkenwaage auf dem Mond ist im Gleichgewicht, wenn auf der anderen Seite zwei Wägestücke zu je 1000 g liegen. Die Kiste hat 2 kg, genau wie auf der Erde.
+Interaktiv: Eine Balkenwaage auf dem Mond ist im Gleichgewicht, wenn auf der anderen Seite zwei Gewichtsstücke zu je 1000 g liegen. Die Kiste hat 2 kg, genau wie auf der Erde.
 
 Interaktiv: Ein Kraftmesser auf dem Mond zeigt für die Kiste von 2 kg eine Kraft von 3,2 N.
 
@@ -106,9 +106,9 @@ Im Alltag sagt man „wiegen“ und meint die Masse in kg. In der Physik sind Ma
 - Aufgabe: Eine Kiste wird von der Erde zum Mars gebracht. Was ändert sich dabei?
 - Antwortformat: alle richtigen Antworten wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Die Anzeige einer Balkenwaage. – Überlege, was die Balkenwaage vergleicht. Kiste und Wägestücke stehen am selben Ort.
+  - ✗ Die Anzeige einer Balkenwaage mit Stücken. – Überlege, was die Balkenwaage vergleicht. Kiste und Gewichtsstücke stehen am selben Ort.
   - ✓ Die Gewichtskraft der Kiste. – Der Mars zieht mit 3,7 N je kg, die Erde mit 10 N je kg.
-  - ✗ Die Masse der Kiste. – Die Masse gehört zur Kiste selbst. Prüfe, ob sich an der Kiste etwas ändert, wenn sie den Ort wechselt.
+  - ✗ Die Masse der Kiste in kg. – Die Masse gehört zur Kiste selbst. Prüfe, ob sich an der Kiste etwas ändert, wenn sie den Ort wechselt.
   - ✓ Die Anzeige eines Kraftmessers. – Der Kraftmesser zeigt die Gewichtskraft, und die ist am Mars kleiner.
 - Lösung: Die Gewichtskraft der Kiste.; Die Anzeige eines Kraftmessers.
 - Erklärung: Die Gewichtskraft und die Anzeige des Kraftmessers ändern sich. Die Masse und die Anzeige der Balkenwaage bleiben gleich.
@@ -119,7 +119,7 @@ Im Alltag sagt man „wiegen“ und meint die Masse in kg. In der Physik sind Ma
 - Aufgabe: Ein Körper von 3 kg hängt an drei Orten am Kraftmesser. Ordne jeder Anzeige den Ort zu.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: Der Kraftmesser zeigt 11,1 N – Mars; Der Kraftmesser zeigt 30 N – Erde; Der Kraftmesser zeigt 4,8 N – Mond
-- Erklärung: Die N je kg ergeben sich aus der Anzeige durch die Masse. Sie sind auf der Erde 10, auf dem Mond 1,6 und auf dem Mars 3,7.
+- Erklärung: Teile jede Anzeige durch 3 kg: 30 N gibt 10 N/kg (Erde), 4,8 N gibt 1,6 (Mond), 11,1 N gibt 3,7 (Mars).
 - Link: [../?via=tutor#ort-aus-anzeige](../?via=tutor#ort-aus-anzeige)
 
 ### Aufgabe federwaage-mond
@@ -127,10 +127,10 @@ Im Alltag sagt man „wiegen“ und meint die Masse in kg. In der Physik sind Ma
 - Aufgabe: Eine Federwaage mit einer Skala in kg zeigt für einen Obstkorb auf der Erde 2 kg. Sie wird mit dem Korb auf den Mond gebracht. Was zeigt sie dort?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Wieder 2 kg, denn die Masse des Korbs bleibt gleich. – Prüfe, was die Feder dehnt. Misst sie eine Masse oder eine Kraft?
+  - ✗ Wieder 2 kg, denn die Masse des Korbs bleibt auf dem Mond gleich. – Prüfe, was die Feder dehnt. Misst sie eine Masse oder eine Kraft?
+  - ✗ Mehr als 2 kg, denn der Mond zieht den Korb dort stärker an. – Vergleiche die N je kg von Mond und Erde in der Tabelle.
   - ✗ Weniger als 2 kg, denn der Korb hat auf dem Mond weniger Masse. – Die Masse des Korbs ändert sich nicht. Überlege, was sich sonst am Mond ändert.
-  - ✗ Mehr als 2 kg, denn der Mond zieht den Korb stärker an. – Vergleiche die N je kg von Mond und Erde in der Tabelle.
-  - ✓ Weniger als 2 kg, denn die Feder misst die Gewichtskraft, und die ist auf dem Mond kleiner. – Die Skala in kg gilt nur auf der Erde. Die Masse des Korbs bleibt gleich.
-- Lösung: Weniger als 2 kg, denn die Feder misst die Gewichtskraft, und die ist auf dem Mond kleiner.
+  - ✓ Weniger als 2 kg, denn die Feder misst Kräfte, keine Massen. – Die Skala in kg gilt nur auf der Erde. Die Masse des Korbs bleibt gleich, seine Gewichtskraft nicht.
+- Lösung: Weniger als 2 kg, denn die Feder misst Kräfte, keine Massen.
 - Erklärung: Die Federwaage zeigt die Gewichtskraft in der Skala der Erde. Auf dem Mond ist die Gewichtskraft kleiner, die Masse nicht.
 - Link: [../?via=tutor#federwaage-mond](../?via=tutor#federwaage-mond)

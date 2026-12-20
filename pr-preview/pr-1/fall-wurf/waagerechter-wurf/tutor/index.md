@@ -58,7 +58,7 @@ Interaktiv: Eine Kugel verlässt einen 20 m hohen Turm auf der Erde waagerecht m
 Die Schatten am Boden haben gleiche Abstände: Waagerecht wirkt keine Kraft (die Luft lassen wir weg), die Kugel fliegt **gleichförmig**. Die Schatten an der Wand rücken auseinander: Senkrecht fällt die Kugel **frei**.
 Beide Bewegungen laufen zugleich und stören sich nicht. Das heißt **Überlagerung**.
 
-Die Flugzeit ist die Fallzeit aus der Höhe $h$. Das Tempo $v$ beim Abwurf ändert sie nicht. In dieser Zeit fliegt die Kugel mit $v$ nach vorn. Für $g$ gilt 10 m/s² auf der Erde, 1,6 m/s² auf dem Mond, 3,7 m/s² auf dem Mars.
+Die Flugzeit ist die Fallzeit aus der Höhe $h$. Das Tempo $v$ beim Abwurf ändert sie nicht. In dieser Zeit fliegt die Kugel mit $v$ nach vorn. Die Fallzeit kennst du vom freien Fall: Aus $h = \frac{1}{2} \cdot g \cdot t^2$ folgt $t^2 = \frac{2 \cdot h}{g}$, und die Wurzel daraus ist $t$. Für $g$ gilt 10 m/s² auf der Erde, 1,6 m/s² auf dem Mond, 3,7 m/s² auf dem Mars.
 
 $t = \sqrt{\frac{2 \cdot h}{g}}$
 
@@ -88,11 +88,11 @@ Wer schneller wirft, fliegt weiter, aber nicht länger.
 - Aufgabe: Zwei Kugeln sind gleich hoch. Die eine wird losgelassen, die andere im selben Moment waagerecht mit großem Tempo abgeworfen. Welche kommt zuerst unten an?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✓ Beide kommen gleichzeitig an, denn sie fallen gleich lange. – Senkrecht fallen beide aus derselben Höhe mit demselben g. Das waagerechte Tempo bringt nur Weite.
   - ✗ Die losgelassene, denn die geworfene hat den längeren Weg. – Betrachte nur die senkrechte Bewegung. Was ist dafür bei beiden Kugeln gleich?
-  - ✗ Die geworfene, denn sie hat mehr Tempo. – Prüfe, ob das waagerechte Tempo etwas an der senkrechten Bewegung ändert.
-  - ✓ Beide kommen gleichzeitig an. – Senkrecht fallen beide aus derselben Höhe mit demselben g. Das waagerechte Tempo bringt nur Weite.
+  - ✗ Die geworfene, denn sie hat mehr Tempo und ist schneller unten. – Prüfe, ob das waagerechte Tempo etwas an der senkrechten Bewegung ändert.
   - ✗ Das hängt vom Tempo ab. Je schneller geworfen, desto später landet die Kugel. – Überlege, wovon die Fallzeit abhängt, und ob das Tempo dazugehört.
-- Lösung: Beide kommen gleichzeitig an.
+- Lösung: Beide kommen gleichzeitig an, denn sie fallen gleich lange.
 - Erklärung: Die senkrechte Bewegung ist ein freier Fall, ganz gleich, wie schnell die Kugel nach vorn fliegt.
 - Link: [../?via=tutor#zugleich-unten](../?via=tutor#zugleich-unten)
 
@@ -104,9 +104,9 @@ Wer schneller wirft, fliegt weiter, aber nicht länger.
   - ✗ Der senkrechte Abstand benachbarter Punkte bleibt gleich. – Senkrecht ist die Bewegung ein freier Fall. Wie entwickelt sich beim freien Fall das Tempo?
   - ✓ Der waagerechte Abstand benachbarter Punkte bleibt gleich. – Waagerecht wirkt keine Kraft. In gleicher Zeit fliegt die Kugel gleich weit.
   - ✗ Die Kugel fliegt erst waagerecht, dann fällt sie senkrecht. – Prüfe, wann der Fall beginnt. Wirkt die Gewichtskraft erst später?
-  - ✓ Der senkrechte Abstand benachbarter Punkte wird von Punkt zu Punkt größer. – Das Tempo nach unten wächst wie beim freien Fall. In gleicher Zeit fällt die Kugel weiter.
+  - ✓ Der senkrechte Abstand wird von Punkt zu Punkt größer. – Das Tempo nach unten wächst wie beim freien Fall. In gleicher Zeit fällt die Kugel weiter.
   - ✗ Der waagerechte Abstand wird kleiner, weil die Kugel langsamer wird. – Überlege, welche Kraft waagerecht wirkt und was ohne Kraft mit dem Tempo geschieht.
-- Lösung: Der waagerechte Abstand benachbarter Punkte bleibt gleich.; Der senkrechte Abstand benachbarter Punkte wird von Punkt zu Punkt größer.
+- Lösung: Der waagerechte Abstand benachbarter Punkte bleibt gleich.; Der senkrechte Abstand wird von Punkt zu Punkt größer.
 - Erklärung: Waagerecht gleiche Abstände, senkrecht wachsende Abstände. Beides gilt zugleich.
 - Link: [../?via=tutor#spur-abstaende](../?via=tutor#spur-abstaende)
 
@@ -116,9 +116,9 @@ Wer schneller wirft, fliegt weiter, aber nicht länger.
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✗ Auf der Erde, denn dort zieht die Gewichtskraft die Kugel stärker nach vorn. – Die Gewichtskraft zeigt nach unten. Nach vorn wirkt keine Kraft.
-  - ✓ Auf dem Mond, denn die Kugel fällt dort langsamer und fliegt länger. – Die Flugzeit ist die Fallzeit, und die ist mit kleinerem g länger.
   - ✗ Gleich weit, denn das waagerechte Tempo ist gleich. – Das Tempo ist gleich, die Flugzeit nicht. Wovon hängt sie ab?
   - ✗ Auf der Erde, denn dort fällt sie schneller und kommt zuerst unten an. – Prüfe, was eine kürzere Flugzeit für die Weite heißt, wenn das Tempo gleich ist.
+  - ✓ Auf dem Mond, denn die Kugel fällt dort langsamer und fliegt länger. – Die Flugzeit ist die Fallzeit, und die ist mit kleinerem g länger.
 - Lösung: Auf dem Mond, denn die Kugel fällt dort langsamer und fliegt länger.
 - Erklärung: Weite ist Tempo mal Flugzeit. Das Tempo ist gleich, nur die Flugzeit ist auf dem Mond länger.
 - Link: [../?via=tutor#mond-oder-erde](../?via=tutor#mond-oder-erde)

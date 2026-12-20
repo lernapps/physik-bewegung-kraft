@@ -400,13 +400,13 @@ Nr. | t | v | Lösung | F1 | F2
 
 ### Aufgabe umrechnen-fehler
 
-- Aufgabe: Jonas rechnet: 15 m/s sind 15 : 3,6 = 4,2 km/h. Was ist an seiner Rechnung falsch?
+- Aufgabe: Jonas sagt: 15 m/s sind 15 km/h, denn man ersetzt nur Meter durch Kilometer und Sekunde durch Stunde. Was ist daran falsch?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Nichts. Ein Kilometer ist größer als ein Meter, deshalb muss die Zahl in km/h kleiner werden. – Auch die Stunde ist größer als die Sekunde. In einer Stunde legt der Körper viel mehr Strecke zurück als in einer Sekunde.
-  - ✗ Er muss mit 3600 multiplizieren, denn eine Stunde hat 3600 Sekunden. Das ergibt 54 000 km/h. – Eine Stunde hat 3600 s. Aber die Strecke wird auch von Metern in Kilometer umgerechnet. Beides wirkt zusammen.
-  - ✓ Er muss mit 3,6 multiplizieren, denn von m/s nach km/h wird die Zahl größer. – In einer Stunde legt der Körper 3600 mal so viel Strecke in Metern zurück wie in einer Sekunde. In Kilometern ist das 3,6 mal so viel.
-  - ✗ Er muss mit 60 multiplizieren, denn eine Minute hat 60 Sekunden. Das ergibt 900 km/h. – Mal 60 ergibt Meter pro Minute, nicht km/h. Auch die Meter müssen in Kilometer umgerechnet werden.
-- Lösung: Er muss mit 3,6 multiplizieren, denn von m/s nach km/h wird die Zahl größer.
-- Erklärung: Von m/s nach km/h multiplizierst du mit 3,6, denn 1 m/s sind 3,6 km/h.
+  - ✗ Nichts. Man ersetzt nur Meter durch Kilometer und Sekunde durch Stunde, die Zahl bleibt dabei gleich. – Kilometer und Stunde sind nicht im gleichen Maß größer als Meter und Sekunde. Wie viele Meter und wie viele Sekunden stecken in ihnen?
+  - ✓ In einer Stunde legt er 3600-mal so viel Strecke zurück, ein Kilometer ist aber nur 1000-mal so lang wie ein Meter. – Beide Umrechnungen wirken zusammen und gleichen sich nicht aus.
+  - ✗ Die Stunde ist länger als die Sekunde, also wird die Zahl kleiner. Jonas muss durch 3,6 teilen und kommt auf 4,2 km/h. – Die längere Zeit bringt mehr Strecke ein, nicht weniger. Was geschieht mit der Zahl, wenn die Zeiteinheit größer wird?
+  - ✗ Er hat die Stunde vergessen. Eine Stunde hat 3600 Sekunden, also mal 3600. Dann sind es 54 000 km/h. – Mal 3600 gibt Meter pro Stunde, nicht Kilometer. Auch die Strecke muss in Kilometer umgerechnet werden.
+- Lösung: In einer Stunde legt er 3600-mal so viel Strecke zurück, ein Kilometer ist aber nur 1000-mal so lang wie ein Meter.
+- Erklärung: Von m/s nach km/h gilt mal 3,6. Die Zeit bringt den Faktor 3600, die Umrechnung in Kilometer nimmt 1000 weg.
 - Link: [../?via=tutor#umrechnen-fehler](../?via=tutor#umrechnen-fehler)

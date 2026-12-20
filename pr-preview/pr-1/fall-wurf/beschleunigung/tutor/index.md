@@ -90,10 +90,10 @@ Rechne km/h zuerst in m/s um (km/h geteilt durch 3,6). Bremst ein Auto, wird das
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✗ Der Zug hat die größere Beschleunigung, denn er ist schneller. – Das Tempo des Zuges bleibt gleich. Die Beschleunigung misst, wie sich das Tempo ändert, nicht wie groß es ist.
+  - ✓ Das Fahrrad beschleunigt mit 2 m/s², der Zug gar nicht. – Das Fahrrad ändert sein Tempo um 4 m/s in 2 s, also um 2 m/s je Sekunde. Der Zug ändert sein Tempo nicht.
   - ✗ Der Zug hat 30 m/s², denn er legt jede Sekunde 30 m zurück. – 30 m je Sekunde ist sein Tempo. Die Änderung seines Tempos ist 0.
   - ✗ Das Fahrrad beschleunigt mit 4 m/s², weil es nach 2 s 4 m/s hat. – 4 m/s ist die Änderung in 2 s. Die Beschleunigung ist die Änderung in einer Sekunde.
-  - ✓ Das Fahrrad beschleunigt mit 2 m/s², der Zug beschleunigt nicht. – Das Fahrrad ändert sein Tempo um 4 m/s in 2 s, also um 2 m/s je Sekunde. Der Zug ändert sein Tempo nicht.
-- Lösung: Das Fahrrad beschleunigt mit 2 m/s², der Zug beschleunigt nicht.
+- Lösung: Das Fahrrad beschleunigt mit 2 m/s², der Zug gar nicht.
 - Erklärung: Die Beschleunigung ist die Änderung des Tempos in einer Sekunde. Ein hohes Tempo allein heißt nicht, dass ein Körper beschleunigt.
 - Link: [../?via=tutor#tempo-oder-aenderung](../?via=tutor#tempo-oder-aenderung)
 
@@ -303,7 +303,7 @@ Nr. | v0 | t | v1 | Lösung | F1 | F2 | F3
 
 ### Aufgabe bremsen-beschleunigung
 
-- Aufgabe: Ein Auto bremst gleichmäßig. Die Tabelle zeigt sein Tempo zu drei Zeiten. Wie groß ist seine Beschleunigung in m/s²?
+- Aufgabe: Ein Auto bremst gleichmäßig. Die Tabelle zeigt sein Tempo zu drei Zeiten. Gib seine Beschleunigung in m/s² an.
 - Antwortformat: eine Zahl eintippen (m/s²)
 - Lösung: −3 m/s² (erlaubte Abweichung: 0,05 m/s²)
 - Erklärung: Das Tempo ändert sich in 5 s um $\Delta v = -15$ m/s. Also ist $a = -15 / 5 = -3$ m/s².

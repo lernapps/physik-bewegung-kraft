@@ -70,7 +70,7 @@ Ein Klotz von 4 kg gleitet über Holz. Der Regler „Zugkraft“ stellt den Zug 
 
 Interaktiv: Ein Klotz von 4 kg gleitet mit 4 m/s über Holz, die Reibung ist 10 N. Ohne Zug steht er nach 1,6 s. Bei 10 N Zug sind Zug und Reibung gleich groß, die Gesamtkraft ist 0 N, und das Tempo bleibt an allen Punkten 4 m/s. Bei mehr als 10 N Zug wird der Klotz schneller.
 
-Auch am Seil von der Seite davor siehst du es. Stelle zwei gleiche Kräfte ein: Die Gesamtkraft an der Seilmitte ist 0 N, die Kräfte heben sich auf. Mache dann eine Kraft größer: Die Gesamtkraft ist nicht mehr 0 N, und die Geschwindigkeit der Seilmitte würde sich ändern.
+Auch am Seil der Seite „Kräfte zusammensetzen“ siehst du es. Stelle zwei gleiche Kräfte ein: Die Gesamtkraft an der Seilmitte ist 0 N, die Kräfte heben sich auf. Mache dann eine Kraft größer: Die Gesamtkraft ist nicht mehr 0 N, und die Geschwindigkeit der Seilmitte würde sich ändern.
 
 Interaktiv: Mannschaft A zieht mit 300 N nach links, Mannschaft B mit 300 N nach rechts. Die Gesamtkraft an der Seilmitte ist 0 N, die Kräfte heben sich auf. Zieht B mit 400 N, ist die Gesamtkraft 100 N nach rechts.
 
@@ -152,11 +152,11 @@ Nr. | angaben | Lösung | F4
 - Aufgabe: Ein Auto fährt auf gerader Straße mit gleichbleibenden 20 m/s. Der Motor zieht es mit 900 N nach vorn. Reibung und Luftwiderstand bremsen es zusammen mit 900 N. Was folgt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Das Auto wird schneller, denn der Motor wirkt die ganze Zeit nach vorn. – Vergleiche den Antrieb mit den bremsenden Kräften.
-  - ✓ Das Auto behält Tempo und Richtung, denn Antrieb und Bremskräfte gleichen sich aus. – Die Kräfte wirken, aber ihre Wirkung hebt sich auf. Die Geschwindigkeit bleibt gleich.
+  - ✗ Das Auto wird schneller, denn der Motor zieht es die ganze Zeit nach vorn. – Vergleiche den Antrieb mit den bremsenden Kräften.
+  - ✓ Das Auto behält Tempo und Richtung, denn die Kräfte gleichen sich aus. – Die Kräfte wirken, aber ihre Wirkung hebt sich auf. Die Geschwindigkeit bleibt gleich.
   - ✗ Das Auto bleibt bald stehen, denn bei Kräftegleichgewicht ruht ein Körper. – Was sagt das Trägheitsprinzip über einen bewegten Körper im Gleichgewicht?
-  - ✗ Das Auto fährt nur weiter, wenn der Motor etwas mehr als 900 N aufbringt. – Was würde mehr Antrieb als Bremskraft mit dem Tempo machen?
-- Lösung: Das Auto behält Tempo und Richtung, denn Antrieb und Bremskräfte gleichen sich aus.
+  - ✗ Das Auto fährt nur weiter, wenn der Motor mehr als die 900 N aufbringt. – Was würde mehr Antrieb als Bremskraft mit dem Tempo machen?
+- Lösung: Das Auto behält Tempo und Richtung, denn die Kräfte gleichen sich aus.
 - Erklärung: Gleiche Kräfte in entgegengesetzter Richtung geben die Gesamtkraft 0 N. Die Geschwindigkeit bleibt gleich.
 - Link: [../?via=tutor#auto-gleichbleibend](../?via=tutor#auto-gleichbleibend)
 

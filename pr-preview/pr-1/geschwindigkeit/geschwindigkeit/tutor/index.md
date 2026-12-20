@@ -89,11 +89,11 @@ Strecke für eine Sekunde aus. Erst dann zeigt die Zahl, wer schneller ist.
 - Aufgabe: Ein Auto fährt 6 m/s. Die Kamera blitzt zuerst alle 1 s. Du stellst sie auf alle 0,5 s um. Das Auto fährt unverändert weiter. Was passiert mit der Spur?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Die Punkte liegen 3 m auseinander, das Auto ist langsamer geworden. – Die Kamera ändert nur, wie oft sie blitzt. Das Auto fährt gleich schnell.
+  - ✓ Die Punkte liegen 3 m auseinander, das Tempo bleibt 6 m/s. – In 0,5 s legt das Auto halb so viel Strecke zurück wie in 1 s. Die Geschwindigkeit hängt nicht von der Kamera ab.
+  - ✗ Die Punkte liegen 3 m auseinander, das Auto ist also langsamer geworden. – Die Kamera ändert nur, wie oft sie blitzt. Das Auto fährt gleich schnell.
   - ✗ Die Punkte liegen weiter 6 m auseinander, weil das Auto gleich schnell bleibt. – Du hast den neuen Takt nicht beachtet. Wovon hängt der Abstand zweier Punkte ab?
-  - ✓ Die Punkte liegen 3 m auseinander, die Geschwindigkeit bleibt 6 m/s. – In 0,5 s legt das Auto halb so viel Strecke zurück wie in 1 s. Die Geschwindigkeit hängt nicht von der Kamera ab.
   - ✗ Die Punkte liegen 12 m auseinander, weil doppelt so oft geblitzt wird. – Bei doppelt so vielen Blitzen sind die Abstände kleiner, nicht größer. Dieselbe Strecke wird auf mehr Punkte verteilt.
-- Lösung: Die Punkte liegen 3 m auseinander, die Geschwindigkeit bleibt 6 m/s.
+- Lösung: Die Punkte liegen 3 m auseinander, das Tempo bleibt 6 m/s.
 - Erklärung: Der Takt bestimmt, wie viel Strecke zwischen zwei Punkten liegt. Die Geschwindigkeit ist die Strecke je Sekunde und bleibt gleich.
 - Link: [../?via=tutor#takt-aendern](../?via=tutor#takt-aendern)
 

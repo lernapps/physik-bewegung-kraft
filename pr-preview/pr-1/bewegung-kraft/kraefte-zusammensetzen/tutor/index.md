@@ -46,14 +46,14 @@ Kräfte in einer Linie addieren oder abziehen, das Kräfteparallelogramm zeichne
 Nach dieser Seite kannst du Kräfte auf einen Körper zu einer Gesamtkraft zusammensetzen und erkennen, wann Kräftegleichgewicht herrscht.
 Du weißt schon: Ein Kraftpfeil zeigt mit der Länge den Betrag in N und mit der Spitze die Richtung.
 
-Das Seil ist ein Modell für zwei Kräfte an einem Körper: Wir betrachten nur die Seilmitte, an der zwei Mannschaften ziehen. Die Pfeile dort zeigen die Kraft von A nach links und die von B nach rechts. Die Regler „Kraft von A“ und „Kraft von B“ stellen beide ein, der Maßstab unten zeigt die Länge von 100 N. Unter dem Bild steht die Gesamtkraft. (Beim echten Tauziehen zählt auch der Stand auf dem Boden.)
+Das Seil ist ein Modell für zwei Kräfte an einem Körper: Wir betrachten nur die Seilmitte, an der zwei Mannschaften ziehen. Die Pfeile dort zeigen die Kraft von A nach links und die von B nach rechts. Die Regler „Kraft von A“ und „Kraft von B“ stellen beide ein, der Maßstab unten zeigt die Länge von 100 N. Unter dem Bild steht die Gesamtkraft. Das Lineal unter dem Seil misst den Weg der Seilmitte ab „Start“ (erst in der Übung nötig).
 Stelle erst verschiedene, dann gleiche Kräfte ein.
 
 Interaktiv: Mannschaft A zieht mit 200 N nach links, Mannschaft B mit 350 N nach rechts. Die Gesamtkraft an der Seilmitte ist 150 N nach rechts. Bei zwei gleichen Kräften ist die Gesamtkraft 0 N, es gibt keine Richtung.
 
 ### Die Gesamtkraft
 
-Alle Kräfte an einem Körper kannst du durch eine einzige Kraft ersetzen, die **Gesamtkraft** $F_{\text{ges}}$. Sie wirkt wie alle zusammen.
+Alle Kräfte an einem Körper kannst du durch eine einzige Kraft ersetzen, die **Gesamtkraft** $F_{\text{ges}}$.
 Zeigen zwei Kräfte in dieselbe Richtung, addierst du die Beträge. Zeigen sie gegeneinander, ziehst du die kleinere von der größeren ab. Die Gesamtkraft zeigt dann wie die größere.
 
 Zwei Kräfte in einer Linie:
@@ -67,7 +67,7 @@ Ist die Gesamtkraft 0 N, herrscht **Kräftegleichgewicht**: Die Kräfte heben ih
 
 **Merke: Merke**
 
-Die Gesamtkraft ist kleiner als die größere Einzelkraft, weil die Gegenkraft abgezogen wird. Beträge addierst du nur, wenn die Kräfte in dieselbe Richtung zeigen.
+Die Gesamtkraft ist bei Gegenkräften kleiner als die größere Einzelkraft. Beträge addierst du nur, wenn die Kräfte in dieselbe Richtung zeigen.
 
 ### Kräfte im Winkel
 
@@ -182,14 +182,14 @@ Nr. | angaben | Lösung | F2 | F3
 
 ### Aufgabe moegliche-gesamtkraft
 
-- Aufgabe: Zwei Kräfte mit 30 N und 40 N greifen an einem Körper an. Der Winkel zwischen ihnen kann beliebig sein. Welche Gesamtkraft kann sich ergeben?
+- Aufgabe: Zwei Kräfte mit 30 N und 40 N greifen an einem Körper an. Der Winkel zwischen ihnen kann beliebig sein. Welche Aussage über die Gesamtkraft stimmt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ 5 N, wenn die Kräfte fast gegeneinander zeigen. – Am kleinsten wird die Gesamtkraft bei genau entgegengesetzten Kräften. Wie groß ist sie dann?
-  - ✗ 0 N, denn zwei Kräfte können sich immer aufheben. – Aufheben können sich nur gleich große Kräfte, die gegeneinander zeigen. Hier sind die Beträge verschieden.
-  - ✓ 50 N, wenn die Kräfte im rechten Winkel stehen. – Zwischen den Grenzfällen bei 0° und 180° liegen alle anderen Winkel.
-  - ✗ 80 N, wenn die Kräfte in dieselbe Richtung zeigen. – Zeigen beide in dieselbe Richtung, addierst du die Beträge. Wie viel ergibt das?
-- Lösung: 50 N, wenn die Kräfte im rechten Winkel stehen.
+  - ✗ Sie beträgt immer 70 N, weil sich die Beträge addieren. – Beträge addierst du nur, wenn beide Kräfte in dieselbe Richtung zeigen. Was gilt bei anderen Winkeln?
+  - ✓ Sie kann 50 N betragen, wenn die Kräfte im rechten Winkel stehen. – Zwischen den Grenzfällen bei 0° und 180° liegen alle anderen Winkel.
+  - ✗ Sie kann 5 N betragen, wenn die Kräfte fast gegeneinander zeigen. – Am kleinsten wird die Gesamtkraft bei genau entgegengesetzten Kräften. Wie groß ist sie dann?
+  - ✗ Sie kann 0 N betragen, wenn die Kräfte genau gegeneinander zeigen. – Aufheben können sich nur gleich große Kräfte, die gegeneinander zeigen. Hier sind die Beträge verschieden.
+- Lösung: Sie kann 50 N betragen, wenn die Kräfte im rechten Winkel stehen.
 - Erklärung: Die Gesamtkraft liegt zwischen der Differenz (10 N bei 180°) und der Summe (70 N bei 0°). Bei 90° sind es 50 N.
 - Link: [../?via=tutor#moegliche-gesamtkraft](../?via=tutor#moegliche-gesamtkraft)
 

@@ -246,13 +246,13 @@ Nr. | a | b | Lösung | F1 | F2
 
 ### Aufgabe knete-wurst
 
-- Aufgabe: Auf der linken Schale der Waage über dieser Frage liegt eine Kugel aus Knete. Du rollst die Kugel zu einer langen dünnen Wurst und legst sie wieder links auf. Nichts geht verloren. Was zeigt der Balken?
+- Aufgabe: Auf der linken Schale der Waage über dieser Frage liegt eine Kugel aus Knete. Du rollst die Kugel mit den Händen zu einer langen dünnen Wurst und legst sie wieder links auf. Was zeigt der Balken?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✗ Er senkt sich nach links, weil die Wurst länger ist und mehr Platz braucht. – Wie viel Platz ein Körper braucht, sagt nichts über seine Masse. Die Waage vergleicht Massen.
-  - ✗ Er senkt sich nach rechts, weil die dünne Wurst weniger Knete hat als die dicke Kugel. – Beim Rollen wird die Knete nur umgeformt. Überlege, ob dabei etwas dazukommt oder wegfällt.
+  - ✗ Er bleibt waagerecht, denn länger und dünner gleicht sich genau aus. – Die Form spielt für die Masse keine Rolle, auch nicht als Ausgleich. Woran hängt sie dann?
+  - ✗ Er senkt sich nach rechts, weil die dünne Wurst weniger Knete hat als die dicke Kugel. – Überlege, ob beim Rollen mit den Händen etwas dazukommt oder wegfällt.
   - ✓ Er bleibt waagerecht, denn es ist dieselbe Knete, nur in anderer Form. – Die Masse hängt an der Knete selbst, nicht an ihrer Form.
-  - ✗ Er schwankt und bleibt irgendwo stehen, denn die Form ändert die Masse ein wenig. – Die Form ändert die Masse nicht, auch nicht ein wenig.
 - Lösung: Er bleibt waagerecht, denn es ist dieselbe Knete, nur in anderer Form.
-- Erklärung: Die Masse gehört zum Körper und ändert sich nicht mit der Form.
+- Erklärung: Die Masse ändert sich nicht mit der Form.
 - Link: [../?via=tutor#knete-wurst](../?via=tutor#knete-wurst)

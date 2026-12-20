@@ -179,10 +179,10 @@ Nr. | angaben | Lösung | F8 | F9
 - Aufgabe: Mia hat zwei Klötze gleicher Masse aus demselben Holz, einen breiten und einen schmalen. Beide liegen auf demselben Boden. Mia sagt, der breite habe mehr Reibung, weil mehr Fläche den Boden berührt. Was stimmt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Mia hat recht. Mehr Fläche heißt mehr Reibung. – Die Reibung hängt vom Boden und davon ab, wie stark der Körper drückt. Die Größe der Fläche gehört nicht dazu.
-  - ✗ Mia irrt. Der schmale Klotz hat mehr Reibung, weil er auf kleinerer Fläche stärker drückt. – Beide Klötze drücken mit derselben Kraft auf den Boden, nur auf verschieden großer Fläche. Die Reibung ändert das nicht.
+  - ✗ Mia hat recht. Mehr Fläche heißt mehr Reibung. – Überlege, wovon die Reibung nach dem Text abhängt, und prüfe, ob sich einer dieser Punkte zwischen den Klötzen unterscheidet.
+  - ✗ Mia irrt. Der schmale Klotz hat mehr Reibung, weil er auf kleinerer Fläche stärker drückt. – Beide Klötze drücken mit derselben Kraft auf den Boden. Überlege, ob es für die Reibung zählt, auf wie viel Fläche sich das verteilt.
   - ✓ Mia irrt. Boden und Masse sind gleich, also haben beide dieselbe Reibung. – Die Fläche ändert die Reibung nicht, wie der Ziegel flach oder hochkant zeigt.
-  - ✗ Das lässt sich nicht sagen, denn man müsste die Breite genau kennen. – Die Breite hat keinen Einfluss. Es genügen Boden und Masse.
+  - ✗ Das lässt sich nicht sagen, denn man müsste die Breite genau kennen. – Prüfe, ob die Breite zu den Dingen gehört, von denen die Reibung abhängt.
 - Lösung: Mia irrt. Boden und Masse sind gleich, also haben beide dieselbe Reibung.
 - Erklärung: Die Reibung hängt vom Boden und von der Masse ab, nicht von der Größe der Fläche.
 - Link: [../?via=tutor#flaeche-breit](../?via=tutor#flaeche-breit)
