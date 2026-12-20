@@ -99,16 +99,16 @@ blocks:
         options:
           - text: Mia hat recht. Mehr Fläche heißt mehr Reibung.
             correct: false
-            info: Die Reibung hängt vom Boden und davon ab, wie stark der Körper drückt. Die Größe der Fläche gehört nicht dazu.
+            info: Überlege, wovon die Reibung nach dem Text abhängt, und prüfe, ob sich einer dieser Punkte zwischen den Klötzen unterscheidet.
           - text: Mia irrt. Der schmale Klotz hat mehr Reibung, weil er auf kleinerer Fläche stärker drückt.
             correct: false
-            info: Beide Klötze drücken mit derselben Kraft auf den Boden, nur auf verschieden großer Fläche. Die Reibung ändert das nicht.
+            info: Beide Klötze drücken mit derselben Kraft auf den Boden. Überlege, ob es für die Reibung zählt, auf wie viel Fläche sich das verteilt.
           - text: Mia irrt. Boden und Masse sind gleich, also haben beide dieselbe Reibung.
             correct: true
             info: Die Fläche ändert die Reibung nicht, wie der Ziegel flach oder hochkant zeigt.
           - text: Das lässt sich nicht sagen, denn man müsste die Breite genau kennen.
             correct: false
-            info: Die Breite hat keinen Einfluss. Es genügen Boden und Masse.
+            info: Prüfe, ob die Breite zu den Dingen gehört, von denen die Reibung abhängt.
         explanation: Die Reibung hängt vom Boden und von der Masse ab, nicht von der Größe der Fläche.
       - type: single-choice
         id: schrank-steht

@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du eine Bewegung in einem Weg-Zeit-Diagramm und in einem Geschwindigkeit-Zeit-Diagramm ablesen. Du weißt schon, wie du aus Strecke und Zeit das Tempo berechnest.
 
-          Ein Fahrrad fährt 3 s mit 4 m/s, steht 2 s und fährt dann 4 s mit 2 m/s weiter. Es bremst und fährt der Einfachheit halber ohne Übergang an. Oben steht das **Weg-Zeit-Diagramm** (s-t): waagerecht die Zeit $t$ in s, senkrecht der Weg $s$ in m, also wie weit das Fahrrad vom Start entfernt ist. Darunter steht das **Geschwindigkeit-Zeit-Diagramm** (v-t): senkrecht das Tempo $v$ in m/s. Unter beiden liegt die Bahn als gerade Linie mit dem Wagen. Der Regler „Zeit t“ schiebt die Zeit. Schiebe ihn langsam und achte auf beide Linien.
+          Ein Fahrrad fährt 3 s mit 4 m/s, steht dann 2 s still und fährt danach 4 s mit 2 m/s weiter. Das Tempo springt bei jedem Wechsel sofort auf den neuen Wert, ein Übergang wird nicht gezeichnet. Oben steht das **Weg-Zeit-Diagramm** (s-t): waagerecht die Zeit $t$ in s, senkrecht der Weg $s$ in m, also wie weit das Fahrrad vom Start entfernt ist. Darunter steht das **Geschwindigkeit-Zeit-Diagramm** (v-t): senkrecht das Tempo $v$ in m/s. Unter beiden liegt die Bahn als gerade Linie mit dem Wagen. Der Regler „Zeit t“ schiebt die Zeit. Schiebe ihn langsam und achte auf beide Linien.
       - type: vue-component
         id: diagramme-ausprobieren
         component: Diagramm
@@ -32,7 +32,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Ein Punkt im s-t-Diagramm sagt: Zu dieser Zeit ist das Fahrrad so weit vom Start entfernt. Das Tempo siehst du am Anstieg der Linie. Die gestrichelten Linien $\Delta t$ (Zeit) und $\Delta s$ (Weg) zeigen, wie viele Meter das Fahrrad in wie vielen Sekunden schafft. Wird die Linie steiler, wird das Fahrrad schneller. Wird sie flacher, wird es langsamer.
+          Ein Punkt im s-t-Diagramm sagt: Zu dieser Zeit ist das Fahrrad so weit vom Start entfernt. Das Tempo siehst du am Anstieg der Linie. Die gestrichelten Linien $\Delta t$ (Zeit) und $\Delta s$ (Weg) zeigen, wie viele Meter das Fahrrad in wie vielen Sekunden schafft. Wird die Linie steiler, wird das Fahrrad schneller. Wird sie flacher, wird es langsamer. Das Bild zeigt die Linie des ersten Abschnitts, in dem das Fahrrad 3 s lang mit gleichem Tempo fährt.
       - type: vue-component
         id: steigung-zeigen
         component: Diagramm
@@ -43,7 +43,7 @@ blocks:
             - { dauer: 3, v: 4 }
             - { dauer: 2, v: 0 }
             - { dauer: 4, v: 2 }
-          zeigen: [raster, werte, steigung]
+          zeigen: [raster, steigung]
           abschnitt: 0
           ohneKnopf: true
         nojs: |
@@ -97,14 +97,14 @@ blocks:
         options:
           - text: Lena hat recht, denn waagerecht heißt, dass sich nichts ändert.
             correct: false
-            info: Im v-t steht die Höhe der Linie für das Tempo. Was sich nicht ändert, ist das Tempo.
-          - text: Lena verwechselt die Diagramme. Das Fahrrad fährt in dieser Zeit mit 3 m/s weiter.
+            info: Prüfe, was auf der senkrechten Achse des v-t steht. Lies damit ab, was die Höhe der Linie bedeutet.
+          - text: "Lena irrt: Das Fahrrad fährt in dieser Zeit mit 3 m/s weiter."
             correct: true
             info: Im s-t wäre waagerecht Stehen. Im v-t liegt Stehen auf der Linie bei 0 m/s.
           - text: Lena hat recht, denn der Weg wächst in dieser Zeit nicht mehr.
             correct: false
             info: Bei 3 m/s legt das Fahrrad in jeder Sekunde 3 m zurück. Der Weg wächst also.
-          - text: Lena irrt sich, denn das Fahrrad wird in dieser Zeit schneller.
+          - text: "Lena irrt: Das Fahrrad wird in dieser Zeit immer schneller."
             correct: false
             info: Wird das Fahrrad schneller, steigt die Linie im v-t. Hier bleibt sie auf gleicher Höhe.
         explanation: Im v-t zeigt die Höhe das Tempo. Eine waagerechte Linie über 0 heißt gleiches Tempo.
@@ -138,16 +138,16 @@ blocks:
         id: schnittpunkt
         text: Zwei Fahrräder starten am selben Punkt. Das zweite startet 2 s später als das erste. Im Weg-Zeit-Diagramm schneiden sich die beiden Linien bei 4 s und 16 m. Das Diagramm des zweiten Fahrrads ist steiler. Was bedeutet das?
         options:
-          - text: Beide fahren ab 4 s gleich schnell.
-            correct: false
-            info: Der Schnittpunkt sagt etwas über den Weg, nicht über das Tempo. Das Tempo siehst du am Anstieg der Linien, und der ist verschieden.
-          - text: Das erste Fahrrad ist schneller, denn seine Linie beginnt früher.
-            correct: false
-            info: Wie früh eine Linie beginnt, sagt nichts über ihr Tempo. Vergleiche die Anstiege.
-          - text: Bei 4 s sind beide 16 m vom Start entfernt. Das zweite ist schneller und holt das erste ein.
+          - text: Bei 4 s sind beide gleich weit weg. Das zweite fährt schneller und liegt danach vorn.
             correct: true
             info: Am Schnittpunkt haben beide denselben Weg. Danach liegt die steilere Linie vorn.
-          - text: Bei 4 s bleiben beide Fahrräder stehen.
+          - text: Bei 4 s sind beide 16 m vom Start entfernt, also fahren sie ab dann gleich schnell.
             correct: false
-            info: Stehen wäre eine waagerechte Linie. Beide Linien steigen weiter.
+            info: Prüfe, was am Schnittpunkt gleich ist und woran du das Tempo erkennst. Vergleiche mit der Angabe zum Anstieg.
+          - text: Das zweite Fahrrad hat die steilere Linie, also ist es bei 4 s schon vor dem ersten.
+            correct: false
+            info: Prüfe, was der Schnittpunkt über den Weg beider Fahrräder bei 4 s aussagt.
+          - text: Das erste Fahrrad hatte 2 s Vorsprung, also ist es das schnellere der beiden.
+            correct: false
+            info: Wie früh eine Linie beginnt, sagt nichts über ihr Tempo. Vergleiche die Anstiege.
         explanation: Am Schnittpunkt sind beide gleich weit vom Start. Die steilere Linie ist das schnellere Fahrrad.

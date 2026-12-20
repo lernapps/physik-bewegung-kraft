@@ -122,16 +122,16 @@ blocks:
         id: toms-rechnung
         text: "Ein Hebel hält eine Last von 90 N im Abstand 0,2 m vom Drehpunkt. Tom drückt auf der anderen Seite im Abstand 0,5 m. Er rechnet: F = 90 N · 0,5 m : 0,2 m = 225 N. Ohne nachzurechnen: Warum kann das nicht stimmen?"
         options:
-          - text: Tom hat die Hebelarme vertauscht. Sein Arm ist länger als der der Last, also müsste die Kraft kleiner als 90 N sein.
+          - text: Sein Arm ist länger als der der Last, also müsste die Kraft kleiner als 90 N sein.
             correct: true
             info: Der längere Hebelarm braucht die kleinere Kraft.
-          - text: Nichts, denn ein Hebel macht die Kraft immer größer. 225 N ist plausibel.
+          - text: Nichts, denn ein Hebel macht die Kraft immer größer, 225 N ist plausibel.
             correct: false
             info: Ein langer Kraftarm kann die Kraft kleiner machen als die Last. Auf welcher Seite ist der Arm hier länger?
-          - text: Tom hätte die Hebelarme erst in cm umrechnen müssen.
+          - text: Tom hätte die Hebelarme erst in cm umrechnen müssen, dann stimmt es.
             correct: false
             info: Die Einheit der Arme ändert nichts, solange beide gleich sind. Es geht um die Größe des Ergebnisses.
-          - text: Tom hätte die beiden Hebelarme addieren müssen, 0,2 m + 0,5 m.
+          - text: Tom hätte die beiden Hebelarme addieren müssen, also 0,2 m + 0,5 m.
             correct: false
             info: Das Hebelgesetz vergleicht Produkte aus Kraft und Hebelarm. Eine Summe der Arme kommt darin nicht vor.
         explanation: Der Kraftarm (0,5 m) ist länger als der Lastarm (0,2 m). Darum ist die Kraft kleiner als die Last.

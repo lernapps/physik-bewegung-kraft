@@ -4,7 +4,7 @@
 archetype: explainer
 phase: commit
 prePushFailures: 0
-failedChecks: { checks-pass: 2 }
+failedChecks: { checks-pass: 3 }
 ---
 
 # Plan: physik-bewegung-kraft, first version

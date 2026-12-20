@@ -52,7 +52,7 @@ blocks:
           - ["zeigt schräg zur Bewegungsrichtung", "Tempo und Richtung ändern sich beide."]
           - [
               "ist 0 N (keine Kraft, oder die Kräfte heben sich auf)",
-              "Tempo und Richtung ändern sich nicht. Warum, erklärt die nächste Seite.",
+              "Tempo und Richtung ändern sich nicht, auch bei einem Auto, das gleichmäßig fährt: Motor und Reibung heben sich auf. Warum das so ist, erklärt die nächste Seite „Trägheitsprinzip“.",
             ]
       - type: text
         text: |

@@ -44,7 +44,7 @@ blocks:
           Beide Bewegungen laufen zugleich und stören sich nicht. Das heißt **Überlagerung**.
       - type: text
         text: |
-          Die Flugzeit ist die Fallzeit aus der Höhe $h$. Das Tempo $v$ beim Abwurf ändert sie nicht. In dieser Zeit fliegt die Kugel mit $v$ nach vorn. Für $g$ gilt 10 m/s² auf der Erde, 1,6 m/s² auf dem Mond, 3,7 m/s² auf dem Mars.
+          Die Flugzeit ist die Fallzeit aus der Höhe $h$. Das Tempo $v$ beim Abwurf ändert sie nicht. In dieser Zeit fliegt die Kugel mit $v$ nach vorn. Die Fallzeit kennst du vom freien Fall: Aus $h = \frac{1}{2} \cdot g \cdot t^2$ folgt $t^2 = \frac{2 \cdot h}{g}$, und die Wurzel daraus ist $t$. Für $g$ gilt 10 m/s² auf der Erde, 1,6 m/s² auf dem Mond, 3,7 m/s² auf dem Mars.
       - type: formula
         formula: 't = \sqrt{\frac{2 \cdot h}{g}}'
       - type: formula
@@ -67,15 +67,15 @@ blocks:
         id: zugleich-unten
         text: Zwei Kugeln sind gleich hoch. Die eine wird losgelassen, die andere im selben Moment waagerecht mit großem Tempo abgeworfen. Welche kommt zuerst unten an?
         options:
+          - text: Beide kommen gleichzeitig an, denn sie fallen gleich lange.
+            correct: true
+            info: Senkrecht fallen beide aus derselben Höhe mit demselben g. Das waagerechte Tempo bringt nur Weite.
           - text: Die losgelassene, denn die geworfene hat den längeren Weg.
             correct: false
             info: Betrachte nur die senkrechte Bewegung. Was ist dafür bei beiden Kugeln gleich?
-          - text: Die geworfene, denn sie hat mehr Tempo.
+          - text: Die geworfene, denn sie hat mehr Tempo und ist schneller unten.
             correct: false
             info: Prüfe, ob das waagerechte Tempo etwas an der senkrechten Bewegung ändert.
-          - text: Beide kommen gleichzeitig an.
-            correct: true
-            info: Senkrecht fallen beide aus derselben Höhe mit demselben g. Das waagerechte Tempo bringt nur Weite.
           - text: Das hängt vom Tempo ab. Je schneller geworfen, desto später landet die Kugel.
             correct: false
             info: Überlege, wovon die Fallzeit abhängt, und ob das Tempo dazugehört.
@@ -93,7 +93,7 @@ blocks:
           - text: Die Kugel fliegt erst waagerecht, dann fällt sie senkrecht.
             correct: false
             info: Prüfe, wann der Fall beginnt. Wirkt die Gewichtskraft erst später?
-          - text: Der senkrechte Abstand benachbarter Punkte wird von Punkt zu Punkt größer.
+          - text: Der senkrechte Abstand wird von Punkt zu Punkt größer.
             correct: true
             info: Das Tempo nach unten wächst wie beim freien Fall. In gleicher Zeit fällt die Kugel weiter.
           - text: Der waagerechte Abstand wird kleiner, weil die Kugel langsamer wird.
@@ -107,15 +107,15 @@ blocks:
           - text: Auf der Erde, denn dort zieht die Gewichtskraft die Kugel stärker nach vorn.
             correct: false
             info: Die Gewichtskraft zeigt nach unten. Nach vorn wirkt keine Kraft.
-          - text: Auf dem Mond, denn die Kugel fällt dort langsamer und fliegt länger.
-            correct: true
-            info: Die Flugzeit ist die Fallzeit, und die ist mit kleinerem g länger.
           - text: Gleich weit, denn das waagerechte Tempo ist gleich.
             correct: false
             info: Das Tempo ist gleich, die Flugzeit nicht. Wovon hängt sie ab?
           - text: Auf der Erde, denn dort fällt sie schneller und kommt zuerst unten an.
             correct: false
             info: Prüfe, was eine kürzere Flugzeit für die Weite heißt, wenn das Tempo gleich ist.
+          - text: Auf dem Mond, denn die Kugel fällt dort langsamer und fliegt länger.
+            correct: true
+            info: Die Flugzeit ist die Fallzeit, und die ist mit kleinerem g länger.
         explanation: Weite ist Tempo mal Flugzeit. Das Tempo ist gleich, nur die Flugzeit ist auf dem Mond länger.
       - type: vue-component
         id: landepunkt-vorhersagen

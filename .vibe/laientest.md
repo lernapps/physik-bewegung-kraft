@@ -76,3 +76,24 @@ Kraefteplan und Kraftwandler bei 360 px; die Auswahl des KI-Tutors ragt 7 px üb
 
 **Fazit:** Kein Fund aus dem Bereich „Fehlvorstellung“ ist offen; offen bleiben die Aufgaben, die Ablesen und Rechnen
 selbst prüfen. Der Owner entscheidet, ob er sie akzeptiert oder die Seiten dafür umbauen lässt.
+
+## Runde 5: Nachbesserung nach dem Laientest (Auftrag des Owners: Funde zuerst beheben)
+
+Behoben:
+
+- **Aufgaben, die ihre Antwort selbst nannten:** `knete-wurst` (der Text sagte „Nichts geht verloren“), `umrechnen-fehler` (3,6 stand
+  in der Frage), `lkw-fahrrad`, `schnittpunkt`, `zug-kuerzer`, `klotz-gleitet`, `jonas-tisch`, `messung-unmoeglich`,
+  `vier-seile-vergleich`, `moegliche-gesamtkraft`: Optionen gleich lang und gleich gebaut, jede falsche Option eine echte
+  Fehlvorstellung, die richtige an wechselnden Plätzen. Ein Skript prüfte alle Fragen: Die richtige Option ist nirgends mehr die
+  deutlich längste (Rest: Unterschiede von bis zu 4 Zeichen).
+- **Rückmeldungen mit Lösung:** `flaeche-breit`, `lena-waagerecht`, Rückmeldungen der Mehrfachwahlen: jetzt Hinweis auf den Denkweg.
+- **Aufgaben ohne Zahl, die man nicht lösen konnte:** `gewichtskraft-ort`, `masse-aus-kraft` nennen g im Text; `fallzeit-bestimmen`
+  nennt g in der Frage; `mistakes` ergänzt.
+- **`stoppuhr-lesen`:** Jede Aufgabe außer jeder dritten hat keine Digitalanzeige mehr; Lernende lesen den Sekundenzeiger und
+  einen Minutenzähler (springt je Minute) ab. Die Aufgaben mit Digitalanzeige bleiben als Einstieg.
+- **Text und Anzeige:** Zeitmarken beim Wurf stehen neben den Punkten (vorher fehlten 1 s, 1,5 s, 2 s); Schrift der kleinen
+  Diagramme 14 px; falsche Verweise („drücke Los“, „im Bild“) und unerklärte Wörter (Schwere, Trägheit, Reibung, Start, Tragende
+  Seile) behoben.
+
+Weiter offen und dem Owner zur Entscheidung vorgelegt: Ablese- und Rechenaufgaben, die den Baustein selbst prüfen (siehe Tabelle
+oben). Überlappungen einzelner Beschriftungen bei 360 px im Kräfteplan und im Kraftwandler (`seile-noetig`, `seilweg-lesen`).

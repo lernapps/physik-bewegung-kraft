@@ -75,15 +75,15 @@ blocks:
           - text: Der Zug hat die größere Beschleunigung, denn er ist schneller.
             correct: false
             info: Das Tempo des Zuges bleibt gleich. Die Beschleunigung misst, wie sich das Tempo ändert, nicht wie groß es ist.
+          - text: Das Fahrrad beschleunigt mit 2 m/s², der Zug gar nicht.
+            correct: true
+            info: Das Fahrrad ändert sein Tempo um 4 m/s in 2 s, also um 2 m/s je Sekunde. Der Zug ändert sein Tempo nicht.
           - text: Der Zug hat 30 m/s², denn er legt jede Sekunde 30 m zurück.
             correct: false
             info: 30 m je Sekunde ist sein Tempo. Die Änderung seines Tempos ist 0.
           - text: Das Fahrrad beschleunigt mit 4 m/s², weil es nach 2 s 4 m/s hat.
             correct: false
             info: 4 m/s ist die Änderung in 2 s. Die Beschleunigung ist die Änderung in einer Sekunde.
-          - text: Das Fahrrad beschleunigt mit 2 m/s², der Zug beschleunigt nicht.
-            correct: true
-            info: Das Fahrrad ändert sein Tempo um 4 m/s in 2 s, also um 2 m/s je Sekunde. Der Zug ändert sein Tempo nicht.
         explanation: Die Beschleunigung ist die Änderung des Tempos in einer Sekunde. Ein hohes Tempo allein heißt nicht, dass ein Körper beschleunigt.
       - type: vue-component
         id: beschleunigung-lesen
@@ -150,7 +150,7 @@ blocks:
           - '$a = \frac{\Delta v}{{{t}}\ \text{s}} = {{answer}}\ \text{m/s}^2$.'
       - type: number
         id: bremsen-beschleunigung
-        text: Ein Auto bremst gleichmäßig. Die Tabelle zeigt sein Tempo zu drei Zeiten. Wie groß ist seine Beschleunigung in m/s²?
+        text: Ein Auto bremst gleichmäßig. Die Tabelle zeigt sein Tempo zu drei Zeiten. Gib seine Beschleunigung in m/s² an.
         material:
           - type: table
             caption: Tempo eines bremsenden Autos

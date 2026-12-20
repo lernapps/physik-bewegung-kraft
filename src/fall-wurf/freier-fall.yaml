@@ -77,12 +77,12 @@ blocks:
         id: hammer-feder
         text: Im luftleeren Fallturm lässt jemand auf der Erde einen Hammer und eine Feder zugleich los. Die Gewichtskraft des Hammers ist viel größer als die der Feder. Trotzdem kommen beide zugleich unten an. Warum?
         options:
+          - text: Der Hammer wird stärker angezogen, ist aber träger. Beides gleicht sich aus.
+            correct: true
+            info: Die Fallbeschleunigung hängt nur vom Ort ab, nicht von der Masse.
           - text: Ohne Luft wirkt auf die Feder dieselbe Gewichtskraft wie auf den Hammer.
             correct: false
             info: Die Gewichtskraft hängt von der Masse ab. Das sagt schon die Aufgabe.
-          - text: Der Hammer wird stärker angezogen, ist aber auch träger. Beides gleicht sich aus, g ist für beide gleich.
-            correct: true
-            info: Die Fallbeschleunigung hängt nur vom Ort ab, nicht von der Masse.
           - text: Die Feder fällt in Wahrheit langsamer, der Unterschied ist nur zu klein, um ihn zu sehen.
             correct: false
             info: Prüfe, ob g von der Masse abhängt. Messen und Fotos zeigen keinen Unterschied.
@@ -95,7 +95,7 @@ blocks:
         component: BuehneAufgabe
         props:
           art: fall
-          frage: Eine Kugel fällt aus der Ruhe. Wie lange fällt sie? Höhe und Ort stehen in der Bühne, g steht in der Tabelle der Seite.
+          frage: "Eine Kugel fällt aus der Ruhe. Wie lange fällt sie? Höhe und Ort stehen in der Bühne. g in m/s²: Erde 10, Mond 1,6, Mars 3,7."
         examples:
           accepted:
             - { answer: 2.5, seed: 1 }
@@ -146,16 +146,16 @@ blocks:
         id: vierfache-hoehe
         text: Ein Stein fällt aus 5 m Höhe und trifft mit dem Tempo v auf. Nun fällt er am selben Ort aus 20 m, ohne Luft. Wie groß ist sein Tempo beim Aufprall?
         options:
-          - text: Viermal so groß, denn die Höhe ist viermal so groß.
+          - text: Viermal so groß, denn bei vierfacher Höhe ist auch das Tempo vierfach.
             correct: false
             info: Die Höhe geht nicht direkt ins Tempo ein. Das Tempo hängt von der Fallzeit ab. Wie ändert sich die Fallzeit?
-          - text: Gleich groß, denn g ist an beiden Höhen gleich.
+          - text: Gleich groß, denn die Fallbeschleunigung g ist in beiden Fällen gleich.
             correct: false
             info: g ist gleich, aber der Stein beschleunigt länger. Prüfe die Fallzeit.
-          - text: Doppelt so groß, denn die Fallzeit ist doppelt so lang und das Tempo wächst mit ihr.
-            correct: true
-            info: Aus $s = \frac{1}{2} g t^2$ folgt, dass die vierfache Höhe die doppelte Fallzeit gibt. Dann gilt $v = g \cdot t$.
-          - text: Viermal so groß, denn das Tempo wächst mit $t^2$.
+          - text: Viermal so groß, denn das Tempo wächst mit dem Quadrat der Zeit.
             correct: false
             info: $t^2$ steht in der Formel für die Strecke. Für das Tempo gilt eine andere Formel.
+          - text: Doppelt so groß, denn der Stein fällt doppelt so lange wie zuvor.
+            correct: true
+            info: Aus $s = \frac{1}{2} g t^2$ folgt, dass die vierfache Höhe die doppelte Fallzeit gibt. Dann gilt $v = g \cdot t$.
         explanation: Aus der Formel für die Strecke folgt, dass die vierfache Höhe die doppelte Fallzeit braucht. Das Tempo $g \cdot t$ ist dann auch doppelt so groß.

@@ -154,18 +154,18 @@ blocks:
           Eine Balkenwaage im Gleichgewicht. Links liegt eine Kugel aus Knete, rechts liegen Gewichtsstücke von zusammen 350 g.
       - type: single-choice
         id: knete-wurst
-        text: Auf der linken Schale der Waage über dieser Frage liegt eine Kugel aus Knete. Du rollst die Kugel zu einer langen dünnen Wurst und legst sie wieder links auf. Nichts geht verloren. Was zeigt der Balken?
+        text: Auf der linken Schale der Waage über dieser Frage liegt eine Kugel aus Knete. Du rollst die Kugel mit den Händen zu einer langen dünnen Wurst und legst sie wieder links auf. Was zeigt der Balken?
         options:
           - text: Er senkt sich nach links, weil die Wurst länger ist und mehr Platz braucht.
             correct: false
             info: Wie viel Platz ein Körper braucht, sagt nichts über seine Masse. Die Waage vergleicht Massen.
+          - text: Er bleibt waagerecht, denn länger und dünner gleicht sich genau aus.
+            correct: false
+            info: Die Form spielt für die Masse keine Rolle, auch nicht als Ausgleich. Woran hängt sie dann?
           - text: Er senkt sich nach rechts, weil die dünne Wurst weniger Knete hat als die dicke Kugel.
             correct: false
-            info: Beim Rollen wird die Knete nur umgeformt. Überlege, ob dabei etwas dazukommt oder wegfällt.
+            info: Überlege, ob beim Rollen mit den Händen etwas dazukommt oder wegfällt.
           - text: Er bleibt waagerecht, denn es ist dieselbe Knete, nur in anderer Form.
             correct: true
             info: Die Masse hängt an der Knete selbst, nicht an ihrer Form.
-          - text: Er schwankt und bleibt irgendwo stehen, denn die Form ändert die Masse ein wenig.
-            correct: false
-            info: Die Form ändert die Masse nicht, auch nicht ein wenig.
-        explanation: Die Masse gehört zum Körper und ändert sich nicht mit der Form.
+        explanation: Die Masse ändert sich nicht mit der Form.

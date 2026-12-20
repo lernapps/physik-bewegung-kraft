@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du Kräfte auf einen Körper zu einer Gesamtkraft zusammensetzen und erkennen, wann Kräftegleichgewicht herrscht.
           Du weißt schon: Ein Kraftpfeil zeigt mit der Länge den Betrag in N und mit der Spitze die Richtung.
 
-          Das Seil ist ein Modell für zwei Kräfte an einem Körper: Wir betrachten nur die Seilmitte, an der zwei Mannschaften ziehen. Die Pfeile dort zeigen die Kraft von A nach links und die von B nach rechts. Die Regler „Kraft von A“ und „Kraft von B“ stellen beide ein, der Maßstab unten zeigt die Länge von 100 N. Unter dem Bild steht die Gesamtkraft. (Beim echten Tauziehen zählt auch der Stand auf dem Boden.)
+          Das Seil ist ein Modell für zwei Kräfte an einem Körper: Wir betrachten nur die Seilmitte, an der zwei Mannschaften ziehen. Die Pfeile dort zeigen die Kraft von A nach links und die von B nach rechts. Die Regler „Kraft von A“ und „Kraft von B“ stellen beide ein, der Maßstab unten zeigt die Länge von 100 N. Unter dem Bild steht die Gesamtkraft. Das Lineal unter dem Seil misst den Weg der Seilmitte ab „Start“ (erst in der Übung nötig).
           Stelle erst verschiedene, dann gleiche Kräfte ein.
       - type: vue-component
         id: tauziehen-ausprobieren
@@ -33,7 +33,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Alle Kräfte an einem Körper kannst du durch eine einzige Kraft ersetzen, die **Gesamtkraft** $F_{\text{ges}}$. Sie wirkt wie alle zusammen.
+          Alle Kräfte an einem Körper kannst du durch eine einzige Kraft ersetzen, die **Gesamtkraft** $F_{\text{ges}}$.
           Zeigen zwei Kräfte in dieselbe Richtung, addierst du die Beträge. Zeigen sie gegeneinander, ziehst du die kleinere von der größeren ab. Die Gesamtkraft zeigt dann wie die größere.
       - type: table
         caption: Zwei Kräfte in einer Linie
@@ -51,7 +51,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Die Gesamtkraft ist kleiner als die größere Einzelkraft, weil die Gegenkraft abgezogen wird. Beträge addierst du nur, wenn die Kräfte in dieselbe Richtung zeigen.
+              Die Gesamtkraft ist bei Gegenkräften kleiner als die größere Einzelkraft. Beträge addierst du nur, wenn die Kräfte in dieselbe Richtung zeigen.
   - type: section
     id: ausprobieren
     title: Kräfte im Winkel
@@ -94,20 +94,20 @@ blocks:
             - { answer: -40, seed: 2 }
       - type: single-choice
         id: moegliche-gesamtkraft
-        text: Zwei Kräfte mit 30 N und 40 N greifen an einem Körper an. Der Winkel zwischen ihnen kann beliebig sein. Welche Gesamtkraft kann sich ergeben?
+        text: Zwei Kräfte mit 30 N und 40 N greifen an einem Körper an. Der Winkel zwischen ihnen kann beliebig sein. Welche Aussage über die Gesamtkraft stimmt?
         options:
-          - text: 5 N, wenn die Kräfte fast gegeneinander zeigen.
+          - text: Sie beträgt immer 70 N, weil sich die Beträge addieren.
             correct: false
-            info: Am kleinsten wird die Gesamtkraft bei genau entgegengesetzten Kräften. Wie groß ist sie dann?
-          - text: 0 N, denn zwei Kräfte können sich immer aufheben.
-            correct: false
-            info: Aufheben können sich nur gleich große Kräfte, die gegeneinander zeigen. Hier sind die Beträge verschieden.
-          - text: 50 N, wenn die Kräfte im rechten Winkel stehen.
+            info: Beträge addierst du nur, wenn beide Kräfte in dieselbe Richtung zeigen. Was gilt bei anderen Winkeln?
+          - text: Sie kann 50 N betragen, wenn die Kräfte im rechten Winkel stehen.
             correct: true
             info: Zwischen den Grenzfällen bei 0° und 180° liegen alle anderen Winkel.
-          - text: 80 N, wenn die Kräfte in dieselbe Richtung zeigen.
+          - text: Sie kann 5 N betragen, wenn die Kräfte fast gegeneinander zeigen.
             correct: false
-            info: Zeigen beide in dieselbe Richtung, addierst du die Beträge. Wie viel ergibt das?
+            info: Am kleinsten wird die Gesamtkraft bei genau entgegengesetzten Kräften. Wie groß ist sie dann?
+          - text: Sie kann 0 N betragen, wenn die Kräfte genau gegeneinander zeigen.
+            correct: false
+            info: Aufheben können sich nur gleich große Kräfte, die gegeneinander zeigen. Hier sind die Beträge verschieden.
         explanation: Die Gesamtkraft liegt zwischen der Differenz (10 N bei 180°) und der Summe (70 N bei 0°). Bei 90° sind es 50 N.
       - type: vue-component
         id: fehlende-kraft

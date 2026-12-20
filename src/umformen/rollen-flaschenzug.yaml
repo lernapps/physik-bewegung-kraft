@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wie feste und lose Rollen und Flaschenzüge Kräfte umlenken und verkleinern. Du weißt schon: Um eine Kiste anzuheben, ziehst du nach oben mit mindestens so viel Kraft, wie die Last (die Gewichtskraft der Kiste) groß ist.
 
-          Eine Kiste hängt an einem Seil über einer **festen Rolle** an der Decke, die sich nur dreht. Du ziehst am freien Seilende. Der Pfeil „Zug“ zeigt deine Zugkraft in N, die Marken liegen 0,5 m auseinander. Das rechte Lineal misst den Handweg (das gezogene Seil), das linke die Hubhöhe der Kiste. Die Zeilen „Kraft · Weg“ erklärt die nächste Seite. Ziehe mit dem Regler „Seil ziehen“ 1 m Seil und lies Hubhöhe und Zug ab. Wähle dann bei „Zugrichtung“ „schräg nach unten“.
+          Eine Kiste hängt an einem Seil über einer **festen Rolle** an der Decke, die sich nur dreht. Du ziehst am freien Seilende. Der Pfeil „Zug“ zeigt deine Zugkraft in N, die Marken liegen 0,5 m auseinander. Das rechte Lineal misst den Handweg (das gezogene Seil), das linke die Hubhöhe der Kiste. Ziehe mit dem Regler „Seil ziehen“ 1 m Seil und lies Hubhöhe und Zug ab. Wähle dann bei „Zugrichtung“ „schräg nach unten“.
       - type: vue-component
         id: feste-rolle-ausprobieren
         component: Kraftwandler
@@ -22,7 +22,7 @@ blocks:
           zug: 0
           zugMax: 2
           stellbar: [zug, richtung]
-          zeigen: [rechnung, lineale, marken, kraefte]
+          zeigen: [lineale, marken, kraefte]
         nojs: |
           Eine Kiste mit 200 N hängt an einer festen Rolle. Zieht man 1 m Seil, steigt die Kiste 1 m. Die Zugkraft ist 200 N, senkrecht und auch schräg nach unten gezogen.
           Die Marken auf dem Seil liegen 0,5 m auseinander, ein Lineal misst den Handweg, ein zweites die Hubhöhe.
@@ -106,13 +106,13 @@ blocks:
         id: umhaengen
         text: Eine Kiste hängt an einer festen Rolle, du ziehst mit 200 N. Du hängst dieselbe Kiste jetzt an eine lose Rolle (zwei tragende Seile), und sie steigt gleich hoch. Was ändert sich?
         options:
-          - text: Du ziehst mit 100 N, musst aber doppelt so viel Seil ziehen, wie die Kiste steigt.
+          - text: Du ziehst mit 100 N, aber doppelt so viel Seil wie die Kiste steigt.
             correct: true
             info: Zwei Seilstücke tragen, und beide werden kürzer.
-          - text: Du ziehst mit 100 N und ziehst nur so viel Seil, wie die Kiste steigt.
+          - text: Du ziehst mit 100 N und nur so viel Seil, wie die Kiste steigt.
             correct: false
             info: "Jedes tragende Seil wird um die Hubhöhe kürzer. Schau auf die Lineale: Wie viel Seil muss deine Hand nachliefern?"
-          - text: Du ziehst weiter mit 200 N, nur die Richtung des Zugs ist anders.
+          - text: Du ziehst weiter mit 200 N, nur die Richtung des Zugs ändert sich.
             correct: false
             info: Das gilt für die feste Rolle. Wie viele Seilstücke tragen hier die Kiste?
           - text: Du ziehst mit 400 N, denn zwei Seile müssen bewegt werden.

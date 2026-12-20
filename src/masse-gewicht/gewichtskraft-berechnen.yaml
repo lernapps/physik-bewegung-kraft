@@ -67,15 +67,15 @@ blocks:
           - text: Nichts. Es fehlt nur die Einheit, 2,5 ist die richtige Zahl.
             correct: false
             info: "Prüfe die Einheit von kg : (N/kg). Kommt dabei N heraus?"
-          - text: Sie hätte nicht teilen, sondern multiplizieren müssen. Dann bleibt als Einheit N.
-            correct: true
-            info: kg mal N/kg gibt N, denn kg und kg kürzen sich.
           - text: Auf dem Mond gilt der Ortsfaktor der Erde, also 10 N/kg.
             correct: false
             info: Der Ortsfaktor hängt vom Ort ab. Auf dem Mond gilt der Wert des Mondes.
           - text: Sie muss die Masse zuerst durch 6 teilen, weil der Mond schwächer zieht.
             correct: false
             info: Die Masse ändert sich nicht, nur der Ortsfaktor. Er steckt schon in Lenas Rechnung.
+          - text: Sie hätte multiplizieren statt teilen müssen. Dann ergibt sich N.
+            correct: true
+            info: kg mal N/kg gibt N, denn kg und kg kürzen sich.
         explanation: Die Gewichtskraft ist Masse mal Ortsfaktor. Die Einheit zeigt es. Wer durch N/kg teilt, bekommt keine Kraft.
       - type: generated
         id: gewichtskraft-ort
@@ -83,7 +83,7 @@ blocks:
           o: { pick: 1, from: { data: masse-gewicht-orte } }
           m: { int: [2, 30], step: 1 }
         task:
-          text: "Eine Kiste hat {{m}} kg Masse. Wie groß ist ihre Gewichtskraft {{o.ort}}?"
+          text: "Eine Kiste hat {{m}} kg Masse. Wie groß ist ihre Gewichtskraft {{o.ort}}? Rechne {{o.ort}} mit {{o.g}} N/kg."
         answer:
           value: "m * o.g"
           compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "N" } }
@@ -92,7 +92,11 @@ blocks:
             message: Du hast die Masse als Kraft genommen. Die Gewichtskraft ist die Masse mal der Ortsfaktor, in N.
           - value: "round(m / o.g, 1)"
             message: "Du hast durch den Ortsfaktor geteilt. Prüfe die Einheit: kg durch N/kg ergibt keine Kraft."
-        hint: "Nimm g des Ortes: Erde 10, Mond 1,6, Mars 3,7 (N/kg)."
+          - value: "m * 10"
+            message: "Du hast mit dem Ortsfaktor der Erde gerechnet, 10 N/kg. Hier gilt der Wert aus der Aufgabe."
+          - value: "round(m * o.g * 10, 1)"
+            message: "Dein Ergebnis ist zehnmal so groß wie m mal g. Prüfe das Komma in deiner Rechnung."
+        hint: "Prüfe die Einheiten: Welche Rechnung macht aus kg und N/kg die Einheit N?"
         steps:
           - '$F = m \cdot g = {{m}}\ \text{kg} \cdot {{o.g}}\ \text{N/kg} = {{answer}}\ \text{N}$'
       - type: generated
@@ -100,7 +104,7 @@ blocks:
         given:
           e: { pick: 1, from: { data: masse-gewicht-faelle } }
         task:
-          text: "Ein Kraftmesser zeigt {{e.kraft}} N, wenn ein Körper {{e.ort}} an ihm hängt. Welche Masse hat der Körper?"
+          text: "Ein Kraftmesser zeigt {{e.kraft}} N, wenn ein Körper {{e.ort}} an ihm hängt. Welche Masse hat der Körper? Rechne {{e.ort}} mit {{e.g}} N/kg."
         answer:
           value: "e.masse"
           compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "kg" } }
@@ -108,8 +112,10 @@ blocks:
           - value: "e.kraft"
             message: Du hast die Kraft als Masse genommen. N und kg sind verschiedene Größen. Stelle die Formel nach m um.
           - value: "round(e.kraft / 10, 1)"
-            message: Du hast mit dem Ortsfaktor der Erde gerechnet. Hier gilt der Ortsfaktor des Ortes aus der Aufgabe.
-        hint: "Stelle $F = m \\cdot g$ nach $m$ um. Der Ortsfaktor des Mondes ist 1,6 N/kg, der des Mars 3,7 N/kg."
+            message: Du hast mit dem Ortsfaktor der Erde gerechnet. Hier gilt der Wert aus der Aufgabe.
+          - value: "round(e.kraft * e.g, 1)"
+            message: "Du hast die Kraft mit dem Ortsfaktor malgenommen. Prüfe die Einheit deines Ergebnisses: N mal N/kg ergibt keine Masse in kg."
+        hint: "Stelle $F = m \\cdot g$ nach $m$ um."
         steps:
           - '$m = \frac{F}{g} = \frac{{{e.kraft}}\ \text{N}}{{{e.g}}\ \text{N/kg}} = {{answer}}\ \text{kg}$'
       - type: generated

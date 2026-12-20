@@ -51,16 +51,16 @@ blocks:
         id: lkw-fahrrad
         text: Ein schwerer Lkw fährt gegen ein Fahrrad und schiebt es weg. Was gilt in diesem Moment für die Kraft des Lkw auf das Fahrrad und die Kraft des Fahrrads auf den Lkw?
         options:
-          - text: Der Lkw drückt stärker, denn er ist viel schwerer.
+          - text: Der Lkw drückt stärker auf das Fahrrad als umgekehrt, darum wird das Fahrrad verformt.
             correct: false
             info: Die Masse bestimmt nicht, wie groß die Kraft ist.
-          - text: Beide Kräfte sind gleich groß. Das Fahrrad wird stärker verformt, weil es weniger stabil ist.
-            correct: true
-            info: Die Verformung zeigt, wie stabil ein Körper ist, nicht wie groß die Kraft ist.
-          - text: Die Kräfte heben sich auf, also bleibt das Fahrrad stehen.
+          - text: Die Kräfte heben sich auf, darum bleibt das Fahrrad an seinem Platz stehen.
             correct: false
             info: Die beiden Kräfte greifen an verschiedenen Körpern an.
-          - text: Das Fahrrad übt keine Kraft aus, es wird nur geschoben.
+          - text: Beide Kräfte sind gleich groß, doch das Fahrrad gibt nach und wird verformt.
+            correct: true
+            info: Die Verformung zeigt, wie stabil ein Körper ist, nicht wie groß die Kraft ist.
+          - text: Das Fahrrad drückt nicht zurück, darum wird es nur geschoben und nicht verformt.
             correct: false
             info: Wer eine Kraft erfährt, übt immer auch eine aus.
         explanation: Kraft und Gegenkraft sind gleich groß, auch bei sehr verschiedenen Körpern.
@@ -81,13 +81,13 @@ blocks:
         id: rollschuh-wand
         text: Du stehst auf Rollschuhen vor einer festen Wand und drückst mit den Händen gegen sie. Was passiert, und warum?
         options:
-          - text: Nichts, denn die Wand ist fest und gibt keine Kraft ab.
+          - text: Nichts passiert, denn eine feste Wand gibt keine Kraft ab.
             correct: false
             info: Auch eine feste Wand übt eine Kraft aus. Sie gibt nur kaum nach.
-          - text: Du rollst von der Wand weg, denn die Wand drückt mit gleicher Kraft auf deine Hände zurück.
+          - text: Du rollst weg, denn die Wand drückt mit gleicher Kraft zurück.
             correct: true
             info: Die Gegenkraft greift an dir an und ändert dein Tempo.
-          - text: Du rollst zur Wand hin, denn deine Kraft zieht dich mit.
+          - text: Du rollst zur Wand hin, denn deine eigene Kraft zieht dich mit.
             correct: false
             info: Deine Kraft greift an der Wand an, nicht an dir.
           - text: Du rollst nicht, denn deine Kraft und die Gegenkraft heben sich auf.
@@ -98,18 +98,18 @@ blocks:
         id: jonas-tisch
         text: Ein Stein liegt auf einem Tisch. Die Erde zieht ihn nach unten, der Tisch drückt ihn nach oben. Jonas sagt, das seien Kraft und Gegenkraft, denn beide sind gleich groß und zeigen in entgegengesetzte Richtungen. Stimmt das?
         options:
-          - text: Ja, mehr als gleicher Betrag und entgegengesetzte Richtung braucht ein Paar nicht.
+          - text: Ja, beide haben denselben Betrag und entgegengesetzte Richtungen, mehr braucht ein Paar nicht.
             correct: false
-            info: Die Kräfte müssen an zwei verschiedenen Körpern angreifen.
-          - text: Nein, denn beide Kräfte greifen am Stein an. Ein Paar greift an zwei Körpern an.
-            correct: true
-            info: Zur Kraft der Erde auf den Stein gehört die Kraft des Steins auf die Erde.
-          - text: Nein, denn der Tisch drückt stärker als die Erde zieht.
+            info: Prüfe, woran die beiden Kräfte angreifen.
+          - text: Nein, denn die Erde ist viel schwerer als der Tisch, also sind die Kräfte nicht gleich groß.
             correct: false
-            info: Die beiden sind gleich groß, bilden aber kein Paar.
+            info: Die beiden sind gleich groß, bilden aber kein Paar. Die Masse legt den Betrag nicht fest.
           - text: Ja, denn der Stein ruht, also müssen es Kraft und Gegenkraft sein.
             correct: false
             info: Dass der Stein ruht, sagt nichts darüber, ob die Kräfte ein Paar sind.
+          - text: Nein, denn beide Kräfte greifen am Stein an, ein Paar braucht zwei verschiedene Körper.
+            correct: true
+            info: Zur Kraft der Erde auf den Stein gehört die Kraft des Steins auf die Erde.
         explanation: Zwei Kräfte am selben Körper sind kein Paar.
       - type: multiple-choice
         id: kraftpaare

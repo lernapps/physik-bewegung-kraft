@@ -123,24 +123,29 @@ function stoppuhr(seed: number): Task {
   const next = zufall(seed);
   const m = ganz(next, 1, 3);
   const s = ganz(next, 3, 58);
-  const z = ganz(next, 0, 9);
+  const z0 = ganz(next, 0, 9);
+  // jede dritte Aufgabe hat die Digitalanzeige; sonst lesen Lernende Zeiger und Minutenzähler ab (ganze Sekunden)
+  const digital = seed % 3 === 1;
+  const z = digital ? z0 : 0;
   const wert = rund(60 * m + s + z / 10, 1);
   return {
     art: "stoppuhr",
-    form: `${m}-min`,
+    form: digital ? `${m}-min-digital` : `${m}-min-zeiger`,
     geraet: geraet({
-      name: "Eine Stoppuhr mit Zeiger und Digitalanzeige. Die Anzeige zeigt Minuten, Sekunden und Zehntelsekunden.",
+      name: digital
+        ? "Eine Stoppuhr mit Zeiger und Digitalanzeige. Die Anzeige zeigt Minuten, Sekunden und Zehntelsekunden."
+        : "Eine Stoppuhr mit Sekundenzeiger und einem kleinen Minutenzähler.",
       art: "stoppuhr",
       wert,
       einheit: "s",
       bereich: 300,
-      zeigeWert: true,
+      zeigeWert: digital,
       teilung: 1,
       zahlen: 5,
     }),
     richtig: wert,
     einheit: "s",
-    toleranz: 0.05,
+    toleranz: digital ? 0.05 : 0.5,
     daten: { m, s, z },
   };
 }

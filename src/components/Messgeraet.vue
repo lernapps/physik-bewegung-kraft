@@ -171,6 +171,8 @@ const uhrWinkel = computed(() => ((zeitJetzt.value % 60) / 60) * 360);
 const uhrZeiger = computed(() => zeigerEnde(uhrWinkel.value, 70, 100));
 const uhrZeigerHub = computed(() => zeigerEnde(uhrWinkel.value + 180, 14, 100));
 const uhrText = computed(() => zeitText(zeitJetzt.value));
+// Minutenzähler: springt jede volle Minute weiter, höchstens bis 30
+const minutenStand = computed(() => Math.min(30, Math.floor(zeitJetzt.value / 60)));
 function start(): void {
   ablaufen(zeitJetzt.value, 3599.9, true);
 }
@@ -347,7 +349,7 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
     </svg>
 
     <!-- Stoppuhr -->
-    <svg v-else-if="art === 'stoppuhr'" :viewBox="`0 0 ${W} ${zeigeWert ? 236 : 202}`" role="img" :aria-label="name">
+    <svg v-else-if="art === 'stoppuhr'" :viewBox="`0 0 ${W} 256`" role="img" :aria-label="name">
       <rect x="148" y="0" width="24" height="9" class="platte" />
       <circle cx="160" cy="100" r="96" class="platte" />
       <g v-for="s in uhrStriche" :key="s.wert">
@@ -355,6 +357,24 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
         <text v-if="s.grob" :x="s.tx" :y="s.ty" text-anchor="middle" class="klein">{{ s.text }}</text>
       </g>
       <text x="160" y="140" text-anchor="middle" class="klein">s</text>
+      <!-- Minutenzähler: springt jede volle Minute ein Strich weiter (0 bis 30 min) -->
+      <g v-if="!zeigeWert">
+        <line x1="40" y1="226" x2="280" y2="226" class="strich" />
+        <g v-for="m in 31" :key="m">
+          <line
+            :x1="40 + (m - 1) * 8"
+            :y1="226"
+            :x2="40 + (m - 1) * 8"
+            :y2="(m - 1) % 5 === 0 ? 234 : 231"
+            class="strich"
+          />
+          <text v-if="(m - 1) % 5 === 0" :x="40 + (m - 1) * 8" y="250" text-anchor="middle" class="klein">
+            {{ m - 1 }}
+          </text>
+        </g>
+        <path :d="`M${40 + minutenStand * 8} 227 l-6 -11 h12 z`" class="zeiger" />
+        <text x="160" y="214" text-anchor="middle" class="klein">Minutenzähler in min</text>
+      </g>
       <line :x1="uhrZeigerHub.x" :y1="uhrZeigerHub.y" :x2="uhrZeiger.x" :y2="uhrZeiger.y" class="zeiger" />
       <circle cx="160" cy="100" r="5" class="nabe" />
       <g v-if="zeigeWert">

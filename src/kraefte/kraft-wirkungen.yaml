@@ -89,33 +89,33 @@ blocks:
         id: zug-kuerzer
         text: Im Versuch zieht die Kraft den Klotz 2 s lang. Jetzt zieht dieselbe Kraft nur 1 s lang, sonst bleibt alles gleich. Was zeigen die Tempo-Werte?
         options:
-          - text: Das Tempo wächst 1 s lang und sinkt danach wieder auf 0, weil nichts mehr zieht.
+          - text: Das Tempo wächst 1 s lang und sinkt danach auf 0, weil nichts mehr zieht.
             correct: false
             info: Auf dem glatten Boden bremst nichts. Im Versuch blieb das Tempo nach dem Zug gleich.
-          - text: Das Tempo erreicht denselben Endwert wie im Versuch, nur früher.
+          - text: Das Tempo erreicht trotzdem denselben Endwert wie im Versuch, nur früher.
             correct: false
-            info: Die Kraft wirkt nur halb so lange, also wächst das Tempo auch nur halb so lange.
-          - text: Das Tempo wächst 1 s lang und bleibt dann auf dem erreichten Wert, der kleiner ist als im Versuch.
-            correct: true
-            info: Das Tempo ändert sich nur, solange die Kraft wirkt.
-          - text: Das Tempo wächst weiter, nur langsamer, solange der Klotz sich bewegt.
+            info: Die Kraft wirkt nur halb so lange. Vergleiche, wie lange das Tempo dann wachsen kann.
+          - text: Das Tempo wächst nach dem Zug langsamer weiter, solange der Klotz gleitet.
             correct: false
             info: Zieht nichts mehr, ändert sich das Tempo nicht. Im Versuch stehen nach 2 s gleiche Werte.
+          - text: Das Tempo wächst 1 s lang und bleibt dann gleich, auf einem kleineren Wert.
+            correct: true
+            info: Das Tempo ändert sich nur, solange die Kraft wirkt.
         explanation: Das Tempo wächst nur, solange die Kraft wirkt.
       - type: single-choice
         id: klotz-gleitet
         text: Nach den 2 s zieht nichts mehr am Klotz. Er gleitet mit gleichem Tempo weiter, die Punkte haben denselben Abstand. Wie erklärst du das?
         options:
-          - text: Die Kraft hat ihm einen Vorrat an Kraft mitgegeben, der ihn jetzt weiterschiebt.
+          - text: Das Tempo ändert sich nur, wenn eine Kraft wirkt. Jetzt wirkt keine, also bleibt es gleich.
+            correct: true
+            info: Eine Kraft ändert die Bewegung. Sie hält sie nicht am Laufen.
+          - text: Die Kraft wirkt noch nach und klingt langsam ab, darum gleitet er weiter.
             correct: false
-            info: Eine Kraft ist kein Vorrat im Körper.
+            info: Würde die Kraft abklingen, würde das Tempo noch wachsen. Die Werte nach 2 s sind gleich.
           - text: Eine kleinere Kraft zieht ihn weiter, sie ist nur in der Zeichnung nicht zu sehen.
             correct: false
             info: Nach 2 s steht in der Zeichnung kein Zug mehr, und der Boden hat keine Reibung.
-          - text: Die Kraft hat sein Tempo erhöht, solange sie zog. Danach ändert nichts sein Tempo, also bleibt es.
-            correct: true
-            info: Eine Kraft ändert die Bewegung. Sie hält sie nicht am Laufen.
-          - text: Das kann nicht stimmen. Ohne Kraft müsste der Klotz sofort stehen bleiben.
+          - text: Das kann nicht stimmen. Ohne Zug müsste der Klotz sofort stehen bleiben, weil jede Bewegung eine Kraft braucht.
             correct: false
             info: Stehen bleiben wäre selbst eine Änderung des Tempos. Der Versuch zeigt gleiche Werte.
         explanation: Eine Kraft ändert das Tempo. Sie hält die Bewegung nicht am Laufen.
