@@ -1,16 +1,15 @@
 <script setup lang="ts">
 // Aufgaben an der Bewegungsbühne. Die Logik steht in BuehneAufgabe.ts. Die Komponente ist nur die Eingabe der Aufgabe:
 // sie zeigt die Bühnen und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“ kommen vom
-// Explainer.
-import { computed, ref } from "vue";
+// Explainer. Nach „Prüfen“ führt die Bühne den Vorgang in Echtzeit vor, und das Ergebnis bleibt stehen.
+import { computed, ref, watch } from "vue";
 import Bewegungsbuehne from "./Bewegungsbuehne.vue";
-import { generate, weiteVon } from "./BuehneAufgabe.ts";
+import { generate } from "./BuehneAufgabe.ts";
 import type { Answer } from "./BuehneAufgabe.ts";
-import { zahl } from "./Mechanik.ts";
 
 const props = defineProps<{
   /** Die Art der Aufgabe. */
-  art: "spuren";
+  art: "spuren" | "tempo" | "landepunkt" | "kraft" | "beschleunigung" | "fall";
   /** Die Frage über den Bühnen. */
   frage: string;
   /** Die Nummer der Aufgabe, die der Explainer gibt. */
@@ -21,51 +20,70 @@ const props = defineProps<{
 const emit = defineEmits<{ answer: [Answer | undefined] }>();
 
 const task = computed(() => generate(props.seed, props));
-const weite = computed(() => weiteVon(task.value));
 const wahl = ref<Answer | undefined>(undefined);
-const auswahl = (a: Answer) => {
+const text = ref("");
+const abspielen = ref(0);
+// nach „Prüfen“ läuft der Vorgang in Echtzeit ab
+watch(
+  () => props.checked,
+  (ja) => {
+    if (ja) abspielen.value += 1;
+  },
+);
+// „ergebnis“ zeigt die Lösung erst nach „Prüfen“
+const zeigenVon = (liste: string[]) => liste.filter((z) => z !== "ergebnis" || props.checked) as never;
+const auswahl = (a: string) => {
   wahl.value = a;
   emit("answer", a);
 };
-const optionen: { wert: Answer; text: string }[] = [
-  { wert: "A", text: "Auto A ist schneller" },
-  { wert: "B", text: "Auto B ist schneller" },
-  { wert: "gleich", text: "Beide sind gleich schnell" },
-];
-const spuren = computed(() => [
-  { name: "A", s: task.value.a },
-  { name: "B", s: task.value.b },
-]);
+function eingabe(e: Event): void {
+  text.value = (e.target as HTMLInputElement).value;
+  const n = Number(text.value.trim().replace(",", "."));
+  emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
+}
+const tipp = (x: number) => {
+  text.value = String(x);
+  emit("answer", x);
+};
 </script>
 
 <template>
   <div class="buehne-aufgabe">
     <p>{{ frage }}</p>
-    <div v-for="sp in spuren" :key="sp.name" class="zeile">
-      <p class="titel">
-        Spur {{ sp.name }}: ein Punkt alle {{ zahl(sp.s.takt) }} s. Lies die Abstände an der Meterskala ab.
-      </p>
+    <div v-for="(b, i) in task.buehnen" :key="i" class="zeile">
+      <p v-if="task.buehnen.length > 1" class="titel">Spur {{ i === 0 ? "A" : "B" }}</p>
       <Bewegungsbuehne
-        :name="`Auto ${sp.name} mit Bewegungsspur`"
-        art="boden"
-        form="auto"
-        boden="ohne"
-        :tempo="sp.s.v"
-        :takt="sp.s.takt"
-        :dauer="sp.s.takt * 6"
-        :weite="weite * 1.08"
-        :zeigen="['zeiten', 'lineal']"
-        :fertig="true"
-        :zug="0"
+        :name="b.name"
+        :art="b.art"
+        :form="b.form"
+        :boden="b.boden"
+        :ort="b.ort"
+        :masse="b.masse"
+        :hoehe="b.hoehe"
+        :tempo="b.tempo"
+        :zug="b.zug"
+        :takt="b.takt"
+        :dauer="b.dauer"
+        :weite="b.weite"
+        :zeigen="zeigenVon(b.zeigen)"
+        :fertig="b.fertig"
+        :tippen="b.tippen && !checked"
+        :knopf="false"
+        :abspielen="abspielen"
+        @tipp="tipp"
       />
     </div>
-    <fieldset class="wahl">
+    <fieldset v-if="task.eingabe === 'wahl'" class="wahl">
       <legend>Deine Antwort</legend>
-      <label v-for="o in optionen" :key="o.wert">
-        <input type="radio" name="spuren" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
+      <label v-for="o in task.optionen" :key="o.wert">
+        <input type="radio" name="buehne-wahl" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
         <span>{{ o.text }}</span>
       </label>
     </fieldset>
+    <label v-else-if="task.eingabe === 'zahl'" class="zahl">
+      <span>Deine Antwort in {{ task.einheit }}</span>
+      <input type="text" inputmode="decimal" autocomplete="off" :value="text" @input="eingabe" />
+    </label>
   </div>
 </template>
 
@@ -88,6 +106,14 @@ const spuren = computed(() => [
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 2.75rem;
+}
+.zahl {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 16rem;
+}
+.zahl input {
   min-height: 2.75rem;
 }
 </style>

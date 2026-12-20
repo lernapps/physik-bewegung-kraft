@@ -1,5 +1,17 @@
 import { expect, test } from "vite-plus/test";
-import { ORTSFAKTOR, fallzeit, gewichtskraft, lesen, nahe, simuliere, szene, wurfweite, zahl } from "./Mechanik.ts";
+import {
+  ORTSFAKTOR,
+  ablauf,
+  zeigeBei,
+  fallzeit,
+  gewichtskraft,
+  lesen,
+  nahe,
+  simuliere,
+  szene,
+  wurfweite,
+  zahl,
+} from "./Mechanik.ts";
 
 test("gleichförmige Bewegung: gleiche Abstände je Takt", () => {
   const lauf = simuliere(szene({ vx: 4, takt: 0.5, dauer: 2 }));
@@ -69,4 +81,33 @@ test("Hilfen: Gewichtskraft, Zahl, Lesen, Toleranz", () => {
   expect(lesen("abc")).toBeNaN();
   expect(nahe(19, 20)).toBe(true);
   expect(nahe(15, 20)).toBe(false);
+});
+
+test("Echtzeit: bei Takt 2 s erscheint der nächste Punkt nach 2000 ms, bei 0,5 s nach 500 ms", () => {
+  for (const takt of [2, 1, 0.5]) {
+    const a = ablauf(szene({ vx: 4, takt, dauer: takt * 4 }));
+    expect(zeigeBei(a, 0).sichtbar).toBe(1);
+    expect(zeigeBei(a, takt * 1000 - 1).sichtbar).toBe(1);
+    expect(zeigeBei(a, takt * 1000).sichtbar).toBe(2);
+    expect(zeigeBei(a, takt * 2000).sichtbar).toBe(3);
+    // die Zeit zwischen zwei Punkten der Animation ist der Takt in ms
+    const zeiten = a.punkte.map((p) => Math.round(p.t * 1000));
+    for (let i = 1; i < zeiten.length; i++) expect(zeiten[i]! - zeiten[i - 1]!).toBe(takt * 1000);
+  }
+});
+
+test("Echtzeit: 4 m bei 4 m/s dauern 1 s, nie schneller", () => {
+  const a = ablauf(szene({ vx: 4, takt: 1, dauer: 3 }));
+  expect(zeigeBei(a, 500).lage.x).toBeCloseTo(2, 6);
+  expect(zeigeBei(a, 1000).lage.x).toBeCloseTo(4, 6);
+  expect(zeigeBei(a, 2500).lage.x).toBeCloseTo(10, 6);
+  expect(zeigeBei(a, 99999).lage.x).toBeCloseTo(12, 6);
+});
+
+test("Echtzeit: der Wurf braucht die Fallzeit, und der Körper landet danach", () => {
+  const a = ablauf(szene({ y0: 5, vx: 6, g: 10, takt: 0.5, dauer: 10 }));
+  expect(a.ende).toBeCloseTo(1, 9);
+  expect(zeigeBei(a, 500).lage.y).toBeCloseTo(3.75, 6);
+  expect(zeigeBei(a, 1000).lage.y).toBe(0);
+  expect(zeigeBei(a, 5000).lage.x).toBeCloseTo(6, 9);
 });

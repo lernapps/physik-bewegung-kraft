@@ -10,12 +10,7 @@ type Wert = number | string | boolean | Wert[] | { [feld: string]: Wert };
 type Naiv = (v: Record<string, Wert>) => Wert;
 
 /** Der naive Löser je Block: die Alltagsregel, die er anwendet, steht daneben. */
-const NAIV: Record<string, Naiv> = {
-  // „Weiter gekommen heißt schneller“, ohne auf die Zeit zu achten
-  "wer-ist-schneller": (v) => ((v.e as { sA: number; sB: number }).sA > (v.e as { sB: number }).sB ? "A" : "B"),
-  // „Der Abstand der Punkte ist die Geschwindigkeit“, ohne durch die Zeit zu teilen
-  "strecke-je-sekunde": (v) => v.d as number,
-};
+const NAIV: Record<string, Naiv> = {};
 
 const SCHWELLE = 0.7;
 const SEEDS = Array.from({ length: 67 }, (_, i) => i + 1);

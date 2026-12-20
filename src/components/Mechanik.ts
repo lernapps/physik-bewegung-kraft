@@ -170,6 +170,42 @@ export function simuliere(s: Szene): Lauf {
   return { punkte, ende: punkte[punkte.length - 1] as Punkt, endeArt };
 }
 
+/** Der Ablauf einer Szene in Echtzeit: die Punkte der Spur und die dichte Bahn, aus der die Animation die Lage liest. */
+export interface Ablauf {
+  /** Die Punkte der Spur, jeder zu seiner Zeit t in s. */
+  punkte: Punkt[];
+  /** Die Lage in jedem festen Zeitschritt DT. */
+  dicht: Punkt[];
+  /** Die Dauer bis zum letzten Punkt in s. */
+  ende: number;
+}
+
+export function ablauf(s: Szene): Ablauf {
+  const lauf = simuliere(s);
+  const dicht = simuliere({ ...s, takt: DT }).punkte;
+  return { punkte: lauf.punkte, dicht, ende: lauf.ende.t };
+}
+
+/**
+ * Was die Animation nach `ms` Millisekunden zeigt. Die Zeit läuft in Echtzeit: ein Punkt erscheint genau nach der
+ * Taktzeit, der Körper fährt in einer Sekunde so weit, wie seine Geschwindigkeit sagt.
+ */
+export function zeigeBei(a: Ablauf, ms: number): { sichtbar: number; lage: Punkt } {
+  const t = Math.min(Math.max(ms, 0) / 1000, a.ende);
+  const sichtbar = a.punkte.filter((p) => p.t <= t + 1e-9).length;
+  const letzte = a.dicht[a.dicht.length - 1] as Punkt;
+  if (t >= letzte.t) return { sichtbar, lage: letzte };
+  const i = Math.min(Math.floor(t / DT + 1e-9), a.dicht.length - 2);
+  const von = a.dicht[i] as Punkt;
+  const bis = a.dicht[i + 1] as Punkt;
+  const w = bis.t === von.t ? 0 : (t - von.t) / (bis.t - von.t);
+  const mix = (x: number, y: number) => x + (y - x) * w;
+  return {
+    sichtbar,
+    lage: { ...von, t, x: mix(von.x, bis.x), y: mix(von.y, bis.y), vx: mix(von.vx, bis.vx), vy: mix(von.vy, bis.vy) },
+  };
+}
+
 /** Die Punkte der Spur: ein Punkt je Takt. Der letzte Punkt eines Laufs ist der Landepunkt oder Stillstand. */
 export const spur = (s: Szene): Punkt[] => simuliere(s).punkte;
 

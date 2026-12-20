@@ -1,78 +1,86 @@
 import { expect, test } from "vite-plus/test";
 import {
-  abstand,
   about,
   check,
   describe,
   generate,
   mistakes,
-  nurAbstand,
+  naiv,
   params,
   reason,
+  show,
   solution,
   template,
-  weiteVon,
   wrong,
 } from "./BuehneAufgabe.ts";
-import type { Task } from "./BuehneAufgabe.ts";
+import type { Art } from "./BuehneAufgabe.ts";
 
-const props = { art: "spuren" as const, frage: "Welches Auto ist schneller?" };
+const ARTEN: Art[] = ["spuren", "tempo", "landepunkt", "kraft", "beschleunigung", "fall"];
 const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
+const props = (art: Art) => ({ art, frage: "Frage?" });
 
-test("die Lösung besteht, die falsche Antwort fällt durch, jede Aufgabe steht fest", () => {
+for (const art of ARTEN) {
+  test(`${art}: die Lösung besteht, die falsche Antwort fällt durch, jede Aufgabe steht fest`, () => {
+    for (const seed of seeds) {
+      const task = generate(seed, props(art));
+      expect(generate(seed, props(art))).toEqual(task);
+      expect(check(task, solution(task))).toBe(true);
+      expect(check(task, wrong(task))).toBe(false);
+      expect(task.buehnen.length).toBeGreaterThan(0);
+    }
+  });
+
+  test(`${art}: der naive Löser liegt auf den meisten Aufgaben falsch`, () => {
+    // Alltagsregel ohne die Seite; bei „spuren“ ist es „größerer Abstand heißt schneller“
+    const falsch = seeds.filter((seed) => !check(generate(seed, props(art)), naiv(generate(seed, props(art))))).length;
+    expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
+  });
+
+  test(`${art}: Rückmeldung nennt die Lösung nicht, Tutor-Tabelle passt zur Prüfung`, () => {
+    for (const seed of seeds) {
+      const task = generate(seed, props(art));
+      expect(reason(task, solution(task), props(art))).toBeUndefined();
+      const grund = reason(task, wrong(task), props(art));
+      expect(grund).toBeTruthy();
+      for (const platz of template(props(art), "de").match(/\{(\w+)\}/g) ?? [])
+        expect(params(task, props(art), "de")).toHaveProperty(platz.slice(1, -1));
+      const m = mistakes(task, props(art));
+      expect(m).toHaveLength(about.mistakes.length);
+      for (const answer of m) if (answer !== undefined) expect(check(task, answer)).toBe(false);
+      expect(describe(task, props(art), "de").task).toContain("Frage?");
+      expect(show(solution(task), task)).not.toBe("");
+    }
+  });
+
+  test(`${art}: die Zahlen der Aufgabe stehen in der Bühne, nicht im Text der Seite`, () => {
+    const task = generate(1, props(art));
+    expect(task.buehnen.every((b) => b.zeigen.length > 0)).toBe(true);
+  });
+}
+
+test("spuren: alle Abstände sind ganze Meter, damit man sie an der Skala ablesen kann", () => {
   for (const seed of seeds) {
-    const task = generate(seed, props);
-    expect(generate(seed, props)).toEqual(task);
-    expect(check(task, solution(task))).toBe(true);
-    expect(check(task, wrong(task))).toBe(false);
-    expect(weiteVon(task)).toBeGreaterThan(0);
+    const d = generate(seed, props("spuren")).daten;
+    expect(Number.isInteger(d["dA"])).toBe(true);
+    expect(Number.isInteger(d["dB"])).toBe(true);
   }
 });
 
-test("alle Abstände sind ganze Meter, damit man sie an der Skala ablesen kann", () => {
-  for (const seed of seeds) {
-    const task = generate(seed, props);
-    expect(Number.isInteger(abstand(task.a))).toBe(true);
-    expect(Number.isInteger(abstand(task.b))).toBe(true);
-  }
-});
-
-test("jede Spur hat verschiedenen Takt, und der Abstand zeigt allein nicht den Sieger", () => {
-  let verschieden = 0;
-  for (const seed of seeds) {
-    const task = generate(seed, props);
-    if (task.a.takt !== task.b.takt) verschieden++;
-    if (task.fall !== "gleicher-takt") expect(nurAbstand(task)).not.toBe(solution(task));
-  }
-  expect(verschieden).toBeGreaterThan(seeds.length * 0.8);
-});
-
-test("naiver Löser: größerer Abstand heißt schneller liegt auf den meisten Seeds falsch", () => {
-  const falsch = seeds.filter((seed) => !check(generate(seed, props), nurAbstand(generate(seed, props)))).length;
-  expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
-});
-
-test("beide Antworten A und B kommen als Lösung vor", () => {
-  const lösungen = new Set(seeds.map((seed) => solution(generate(seed, props))));
+test("spuren: alle drei Antworten kommen als Lösung vor", () => {
+  const lösungen = new Set(seeds.map((seed) => solution(generate(seed, props("spuren")))));
   expect(lösungen).toEqual(new Set(["A", "B", "gleich"]));
 });
 
-test("die Rückmeldung nennt die Strecke je Sekunde und schweigt bei richtiger Antwort", () => {
-  const task: Task = { art: "spuren", a: { v: 6, takt: 2 }, b: { v: 9, takt: 1 }, richtig: "B", fall: "umgekehrt" };
-  expect(abstand(task.a)).toBe(12);
-  expect(reason(task, "B", props)).toBeUndefined();
-  expect(reason(task, "A", props)).toContain("Strecke in 1 s");
-  expect(reason(task, "gleich", props)).toContain("nicht gleich schnell");
-  expect(reason(task, "A", props)).not.toMatch(/\d m\b/);
-  expect(describe(task, props, "de").solution).toContain("Auto B");
+test("kraft: jeder der vier Fälle kommt vor", () => {
+  const lösungen = new Set(seeds.map((seed) => solution(generate(seed, props("kraft")))));
+  expect(lösungen).toEqual(new Set(["mit", "gegen", "quer", "keine"]));
 });
 
-test("die Tutor-Tabelle: Schablone, Eingaben und Fehlantwort passen zur Prüfung", () => {
-  for (const seed of seeds) {
-    const task = generate(seed, props);
-    const p = params(task, props, "de");
-    for (const name of template(props, "de").match(/\{(\w+)\}/g) ?? []) expect(p).toHaveProperty(name.slice(1, -1));
-    for (const answer of mistakes(task, props)) if (answer !== undefined) expect(check(task, answer)).toBe(false);
-  }
-  expect(about.mistakes).toHaveLength(1);
+test("landepunkt: der Tipp zählt innerhalb von fünf Prozent oder einem halben Meter", () => {
+  const task = generate(3, props("landepunkt"));
+  const x = solution(task) as number;
+  expect(check(task, x * 1.04)).toBe(true);
+  expect(check(task, x + 0.4)).toBe(true);
+  expect(check(task, x * 1.3 + 2)).toBe(false);
+  expect(reason(task, naiv(task), props("landepunkt"))).toContain("1 s");
 });

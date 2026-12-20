@@ -217,8 +217,9 @@ page, which a link. -->
 <!-- tasks: pattern (1 added): the one page or screen that is the pattern for the others -->
 - [x] Load skill `lernapps-learner-check` and do its learner check on the pattern page. Fix what it finds.
 - [x] Do the subject check of skill `lernapps-learner-check` on the pattern page. Fix what it finds.
-- [ ] **Checkpoint:** the pattern page. Show the creator the page and ask whether the others may follow it. Stop
+- [x] **Checkpoint:** the pattern page. Show the creator the page and ask whether the others may follow it. Stop
       and wait. A change: change the pattern first.
+      Creator: Owner: Muster ok; Änderungen: Echtzeit-Animation, Auflösung in Echtzeit mit stehender Lösung, reduced-motion Standbild, keine Zahlen im Aufgabentext (an Spur und Skala ablesen).
 - [ ] Komponenten Kraefteplan, Messgeraet, Diagramm, Kraftwandler (Anzeige und Aufgabe) mit Tests
 - [ ] Kapitel messen und geschwindigkeit/geschwindigkeit-berechnen: Seiten strecke-zeit, masse, geschwindigkeit-berechnen
 - [ ] Kapitel darstellen und kraefte: vier plus zwei Seiten

@@ -65,18 +65,6 @@ blocks:
     id: uebung
     title: Übung
     blocks:
-      - type: number
-        id: spur-lesen
-        text: Die Punkte einer Spur liegen bei 0 m, 6 m und 12 m. Die Kamera blitzt alle 2 s, der erste Punkt gehört zu 0 s. Wie viele Meter ist das Auto nach 4 s gefahren?
-        answer: 12
-        tolerance: 0
-        unit: m
-        mistakes:
-          - answer: 24
-            message: Du hast 6 m mit den 4 s malgenommen. Die 6 m sind die Strecke eines Takts von 2 s. Zähle, wie viele Takte in 4 s passen, und lies den Punkt dazu ab.
-          - answer: 6
-            message: Das ist der Punkt bei 2 s. Nach 4 s ist das Auto schon einen Takt weiter.
-        explanation: In 4 s passen zwei Takte von je 2 s. Der zweite Punkt nach dem Start liegt bei 12 m.
       - type: single-choice
         id: takt-aendern
         text: Ein Auto fährt 6 m/s. Die Kamera blitzt zuerst alle 1 s. Du stellst sie auf alle 0,5 s um. Das Auto fährt unverändert weiter. Was passiert mit der Spur?
@@ -99,7 +87,7 @@ blocks:
         component: BuehneAufgabe
         props:
           art: spuren
-          frage: Zwei Autos fahren gleichförmig. Beide Spuren sind mit derselben Meterskala gezeichnet. Der Takt kann verschieden sein.
+          frage: Zwei Autos fahren gleichförmig. Beide Spuren sind mit derselben Meterskala gezeichnet. Welches Auto ist schneller?
         examples:
           accepted:
             - { answer: gleich, seed: 1 }
@@ -108,33 +96,19 @@ blocks:
             - { answer: A, seed: 1 }
             - { answer: B, seed: 2 }
             - { answer: gleich, seed: 2 }
-      - type: generated
-        id: wer-ist-schneller
-        given:
-          e: { pick: 1, from: { data: spuren } }
-        task:
-          text: "Auto A legt {{e.sA}} m in {{e.tA}} s zurück, Auto B legt {{e.sB}} m in {{e.tB}} s zurück. Beide fahren gleichförmig. Welches Auto ist schneller, oder sind beide gleich schnell?"
-        answer: { value: "e.sieger", compare: { choice: ["A", "B", "gleich"] } }
-        mistakes:
-          - value: "e.weiter"
-            message: Die Strecken gehören zu verschiedenen Zeiten. Rechne für beide die Strecke in 1 s aus und vergleiche dann.
-        hint: Teile bei jedem Auto die Strecke durch die Zeit. Dann hast du für beide die Strecke in 1 s.
-      - type: generated
-        id: strecke-je-sekunde
-        given:
-          d: { int: [2, 12], step: 1 }
-          n: { oneOf: [2, 4, 5, 10] }
-        task:
-          text: "Die Punkte einer Bewegungsspur liegen {{d}} m auseinander. Die Kamera blitzt {{n}}-mal in jeder Sekunde. Wie schnell ist das Auto? Gib die Geschwindigkeit in m/s an."
-        answer: { value: "d * n", compare: { number: { format: integer, unit: "m/s" } } }
-        mistakes:
-          - value: "d"
-            message: Das ist die Strecke zwischen zwei Blitzen. Gefragt ist die Strecke in 1 s, und in 1 s gibt es {{n}} Blitze.
-          - value: "d / n"
-            message: In jeder Sekunde gibt es {{n}} Takte, nicht ein {{n}}-tel davon. Du musst die Strecke aller dieser Takte zusammenzählen, also malnehmen.
-        hint: Wie viele Takte passen in 1 s? So weit ist das Auto in jedem einzelnen Takt gefahren.
-        steps:
-          - "In 1 s gibt es {{n}} Takte mit je {{d}} m Strecke: ${{d}} \\cdot {{n}} = {{answer}}$, also {{answer}} m/s."
+      - type: vue-component
+        id: tempo-lesen
+        component: BuehneAufgabe
+        props:
+          art: tempo
+          frage: Lies an der Spur ab, wie schnell das Auto fährt. Die Punkte, ihre Zeiten und ihre Orte stehen in der Zeichnung.
+        examples:
+          accepted:
+            - { answer: 7, seed: 1 }
+            - { answer: 6, seed: 2 }
+          rejected:
+            - { answer: 3.5, seed: 1 }
+            - { answer: 12, seed: 2 }
       - type: single-choice
         id: fehler-finden
         text: "Mia sagt: Spur B (10 m alle 2 s) gehört zu einem Auto, das doppelt so schnell fährt wie das von Spur A (5 m alle 1 s), weil die Abstände doppelt so groß sind. Was stimmt?"

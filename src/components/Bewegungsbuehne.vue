@@ -3,7 +3,7 @@
 // Zeitabständen Punkte. Sie ist nur eine Anzeige: was Lernende stellen, steht in `stellbar`. Die Rechnung steht in
 // Mechanik.ts, dieselbe, mit der die Aufgabenkomponenten prüfen.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { BODENNAME, ORTSFAKTOR, ORTSNAME, REIBUNGSZAHL, simuliere, szene, zahl } from "./Mechanik.ts";
+import { BODENNAME, ORTSFAKTOR, ORTSNAME, REIBUNGSZAHL, ablauf, simuliere, szene, zahl, zeigeBei } from "./Mechanik.ts";
 import type { Boden, Ort } from "./Mechanik.ts";
 
 type Stell = "tempo" | "winkel" | "ort" | "takt" | "zug" | "boden" | "masse" | "hoehe";
@@ -16,7 +16,11 @@ type Zeige =
   | "geschwindigkeit"
   | "schatten"
   | "ergebnis"
-  | "tempo";
+  | "tempo"
+  | "orte"
+  | "tempoWerte"
+  | "angaben"
+  | "hoehenlineal";
 
 const props = defineProps<{
   /** Was die Bühne zeigt, für Bildschirmleser: zum Beispiel „Eine Kugel rollt vom Tisch“. */
@@ -45,8 +49,12 @@ const props = defineProps<{
   stellbar?: Stell[];
   /** Was sichtbar ist. */
   zeigen?: Zeige[];
+  /** Zählt hoch, wenn die Bühne den Ablauf in Echtzeit vorführen soll, zum Beispiel nach „Prüfen“. */
+  abspielen?: number;
   /** Die ganze Spur steht von Anfang an da; „Los“ spielt sie noch einmal ab, wenn etwas stellbar ist. */
   fertig?: boolean;
+  /** Ob „Los“ oder „Noch einmal ablaufen“ da ist; die Aufgaben schalten es aus und spielen selbst ab. */
+  knopf?: boolean;
   /** Lernende tippen einen Landepunkt auf den Boden. */
   tippen?: boolean;
   /** Der Tipp, den die Aufgabe hält, in m. */
@@ -77,28 +85,27 @@ watch(
   (v) => (tippWert.value = v),
 );
 
-const lauf = computed(() => {
+const dieSzene = computed(() => {
   const w = (winkel.value * Math.PI) / 180;
-  const g = ORTSFAKTOR[ort.value];
-  return simuliere(
-    szene({
-      masse: masse.value,
-      y0: props.art === "wurf" ? hoehe.value : 0,
-      vx: tempo.value * Math.cos(w),
-      vy: props.art === "wurf" ? tempo.value * Math.sin(w) : 0,
-      g,
-      zug: zug.value,
-      zugBis: props.zugBis ? props.zugBis : 1e9,
-      mu: props.art === "boden" ? REIBUNGSZAHL[boden.value] : 0,
-      takt: takt.value,
-      dauer: props.dauer ?? 12,
-    }),
-  );
+  return szene({
+    masse: masse.value,
+    y0: props.art === "wurf" ? hoehe.value : 0,
+    vx: tempo.value * Math.cos(w),
+    vy: props.art === "wurf" ? tempo.value * Math.sin(w) : 0,
+    g: ORTSFAKTOR[ort.value],
+    zug: zug.value,
+    zugBis: props.zugBis ? props.zugBis : 1e9,
+    mu: props.art === "boden" ? REIBUNGSZAHL[boden.value] : 0,
+    takt: takt.value,
+    dauer: props.dauer ?? 12,
+  });
 });
-const punkte = computed(() => lauf.value.punkte);
+const lauf = computed(() => simuliere(dieSzene.value));
+const ab = computed(() => ablauf(dieSzene.value));
+const punkte = computed(() => ab.value.punkte);
 
-// wie viele Punkte schon gesetzt sind
-const gezeigt = ref(props.fertig ? punkte.value.length : 1);
+// Echtzeit: `ms` ist die Zeit seit „Los“. Unendlich heißt: die ganze Spur steht da (Standbild).
+const ms = ref(props.fertig ? Infinity : 0);
 const laeuft = ref(false);
 let uhr: ReturnType<typeof setInterval> | undefined;
 let ruhig = false;
@@ -109,32 +116,44 @@ const stoppen = () => {
 };
 function neuStart(): void {
   stoppen();
-  gezeigt.value = props.fertig ? punkte.value.length : 1;
+  ms.value = props.fertig ? Infinity : 0;
 }
 watch([ort, boden, masse, hoehe, tempo, winkel, zug, takt], neuStart);
 function los(): void {
   stoppen();
-  gezeigt.value = 1;
   if (ruhig) {
-    gezeigt.value = punkte.value.length;
+    ms.value = Infinity;
     return;
   }
+  ms.value = 0;
   laeuft.value = true;
+  // die Zeit kommt von der Uhr, nicht vom Zählen der Bilder: so läuft die Bühne in Echtzeit
+  const start = performance.now();
   uhr = setInterval(() => {
-    if (gezeigt.value >= punkte.value.length) stoppen();
-    else gezeigt.value += 1;
-  }, 320);
+    ms.value = performance.now() - start;
+    if (ms.value >= ab.value.ende * 1000) stoppen();
+  }, 16);
 }
+watch(
+  () => props.abspielen,
+  () => los(),
+);
 onMounted(() => {
   ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (ruhig && !props.fertig) gezeigt.value = 1;
+  if (ruhig) ms.value = Infinity;
 });
 onBeforeUnmount(stoppen);
 
+const zeigt = computed(() => zeigeBei(ab.value, ms.value));
+const sichtbar = computed(() => punkte.value.slice(0, zeigt.value.sichtbar));
+const fertigLauf = computed(() => ms.value >= ab.value.ende * 1000);
+// das Standbild einer fertigen Spur zeigt den Körper am Start; ein Ablauf lässt ihn am Ende stehen
+const aktuell = computed(() => (props.fertig && ms.value === Infinity && !ruhig ? punkte.value[0]! : zeigt.value.lage));
+
 // Maßstab: ein Wert für beide Achsen
 const W = 320;
-const H = computed(() => (props.art === "wurf" ? 230 : 130));
-const X0 = 30;
+const H = computed(() => (props.art === "wurf" ? 230 : 150));
+const X0 = 34;
 const X1 = W - 14;
 const Y0 = computed(() => H.value - 36);
 const xmax = computed(() => Math.max(1, ...punkte.value.map((p) => p.x)));
@@ -155,25 +174,35 @@ const marken = computed(() => {
 });
 const px = (x: number) => X0 + x * k.value;
 const py = (y: number) => Y0.value - y * k.value;
-const sichtbar = computed(() => punkte.value.slice(0, gezeigt.value));
-const aktuell = computed(() =>
-  props.fertig && gezeigt.value >= punkte.value.length
-    ? punkte.value[0]!
-    : (sichtbar.value[sichtbar.value.length - 1] ?? punkte.value[0]!),
-);
-const fertigLauf = computed(() => gezeigt.value >= punkte.value.length);
 
 const gewichtsKraft = computed(() => masse.value * ORTSFAKTOR[ort.value]);
 const reibKraft = computed(() => (props.art === "boden" ? REIBUNGSZAHL[boden.value] * gewichtsKraft.value : 0));
 const pfeilLaenge = (f: number) => Math.min(70, Math.max(10, f * 1.6));
-const zeitMarken = computed(() => {
-  // nur so viele Zeitmarken, dass sie sich nicht überdecken
-  let letzte = -1e9;
-  return sichtbar.value.filter((p) => {
-    if (px(p.x) - letzte < 30) return false;
-    letzte = px(p.x);
-    return true;
-  });
+// Beschriftungen in zwei Reihen: liegt ein Punkt zu nah am vorigen, kommt seine Marke in die andere Reihe; passt keine, entfällt sie
+const gestaffelt = computed(() => {
+  const letzte = [-1e9, -1e9];
+  const liste: { p: (typeof sichtbar.value)[number]; reihe: number }[] = [];
+  for (const p of sichtbar.value) {
+    const x = px(p.x);
+    const bevorzugt = letzte[0]! <= letzte[1]! ? 0 : 1;
+    const reihe = x - letzte[bevorzugt]! >= 32 ? bevorzugt : x - letzte[1 - bevorzugt]! >= 32 ? 1 - bevorzugt : -1;
+    if (reihe < 0) continue;
+    letzte[reihe] = x;
+    liste.push({ p, reihe });
+  }
+  return liste;
+});
+const hoehenMarken = computed(() => {
+  const liste = [0.5, 1, 2, 5, 10, 20, 50, 100];
+  const s = liste.find((x) => (Y0.value - 16) / k.value / x <= 6) ?? 100;
+  const n = Math.floor((Y0.value - 16) / k.value / s);
+  return Array.from({ length: n + 1 }, (_, i) => i * s);
+});
+const angaben = computed(() => {
+  const teile = [ORTSNAME[ort.value]];
+  if (tempo.value > 0) teile.push(`Tempo ${zahl(tempo.value)} m/s`);
+  if (props.art === "wurf" && hoehe.value > 0) teile.push(`Höhe ${zahl(hoehe.value, 2)} m`);
+  return teile.join(" · ");
 });
 
 function tippAuf(e: MouseEvent): void {
@@ -217,10 +246,36 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
       <g v-if="zg('lineal') || tippen">
         <g v-for="m in marken" :key="m">
           <line :x1="px(m)" :y1="Y0" :x2="px(m)" :y2="Y0 + 5" class="strich" />
-          <text :x="px(m)" :y="Y0 + 17" text-anchor="middle" class="klein">{{ zahl(m, 1) }}</text>
+          <text v-if="!zg('orte')" :x="px(m)" :y="Y0 + 17" text-anchor="middle" class="klein">{{ zahl(m, 1) }}</text>
         </g>
         <text :x="W - 14" :y="Y0 + 31" text-anchor="end" class="klein">m</text>
       </g>
+      <g v-if="zg('orte')">
+        <text
+          v-for="(m, i) in gestaffelt"
+          :key="'o' + i"
+          :x="px(m.p.x)"
+          :y="Y0 + 17 + m.reihe * 12"
+          text-anchor="middle"
+          class="klein"
+        >
+          {{ zahl(m.p.x, 1) }} m
+        </text>
+      </g>
+      <g v-if="zg('hoehenlineal') && art === 'wurf'">
+        <line
+          :x1="X0 - 4"
+          :y1="py(0)"
+          :x2="X0 - 4"
+          :y2="py(hoehenMarken[hoehenMarken.length - 1] ?? 0)"
+          class="strich"
+        />
+        <g v-for="h in hoehenMarken" :key="'h' + h">
+          <line :x1="X0 - 8" :y1="py(h)" :x2="X0 - 4" :y2="py(h)" class="strich" />
+          <text :x="X0 - 10" :y="py(h) + 4" text-anchor="end" class="klein">{{ zahl(h, 1) }}</text>
+        </g>
+      </g>
+      <text v-if="zg('angaben')" x="6" y="13" class="klein">{{ angaben }}</text>
       <line v-if="zg('schatten')" :x1="12" :y1="14" :x2="12" :y2="Y0" class="strich punktiert" />
 
       <!-- Körper -->
@@ -270,14 +325,26 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
       </g>
       <g v-if="zg('zeiten')">
         <text
-          v-for="(p, i) in zeitMarken"
+          v-for="(m, i) in gestaffelt"
           :key="'t' + i"
-          :x="px(p.x)"
-          :y="py(p.y) - (art === 'boden' ? 22 : 10)"
+          :x="px(m.p.x)"
+          :y="py(m.p.y) - (art === 'boden' ? 22 : 10) - m.reihe * 24"
           text-anchor="middle"
           class="klein"
         >
-          {{ zahl(p.t, 1) }} s
+          {{ zahl(m.p.t, 1) }} s
+        </text>
+      </g>
+      <g v-if="zg('tempoWerte')">
+        <text
+          v-for="(m, i) in gestaffelt"
+          :key="'v' + i"
+          :x="px(m.p.x)"
+          :y="py(m.p.y) - (art === 'boden' ? 34 : 22) - m.reihe * 24"
+          text-anchor="middle"
+          class="klein"
+        >
+          {{ zahl(Math.hypot(m.p.vx, m.p.vy), 1) }} m/s
         </text>
       </g>
 
@@ -390,7 +457,7 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
       </label>
     </div>
     <div class="aktionen">
-      <button v-if="!fertig || (stellbar ?? []).length > 0" type="button" @click="los">
+      <button v-if="knopf !== false && (!fertig || (stellbar ?? []).length > 0)" type="button" @click="los">
         {{ laeuft ? "Neu starten" : fertig ? "Noch einmal ablaufen" : "Los" }}
       </button>
     </div>
