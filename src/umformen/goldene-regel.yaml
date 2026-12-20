@@ -9,9 +9,9 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du erklären, warum man an Kraft spart, aber an Weg zahlt. Du kennst schon Hebel und Flaschenzug: Beide verkleinern die Kraft.
+          Nach dieser Seite kannst du erklären, warum man an Kraft spart, aber an Weg zahlt. Du kennst schon Hebel und Flaschenzug: Beide verkleinern die Kraft, bei vier tragenden Seilen zum Beispiel auf ein Viertel der Last. Was kostet das?
 
-          Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Der Pfeil „Zug“ zeigt deine Zugkraft. Das rechte Lineal misst den Handweg, das linke die Hubhöhe der Kiste. Die Marken auf dem Seil liegen 0,5 m auseinander. Unter der Zeichnung steht „Kraft · Weg“ an der Hand und an der Kiste. Stelle mit dem Regler „Tragende Seile“ 2 Seile ein und ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab. Vergleiche die beiden Zeilen „Kraft · Weg“. Wiederhole mit 3 und 4 Seilen.
+          Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Der Pfeil „Zug“ zeigt deine Zugkraft. Das rechte Lineal misst den Handweg, das linke die Hubhöhe der Kiste. Die Marken auf dem Seil liegen 0,5 m auseinander. Unter der Zeichnung steht „Kraft · Weg“ an der Hand und an der Kiste. Die Zahlen auf den Seilstücken zählen die tragenden Seile. Stelle mit dem Regler „Tragende Seile“ 2 Seile ein und ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab. Vergleiche die beiden Zeilen „Kraft · Weg“. Wiederhole mit 3 und 4 Seilen.
       - type: vue-component
         id: weg-und-kraft
         component: Kraftwandler
@@ -38,7 +38,7 @@ blocks:
         formula: 's_\text{Seil} = n \cdot h'
       - type: text
         text: |
-          Bei 4 Seilen, 600 N Last und 0,5 m Hub ziehst du mit 150 N über 2 m. An der Hand ist $150\ \text{N} \cdot 2\ \text{m} = 300\ \text{N·m}$, an der Kiste $600\ \text{N} \cdot 0{,}5\ \text{m} = 300\ \text{N·m}$. Das ist immer so (Reibung weggelassen).
+          Bei 4 Seilen, 600 N Last und 0,5 m Hub ziehst du mit 150 N über 2 m. An der Hand ist $150\ \text{N} \cdot 2\ \text{m} = 300\ \text{N·m}$, an der Kiste $600\ \text{N} \cdot 0{,}5\ \text{m} = 300\ \text{N·m}$. Das ist immer so (Reibung weggelassen). Die Einheit N·m steht hier für Kraft mal Weg, nicht wie beim Hebelgesetz für Kraft mal Hebelarm.
       - type: definition
         term: Goldene Regel der Mechanik
         explanation: Was man an Kraft spart, muss man an Weg zugeben. Kraft mal Weg, in N·m, ist an der Hand und an der Last gleich groß.
@@ -46,7 +46,7 @@ blocks:
         formula: 'F_1 \cdot s_1 = F_2 \cdot s_2'
       - type: text
         text: |
-          Auch der Hebel folgt der Regel. Die Hand am längeren Kraftarm bewegt sich weiter als die Last. Die Wege verhalten sich wie die Hebelarme: $s_1 : s_2 = a_1 : a_2$. Im Bild ist der Kraftarm 1,5-mal so lang wie der Lastarm. Dein Weg ist 1,5-mal so lang wie der Weg der Last, deine Kraft ein Drittel kleiner als die Last.
+          Auch der Hebel folgt der Regel. Die Hand am längeren Kraftarm bewegt sich weiter als die Last. Die Wege verhalten sich wie die Hebelarme: $s_1 : s_2 = a_1 : a_2$. Im Bild (es zeigt nur das Gleichgewicht, nichts bewegt sich) ist der Kraftarm 1,5-mal so lang wie der Lastarm. Dein Weg wäre 1,5-mal so lang wie der Weg der Last, deine Kraft aber nur zwei Drittel der Last.
       - type: vue-component
         id: hebel-wege
         component: Kraftwandler
@@ -65,7 +65,7 @@ blocks:
         title: Merke
         blocks:
           - type: text
-            text: Keine Maschine spart Kraft und Weg zugleich. Wer Kraft spart, zahlt mit Weg.
+            text: Keine Maschine spart Kraft und Weg zugleich.
   - type: section
     id: uebung
     title: Übung
@@ -85,26 +85,38 @@ blocks:
             - { answer: 1.5, seed: 2 }
       - type: single-choice
         id: vier-seile-vergleich
-        text: Mit einem Flaschenzug mit vier tragenden Seilen hebst du eine Kiste um 1 m. Was gilt im Vergleich zum Hochheben ohne Flaschenzug?
+        text: Mit einem Flaschenzug mit fünf tragenden Seilen hebst du eine Kiste um 0,4 m. Was gilt im Vergleich zum Heben ohne Flaschenzug?
         options:
-          - text: Du brauchst ein Viertel der Kraft und ein Viertel des Weges.
+          - text: Du brauchst ein Fünftel der Kraft und ein Fünftel des Weges.
             correct: false
-            info: Eine Maschine spart nicht beides. Der Weg wird länger, nicht kürzer.
-          - text: Du brauchst ein Viertel der Kraft, ziehst aber nur so viel Seil, wie die Kiste steigt.
+            info: Eine Maschine spart nicht beides. Vergleiche Kraft mal Weg an Hand und Kiste.
+          - text: Du brauchst ein Fünftel der Kraft, ziehst aber nur so viel Seil, wie die Kiste steigt.
             correct: false
-            info: Jedes der vier Seile wird um 1 m kürzer. Die Hand muss 4 m Seil liefern.
-          - text: Du brauchst ein Viertel der Kraft und ziehst viermal so viel Seil.
+            info: Jedes tragende Seil wird um die Hubhöhe kürzer. Wie viel Seil muss die Hand insgesamt nachliefern?
+          - text: Du brauchst die gleiche Kraft, ziehst aber fünfmal so viel Seil.
+            correct: false
+            info: Dann wäre Kraft mal Weg an der Hand fünfmal so groß wie an der Kiste. Das geht nicht.
+          - text: Du brauchst ein Fünftel der Kraft und ziehst fünfmal so viel Seil, also 2 m.
             correct: true
-            info: Kraft mal Weg bleibt gleich. Das Viertel an Kraft zahlst du mit dem vierfachen Weg.
-          - text: Du brauchst die gleiche Kraft, ziehst aber viermal so viel Seil.
+            info: Kraft mal Weg bleibt gleich. Was du an Kraft sparst, zahlst du mit Weg.
+        explanation: Weniger Kraft heißt mehr Weg.
+      - type: single-choice
+        id: messung-unmoeglich
+        text: "Eine Kiste mit 600 N Last wird mit einem Flaschenzug 1 m hochgezogen. Vier Gruppen messen Zugkraft und Seilweg an der Hand. Reibung gibt es nicht. Welche Messung kann nicht stimmen?"
+        options:
+          - text: 300 N Zugkraft und 2 m Seil.
             correct: false
-            info: Dann wäre Kraft mal Weg bei der Hand viermal so groß wie an der Kiste. Das geht nicht.
-        explanation: Kraft mal Weg ist an der Hand und an der Kiste gleich. Weniger Kraft heißt mehr Weg.
-      - type: true-false
-        id: halbe-kraft-halber-weg
-        text: Ein Hebel braucht nur die halbe Kraft der Last. Dann bewegt sich die Hand nur halb so weit wie die Last.
-        answer: false
-        explanation: Es ist umgekehrt. Bei der halben Kraft ist der Weg der Hand doppelt so lang, denn Kraft mal Weg bleibt gleich.
+            info: Kraft mal Weg ist hier 600 N·m, wie an der Kiste. Möglich.
+          - text: 200 N Zugkraft und 3 m Seil.
+            correct: false
+            info: Kraft mal Weg ist hier 600 N·m, wie an der Kiste. Möglich.
+          - text: 150 N Zugkraft und 3 m Seil.
+            correct: true
+            info: Die Hand liefert weniger Kraft mal Weg, als die Kiste bekommt.
+          - text: 100 N Zugkraft und 6 m Seil.
+            correct: false
+            info: Kraft mal Weg ist hier 600 N·m, wie an der Kiste. Möglich.
+        explanation: Kraft mal Weg ist an der Kiste 600 N·m. An der Hand müssen es auch 600 N·m sein, hier sind es nur 450 N·m.
       - type: generated
         id: seilweg-berechnen
         given:
@@ -136,6 +148,7 @@ blocks:
           ka: { oneOf: [30, 40, 50, 60, 75, 80, 90, 100, 120] }
         where:
           - "ka >= 2 * la"
+          - "s <= 0.3 * la"
           - "decimals(s * ka / la) <= 1"
         task:
           text: "Mit einem Hebel hebst du eine Last um {{s}} cm. Der Lastarm ist {{la}} cm lang, der Kraftarm {{ka}} cm. Wie viele Zentimeter bewegt sich deine Hand am Ende des Kraftarms?"

@@ -455,7 +455,7 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
       </label>
       <label v-if="tippen">
         <span>Dein Tipp in m</span>
-        <input type="number" min="0" step="1" inputmode="decimal" :value="tippWert" @input="tippEingabe" />
+        <input type="text" inputmode="decimal" autocomplete="off" :value="tippWert" @input="tippEingabe" />
       </label>
     </div>
     <div class="aktionen">

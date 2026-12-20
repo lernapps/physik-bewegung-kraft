@@ -5,7 +5,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { REIBUNGSZAHL, ablauf, szene as rechenSzene, zahl, zeigeBei } from "./Mechanik.ts";
 import { TAUZIEH_DAUER, laenge, pfeilPfad, startUhr, weg } from "./Kraefte.ts";
-import { describe, generate, reibungskraft } from "./KraefteAufgabe.ts";
+import { check, describe, generate, reibungskraft } from "./KraefteAufgabe.ts";
 import type { Answer } from "./KraefteAufgabe.ts";
 
 const props = defineProps<{
@@ -40,6 +40,9 @@ const lesen = (t: string): number | undefined => {
   return Number.isFinite(n) ? n : undefined;
 };
 const zahlWert = computed(() => lesen(text.value));
+// die Zeichnung zeigt die Lösung erst, wenn die Antwort stimmt: nach einer falschen Antwort bleibt sie offen
+const letzte = ref<Answer | undefined>(undefined);
+const loest = computed(() => props.checked && letzte.value !== undefined && check(task.value, letzte.value));
 
 function senden(): void {
   const art = task.value.eingabe;
@@ -51,6 +54,7 @@ function senden(): void {
     const betrag = Math.abs(n);
     a = betrag === 0 ? 0 : richtung.value === undefined ? undefined : richtung.value === "rechts" ? betrag : -betrag;
   } else a = n;
+  letzte.value = a;
   emit("answer", a);
 }
 function eingabe(e: Event): void {
@@ -104,7 +108,7 @@ watch(
   () => props.checked,
   (ja) => {
     zuruecksetzen();
-    if (!ja || dauerMs.value <= 0) return;
+    if (!ja || !loest.value || dauerMs.value <= 0) return;
     if (ruhig) ms.value = dauerMs.value;
     else halt = startUhr(dauerMs.value, (t) => (ms.value = t));
   },
@@ -116,6 +120,7 @@ watch(
     text.value = "";
     richtung.value = undefined;
     wahl.value = undefined;
+    letzte.value = undefined;
     emit("answer", undefined);
   },
 );
@@ -150,7 +155,7 @@ const pfeile = computed(() => {
   return liste.map((p) => {
     const nachRechts = p.w > 0;
     const reihe = nachRechts ? rechts++ : links++;
-    const zeigt = p.bekannt || props.checked;
+    const zeigt = p.bekannt || loest.value;
     return {
       rechts: nachRechts,
       y: 52 + 16 * reihe,
@@ -171,7 +176,7 @@ const paar = computed(() => {
 
 // reibung: der Klotz gleitet, 24 Pixel je m; darunter die vier Pfeile zur Wahl
 const klotz = computed(() => {
-  const x = props.checked ? zeigeBei(reib.value.ab, ms.value).lage.x : 0;
+  const x = loest.value ? zeigeBei(reib.value.ab, ms.value).lage.x : 0;
   return { x: 70 + x * 24 };
 });
 const eigene = computed(() => reibungskraft(s.value.masse, s.value.boden));
@@ -246,7 +251,7 @@ const eingabeName = computed(
         <text x="54" y="138" class="klein">Länge in Kästchen</text>
         <path :d="pfeilPfad(54, 68, eingestellt * s.einheit, 0)" class="pfeil" />
         <text v-if="zahlWert === undefined" x="62" y="72" class="klein muted halo">Noch kein Pfeil</text>
-        <g v-if="checked">
+        <g v-if="loest">
           <path :d="pfeilPfad(54, 90, L(s.kraft), 0)" class="pfeil gestrichelt" />
           <text x="58" y="102" class="klein halo">Richtige Länge</text>
         </g>
@@ -273,13 +278,13 @@ const eingabeName = computed(
             {{ p.text }}
           </text>
         </g>
-        <g v-if="checked && art === 'ergebnis' && netto !== 0">
+        <g v-if="loest && art === 'ergebnis' && netto !== 0">
           <path :d="pfeilPfad(mitte, 128, L(netto), 0)" class="pfeil gestrichelt" />
           <text :x="mitte" y="145" text-anchor="middle" class="klein">
             Gesamtkraft {{ zahl(Math.abs(netto)) }} N {{ netto > 0 ? "→" : "←" }}
           </text>
         </g>
-        <text v-else-if="checked && art === 'ergebnis'" :x="mitte" y="134" text-anchor="middle" class="klein">
+        <text v-else-if="loest && art === 'ergebnis'" :x="mitte" y="134" text-anchor="middle" class="klein">
           Gesamtkraft 0 N
         </text>
       </g>
@@ -307,17 +312,17 @@ const eingabeName = computed(
         <!-- die Gegenkraft: erst nach „Prüfen“ ganz gezeichnet -->
         <g v-if="art === 'gegenkraft'">
           <path
-            :d="pfeilPfad(160, paar.y, (paar.nachRechts ? -1 : 1) * (checked ? L(s.kraft) : 24), 0)"
+            :d="pfeilPfad(160, paar.y, (paar.nachRechts ? -1 : 1) * (loest ? L(s.kraft) : 24), 0)"
             class="pfeil gestrichelt"
           />
           <text :x="paar.nachRechts ? 156 : 164" y="38" :text-anchor="paar.nachRechts ? 'end' : 'start'" class="klein">
             Gegenkraft auf {{ paar.nachRechts ? "A" : "B" }}
           </text>
           <text :x="paar.nachRechts ? 156 : 164" y="51" :text-anchor="paar.nachRechts ? 'end' : 'start'" class="klein">
-            von {{ paar.nachRechts ? "B" : "A" }}: {{ checked ? zahl(s.kraft) + " N" : "? N" }}
+            von {{ paar.nachRechts ? "B" : "A" }}: {{ loest ? zahl(s.kraft) + " N" : "? N" }}
           </text>
         </g>
-        <g v-else-if="checked">
+        <g v-else-if="loest">
           <path :d="pfeilPfad(160, paar.y, (paar.nachRechts ? -1 : 1) * L(s.kraft), 0)" class="pfeil gestrichelt" />
           <text :x="paar.nachRechts ? 156 : 164" y="38" :text-anchor="paar.nachRechts ? 'end' : 'start'" class="klein">
             Gegenkraft auf {{ paar.nachRechts ? "A" : "B" }}
@@ -343,7 +348,7 @@ const eingabeName = computed(
         <rect :x="klotz.x - 14" y="38" width="28" height="22" class="koerper" />
         <path :d="pfeilPfad(klotz.x + 18, 49, 34, 0, 5)" class="bewegung" />
         <text :x="klotz.x + 20" y="35" class="klein muted">gleitet</text>
-        <g v-if="checked">
+        <g v-if="loest">
           <path :d="pfeilPfad(klotz.x, 63, -L(eigene), 0)" class="pfeil gestrichelt" />
         </g>
         <!-- die Wahl: eine Zeile je Pfeil, mit Kästchen-Raster -->
@@ -362,13 +367,7 @@ const eingabeName = computed(
             <rect x="148" :y="98 + i * 28 - 7" width="24" height="14" class="koerper" />
             <path :d="pfeilPfad(160, 98 + i * 28, k.richtung * L(k.kraft), 0)" class="pfeil" />
             <circle cx="160" :cy="98 + i * 28" r="2.5" class="punkt" />
-            <text
-              v-if="checked && k.art === 'richtig'"
-              x="312"
-              :y="98 + i * 28 + 4"
-              text-anchor="end"
-              class="klein halo"
-            >
+            <text v-if="loest && k.art === 'richtig'" x="312" :y="98 + i * 28 + 4" text-anchor="end" class="klein halo">
               Reibung
             </text>
           </g>
@@ -395,7 +394,7 @@ const eingabeName = computed(
           :y2="y"
           class="raster"
         />
-        <g v-if="checked">
+        <g v-if="loest">
           <path
             :d="`M${para.ox + para.dx} ${para.oy} L${para.ox + para.dx} ${para.oy + para.dy}`"
             class="pfeil gestrichelt duenn"

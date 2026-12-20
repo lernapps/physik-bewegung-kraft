@@ -13,9 +13,10 @@ blocks:
           Du weißt schon, wie man Strecke und Zeit misst.
 
           Ein Auto fährt an einer Kamera vorbei, die in gleichen Zeitabständen blitzt. Jeder Punkt zeigt, wo das Auto bei einem Blitz
-          war. Alle Punkte zusammen heißen **Bewegungsspur**. Die Zeit zwischen zwei Blitzen heißt **Takt**. Der Regler „Tempo“ stellt ein,
+          war. Das ist die **Bewegungsspur**, die du schon kennst. Die Zeit zwischen zwei Blitzen heißt **Takt**. Der Regler „Tempo“ stellt ein,
           wie viele Meter das Auto in einer Sekunde fährt (Meter pro Sekunde, m/s). Ändere Tempo und Takt, die Spur ändert sich sofort.
-          Achte darauf, was sich an den Abständen der Punkte ändert. „Noch einmal ablaufen“ zeigt, wie die Punkte nacheinander entstehen.
+          Sage erst vorher, wie sich die Abstände der Punkte ändern, wenn du den Takt von 1 s auf 2 s stellst, und sieh dann nach.
+          „Noch einmal ablaufen“ zeigt, wie die Punkte nacheinander entstehen.
       - type: vue-component
         id: spur-ausprobieren
         component: Bewegungsbuehne
@@ -41,10 +42,10 @@ blocks:
     blocks:
       - type: text
         text: |
-          Das Auto fährt hier **gleichförmig**: Es hat immer dieselbe Geschwindigkeit. Zwischen zwei Punkten vergeht dann immer gleich
-          viel Zeit, ein Takt. Der Abstand zweier Punkte ist die Strecke, die das Auto in einem Takt schafft. Beim Takt von 1 s und
-          4 m Abstand fährt das Auto 4 m in 1 s, also 4 Meter pro Sekunde. Man schreibt 4 m/s und liest es „vier Meter pro Sekunde“.
-          Der Regler „Tempo“ stellt diese Geschwindigkeit ein.
+          Das Auto fährt hier **gleichförmig**: Es hat immer dieselbe Geschwindigkeit. Die Kamera blitzt in gleichen Zeitabständen, das
+          ist ein Takt. Weil das Auto gleichmäßig fährt, liegen die Punkte gleich weit auseinander. Der Abstand zweier Punkte ist die
+          Strecke, die das Auto in einem Takt schafft. Beim Takt von 1 s und 4 m Abstand fährt das Auto 4 m in 1 s, also 4 Meter pro
+          Sekunde. Man schreibt 4 m/s und liest es „vier Meter pro Sekunde“. Der Regler „Tempo“ stellt diese Zahl in m/s ein.
       - type: definition
         term: Geschwindigkeit
         explanation: Die Geschwindigkeit $v$ sagt, wie viel Strecke $s$ ein Körper in einer bestimmten Zeit $t$ zurücklegt. Zum Vergleichen nimmt man die Strecke in einer Sekunde.
@@ -53,7 +54,8 @@ blocks:
       - type: text
         text: |
           Bei einem Takt von 2 s und 8 m Abstand ist das $v = \frac{8\ \text{m}}{2\ \text{s}} = 4\ \text{m/s}$. Es ist dieselbe Geschwindigkeit wie bei
-          4 m in 1 s: Der Abstand der Punkte wird größer, die Geschwindigkeit bleibt gleich.
+          4 m in 1 s: Der Abstand der Punkte wird größer, die Geschwindigkeit bleibt gleich. Die Formel gilt so, wenn das Auto gleichförmig
+          fährt. Sonst ergibt sie eine mittlere Geschwindigkeit.
       - type: note
         title: Merke
         blocks:
@@ -74,7 +76,7 @@ blocks:
             info: Die Kamera ändert nur, wie oft sie blitzt. Das Auto fährt gleich schnell.
           - text: Die Punkte liegen weiter 6 m auseinander, weil das Auto gleich schnell bleibt.
             correct: false
-            info: Der Abstand ist die Strecke in einem Takt. Ist der Takt halb so lang, ist es auch die Strecke.
+            info: Du hast den neuen Takt nicht beachtet. Wovon hängt der Abstand zweier Punkte ab?
           - text: Die Punkte liegen 3 m auseinander, die Geschwindigkeit bleibt 6 m/s.
             correct: true
             info: In 0,5 s legt das Auto halb so viel Strecke zurück wie in 1 s. Die Geschwindigkeit hängt nicht von der Kamera ab.
@@ -116,9 +118,9 @@ blocks:
           - text: Mia hat recht. B fährt 10 m/s.
             correct: false
             info: 10 m gelten für 2 s. Erst die Strecke in 1 s ist die Geschwindigkeit.
-          - text: A ist schneller, weil A öfter blitzt.
+          - text: A ist schneller, weil auf der Spur von A mehr Punkte stehen.
             correct: false
-            info: Wie oft die Kamera blitzt, sagt nichts über die Geschwindigkeit des Autos.
+            info: Wie viele Punkte eine Spur hat, sagt nichts über die Geschwindigkeit. Das hängt vom Takt der Kamera ab.
           - text: Man kann die beiden nicht vergleichen, weil die Takte verschieden sind.
             correct: false
             info: Man kann sie vergleichen, wenn man für beide die Strecke in 1 s ausrechnet.

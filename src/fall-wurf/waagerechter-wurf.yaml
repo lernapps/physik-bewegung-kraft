@@ -15,7 +15,7 @@ blocks:
           Eine Kugel verlässt einen Turm waagerecht. Die Kamera setzt alle 0,5 s einen Punkt mit der Zeit. Die Skala am Boden zeigt Meter vom Turm aus, die Skala links die Höhe.
           Die kleinen Punkte auf dem Boden und an der gepunkteten Linie links sind Schatten der Kugel. Sie zeigen nur die waagerechte oder nur die senkrechte Bewegung.
           Der Regler „Tempo“ stellt das Tempo beim Abwurf ein, der Regler „Höhe“ die Höhe des Turms, die Auswahl „Ort“ Erde, Mond oder Mars. „Los“ startet den Wurf.
-          Wirf mit Tempo 3 und mit Tempo 6 und achte auf die Schatten und auf die Zeit bis zur Landung.
+          Stelle Tempo 3 und dann Tempo 6 ein und achte auf die Schatten und auf die Zeit bis zur Landung.
       - type: vue-component
         id: wurf-ausprobieren
         component: Bewegungsbuehne
@@ -40,7 +40,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Die Schatten am Boden haben gleiche Abstände: Waagerecht wirkt keine Kraft, die Kugel fliegt **gleichförmig**. Die Schatten an der Wand rücken auseinander: Senkrecht fällt die Kugel **frei**.
+          Die Schatten am Boden haben gleiche Abstände: Waagerecht wirkt keine Kraft (die Luft lassen wir weg), die Kugel fliegt **gleichförmig**. Die Schatten an der Wand rücken auseinander: Senkrecht fällt die Kugel **frei**.
           Beide Bewegungen laufen zugleich und stören sich nicht. Das heißt **Überlagerung**.
       - type: text
         text: |
@@ -69,16 +69,16 @@ blocks:
         options:
           - text: Die losgelassene, denn die geworfene hat den längeren Weg.
             correct: false
-            info: Der Weg ist länger, aber senkrecht fallen beide gleich. Die Fallzeit hängt nur von der Höhe ab.
+            info: Betrachte nur die senkrechte Bewegung. Was ist dafür bei beiden Kugeln gleich?
           - text: Die geworfene, denn sie hat mehr Tempo.
             correct: false
-            info: Das waagerechte Tempo wirkt nicht nach unten. Es ändert die Fallzeit nicht.
+            info: Prüfe, ob das waagerechte Tempo etwas an der senkrechten Bewegung ändert.
           - text: Beide kommen gleichzeitig an.
             correct: true
             info: Senkrecht fallen beide aus derselben Höhe mit demselben g. Das waagerechte Tempo bringt nur Weite.
           - text: Das hängt vom Tempo ab. Je schneller geworfen, desto später landet die Kugel.
             correct: false
-            info: Wer schneller wirft, fliegt weiter, nicht länger.
+            info: Überlege, wovon die Fallzeit abhängt, und ob das Tempo dazugehört.
         explanation: Die senkrechte Bewegung ist ein freier Fall, ganz gleich, wie schnell die Kugel nach vorn fliegt.
       - type: multiple-choice
         id: spur-abstaende
@@ -86,26 +86,43 @@ blocks:
         options:
           - text: Der senkrechte Abstand benachbarter Punkte bleibt gleich.
             correct: false
-            info: Senkrecht beschleunigt die Kugel, ihr Tempo nach unten wächst. Die Abstände nehmen zu.
+            info: Senkrecht ist die Bewegung ein freier Fall. Wie entwickelt sich beim freien Fall das Tempo?
           - text: Der waagerechte Abstand benachbarter Punkte bleibt gleich.
             correct: true
             info: Waagerecht wirkt keine Kraft. In gleicher Zeit fliegt die Kugel gleich weit.
           - text: Die Kugel fliegt erst waagerecht, dann fällt sie senkrecht.
             correct: false
-            info: Der Fall beginnt sofort beim Abwurf. Beide Bewegungen laufen zugleich.
+            info: Prüfe, wann der Fall beginnt. Wirkt die Gewichtskraft erst später?
           - text: Der senkrechte Abstand benachbarter Punkte wird von Punkt zu Punkt größer.
             correct: true
             info: Das Tempo nach unten wächst wie beim freien Fall. In gleicher Zeit fällt die Kugel weiter.
           - text: Der waagerechte Abstand wird kleiner, weil die Kugel langsamer wird.
             correct: false
-            info: Ohne waagerechte Kraft bleibt das waagerechte Tempo gleich.
+            info: Überlege, welche Kraft waagerecht wirkt und was ohne Kraft mit dem Tempo geschieht.
         explanation: Waagerecht gleiche Abstände, senkrecht wachsende Abstände. Beides gilt zugleich.
+      - type: single-choice
+        id: mond-oder-erde
+        text: Dieselbe Kugel wird von derselben Kante mit demselben Tempo waagerecht abgeworfen, einmal auf der Erde und einmal auf dem Mond. Wo landet sie weiter vom Fuß der Kante entfernt?
+        options:
+          - text: Auf der Erde, denn dort zieht die Gewichtskraft die Kugel stärker nach vorn.
+            correct: false
+            info: Die Gewichtskraft zeigt nach unten. Nach vorn wirkt keine Kraft.
+          - text: Auf dem Mond, denn die Kugel fällt dort langsamer und fliegt länger.
+            correct: true
+            info: Die Flugzeit ist die Fallzeit, und die ist mit kleinerem g länger.
+          - text: Gleich weit, denn das waagerechte Tempo ist gleich.
+            correct: false
+            info: Das Tempo ist gleich, die Flugzeit nicht. Wovon hängt sie ab?
+          - text: Auf der Erde, denn dort fällt sie schneller und kommt zuerst unten an.
+            correct: false
+            info: Prüfe, was eine kürzere Flugzeit für die Weite heißt, wenn das Tempo gleich ist.
+        explanation: Weite ist Tempo mal Flugzeit. Das Tempo ist gleich, nur die Flugzeit ist auf dem Mond länger.
       - type: vue-component
         id: landepunkt-vorhersagen
         component: BuehneAufgabe
         props:
           art: landepunkt
-          frage: Eine Kugel verlässt einen Tisch waagerecht. Wo landet sie? Tippe auf den Boden oder gib die Weite in m ein, dann läuft der Wurf ab.
+          frage: Eine Kugel verlässt eine Kante waagerecht. Wo landet sie? Tippe auf den Boden oder gib die Weite in m ein, dann läuft der Wurf ab.
         examples:
           accepted:
             - { answer: 9, seed: 1 }
@@ -121,18 +138,18 @@ blocks:
         where:
           - "e.t >= 3"
         task:
-          text: "Ein Ball wird von einem {{e.h}} m hohen Turm {{e.ort}} waagerecht mit {{v}} m/s abgeworfen. Wie weit vom Turm landet er? Die Luft spielt keine Rolle."
+          text: "Ein Ball wird {{e.ort}} an einer Kante in {{e.h}} m Höhe waagerecht mit {{v}} m/s abgeworfen. Wie weit von der Kante landet er? Die Luft lassen wir weg."
         answer:
           value: "v * e.t"
           compare: { number: { format: decimal, decimals: 2, tolerance: 0.05, unit: "m" } }
         mistakes:
           - value: "v * e.h"
-            message: "Du hast Tempo mal Höhe gerechnet. Die Weite ist das Tempo mal die Flugzeit."
+            message: "Tempo mal Höhe ergibt keine Weite: Die Einheit passt nicht. Welche Größe fehlt?"
           - value: "round(v * e.h / e.g, 2)"
-            message: "Du hast h durch g geteilt. Die Flugzeit ist aber eine Wurzel aus $2 \\cdot h$ durch $g$."
+            message: "Prüfe die Formel der Flugzeit: Sie ist eine Wurzel."
           - value: "round(v * sqrt(e.h), 2)"
-            message: "In der Wurzel der Flugzeit fehlen die 2 und das g."
-        hint: "Suche zuerst die Flugzeit aus der Höhe. Für g gilt Erde 10, Mond 1,6, Mars 3,7 (m/s²)."
+            message: "Prüfe, was in der Wurzel der Flugzeit steht: Die Höhe allein reicht nicht."
+        hint: "Welche Größe brauchst du außer dem Tempo? Für g gilt Erde 10, Mond 1,6, Mars 3,7 (m/s²)."
         steps:
           - '$t = \sqrt{\frac{2 \cdot {{e.h}}}{{{e.g}}}} = {{e.t}}$ s: So lange fällt der Ball und so lange fliegt er.'
           - '$x = v \cdot t = {{v}} \cdot {{e.t}} = {{answer}}$ m.'

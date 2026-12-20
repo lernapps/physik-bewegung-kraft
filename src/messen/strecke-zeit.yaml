@@ -9,9 +9,9 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du Strecken und Zeiten messen und in passenden Einheiten angeben. Ein Lineal und eine Uhr kennst du schon aus dem Alltag.
+          Nach dieser Seite kannst du Strecken und Zeiten messen und in passenden Einheiten angeben.
 
-          Hier siehst du ein Maßband. Seine Einheit ist Zentimeter (cm). Ein Gegenstand liegt daran, er beginnt nicht bei 0. Der Regler „Ende des Gegenstands“ schiebt sein rechtes Ende. Der Anfang bleibt stehen. Unter dem Band steht, von wo bis wo der Gegenstand reicht. Schiebe den Regler. Wie lang ist der Gegenstand jedes Mal?
+          Hier siehst du ein Maßband in Zentimetern (cm). Ein Gegenstand liegt daran, er beginnt nicht bei 0. Der Regler „Ende des Gegenstands“ schiebt sein rechtes Ende, der Anfang bleibt stehen. Unter dem Band steht, von wo bis wo der Gegenstand reicht. Schiebe den Regler. Wie lang ist der Gegenstand jedes Mal?
       - type: vue-component
         id: massband-ausprobieren
         component: Messgeraet
@@ -35,30 +35,35 @@ blocks:
     blocks:
       - type: text
         text: |
-          Eine **Strecke** misst du in Metern (m), Zentimetern (cm) oder Millimetern (mm). Nimm die Einheit, die zur Sache passt. Beginnt der Gegenstand bei 23 cm und endet bei 61 cm, ist er $61 - 23 = 38$ cm lang. Die Länge ist der Unterschied zwischen Ende und Anfang.
+          Eine **Strecke** misst du in Metern (m), Zentimetern (cm) oder Millimetern (mm). Beginnt der Gegenstand bei 23 cm und endet bei 61 cm, ist er $61 - 23 = 38$ cm lang. Die Länge ist der Unterschied zwischen Ende und Anfang.
       - type: table
         caption: Einheiten für Strecke und Zeit
         header: ["Größe", "Umrechnung"]
         rows:
           - ["Strecke", "1 m = 100 cm"]
           - ["Strecke", "1 cm = 10 mm"]
+          - ["Strecke", "1 km = 1000 m"]
           - ["Zeit", "1 min = 60 s"]
+          - ["Zeit", "1 h = 60 min"]
       - type: text
         text: |
-          Eine **Zeit** misst du in Sekunden (s) und Minuten (min). Die Stoppuhr zeigt „1:35,4“. Das heißt 1 min, 35 s und 4 Zehntelsekunden. In Sekunden sind das $60 + 35 = 95$ s und 0,4 s dazu, also 95,4 s.
+          Den Wert eines Strichs rechnest du aus. Nimm zwei Zahlen nebeneinander, zum Beispiel 10 cm und 11 cm, und zähle die Striche dazwischen, hier 9. Neun Striche teilen die Strecke in 10 gleiche Stücke, ein Strich ist also $1\ \text{cm} : 10 = 1\ \text{mm}$ wert. Es gibt immer ein Stück mehr als Striche.
+      - type: text
+        text: |
+          Eine **Zeit** misst du in Sekunden (s) und Minuten (min). Die Stoppuhr zeigt „1:35,4“. Das heißt 1 min, 35 s und 4 Zehntelsekunden. In Sekunden sind das $60 + 35 + 0{,}4 = 95{,}4$ s.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
-              Die Zahl am Ende des Gegenstands ist nicht seine Länge, wenn das Band nicht bei 0 beginnt. Eine Minute hat 60 Sekunden, nicht 100. Nach 1:59 kommt 2:00.
+              Die Zahl am Ende des Gegenstands ist nicht seine Länge, wenn das Band nicht bei 0 beginnt. Eine Minute hat 60 Sekunden, nicht 100. Der Zeiger der Stoppuhr zeigt nur die Sekunden der laufenden Minute.
   - type: section
     id: ausprobieren
     title: Stoppuhr und Spur
     blocks:
       - type: text
         text: |
-          Das ist eine Stoppuhr. Der Regler „Zeit“ stellt eine Zeit ein, „Start“ lässt die Uhr in echter Zeit laufen, „Stopp“ hält sie an und „Auf 0 stellen“ setzt sie zurück. Stelle 1:35,4 ein und vergleiche mit dem Text oben.
+          Das ist eine Stoppuhr mit Zeiger und Digitalanzeige. Der Zeiger macht in 60 s eine Runde, die Zahlen am Rand sind Sekunden. Die Minuten stehen nur in der Digitalanzeige. Der Regler „Zeit“ stellt eine Zeit ein, „Start“, „Stopp“ und „Auf 0 stellen“ steuern die Uhr. Stelle erst 1:35,4 ein und sieh nach, wo der Zeiger steht. Stelle dann 2:35,4 ein. Was bleibt gleich, was ändert sich?
       - type: vue-component
         id: stoppuhr-ausprobieren
         component: Messgeraet
@@ -72,7 +77,7 @@ blocks:
           Eine Stoppuhr zeigt 1:35,4. Das sind 1 min, 35 s und 4 Zehntelsekunden, zusammen 95,4 s.
       - type: text
         text: |
-          Auch Bewegungen misst du mit Strecke und Zeit. Eine Kamera blitzt in gleichen Zeitabständen. Jeder Punkt zeigt, wo ein Auto bei einem Blitz war. Alle Punkte zusammen heißen **Bewegungsspur**. Unter jedem Punkt steht die Zeit, darunter die Skala in Metern. Der Regler „Takt“ stellt ein, wie viele Sekunden zwischen zwei Blitzen vergehen. Das Auto fährt immer gleich. Wie ändern sich die Punkte, wenn du den Takt änderst?
+          Eine Kamera blitzt in gleichen Zeitabständen, so misst man Bewegungen. Jeder Punkt zeigt, wo ein Auto bei einem Blitz war. Alle Punkte zusammen heißen **Bewegungsspur**. Unter jedem Punkt steht die Zeit. Der Regler „Takt“ stellt ein, wie viele Sekunden zwischen zwei Blitzen vergehen. Sage vorher, wie weit die Punkte bei einem Takt von 2 s auseinander liegen, und stelle ihn dann ein.
       - type: vue-component
         id: spur-ausprobieren
         component: Bewegungsbuehne
@@ -100,7 +105,7 @@ blocks:
         component: MessgeraetAufgabe
         props:
           art: massband
-          frage: Wie lang ist der Gegenstand am Maßband? Gib die Länge in der Einheit an, die unter dem Feld steht.
+          frage: Wie lang ist der Gegenstand am Maßband? Rechne in die Einheit um, die über dem Eingabefeld steht.
         examples:
           accepted:
             - { answer: 0.12, seed: 1 }
@@ -121,38 +126,52 @@ blocks:
           rejected:
             - { answer: 2.03, seed: 1 }
             - { answer: 321, seed: 2 }
+      - type: vue-component
+        id: zeiger-ohne-anzeige
+        component: Messgeraet
+        props:
+          name: Eine Stoppuhr, nur das Zifferblatt. Der Zeiger steht auf 23 Sekunden, die Digitalanzeige fehlt.
+          art: stoppuhr
+          wert: 143
+          ohneKnopf: true
+        nojs: |
+          Eine Stoppuhr, nur das Zifferblatt ohne Digitalanzeige. Der Zeiger steht genau auf 23 Sekunden.
+      - type: multiple-choice
+        id: zeiger-ohne-minuten
+        text: Von der Stoppuhr über dieser Frage ist nur das Zifferblatt zu sehen, die Digitalanzeige ist verdeckt. Welche Anzeigen sind möglich?
+        options:
+          - text: "2:32,0"
+            correct: false
+            info: Minuten und Sekunden sind vertauscht. Der Zeiger gibt die Sekunden an. Lies ab, wo er steht.
+          - text: "1:23,0"
+            correct: true
+            info: Der Zeiger hat eine Runde gemacht und steht wieder bei den Sekunden. Eine Runde sind 60 s.
+          - text: "0:23,0"
+            correct: true
+            info: Der Zeiger zeigt die Sekunden der laufenden Minute. Wie viele Minuten schon vergangen sind, sieht man am Zeiger nicht.
+          - text: "1:03,0"
+            correct: false
+            info: Bei dieser Anzeige stünde der Zeiger an einer anderen Stelle. Vergleiche die Sekunden mit dem Zeiger.
+          - text: "2:23,0"
+            correct: true
+            info: Auch nach zwei Runden steht der Zeiger an derselben Stelle.
+        explanation: Der Zeiger zeigt nur die Sekunden. Die Minuten zeigt allein die Digitalanzeige.
       - type: generated
-        id: zeit-in-sekunden
+        id: strich-wert
         given:
-          m: { int: [1, 4], step: 1 }
-          s: { int: [10, 55], step: 5 }
+          d: { oneOf: [1, 2, 5, 10] }
+          n: { oneOf: [4, 9] }
         task:
-          text: "Eine Läuferin braucht für die Runde {{m}}:{{s}} min. Wie viele Sekunden sind das?"
-        answer: { value: "m * 60 + s", compare: { number: { format: integer, unit: "s" } } }
+          text: "Auf einem Maßband stehen die Zahlen alle {{d}} cm. Zwischen zwei Zahlen liegen {{n}} Striche. Wie viele Millimeter ist der Abstand von einem Strich zum nächsten?"
+        answer: { value: "d * 10 / (n + 1)", compare: { number: { format: integer, unit: "mm" } } }
         mistakes:
-          - value: "m * 100 + s"
-            message: Eine Minute hat 60 Sekunden, nicht 100. Du hast „{{m}}:{{s}}“ wie eine Dezimalzahl gelesen.
-          - value: "m + s"
-            message: Du hast Minuten und Sekunden einfach addiert. Rechne die Minuten zuerst in Sekunden um.
-        hint: Wie viele Sekunden sind {{m}} Minuten?
+          - value: "d * 10 / n"
+            message: Du hast durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich lange Stücke entstehen zwischen den beiden Zahlen?
+          - value: "d / (n + 1)"
+            message: Das ist der Abstand in cm. Gefragt sind mm.
+        hint: Zwei Zahlen sind {{d}} cm voneinander entfernt. Wie viele Stücke liegen dazwischen, wenn {{n}} Striche sie teilen?
         steps:
-          - "{{m}} min sind {{m}} · 60 s. Dazu kommen {{s}} s. Zusammen sind das {{answer}} s."
-      - type: generated
-        id: faden-rest-mm
-        given:
-          cm: { int: [12, 30], step: 1 }
-          mm: { int: [20, 90], step: 5 }
-        task:
-          text: "Ein Faden ist {{cm}} cm lang. Du schneidest {{mm}} mm ab. Wie viele Millimeter bleiben übrig?"
-        answer: { value: "cm * 10 - mm", compare: { number: { format: integer, unit: "mm" } } }
-        mistakes:
-          - value: "cm * 100 - mm"
-            message: Ein Zentimeter hat 10 Millimeter, nicht 100.
-          - value: "cm - mm"
-            message: Du hast cm und mm ohne Umrechnen abgezogen. Rechne beide in dieselbe Einheit.
-        hint: Rechne zuerst die Zentimeter in Millimeter um.
-        steps:
-          - "{{cm}} cm sind {{cm}} · 10 mm. Davon gehen {{mm}} mm ab. Es bleiben {{answer}} mm."
+          - "{{n}} Striche teilen die {{d}} cm in {{n}} + 1 gleiche Stücke. {{d}} cm sind {{d}} · 10 mm. Ein Stück ist {{answer}} mm."
       - type: vue-component
         id: spur-lesen
         component: Bewegungsbuehne

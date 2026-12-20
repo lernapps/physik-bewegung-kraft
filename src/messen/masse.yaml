@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, was die Masse eines Körpers ist, und sie mit einer Waage messen. Eine Küchenwaage und eine Tüte Mehl kennst du aus dem Alltag.
 
-          Hier siehst du eine Zeigerwaage. Ihre Skala geht bis 5 Kilogramm (kg). Der Regler „Masse“ legt etwas Schwereres oder Leichteres auf die Waage. Der Zeiger zeigt die Masse. Unter der Waage steht, was sie anzeigt. Schiebe den Regler und achte auf die Striche zwischen den Zahlen.
+          Hier siehst du eine Zeigerwaage. Ihre Skala geht bis 5 Kilogramm (kg). Der Regler „Masse“ legt etwas Schwereres oder Leichteres auf die Waage. Der Zeiger zeigt die Masse. Unter der Waage steht, was sie anzeigt. Schiebe den Regler. Wie viele Striche liegen zwischen zwei Zahlen? Wie viel ist ein Strich wert?
       - type: vue-component
         id: zeigerwaage-ausprobieren
         component: Messgeraet
@@ -24,7 +24,7 @@ blocks:
           stellbar: true
           zeigeWert: true
         nojs: |
-          Eine Zeigerwaage mit einer Skala bis 5 kg. Der Zeiger steht bei 3,4 kg. Zwischen zwei Zahlen liegen mehrere Striche. 0,5 kg sind 500 g.
+          Eine Zeigerwaage mit einer Skala bis 5 kg. Der Zeiger steht bei 3,4 kg. Zwischen zwei Zahlen liegen 4 Striche, ein Strich ist 0,1 kg. 0,5 kg sind 500 g.
   - type: section
     id: erklaerung
     title: Masse messen
@@ -42,7 +42,10 @@ blocks:
           - ["0,05", "50"]
       - type: text
         text: |
-          Von g nach kg teilst du durch 1000, von kg nach g malnimmst du mit 1000. Drückst du einen Körper zusammen, bleibt seine Masse gleich. Bei der **Balkenwaage** liegen links der Körper und rechts Gewichtsstücke. Die Masse des Körpers ist so groß wie die Summe der Stücke, wenn der Balken waagerecht steht.
+          Von g nach kg teilst du durch 1000, von kg nach g multiplizierst du mit 1000. Wie viel ein Strich auf der Zeigerwaage wert ist, rechnest du aus: Nimm zwei Zahlen nebeneinander und zähle die Striche dazwischen. Es gibt immer ein Stück mehr als Striche. Auf der Waage oben stehen die Zahlen 0,5 kg auseinander, dazwischen liegen 4 Striche. Das sind 5 Stücke, ein Strich ist also $0{,}5\ \text{kg} : 5 = 0{,}1\ \text{kg}$ wert.
+      - type: text
+        text: |
+          Bei der **Balkenwaage** liegen links der Körper und rechts Gewichtsstücke. Die Masse des Körpers ist so groß wie die Summe der Stücke, wenn der Balken waagerecht steht. Sinkt die Seite mit dem Körper, hat er mehr Masse als die Stücke. Sinkt die Seite mit den Stücken, hat er weniger.
       - type: note
         title: Merke
         blocks:
@@ -55,7 +58,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Hier siehst du eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke in Gramm. Der Regler „Masse“ ändert den Körper, die Stücke passen sich an. Unter der Waage steht die Summe der Stücke. Zähle selbst nach.
+          Hier siehst du eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke in Gramm. Jedes Stück trägt seine Masse als Zahl. Der Regler „Masse“ ändert den Körper, die Stücke passen sich an. Unter der Waage steht die Summe der Stücke. Zähle selbst nach: Passt deine Summe zur Anzeige? Stelle auch größere Massen ein.
       - type: vue-component
         id: balkenwaage-ausprobieren
         component: Messgeraet
@@ -69,7 +72,7 @@ blocks:
           stellbar: true
           zeigeWert: true
         nojs: |
-          Eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke. Zusammen sind sie 870 g schwer. Der Körper hat eine Masse von 870 g, das sind 0,87 kg.
+          Eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke. Zusammen haben sie eine Masse von 870 g. Der Körper hat eine Masse von 870 g, das sind 0,87 kg.
   - type: section
     id: uebung
     title: Übung
@@ -79,7 +82,7 @@ blocks:
         component: MessgeraetAufgabe
         props:
           art: waage
-          frage: Wie groß ist die Masse des Körpers? Gib sie in der Einheit an, die unter dem Feld steht.
+          frage: Wie groß ist die Masse des Körpers? Rechne in die Einheit um, die über dem Eingabefeld steht.
         examples:
           accepted:
             - { answer: 3300, seed: 1 }
@@ -88,21 +91,21 @@ blocks:
             - { answer: 3.3, seed: 1 }
             - { answer: 1415, seed: 2 }
       - type: generated
-        id: g-in-kg
+        id: waage-strich
         given:
-          g: { oneOf: [350, 450, 650, 750, 1250, 1750, 2400] }
+          d: { oneOf: [0.5, 1, 2] }
+          n: { oneOf: [4, 9] }
         task:
-          text: "Ein Paket hat eine Masse von {{g}} g. Wie viele Kilogramm sind das?"
-        answer:
-          { value: "g / 1000", compare: { number: { format: decimal, decimals: 3, tolerance: 0.0005, unit: "kg" } } }
+          text: "Auf einer Zeigerwaage stehen die Zahlen alle {{d}} kg. Zwischen zwei Zahlen liegen {{n}} Striche. Wie viele Gramm ist ein Strich wert?"
+        answer: { value: "d * 1000 / (n + 1)", compare: { number: { format: integer, unit: "g" } } }
         mistakes:
-          - value: "g / 100"
-            message: Ein Kilogramm hat 1000 Gramm, nicht 100.
-          - value: "g * 1000"
-            message: Du hast mit 1000 malgenommen. Von g nach kg teilst du.
-        hint: Wie viele Gramm hat 1 kg?
+          - value: "d * 1000 / n"
+            message: Du hast durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich große Stücke entstehen zwischen den beiden Zahlen?
+          - value: "d / (n + 1)"
+            message: Das ist der Wert in kg. Gefragt sind Gramm.
+        hint: Zwei Zahlen sind {{d}} kg voneinander entfernt. Wie viele Stücke liegen dazwischen, wenn {{n}} Striche sie teilen?
         steps:
-          - "1 kg sind 1000 g. Also sind {{g}} g gleich {{g}} : 1000 = {{answer}} kg."
+          - "{{n}} Striche teilen die {{d}} kg in {{n}} + 1 gleiche Stücke. {{d}} kg sind {{d}} · 1000 g. Ein Stück ist {{answer}} g."
       - type: generated
         id: kaese-aepfel
         given:
@@ -120,19 +123,49 @@ blocks:
         steps:
           - "{{a}} g sind {{a}} : 1000 kg. Dazu kommen {{b}} kg. Zusammen sind das {{answer}} kg."
       - type: single-choice
-        id: watte-druecken
-        text: Eine Tüte Watte hat eine Masse von 200 g und füllt einen Karton. Du drückst sie fest zusammen, bis sie in eine Tasse passt. Nichts geht verloren. Welche Masse zeigt die Waage danach?
+        id: balken-kippt
+        text: Auf der linken Schale einer Balkenwaage liegt ein Apfel, rechts liegen die Stücke 100 g, 50 g und 20 g. Der Balken senkt sich nach rechts. Du nimmst das 20-g-Stück weg. Nun senkt sich der Balken nach links. Was weißt du über die Masse des Apfels?
         options:
-          - text: Weniger als 200 g, weil die Watte jetzt weniger Platz braucht.
+          - text: Der Apfel hat genau 150 g.
             correct: false
-            info: Wie viel Platz ein Körper braucht, ändert seine Masse nicht.
-          - text: Mehr als 200 g, weil die Watte jetzt dichter ist.
+            info: Bei genau 150 g auf beiden Seiten stünde der Balken waagerecht. Er senkt sich aber nach links.
+          - text: Der Apfel hat mehr als 170 g, weil die linke Seite zuletzt gesunken ist.
             correct: false
-            info: Drückt man etwas zusammen, ändert das nur die Form. Die Masse bleibt.
-          - text: Die Waage kann das nicht messen, weil die Watte zu leicht ist.
-            correct: false
-            info: Jede Waage mit passender Skala misst auch kleine Massen.
-          - text: 200 g, weil die Masse zum Körper gehört und nicht zu seiner Form.
+            info: Mit 170 g rechts war die rechte Seite gesunken. Dann hat der Apfel weniger als diese Masse.
+          - text: Der Apfel hat mehr als 150 g und weniger als 170 g.
             correct: true
-            info: Die Masse ist eine Eigenschaft des Körpers. Zusammendrücken ändert sie nicht.
-        explanation: Die Masse bleibt gleich, auch wenn sich Form und Platzbedarf ändern.
+            info: Rechts mit 170 g sinkt die Seite der Stücke, der Apfel hat weniger. Rechts mit 150 g sinkt die Seite des Apfels, er hat mehr.
+          - text: Der Apfel hat genau 170 g, weil der Balken zuerst nach rechts sank.
+            correct: false
+            info: Bei genau 170 g rechts stünde der Balken waagerecht. Er senkte sich aber.
+        explanation: Die Seite mit der größeren Masse sinkt. Beide Wägungen zusammen schließen die Masse des Apfels zwischen zwei Werte ein.
+      - type: vue-component
+        id: knete-balken
+        component: Messgeraet
+        props:
+          name: Eine Balkenwaage im Gleichgewicht. Links liegt eine Kugel aus Knete, rechts liegen Gewichtsstücke in Gramm.
+          art: waage
+          variante: balken
+          wert: 350
+          einheit: g
+          bereich: 2000
+          ohneKnopf: true
+        nojs: |
+          Eine Balkenwaage im Gleichgewicht. Links liegt eine Kugel aus Knete, rechts liegen Gewichtsstücke von zusammen 350 g.
+      - type: single-choice
+        id: knete-wurst
+        text: Auf der linken Schale der Waage über dieser Frage liegt eine Kugel aus Knete. Du rollst die Kugel zu einer langen dünnen Wurst und legst sie wieder links auf. Nichts geht verloren. Was zeigt der Balken?
+        options:
+          - text: Er senkt sich nach links, weil die Wurst länger ist und mehr Platz braucht.
+            correct: false
+            info: Wie viel Platz ein Körper braucht, sagt nichts über seine Masse. Die Waage vergleicht Massen.
+          - text: Er senkt sich nach rechts, weil die dünne Wurst weniger Knete hat als die dicke Kugel.
+            correct: false
+            info: Beim Rollen wird die Knete nur umgeformt. Überlege, ob dabei etwas dazukommt oder wegfällt.
+          - text: Er bleibt waagerecht, denn es ist dieselbe Knete, nur in anderer Form.
+            correct: true
+            info: Die Masse hängt an der Knete selbst, nicht an ihrer Form.
+          - text: Er schwankt und bleibt irgendwo stehen, denn die Form ändert die Masse ein wenig.
+            correct: false
+            info: Die Form ändert die Masse nicht, auch nicht ein wenig.
+        explanation: Die Masse gehört zum Körper und ändert sich nicht mit der Form.

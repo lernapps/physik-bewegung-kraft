@@ -209,8 +209,8 @@ function los(): void {
 watch(
   () => props.abspielen,
   () => {
-    if (props.art === "stoppuhr") ablaufen(Math.max(0, stand.value - 5), stand.value);
-    else if (props.art === "lichtschranke") los();
+    // die Stoppuhr zeigt nur ihren Stand; ein Vorgang läuft nur bei der Lichtschranke
+    if (props.art === "lichtschranke") los();
   },
 );
 

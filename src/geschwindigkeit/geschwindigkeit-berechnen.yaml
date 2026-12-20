@@ -10,7 +10,9 @@ blocks:
       - type: text
         text: |
           Nach dieser Seite kannst du Geschwindigkeit, Strecke oder Zeit aus den beiden anderen Größen berechnen und zwischen m/s und km/h
-          umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke in einer Sekunde. Zuerst misst du sie mit zwei Lichtschranken.
+          umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke pro Zeit. Zuerst misst du sie mit zwei Lichtschranken.
+          Sie stehen an einer Bahn. Fährt ein Körper durch eine Schranke, hält ihre Uhr die Zeit seit dem Start fest. An der Skala steht
+          der Ort jeder Schranke. Die Aufgabe zeigt dir beides in der Zeichnung.
       - type: vue-component
         id: lichtschranke-lesen
         component: MessgeraetAufgabe
@@ -32,7 +34,7 @@ blocks:
         text: |
           Die Spur hat dir gezeigt: Die Geschwindigkeit $v$ ist die Strecke $s$ geteilt durch die Zeit $t$. Aus der Formel folgen die beiden
           anderen Größen. Die Strecke erhältst du, wenn du die Geschwindigkeit mit der Zeit multiplizierst. Die Zeit erhältst du, wenn du die
-          Strecke durch die Geschwindigkeit teilst.
+          Strecke durch die Geschwindigkeit teilst. Fährt ein Körper nicht gleichmäßig, ergibt $s : t$ seine Durchschnittsgeschwindigkeit.
       - type: formula
         formula: 'v = \frac{s}{t} \qquad s = v \cdot t \qquad t = \frac{s}{v}'
       - type: text
@@ -60,52 +62,30 @@ blocks:
       - type: generated
         id: laeufer-vergleichen
         given:
-          vm: { int: [3, 9], step: 1 }
-          kmh: { int: [11, 33], step: 1 }
-        where:
-          - "max(vm * 3.6, kmh) - min(vm * 3.6, kmh) <= 4"
-          - "vm * 3.6 != kmh"
-          - "vm * 3.6 > kmh"
+          e: { pick: 1, from: { data: geschwindigkeit-laeufer } }
         task:
-          text: "Läuferin A rennt mit {{vm}} m/s, Läufer B mit {{kmh}} km/h. Wer ist schneller?"
-        answer: { value: '"A"', compare: { choice: ["A", "B"] } }
-        mistakes:
-          - value: '"B"'
-            message: Du hast die Zahlen verglichen. Die Einheiten sind verschieden. Rechne eine der beiden Geschwindigkeiten in die Einheit der anderen um.
-        hint: Rechne die m/s von A in km/h um. Du multiplizierst mit 3,6.
-      - type: generated
-        id: laeufer-vergleichen-b
-        given:
-          vm: { int: [3, 9], step: 1 }
-          kmh: { int: [11, 33], step: 1 }
-        where:
-          - "max(vm * 3.6, kmh) - min(vm * 3.6, kmh) <= 4"
-          - "vm * 3.6 != kmh"
-          - "vm * 3.6 > kmh"
-        task:
-          text: "Läufer A rennt mit {{kmh}} km/h, Läuferin B mit {{vm}} m/s. Wer ist schneller?"
-        answer: { value: '"B"', compare: { choice: ["A", "B"] } }
-        mistakes:
-          - value: '"A"'
-            message: Du hast die Zahlen verglichen. Die Einheiten sind verschieden. Rechne eine der beiden Geschwindigkeiten in die Einheit der anderen um.
-        hint: Rechne die m/s von A in km/h um. Du multiplizierst mit 3,6.
-      - type: generated
-        id: zeit-aus-s-und-v
-        given:
-          s: { oneOf: [12, 18, 24, 30, 36, 45, 54, 60] }
-          v: { oneOf: [3, 4, 5, 6, 9, 10] }
-        where: ["decimals(s / v) <= 1", "s / v >= 3"]
-        task:
-          text: "Ein Hund läuft mit {{v}} m/s. Wie lange braucht er für {{s}} m?"
-        answer: { value: "s / v", compare: { number: { format: decimal, decimals: 1, unit: "s" } } }
-        mistakes:
-          - value: "s * v"
-            message: Du hast die Strecke mit der Geschwindigkeit multipliziert. Die Zeit ist die Strecke geteilt durch die Geschwindigkeit.
-          - value: "v / s"
-            message: Du hast die Größen vertauscht. Die Zeit ist die Strecke geteilt durch die Geschwindigkeit, nicht umgekehrt.
-        hint: In 1 s legt der Hund {{v}} m zurück. Wie viele solche Sekunden passen in {{s}} m?
+          text: "{{e.text}} Wer ist schneller? Wähle „gleich“, wenn beide gleich schnell sind."
+        answer: { value: "e.loesung", compare: { choice: ["A", "B", "gleich"] } }
+        hint: Die Einheiten sind verschieden, die Zahlen allein sagen nichts. Rechne eine der beiden Geschwindigkeiten in die Einheit der anderen um.
         steps:
-          - "$t = \\frac{s}{v} = \\frac{{{s}}\\ \\text{m}}{{{v}}\\ \\text{m/s}} = {{answer}}$ s."
+          - "{{e.vm}} m/s sind {{e.vm}} · 3,6 = {{e.umgerechnet}} km/h. Vergleiche das mit {{e.kmh}} km/h."
+      - type: generated
+        id: zeit-im-tunnel
+        given:
+          v: { oneOf: [54, 72, 90, 108, 144] }
+          s: { oneOf: [1, 1.5, 2, 3, 4.5] }
+        where: ["decimals(s * 3600 / v) <= 1"]
+        task:
+          text: "Ein Zug fährt mit {{v}} km/h durch einen Tunnel von {{s}} km Länge. Die Länge des Zuges zählt nicht. Wie viele Sekunden braucht er?"
+        answer: { value: "s * 3600 / v", compare: { number: { format: decimal, decimals: 1, unit: "s" } } }
+        mistakes:
+          - value: "s / v"
+            message: "km geteilt durch km/h ergibt Stunden. Gefragt sind Sekunden."
+          - value: "s * 1000 / v"
+            message: "Du hast m durch km/h geteilt. Rechne die Geschwindigkeit zuerst in m/s um."
+        hint: Die Zeit ist die Strecke geteilt durch die Geschwindigkeit. Die Einheiten müssen dazu passen.
+        steps:
+          - "{{v}} km/h sind {{v}} : 3,6 m/s. Der Tunnel hat {{s}} · 1000 m. Die Zeit ist die Strecke durch die Geschwindigkeit: {{answer}} s."
       - type: generated
         id: v-aus-km-und-min
         given:
@@ -140,19 +120,19 @@ blocks:
         steps:
           - "{{v}} km/h : 3,6 sind {{v}} / 3,6 m/s. Mal {{t}} s ergibt die Strecke: {{answer}} m."
       - type: single-choice
-        id: umrechnen-54
-        text: Ein Auto fährt mit 54 km/h. Wie viele Meter legt es in einer Sekunde zurück?
+        id: umrechnen-fehler
+        text: "Jonas rechnet: 15 m/s sind 15 : 3,6 = 4,2 km/h. Was ist an seiner Rechnung falsch?"
         options:
-          - text: 194,4 m, denn man rechnet 54 · 3,6.
+          - text: Nichts. Ein Kilometer ist größer als ein Meter, deshalb muss die Zahl in km/h kleiner werden.
             correct: false
-            info: Mit 3,6 multiplizierst du, wenn du von m/s nach km/h rechnest. Hier ist es umgekehrt.
-          - text: 900 m, denn 54 km sind 54 000 m und eine Stunde hat 60 s.
+            info: Auch die Stunde ist größer als die Sekunde. In einer Stunde legt der Körper viel mehr Strecke zurück als in einer Sekunde.
+          - text: Er muss mit 3600 multiplizieren, denn eine Stunde hat 3600 Sekunden. Das ergibt 54 000 km/h.
             correct: false
-            info: Eine Stunde hat 3600 s, nicht 60 s. Außerdem fragt die Aufgabe nach einer Sekunde.
-          - text: "0,9 m, denn 54 : 60."
-            correct: false
-            info: Das wären Kilometer in einer Minute. Die Frage verlangt Meter in einer Sekunde.
-          - text: "15 m, denn 54 : 3,6."
+            info: Eine Stunde hat 3600 s. Aber die Strecke wird auch von Metern in Kilometer umgerechnet. Beides wirkt zusammen.
+          - text: Er muss mit 3,6 multiplizieren, denn von m/s nach km/h wird die Zahl größer.
             correct: true
-            info: 54 km/h sind 54 000 m in 3600 s, also 15 m in 1 s.
-        explanation: "Von km/h nach m/s teilst du durch 3,6. 54 : 3,6 = 15."
+            info: In einer Stunde legt der Körper 3600 mal so viel Strecke in Metern zurück wie in einer Sekunde. In Kilometern ist das 3,6 mal so viel.
+          - text: Er muss mit 60 multiplizieren, denn eine Minute hat 60 Sekunden. Das ergibt 900 km/h.
+            correct: false
+            info: Mal 60 ergibt Meter pro Minute, nicht km/h. Auch die Meter müssen in Kilometer umgerechnet werden.
+        explanation: Von m/s nach km/h multiplizierst du mit 3,6, denn 1 m/s sind 3,6 km/h.

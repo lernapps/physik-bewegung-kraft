@@ -10,22 +10,23 @@ blocks:
       - type: text
         text: |
           Nach dieser Seite kannst du die Beschleunigung berechnen: wie stark sich das Tempo in einer Sekunde ändert.
-          Du weißt schon, dass ein Auto beim Anfahren schneller wird und beim Bremsen langsamer.
+          Du weißt schon, dass ein Auto beim Anfahren schneller wird und beim Bremsen langsamer. Mit „Tempo“ meinen wir den Betrag der Geschwindigkeit, also die Zahl in m/s.
 
-          Ein Auto steht an der Ampel und fährt an. Die Kamera setzt jede Sekunde einen Punkt. Unter jedem Punkt stehen die Zeit und das Tempo in m/s.
-          Der Regler „Zugkraft“ stellt ein, wie stark der Motor das Auto zieht. Das Auto startet immer mit Tempo 0.
-          Stelle die Zugkraft auf 1, auf 2 und auf 4 und vergleiche: Wie viele m/s kommen in jeder Sekunde dazu? „Noch einmal ablaufen“ zeigt die Fahrt in Echtzeit.
+          Ein Modellauto mit 1 kg Masse steht still und fährt an. Die Kamera setzt jede Sekunde einen Punkt. Unter jedem Punkt stehen die Zeit und das Tempo in m/s.
+          Der Regler „Antrieb“ stellt in N ein, wie stark das Auto angetrieben wird. Das Auto startet immer mit Tempo 0.
+          Stelle den Antrieb auf 1, auf 2 und auf 4 und vergleiche: Wie viele m/s kommen in jeder Sekunde dazu? „Noch einmal ablaufen“ zeigt die Fahrt in Echtzeit.
       - type: vue-component
         id: anfahren-ausprobieren
         component: Bewegungsbuehne
         props:
-          name: Ein Auto fährt an der Ampel an, die Kamera setzt jede Sekunde einen Punkt mit Zeit und Tempo.
+          name: Ein Modellauto mit 1 kg Masse fährt an, die Kamera setzt jede Sekunde einen Punkt mit Zeit und Tempo.
           art: boden
           form: auto
           boden: ohne
           masse: 1
           tempo: 0
           zug: 2
+          zugText: Antrieb
           takt: 1
           dauer: 5
           zugMax: 4
@@ -33,15 +34,15 @@ blocks:
           stellbar: [zug]
           zeigen: [zeiten, tempoWerte, lineal]
         nojs: |
-          Ein Auto startet mit Tempo 0. Die Kamera setzt jede Sekunde einen Punkt. Bei Zugkraft 2 zeigen die Punkte das Tempo 0, 2, 4, 6, 8 und 10 m/s
-          nach 0, 1, 2, 3, 4 und 5 s. Das Tempo wächst jede Sekunde um 2 m/s. Bei Zugkraft 4 wächst es jede Sekunde um 4 m/s, bei Zugkraft 1 um 1 m/s.
+          Ein Modellauto mit 1 kg Masse startet mit Tempo 0. Die Kamera setzt jede Sekunde einen Punkt. Bei Antrieb 2 N zeigen die Punkte das Tempo 0, 2, 4, 6, 8 und 10 m/s
+          nach 0, 1, 2, 3, 4 und 5 s. Das Tempo wächst jede Sekunde um 2 m/s. Bei Antrieb 4 N wächst es jede Sekunde um 4 m/s, bei Antrieb 1 N um 1 m/s.
   - type: section
     id: erklaerung
     title: Tempo je Sekunde
     blocks:
       - type: text
         text: |
-          Bei Zugkraft 2 wächst das Tempo jede Sekunde um 2 m/s, bei Zugkraft 4 um 4 m/s. Das Tempo ändert sich gleichmäßig.
+          Bei Antrieb 2 wächst das Tempo jede Sekunde um 2 m/s, bei Antrieb 4 um 4 m/s. Das Tempo ändert sich gleichmäßig.
           Wie stark, sagt die **Beschleunigung**.
       - type: definition
         term: Beschleunigung
@@ -147,8 +148,25 @@ blocks:
         steps:
           - '$\Delta v = {{v1}}\ \text{km/h} - {{v0}}\ \text{km/h}$, in m/s geteilt durch 3,6.'
           - '$a = \frac{\Delta v}{{{t}}\ \text{s}} = {{answer}}\ \text{m/s}^2$.'
-      - type: true-false
+      - type: number
         id: bremsen-beschleunigung
-        text: Ein Auto bremst von 20 m/s auf 10 m/s. Es wird nicht schneller, also hat es keine Beschleunigung.
-        answer: false
-        explanation: Das Tempo ändert sich, nur nach unten. Die Änderung $\Delta v$ ist negativ, also ist auch die Beschleunigung negativ.
+        text: Ein Auto bremst gleichmäßig. Die Tabelle zeigt sein Tempo zu drei Zeiten. Wie groß ist seine Beschleunigung in m/s²?
+        material:
+          - type: table
+            caption: Tempo eines bremsenden Autos
+            header: ["Zeit in s", "Tempo in m/s"]
+            rows:
+              - ["0", "20"]
+              - ["2", "14"]
+              - ["5", "5"]
+        answer: -3
+        tolerance: 0.05
+        unit: m/s²
+        mistakes:
+          - answer: 3
+            message: Prüfe das Vorzeichen. Wird das Tempo größer oder kleiner?
+          - answer: -15
+            message: Das ist die Änderung über die ganze Zeit. Die Beschleunigung gilt für eine Sekunde.
+          - answer: 1
+            message: Du hast das Endtempo durch die Zeit geteilt. Das Auto startet nicht bei 0.
+        explanation: Das Tempo ändert sich in 5 s um $\Delta v = -15$ m/s. Also ist $a = -15 / 5 = -3$ m/s².

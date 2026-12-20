@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du die Gewichtskraft aus der Masse berechnen und die Formel nach Masse und Ortsfaktor umstellen.
           Du weißt schon: Die Gewichtskraft hängt von der Masse und vom Ort ab. Der Ortsfaktor $g$ ist auf der Erde 10 N/kg, auf dem Mond 1,6 N/kg und auf dem Mars 3,7 N/kg (gerundet).
 
-          Ein Körper hängt am Kraftmesser. Der Regler „Masse“ stellt die Masse in kg ein, die Auswahl „Ort“ den Himmelskörper. Unter dem Bild steht, wie die Kraft des Pfeils aus Masse und Ortsfaktor entsteht.
+          Ein Körper hängt am Kraftmesser. Der Regler „Masse“ stellt die Masse in kg ein, die Auswahl „Ort“ Erde, Mond oder Mars. Unter dem Bild steht, wie die Kraft des Pfeils aus Masse und Ortsfaktor entsteht.
           Stelle 4 kg ein und wechsle den Ort. Rechne jedes Ergebnis selbst nach, dann teste 6 kg.
       - type: vue-component
         id: gewicht-rechnen
@@ -38,9 +38,14 @@ blocks:
       - type: text
         text: |
           Die Einheiten gehen auf: kg mal N/kg gibt N. Beispiel Mars, $m = 3$ kg: $F = 3\ \text{kg} \cdot 3{,}7\ \text{N/kg} = 11{,}1\ \text{N}$.
-          Fragst du nach der Masse oder dem Ortsfaktor, stellst du die Formel um:
+          Fragst du nach der Masse oder dem Ortsfaktor, stellst du die Formel um. Für die Masse:
       - type: formula
-        formula: 'm = \frac{F}{g} \qquad g = \frac{F}{m}'
+        formula: 'm = \frac{F}{g}'
+      - type: text
+        text: |
+          Für den Ortsfaktor:
+      - type: formula
+        formula: 'g = \frac{F}{m}'
       - type: text
         text: |
           Beispiel Mond: Der Kraftmesser zeigt 12 N. Dann ist $m = \frac{12\ \text{N}}{1{,}6\ \text{N/kg}} = 7{,}5\ \text{kg}$.
@@ -56,22 +61,22 @@ blocks:
     title: Übung
     blocks:
       - type: single-choice
-        id: einheiten-passen
-        text: Welche Gleichung stimmt auch bei den Einheiten?
+        id: lena-rechnet
+        text: "Lena will die Gewichtskraft eines Körpers von 4 kg auf dem Mond berechnen. Sie rechnet 4 kg : 1,6 N/kg = 2,5 und schreibt 2,5 N. Was ist an ihrer Rechnung falsch?"
         options:
-          - text: "N = kg : (N/kg)"
+          - text: Nichts. Es fehlt nur die Einheit, 2,5 ist die richtige Zahl.
             correct: false
-            info: Durch N/kg zu teilen gibt kg mal kg durch N, nicht N.
-          - text: "kg = N · (N/kg)"
-            correct: false
-            info: N mal N/kg gibt N mal N durch kg. Das ist keine Masse.
-          - text: "N = kg · (N/kg)"
+            info: "Prüfe die Einheit von kg : (N/kg). Kommt dabei N heraus?"
+          - text: Sie hätte nicht teilen, sondern multiplizieren müssen. Dann bleibt als Einheit N.
             correct: true
-            info: kg und kg kürzen sich, es bleibt N.
-          - text: "N/kg = kg · N"
+            info: kg mal N/kg gibt N, denn kg und kg kürzen sich.
+          - text: Auf dem Mond gilt der Ortsfaktor der Erde, also 10 N/kg.
             correct: false
-            info: kg mal N gibt kg·N, nicht N/kg.
-        explanation: Die Formel F = m · g multipliziert Masse und Ortsfaktor. So bleibt die Einheit N.
+            info: Der Ortsfaktor hängt vom Ort ab. Auf dem Mond gilt der Wert des Mondes.
+          - text: Sie muss die Masse zuerst durch 6 teilen, weil der Mond schwächer zieht.
+            correct: false
+            info: Die Masse ändert sich nicht, nur der Ortsfaktor. Er steckt schon in Lenas Rechnung.
+        explanation: Die Gewichtskraft ist Masse mal Ortsfaktor. Die Einheit zeigt es. Wer durch N/kg teilt, bekommt keine Kraft.
       - type: generated
         id: gewichtskraft-ort
         given:
@@ -86,7 +91,7 @@ blocks:
           - value: "m"
             message: Du hast die Masse als Kraft genommen. Die Gewichtskraft ist die Masse mal der Ortsfaktor, in N.
           - value: "round(m / o.g, 1)"
-            message: Du hast durch den Ortsfaktor geteilt. Für die Gewichtskraft multiplizierst du die Masse mit ihm.
+            message: "Du hast durch den Ortsfaktor geteilt. Prüfe die Einheit: kg durch N/kg ergibt keine Kraft."
         hint: "Nimm g des Ortes: Erde 10, Mond 1,6, Mars 3,7 (N/kg)."
         steps:
           - '$F = m \cdot g = {{m}}\ \text{kg} \cdot {{o.g}}\ \text{N/kg} = {{answer}}\ \text{N}$'
@@ -104,29 +109,30 @@ blocks:
             message: Du hast die Kraft als Masse genommen. N und kg sind verschiedene Größen. Stelle die Formel nach m um.
           - value: "round(e.kraft / 10, 1)"
             message: Du hast mit dem Ortsfaktor der Erde gerechnet. Hier gilt der Ortsfaktor des Ortes aus der Aufgabe.
-        hint: "Stelle $F = m \\cdot g$ nach $m$ um und nimm g des Ortes."
+        hint: "Stelle $F = m \\cdot g$ nach $m$ um. Der Ortsfaktor des Mondes ist 1,6 N/kg, der des Mars 3,7 N/kg."
         steps:
           - '$m = \frac{F}{g} = \frac{{{e.kraft}}\ \text{N}}{{{e.g}}\ \text{N/kg}} = {{answer}}\ \text{kg}$'
       - type: generated
         id: ortsfaktor-bestimmen
         given:
-          m: { int: [2, 10], step: 1 }
-          F: { int: [10, 100], step: 1 }
+          m: { oneOf: [200, 250, 400, 500, 800, 1500, 2000] }
+          F: { int: [1, 40], step: 1 }
         where:
-          - "decimals(F / m) <= 1"
-          - "F / m >= 2"
-          - "F / m <= 20"
-          - "F / m != 10"
+          - "decimals(F * 1000 / m) <= 1"
+          - "F * 1000 / m >= 2"
+          - "F * 1000 / m <= 20"
+          - "F * 1000 / m != 10"
         task:
-          text: "Eine Sonde misst auf einem fremden Himmelskörper: Ein Körper von {{m}} kg zeigt am Kraftmesser {{F}} N. Wie groß ist der Ortsfaktor dort?"
+          text: "Eine Sonde misst auf einem fremden Planeten: Ein Körper von {{m}} g zeigt am Kraftmesser {{F}} N. Wie groß ist der Ortsfaktor dort in N/kg?"
         answer:
-          value: "F / m"
+          value: "F * 1000 / m"
           compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "N/kg" } }
         mistakes:
-          - value: "round(m / F, 2)"
-            message: Du hast die Masse durch die Kraft geteilt. Der Ortsfaktor ist die Kraft durch die Masse.
-          - value: "F * m"
-            message: Du hast multipliziert. Die Kraft entsteht aus Masse mal Ortsfaktor, also teilst du sie durch die Masse.
-        hint: "Stelle $F = m \\cdot g$ nach $g$ um."
+          - value: "round(F / m, 4)"
+            message: Du hast die Masse in g eingesetzt. Der Ortsfaktor hat die Einheit N je kg, also rechne die Masse zuerst in kg um.
+          - value: "round(m / (F * 1000), 3)"
+            message: Du hast die Masse durch die Kraft geteilt. Der Ortsfaktor ist die Kraft durch die Masse, und die Masse braucht kg.
+        hint: "Stelle $F = m \\cdot g$ nach $g$ um. Die Einheit des Ortsfaktors verrät, in welcher Einheit die Masse stehen muss."
         steps:
-          - '$g = \frac{F}{m} = \frac{{{F}}\ \text{N}}{{{m}}\ \text{kg}} = {{answer}}\ \text{N/kg}$'
+          - '$m = {{m}}\ \text{g}$ sind in kg: $m$ geteilt durch 1000.'
+          - '$g = \frac{F}{m}$ mit $F = {{F}}\ \text{N}$ und $m$ in kg gibt $g = {{answer}}\ \text{N/kg}$.'

@@ -9,9 +9,9 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du an einer Bewegungsspur beschreiben, wann sich eine Bewegung beschleunigt, verlangsamt oder die Richtung ändert. Du weißt schon, was Geschwindigkeit ist, und kannst eine Spur lesen.
+          Nach dieser Seite kannst du an einer Bewegungsspur beschreiben, wann ein Körper schneller oder langsamer wird oder seine Richtung ändert. Du weißt schon, was Geschwindigkeit ist, und kannst eine Spur lesen.
 
-          Ein Wagen fährt auf einem glatten Boden nach rechts. Die Kamera setzt alle 1 s einen Punkt. Der Regler „Tempo“ stellt das Anfangstempo ein. Der Regler „Anschub“ schiebt den Wagen die ganze Zeit nach rechts an. Was das genau ist, lernst du später. Hier zählt nur, was sich an der Spur ändert. Stelle „Anschub“ erst auf 0, dann höher. Vergleiche die Abstände der Punkte.
+          Ein Wagen fährt auf einem glatten Boden nach rechts. Die Kamera setzt alle 1 s einen Punkt. Der Regler „Tempo“ stellt das Anfangstempo ein. Der Regler „Antrieb“ schiebt den Wagen die ganze Zeit nach rechts. Die Einheit N steht für Newton, die Einheit der Kraft. Was das genau ist, lernst du später. Hier zählt nur, was sich an der Spur ändert. Sage vorher, wie die Punkte bei Antrieb 0 liegen. Stelle ihn dann auf 0 und danach höher. Vergleiche die Abstände der Punkte.
       - type: vue-component
         id: anschieben-ausprobieren
         component: Bewegungsbuehne
@@ -30,11 +30,11 @@ blocks:
           zugMax: 12
           fertig: true
           stellbar: [tempo, zug]
-          zugText: Anschub
+          zugText: Antrieb
           zeigen: [zeiten, lineal]
         nojs: |
-          Ein Wagen fährt mit 4 m/s nach rechts, die Kamera setzt alle 1 s einen Punkt. Ohne Anschub liegen die Punkte 4 m auseinander, bei 0, 4, 8, 12 m.
-          Mit Anschub rücken die Punkte immer weiter auseinander, der Wagen wird schneller.
+          Ein Wagen fährt mit 4 m/s nach rechts, die Kamera setzt alle 1 s einen Punkt. Ohne Antrieb liegen die Punkte 4 m auseinander, bei 0, 4, 8, 12 m.
+          Mit Antrieb rücken die Punkte immer weiter auseinander, der Wagen wird schneller.
   - type: section
     id: erklaerung
     title: Was sich ändern kann
@@ -50,6 +50,7 @@ blocks:
           - ["Abstände der Punkte werden kleiner, Punkte auf einer Geraden", "Das Tempo sinkt: verlangsamen"]
           - ["Abstände gleich, Punkte auf einer Geraden", "Nichts ändert sich"]
           - ["Abstände gleich, Punkte auf einem Bogen", "Die Richtung ändert sich"]
+          - ["Abstände ändern sich, Punkte auf einem Bogen", "Tempo und Richtung ändern sich"]
       - type: note
         title: Merke
         blocks:
@@ -62,12 +63,12 @@ blocks:
     blocks:
       - type: text
         text: |
-          Probiere zwei weitere Fälle. Der Wagen rollt mit Tempo 10 m/s. Mit der Auswahl „Boden“ wählst du Eis, Holz oder Gummi. Sieh nach, wie sich die Spur ändert. Die Kugel unten wird waagerecht vom Tisch geworfen. Der Regler „Tempo“ stellt ihr Tempo ein. Achte auf die Form der Spur.
+          Probiere zwei weitere Fälle. Ein Klotz rutscht mit Tempo 10 m/s nach rechts. Mit der Auswahl „Boden“ wählst du Eis, Holz oder Gummi. Je rauer der Boden, desto stärker bremst er. Sage vorher, auf welchem Boden die Punkte am schnellsten zusammenrücken, und sieh nach. Die Kugel darunter wird waagerecht von einem Dach geworfen. Der Regler „Tempo“ stellt ihr Tempo ein. Achte auf die Form der Spur und auf die Abstände.
       - type: vue-component
         id: bremsen-ausprobieren
         component: Bewegungsbuehne
         props:
-          name: Ein Wagen rollt nach rechts, die Auswahl Boden ändert die Spur.
+          name: Ein Klotz rutscht nach rechts, die Auswahl Boden ändert die Spur.
           art: boden
           form: klotz
           boden: gummi
@@ -81,12 +82,12 @@ blocks:
           stellbar: [tempo, boden]
           zeigen: [zeiten, lineal]
         nojs: |
-          Ein Wagen rollt mit 10 m/s nach rechts. Auf Eis liegen die Punkte fast gleich weit auseinander. Auf Holz und Gummi rücken die Punkte immer näher zusammen, der Wagen wird langsamer und bleibt stehen.
+          Ein Klotz rutscht mit 10 m/s nach rechts. Auf Eis rücken die Punkte nur langsam zusammen. Auf Holz und Gummi rücken sie schnell zusammen, der Klotz wird langsamer und bleibt stehen. Auf Gummi geschieht das nach etwa 1,7 s.
       - type: vue-component
         id: kurve-ausprobieren
         component: Bewegungsbuehne
         props:
-          name: Eine Kugel fliegt vom Tisch, die Kamera setzt Punkte entlang der Bahn.
+          name: Eine Kugel fliegt waagerecht von einem Dach, die Kamera setzt Punkte entlang der Bahn.
           art: wurf
           form: kugel
           hoehe: 10
@@ -97,7 +98,7 @@ blocks:
           stellbar: [tempo]
           zeigen: [zeiten, lineal, hoehenlineal]
         nojs: |
-          Eine Kugel verlässt waagerecht einen Tisch von 10 m Höhe. Ihre Bahn ist ein Bogen nach unten. Die Punkte liegen auf dem Bogen, die Richtung ändert sich ständig.
+          Eine Kugel verlässt waagerecht ein Dach von 10 m Höhe. Ihre Bahn ist ein Bogen nach unten. Die Punkte liegen auf dem Bogen, ihre Abstände werden größer. Tempo und Richtung ändern sich ständig.
   - type: section
     id: uebung
     title: Übung
@@ -120,22 +121,39 @@ blocks:
             - { answer: kurve, seed: 3 }
             - { answer: gleich, seed: 4 }
       - type: single-choice
-        id: karussell
-        text: Ein Kind sitzt in einem Karussell, das sich mit immer gleichem Tempo dreht. Die Punkte seiner Spur liegen alle gleich weit auseinander. Was gilt für seine Geschwindigkeit?
+        id: orte-folgen
+        text: "Ein Wagen fährt geradeaus. Die Kamera setzt jede Sekunde einen Punkt. Die Orte der Punkte sind 0 m, 8 m, 14 m, 18 m und 20 m. Was tut der Wagen?"
         options:
-          - text: Sie bleibt gleich, weil das Tempo gleich bleibt.
+          - text: Er wird schneller, weil die Orte immer größer werden.
             correct: false
-            info: Zur Geschwindigkeit gehört auch die Richtung. Sie ändert sich im Kreis ständig.
-          - text: Sie wächst, weil sich das Kind im Kreis immer weiter bewegt.
+            info: Dass der Ort wächst, heißt nur, dass der Wagen vorwärts fährt. Das Tempo zeigen die Abstände.
+          - text: Er fährt gleichmäßig weiter, weil er immer vorwärts fährt.
             correct: false
-            info: Gleich weite Abstände heißen, dass das Tempo gleich bleibt.
-          - text: Sie ändert sich, weil sich die Richtung ändert.
+            info: Vergleiche die Abstände zwischen den Orten. Sind sie gleich?
+          - text: Er wird langsamer.
             correct: true
-            info: Auf einem Kreis zeigt die Bewegung immer in eine andere Richtung.
-          - text: Sie sinkt, weil ein Kreis kürzer ist als eine Gerade.
+            info: Die Abstände sind 8 m, 6 m, 4 m und 2 m. Sie nehmen ab.
+          - text: Er fährt eine Kurve, weil die Abstände nicht gleich sind.
             correct: false
-            info: Die Länge der Bahn ändert das Tempo nicht. Die Abstände der Punkte bleiben gleich.
-        explanation: Geschwindigkeit hat Tempo und Richtung. Ändert sich eines davon, ändert sich die Geschwindigkeit.
+            info: Die Orte liegen auf einer Geraden. Die Abstände zeigen das Tempo, nicht die Richtung.
+        explanation: Das Tempo steht in den Abständen der Punkte, nicht in den Orten.
+      - type: single-choice
+        id: tacho-kurve
+        text: "Max sagt: Ein Auto fährt mit 50 km/h durch eine Kurve. Seine Geschwindigkeit ändert sich nicht, weil der Tacho immer 50 anzeigt. Was stimmt?"
+        options:
+          - text: Max hat recht, denn der Tacho zeigt die Geschwindigkeit an.
+            correct: false
+            info: Der Tacho zeigt nur das Tempo.
+          - text: Max hat recht, denn in einer Kurve ändert sich nur die Richtung, und die gehört nicht zur Geschwindigkeit.
+            correct: false
+            info: Die Richtung gehört zur Geschwindigkeit. Ändert sie sich, ändert sich die Geschwindigkeit.
+          - text: Max irrt sich, denn das Tempo muss in einer Kurve kleiner werden.
+            correct: false
+            info: In einer Kurve kann das Tempo gleich bleiben.
+          - text: Max irrt sich. Das Tempo bleibt gleich, aber die Richtung ändert sich. Damit ändert sich die Geschwindigkeit.
+            correct: true
+            info: Zur Geschwindigkeit gehören Tempo und Richtung. Der Tacho zeigt nur das Tempo.
+        explanation: Der Tacho zeigt das Tempo. Die Geschwindigkeit hat Tempo und Richtung.
       - type: multiple-choice
         id: aenderungen-finden
         text: Bei welchen Bewegungen ändert sich die Geschwindigkeit?
@@ -158,18 +176,18 @@ blocks:
         explanation: Wer langsamer oder schneller wird oder die Richtung wechselt, ändert die Geschwindigkeit.
       - type: single-choice
         id: ball-hoch
-        text: Ein Ball fliegt senkrecht nach oben, steht am höchsten Punkt kurz still und fällt zurück. Welche Aussage über seine Bewegung stimmt?
+        text: "Ein Ball fliegt senkrecht nach oben, erreicht seinen höchsten Punkt und fällt zurück. Eine Kamera misst jede Sekunde sein Tempo: 20, 10, 0, 10 und 20 m/s. Welche Aussage stimmt?"
         options:
-          - text: Auf dem Weg nach oben wird er langsamer, oben ist das Tempo kurz null, dann wird er auf dem Rückweg schneller.
+          - text: Die Geschwindigkeit ändert sich nur am höchsten Punkt, weil der Ball dort die Richtung wechselt.
+            correct: false
+            info: Vergleiche die Zahlen vor dem höchsten Punkt. Das Tempo ändert sich schon dort.
+          - text: Bei der 2. und der 4. Messung hat der Ball dieselbe Geschwindigkeit, denn beide Male sind es 10 m/s.
+            correct: false
+            info: Das Tempo ist gleich, die Richtung nicht. Zur Geschwindigkeit gehört die Richtung.
+          - text: Die Geschwindigkeit ändert sich von Messung zu Messung, beim Steigen und beim Fallen.
             correct: true
-            info: Tempo und Richtung wechseln. Die Geschwindigkeit ändert sich auf dem ganzen Weg.
-          - text: Seine Geschwindigkeit ändert sich nur am höchsten Punkt, weil er dort die Richtung wechselt.
+            info: Das Tempo ändert sich jede Sekunde um 10 m/s. Oben kehrt sich zudem die Richtung um.
+          - text: Beim Fallen ändert sie sich nicht mehr, weil der Ball dann nur noch fällt.
             correct: false
-            info: Schon auf dem Weg hinauf sinkt das Tempo, auf dem Weg hinab wächst es.
-          - text: Nach oben ändert sie sich, nach unten nicht, weil Fallen keine Bewegung mit Änderung ist.
-            correct: false
-            info: Auch beim Herunterfallen wächst das Tempo. Das ist ebenfalls eine Änderung.
-          - text: Seine Geschwindigkeit bleibt gleich, weil der Ball auf derselben Linie bleibt.
-            correct: false
-            info: Eine gerade Bahn heißt nicht gleiche Geschwindigkeit. Das Tempo ändert sich.
-        explanation: Auf einer geraden Bahn kann sich das Tempo ändern. Beim Wechsel von Auf nach Ab dreht sich auch die Richtung um.
+            info: Vergleiche die letzten Zahlen. Auch beim Fallen ändert sich das Tempo.
+        explanation: Auf einer geraden Bahn kann sich das Tempo ändern. Beim Wechsel von Auf nach Ab kehrt sich auch die Richtung um.

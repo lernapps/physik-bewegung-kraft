@@ -236,14 +236,15 @@ test("die Zahlen stehen in der Zeichnung, nicht im Text der Seite: die Komponent
   );
 });
 
-test("nach „Prüfen“ zeigt die Zeichnung die Lösung: der richtige Pfeil, die Gesamtkraft, die Gegenkraft", async () => {
-  expect(await render({ art: "pfeil", frage: "?", seed: 3, checked: true })).toContain("Richtige Länge");
-  expect(await render({ art: "reibung", frage: "?", seed: 3, checked: true })).toContain("Reibung");
-  expect(await render({ art: "ergebnis", frage: "?", seed: 3, checked: true })).toContain("Gesamtkraft 0 N");
-  expect(await render({ art: "gegenkraft", frage: "?", seed: 1, checked: false })).toContain("? N");
-  const nach = await render({ art: "parallelogramm", frage: "?", seed: 1, checked: true });
+test("nach „Prüfen“ ohne richtige Antwort bleibt die Lösung aus der Zeichnung heraus", async () => {
+  // die Zeichnung zeigt die Lösung erst, wenn die Antwort stimmt (sonst wäre ein zweiter Versuch geschenkt)
+  expect(await render({ art: "pfeil", frage: "?", seed: 3, checked: true })).not.toContain("Richtige Länge");
+  expect(await render({ art: "ergebnis", frage: "?", seed: 3, checked: true })).not.toContain("Gesamtkraft 0 N");
+  expect(await render({ art: "gegenkraft", frage: "?", seed: 1, checked: true })).toContain("? N");
   const betrag = solution(generate(1, props("parallelogramm"))) as number;
-  expect(nach).toContain(`F = ${String(betrag).replace(".", ",")} N`);
+  expect(await render({ art: "parallelogramm", frage: "?", seed: 1, checked: true })).not.toContain(
+    `F = ${String(betrag).replace(".", ",")} N`,
+  );
 });
 
 test("die Eingaben tragen eine Beschriftung und die Wahl ist eine Gruppe", async () => {

@@ -361,7 +361,7 @@ export const show = (answer: Answer, task?: Task, _props?: Props, _lang?: string
   if (option) return option.text;
   if (typeof answer === "number") {
     if (task?.art === "wippe") return `Platz ${zahl(answer)}`;
-    if (task?.art === "seile") return `${zahl(answer)} Seile`;
+    if (task?.art === "seile") return answer === 1 ? "1 Seil" : `${zahl(answer)} Seile`;
     return `${zahl(answer, 2)} ${task?.einheit ?? ""}`.trim();
   }
   return String(answer);

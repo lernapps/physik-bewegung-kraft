@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du Reibungskräfte erkennen und erklären, wie sie Bewegungen bremsen. Du kannst schon eine Kraft als Pfeil zeichnen und weißt, dass eine Kraft die Bewegung ändert.
 
-          Ein Klotz von 4 kg gleitet mit 4 m/s nach rechts los. Danach zieht ihn nichts mehr. Die Auswahl „Boden“ stellt ein, worauf er gleitet. Die Kamera setzt alle 1 s einen Punkt. Der Pfeil „Reibung“ zeigt die Kraft des Bodens auf den Klotz. Wähle nacheinander alle Böden und drücke jedes Mal „Noch einmal ablaufen“. Achte auf die Punkte und den Pfeil: Wie weit kommt der Klotz, und was ändert sich am Pfeil?
+          Ein Klotz von 4 kg gleitet mit 4 m/s nach rechts los. Danach zieht ihn nichts mehr. Die Auswahl „Boden“ stellt ein, worauf er gleitet. Die Kamera setzt alle 1 s einen Punkt. Der Pfeil „Reibung“ zeigt die Kraft des Bodens auf den Klotz. Sage vorher, auf welchem Boden er am weitesten kommt. Wähle dann nacheinander alle Böden und drücke jedes Mal „Noch einmal ablaufen“. Wie weit kommt der Klotz, und was ändert sich am Pfeil?
       - type: vue-component
         id: boden-ausprobieren
         component: Bewegungsbuehne
@@ -36,26 +36,24 @@ blocks:
     blocks:
       - type: text
         text: |
-          **Reibung** ist eine Kraft zwischen zwei Flächen, die sich berühren. Sie zeigt immer gegen die Bewegung und bremst sie. Wie groß sie ist, hängt vom Boden ab und davon, wie stark der Körper auf ihn drückt. Das ist seine Gewichtskraft $F_G$. Auf der Erde ist sie die Masse mal 10 N/kg. Jeder Boden hat eine Reibungszahl $\mu$ (sprich „mü“).
-      - type: formula
-        formula: 'F_R = \mu \cdot F_G'
+          **Reibung** ist eine Kraft zwischen zwei Flächen, die sich berühren. Gleitet ein Körper, zeigt sie gegen seine Bewegung und bremst ihn. Wie groß sie ist, hängt von zwei Dingen ab: vom Boden und davon, wie stark der Körper auf den Boden drückt. Ein rauer Boden bremst stärker als ein glatter. Ein schwerer Körper drückt stärker auf den Boden und wird darum stärker gebremst.
       - type: table
-        caption: Reibungszahlen von drei Böden
-        header: ["Boden", "Reibungszahl"]
+        caption: Der Klotz von 4 kg mit 4 m/s auf drei Böden
+        header: ["Boden", "Reibung", "Er hält an nach"]
         rows:
-          - ["Eis", "0,05"]
-          - ["Holz", "0,25"]
-          - ["Gummi", "0,6"]
+          - ["Eis", "2 N", "16 m"]
+          - ["Holz", "10 N", "3,2 m"]
+          - ["Gummi", "24 N", "1,3 m"]
       - type: text
         text: |
-          Beispiel: Der Klotz hat 4 kg, also $F_G = 40$ N. Auf Holz ist $F_R = 0{,}25 \cdot 40\ \text{N} = 10$ N. Das zeigt auch der Pfeil in der Zeichnung.
+          Wie groß die Fläche ist, mit der ein Körper den Boden berührt, spielt keine Rolle. Ein Ziegel hat flach oder hochkant gleich viel Reibung.
   - type: section
     id: ausprobieren
     title: Ziehen und stehen bleiben
     blocks:
       - type: text
         text: |
-          Jetzt ziehst du den Klotz selbst. Die Pfeile: G ist die Gewichtskraft nach unten, N die Kraft des Bodens nach oben, Z dein Zug nach rechts und R die Reibung nach links. Die Regler „Zugkraft“, „Boden“ und „Masse“ stellen sie ein. Wähle Holz und 4 kg und erhöhe den Zug in Schritten von 5 N. Beobachte R. Drücke bei jedem Wert „Los“: Wann bewegt sich der Klotz?
+          Jetzt ziehst du den Klotz selbst. Die Pfeile: G ist die Kraft, mit der die Erde den Klotz nach unten zieht, N die Kraft, mit der der Boden ihn nach oben drückt (hier ist N keine Einheit), Z dein Zug nach rechts und R die Reibung nach links. Die Regler „Zugkraft“, „Boden“ und „Masse“ stellen sie ein. Wähle Holz und 4 kg. Sage vorher, bei welchem Zug der Klotz losrutscht. Erhöhe dann den Zug in 5-N-Schritten und drücke jedes Mal „Los“.
       - type: vue-component
         id: reibung-ziehen
         component: Kraefteplan
@@ -75,9 +73,9 @@ blocks:
         blocks:
           - type: text
             text: |
-              Der Klotz bleibt stehen, solange der Zug höchstens so groß ist wie die größte Reibung. Dann ist R so groß wie Z. Reibung gibt es also auch, wenn nichts gleitet.
+              Der Klotz bleibt stehen, solange der Zug höchstens so groß ist wie die größte Reibung, die der Boden aufbringt. Dann gleichen sich Z und R aus: R ist so groß wie Z. Reibung gibt es also auch, wenn nichts gleitet.
 
-              Reibung gibt es auf jedem Boden, auf Eis nur wenig. Wie groß die Fläche ist, spielt keine Rolle.
+              Reibung gibt es auf jedem Boden, auf Eis nur wenig. Hier ist der Einfachheit halber die größte Reibung am ruhenden Klotz so groß wie am gleitenden, in Wirklichkeit ist sie etwas größer.
   - type: section
     id: uebung
     title: Übung
@@ -95,54 +93,54 @@ blocks:
           rejected:
             - { answer: A, seed: 1 }
             - { answer: A, seed: 2 }
+      - type: single-choice
+        id: flaeche-breit
+        text: Mia hat zwei Klötze gleicher Masse aus demselben Holz, einen breiten und einen schmalen. Beide liegen auf demselben Boden. Mia sagt, der breite habe mehr Reibung, weil mehr Fläche den Boden berührt. Was stimmt?
+        options:
+          - text: Mia hat recht. Mehr Fläche heißt mehr Reibung.
+            correct: false
+            info: Die Reibung hängt vom Boden und davon ab, wie stark der Körper drückt. Die Größe der Fläche gehört nicht dazu.
+          - text: Mia irrt. Der schmale Klotz hat mehr Reibung, weil er auf kleinerer Fläche stärker drückt.
+            correct: false
+            info: Beide Klötze drücken mit derselben Kraft auf den Boden, nur auf verschieden großer Fläche. Die Reibung ändert das nicht.
+          - text: Mia irrt. Boden und Masse sind gleich, also haben beide dieselbe Reibung.
+            correct: true
+            info: Die Fläche ändert die Reibung nicht, wie der Ziegel flach oder hochkant zeigt.
+          - text: Das lässt sich nicht sagen, denn man müsste die Breite genau kennen.
+            correct: false
+            info: Die Breite hat keinen Einfluss. Es genügen Boden und Masse.
+        explanation: Die Reibung hängt vom Boden und von der Masse ab, nicht von der Größe der Fläche.
+      - type: single-choice
+        id: schrank-steht
+        text: Du schiebst einen schweren Schrank mit 100 N nach rechts. Er bewegt sich nicht. Nun schiebst du mit 120 N, und er bewegt sich immer noch nicht. Wie groß ist jetzt die Reibungskraft?
+        options:
+          - text: 100 N nach links, denn die Reibung hat sich nicht geändert.
+            correct: false
+            info: Die Reibung passt sich deinem Schieben an, solange der Schrank ruht. Beim Schieben mit 100 N war sie nur deshalb 100 N.
+          - text: 0 N, denn Reibung gibt es nur, wenn sich etwas bewegt.
+            correct: false
+            info: Auch ein ruhender Körper erfährt Reibung. Sie hält den Schrank hier fest.
+          - text: 120 N nach links.
+            correct: true
+            info: Der Schrank ruht, also gleichen sich die Kräfte auf ihn aus. Die Reibung ist so groß wie dein Schieben.
+          - text: 120 N nach rechts, in die Richtung des Schiebens.
+            correct: false
+            info: Die Reibung zeigt dem Schieben entgegen, auch wenn der Schrank still steht.
+        explanation: Solange der Körper ruht, ist die Reibung so groß wie der Zug, bis zur größten Reibung des Bodens.
       - type: multiple-choice
         id: reibung-aussagen
         text: Welche Aussagen über Reibung stimmen?
         options:
-          - text: Ein Körper mit größerer Fläche am Boden hat mehr Reibung.
-            correct: false
-            info: Die Reibungskraft hängt von der Gewichtskraft und vom Boden ab, nicht von der Größe der Fläche.
-          - text: Auf Eis gibt es Reibung, sie ist nur klein.
+          - text: Legst du einen zweiten Klotz obendrauf, wird die Reibung größer.
             correct: true
-            info: Der Klotz auf Eis wird langsamer und bleibt stehen. Ohne Reibung würde er immer weitergleiten.
+            info: Beide Klötze zusammen drücken stärker auf den Boden.
+          - text: Auf Eis gibt es keine Reibung.
+            correct: false
+            info: Der Klotz auf Eis hält irgendwann an. Die Reibung ist dort nur klein.
           - text: Die Reibung zeigt in die Richtung, in die sich der Körper bewegt.
             correct: false
-            info: Reibung bremst. Darum zeigt sie der Bewegung entgegen.
-          - text: Ein schwererer Klotz hat auf demselben Boden mehr Reibung.
+            info: Sie bremst. Darum zeigt sie der Bewegung entgegen.
+          - text: Gummi bremst einen Klotz stärker als Holz.
             correct: true
-            info: Die Reibungskraft ist die Reibungszahl mal die Gewichtskraft. Mehr Masse heißt mehr Gewichtskraft.
-        explanation: Reibung hängt von Boden und Gewichtskraft ab. Sie wirkt gegen die Bewegung und gibt es auch auf Eis.
-      - type: single-choice
-        id: schrank-steht
-        text: Du schiebst einen schweren Schrank mit 100 N nach rechts. Er bewegt sich nicht. Welche Reibungskraft wirkt?
-        options:
-          - text: 0 N, denn Reibung gibt es nur, wenn sich etwas bewegt.
-            correct: false
-            info: Auch ein ruhender Körper erfährt Reibung. Sie hält den Schrank hier fest.
-          - text: 100 N nach links.
-            correct: true
-            info: Der Schrank bleibt in Ruhe, weil die Reibung genauso groß ist wie dein Schieben.
-          - text: 100 N nach rechts, in die Richtung des Schiebens.
-            correct: false
-            info: Reibung zeigt der Kraft entgegen, die den Körper bewegen will.
-          - text: Mehr als 100 N nach links, sonst bewegt sich der Schrank nicht.
-            correct: false
-            info: Die Reibung passt sich deiner Kraft an. Sie ist nur dann größer, wenn du mehr als 100 N schieben würdest.
-        explanation: Bis zur größten Reibung ist die Reibung genauso groß wie die ziehende Kraft. Erst darüber setzt sich der Körper in Bewegung.
-      - type: generated
-        id: reibungskraft-berechnen
-        given:
-          m: { int: [2, 10] }
-          mu: { oneOf: [0.05, 0.25, 0.6] }
-        task:
-          text: "Ein Klotz von {{m}} kg gleitet auf einem Boden mit der Reibungszahl {{mu}}. Wie groß ist die Reibungskraft in N? Rechne mit 10 N/kg."
-        answer:
-          { value: "mu * m * 10", compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "N" } } }
-        mistakes:
-          - value: "m * 10"
-            message: Das ist die Gewichtskraft. Die Reibungskraft ist die Reibungszahl mal die Gewichtskraft.
-          - value: "mu * m"
-            message: Du hast die Masse statt der Gewichtskraft genommen. Rechne zuerst die Gewichtskraft aus, mit 10 N/kg.
-        hint: Wie groß ist die Gewichtskraft des Klotzes?
-        steps:
-          - "$F_G = {{m}}\\ \\text{kg} \\cdot 10\\ \\text{N/kg}$, dann $F_R = {{mu}} \\cdot F_G = {{answer}}$ N."
+            info: Je rauer der Boden, desto größer die Reibung.
+        explanation: Die Reibung wächst mit dem Druck auf den Boden und mit der Rauheit. Sie wirkt gegen die Bewegung.

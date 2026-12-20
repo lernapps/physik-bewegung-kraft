@@ -212,7 +212,7 @@ function landepunkt(seed: number): Task {
   const [ort, hoehe] = wahl(next, WUERFE) as readonly [Ort, number];
   const v = wahl(next, [3, 4, 5, 6, 8, 10]);
   const b = buehne({
-    name: "Eine Kugel verlässt einen Tisch waagerecht und fliegt",
+    name: "Eine Kugel verlässt eine Kante waagerecht und fliegt",
     art: "wurf",
     form: "kugel",
     ort,
@@ -527,7 +527,7 @@ const ABOUT: Record<Art, { task: string; mistake: string }> = {
     mistake: "Den Abstand der Punkte als Geschwindigkeit genommen, ohne durch den Takt zu teilen.",
   },
   landepunkt: {
-    task: "Eine Kugel verlässt waagerecht einen Tisch. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit.",
+    task: "Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit.",
     mistake: "Das Tempo in m/s als Weite genommen: als flöge die Kugel genau 1 s.",
   },
   kraft: {

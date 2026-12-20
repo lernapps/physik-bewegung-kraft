@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du das Hebelgesetz nennen und anwenden. Du kennst schon Kräfte in Newton (N) und ihre Pfeile.
 
-          Lisa (30 kg) und Ben (40 kg) sitzen auf einer Wippe. Sie dreht sich um den **Drehpunkt** in der Mitte. Die Plätze sind auf jeder Seite von 1 bis 5 nummeriert, Platz 1 liegt am nächsten am Drehpunkt. Lisa sitzt auf Platz 4, Ben zuerst auch. Der Pfeil an jedem Kind zeigt seine Kraft nach unten, unter der Wippe steht „Masse · Platz“. Stelle mit den Reglern „Platz von Ben“ und „Ben“ (seine Masse) das Gleichgewicht ein. Suche einen Platz für 40 kg, dann für 60 kg.
+          Lisa (30 kg) und Ben (40 kg) sitzen auf einer Wippe. Sie dreht sich um den **Drehpunkt** in der Mitte. Die Plätze sind auf jeder Seite von 1 bis 5 nummeriert, Platz 1 liegt am nächsten am Drehpunkt. Lisa sitzt auf Platz 4, Ben zuerst auch. Der Pfeil an jedem Kind zeigt seine Gewichtskraft in N: Jedes Kilogramm zieht auf der Erde mit etwa 10 N nach unten (g = 10 N/kg). Unter der Wippe steht „Masse · Platz“ für beide Kinder. Stelle mit den Reglern „Platz von Ben“ und „Ben“ (seine Masse) das Gleichgewicht ein. Suche den Platz für 40 kg, dann für 60 kg.
       - type: vue-component
         id: wippe-ausprobieren
         component: Kraftwandler
@@ -33,8 +33,8 @@ blocks:
     blocks:
       - type: text
         text: |
-          Die Wippe ist ein **Hebel**: ein Balken, der sich um einen Drehpunkt dreht. Der **Hebelarm** ist der Abstand zwischen dem Drehpunkt und der Stelle, an der die Kraft angreift. Bei der Wippe ist das der Platz. Die Seite sinkt, auf der „Kraft mal Hebelarm“ größer ist.
-          Jedes Kilogramm zieht auf der Erde mit etwa 10 N nach unten (g = 10 N/kg). Bei der Wippe darfst du deshalb „Masse mal Platz“ vergleichen.
+          Die Wippe ist ein **Hebel**: ein Balken, der sich um einen Drehpunkt dreht. Der **Hebelarm** ist der Abstand zwischen dem Drehpunkt und der Stelle, an der die Kraft angreift. Die Plätze liegen gleich weit auseinander, darum zählt der Platz wie der Abstand. Die Seite sinkt, auf der „Kraft mal Hebelarm“ größer ist.
+          Weil die Gewichtskraft zur Masse gehört, darfst du bei der Wippe „Masse mal Platz“ vergleichen.
       - type: definition
         term: Hebelgesetz
         explanation: Ein Hebel ist im Gleichgewicht, wenn auf beiden Seiten Kraft mal Hebelarm gleich ist.
@@ -48,19 +48,19 @@ blocks:
         blocks:
           - type: text
             text: |
-              Es zählt das Produkt aus Kraft und Hebelarm, nicht die Summe und nicht der Abstand allein. Ein langer Hebelarm braucht eine kleinere Kraft. Das leichtere Kind sitzt deshalb weiter außen.
+              Ein langer Hebelarm braucht eine kleinere Kraft. Das leichtere Kind sitzt deshalb weiter außen.
   - type: section
     id: ausprobieren
     title: Am Hebel
     blocks:
       - type: text
         text: |
-          Links hängt eine Last, rechts drückst du mit einer Kraft nach unten. Die Zahlen an der Skala sind Abstände vom Drehpunkt in m. Der Regler „Kraft“ stellt deine Kraft ein, der Regler „Last“ die Last. Unter dem Hebel steht Kraft mal Hebelarm für beide Seiten. Finde die Kraft für das Gleichgewicht. Stelle dann die Last auf 90 N, rechne die nötige Kraft und prüfe sie am Regler.
+          Links hängt eine Last, rechts drückst du mit einer Kraft nach unten. Die Zahlen an der Skala sind Abstände vom Drehpunkt in m, auf beiden Seiten von der Mitte aus gezählt. Der Regler „Kraft“ stellt deine Kraft ein, der Regler „Last“ die Last. Unter dem Hebel steht Kraft mal Hebelarm für beide Seiten. Finde die Kraft für das Gleichgewicht. Stelle dann die Last auf 90 N, rechne die nötige Kraft und prüfe sie am Regler.
       - type: vue-component
         id: hebel-ausprobieren
         component: Kraftwandler
         props:
-          name: Ein Hebel mit Drehpunkt in der Mitte. Links hängt eine Last, rechts drückt eine Kraft nach unten.
+          name: Ein Hebel mit einem Drehpunkt. Links hängt eine Last, rechts drückt eine Kraft nach unten, beide mit ihrem Abstand vom Drehpunkt.
           art: hebel
           last: 60
           hebelarmLast: 0.4
@@ -89,22 +89,22 @@ blocks:
             - { answer: 2, seed: 1 }
             - { answer: 4, seed: 2 }
       - type: single-choice
-        id: doppelte-masse
-        text: Zwei Kinder wippen im Gleichgewicht. Das eine hat die doppelte Masse des anderen. Wie sitzen sie?
+        id: wippe-vorhersage
+        text: Lisa (40 kg) sitzt auf Platz 3, Ben (30 kg) auf Platz 4. Die Wippe ist im Gleichgewicht. Beide rücken einen Platz nach außen, Lisa auf Platz 4, Ben auf Platz 5. Was geschieht, und warum?
         options:
-          - text: Beide sitzen gleich weit vom Drehpunkt entfernt.
+          - text: Bens Seite sinkt, denn er sitzt weiter außen.
             correct: false
-            info: Dann sinkt die Seite des schwereren Kindes. Gleiche Plätze gleichen nur gleiche Massen aus.
-          - text: Das schwerere Kind sitzt doppelt so weit außen.
+            info: Auch Lisa sitzt jetzt weiter außen, und sie hat die größere Masse. Der Platz allein entscheidet nicht.
+          - text: Es bleibt im Gleichgewicht, denn beide rücken gleich weit.
             correct: false
-            info: Weiter außen wirkt seine Kraft noch stärker. Seine Seite sänke erst recht.
-          - text: Das leichtere Kind sitzt einen Platz weiter außen.
-            correct: false
-            info: Es kommt nicht auf den Unterschied der Plätze an. Masse mal Platz muss auf beiden Seiten gleich sein.
-          - text: Das leichtere Kind sitzt doppelt so weit vom Drehpunkt entfernt.
+            info: Gleich weit gerückt heißt nicht gleiche Wirkung. Die Wirkung hängt von Masse und Platz zusammen ab.
+          - text: Lisas Seite sinkt, denn bei ihr ist Masse mal Platz größer.
             correct: true
-            info: Die halbe Masse braucht den doppelten Hebelarm, damit Masse mal Platz gleich bleibt.
-        explanation: Masse mal Platz ist auf beiden Seiten gleich. Das schwerere Kind sitzt näher am Drehpunkt.
+            info: Vergleiche die beiden Produkte Masse mal Platz.
+          - text: Lisas Seite sinkt, denn die Masse zählt mehr als der Platz.
+            correct: false
+            info: Es gibt keine solche Rangfolge. Ben sitzt jetzt weiter außen. Vergleiche Masse mal Platz auf beiden Seiten.
+        explanation: Lisa 40 kg · Platz 4 = 160, Ben 30 kg · Platz 5 = 150. Die Seite mit dem größeren Produkt sinkt.
       - type: vue-component
         id: hebel-kraft
         component: KraftwandlerAufgabe
@@ -120,21 +120,21 @@ blocks:
             - { answer: 6, seed: 2 }
       - type: single-choice
         id: toms-rechnung
-        text: "Tom soll die Kraft F ausrechnen, die einen Hebel im Gleichgewicht hält. Die Last ist 90 N, ihr Hebelarm 0,2 m. Der Hebelarm der Kraft ist 0,5 m. Tom rechnet: 90 + 0,2 = F + 0,5, also F = 89,7 N. Was ist falsch?"
+        text: "Ein Hebel hält eine Last von 90 N im Abstand 0,2 m vom Drehpunkt. Tom drückt auf der anderen Seite im Abstand 0,5 m. Er rechnet: F = 90 N · 0,5 m : 0,2 m = 225 N. Ohne nachzurechnen: Warum kann das nicht stimmen?"
         options:
-          - text: Tom hat die Hebelarme vertauscht. Es müsste 90 · 0,5 = F · 0,2 heißen.
-            correct: false
-            info: Last und Lastarm stehen richtig zusammen. Der Fehler liegt in der Rechenart.
-          - text: Nichts. Ein Hebel ändert die Kraft nur wenig, 89,7 N ist plausibel.
-            correct: false
-            info: Ein Hebel kann die Kraft stark ändern. Hier ist der Kraftarm mehr als doppelt so lang wie der Lastarm.
-          - text: Tom hat Kraft und Hebelarm addiert. Es muss das Produkt sein.
+          - text: Tom hat die Hebelarme vertauscht. Sein Arm ist länger als der der Last, also müsste die Kraft kleiner als 90 N sein.
             correct: true
-            info: Das Hebelgesetz lautet Kraft mal Hebelarm gleich Kraft mal Hebelarm. Eine Summe aus N und m ergibt keinen Sinn.
-          - text: Tom hätte die Hebelarme in cm angeben müssen, dann stimmt die Summe.
+            info: Der längere Hebelarm braucht die kleinere Kraft.
+          - text: Nichts, denn ein Hebel macht die Kraft immer größer. 225 N ist plausibel.
             correct: false
-            info: Die Einheit ändert nichts an der Rechenart. Eine Summe aus Newton und Metern ist keine sinnvolle Größe.
-        explanation: Du multiplizierst Kraft und Hebelarm. Die beiden Produkte müssen gleich sein.
+            info: Ein langer Kraftarm kann die Kraft kleiner machen als die Last. Auf welcher Seite ist der Arm hier länger?
+          - text: Tom hätte die Hebelarme erst in cm umrechnen müssen.
+            correct: false
+            info: Die Einheit der Arme ändert nichts, solange beide gleich sind. Es geht um die Größe des Ergebnisses.
+          - text: Tom hätte die beiden Hebelarme addieren müssen, 0,2 m + 0,5 m.
+            correct: false
+            info: Das Hebelgesetz vergleicht Produkte aus Kraft und Hebelarm. Eine Summe der Arme kommt darin nicht vor.
+        explanation: Der Kraftarm (0,5 m) ist länger als der Lastarm (0,2 m). Darum ist die Kraft kleiner als die Last.
       - type: generated
         id: brecheisen-kraft
         given:

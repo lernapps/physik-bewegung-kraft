@@ -9,9 +9,9 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du erklären, dass eine Kraft einen Körper verformen oder seine Bewegung ändern kann. Du weißt schon, wie sich Tempo und Richtung einer Bewegung ändern. Jetzt suchst du die Ursache.
+          Nach dieser Seite kannst du erklären, dass eine Kraft einen Körper verformen oder seine Bewegung ändern kann. Du weißt schon, wie sich Tempo und Richtung ändern. Jetzt suchst du die Ursache.
 
-          Die erste Zeichnung zeigt eine Feder, die links an einer Wand hängt. Rechts zieht eine Kraft an ihr. Eine Kraft misst man in Newton (N). Der Pfeil zeigt, in welche Richtung sie zieht. Der Regler „Kraft“ stellt sie von 0 bis 10 N ein. Die Skala unter der Feder zeigt in cm, wie weit sich die Feder dehnt. Stelle verschiedene Kräfte ein und vergleiche die Dehnung.
+          Die erste Zeichnung zeigt eine Feder, die links an einer Wand hängt. Rechts zieht eine Kraft an ihr. Eine Kraft misst man in Newton (N). Der Pfeil zeigt, in welche Richtung sie zieht. Der Regler „Kraft“ stellt sie von 0 bis 10 N ein. Die Skala unter der Feder zeigt in cm, wie weit sich die Feder dehnt. Diese **Dehnung** ist die Verlängerung gegenüber der Feder ohne Zug. Stelle verschiedene Kräfte ein und vergleiche die Dehnung.
       - type: vue-component
         id: feder-ausprobieren
         component: Kraefteplan
@@ -25,7 +25,7 @@ blocks:
           Eine Feder ist links an einer Wand befestigt, rechts zieht eine Kraft an ihr. Bei 6 N dehnt sie sich um 3 cm, bei 4 N um 2 cm, bei 10 N um 5 cm. Je 2 N wird sie 1 cm länger.
       - type: text
         text: |
-          Die zweite Zeichnung zeigt einen Klotz auf einem glatten Boden ohne Reibung. Der Regler „Zugkraft“ stellt ein, mit wie viel Newton eine Kraft ihn nach rechts zieht, und zwar nur in den ersten 2 s. Alle 1 s setzt die Kamera einen Punkt und schreibt das Tempo dazu. Stelle eine Kraft ein, drücke „Los“ und lies die Tempo-Werte von links nach rechts. Wann ändern sie sich, und was geschieht nach den 2 s?
+          Die zweite Zeichnung zeigt einen Klotz auf einem glatten Boden ohne Reibung. Der Klotz hat 4 kg. Der Regler „Zugkraft“ stellt ein, mit wie viel Newton eine Kraft ihn nach rechts zieht, und zwar nur in den ersten 2 s. Alle 1 s setzt die Kamera einen Punkt und schreibt das Tempo dazu. Sage vorher, wie sich die Tempo-Werte ändern. Stelle dann eine Kraft ein, drücke „Noch einmal ablaufen“ und lies die Werte von links nach rechts. Wann ändern sie sich, und was geschieht nach den 2 s?
       - type: vue-component
         id: klotz-ausprobieren
         component: Bewegungsbuehne
@@ -34,10 +34,10 @@ blocks:
           art: boden
           form: klotz
           boden: ohne
-          masse: 2
-          zug: 4
+          masse: 4
+          zug: 8
           zugBis: 2
-          zugMax: 8
+          zugMax: 16
           takt: 1
           dauer: 6
           weite: 40
@@ -45,7 +45,7 @@ blocks:
           stellbar: [zug]
           zeigen: [zeiten, lineal, tempoWerte, zug]
         nojs: |
-          Ein Klotz von 2 kg liegt auf einem Boden ohne Reibung. 2 s lang zieht ihn eine Kraft von 4 N nach rechts. Die Punkte im Takt von 1 s liegen bei 0 m, 1 m, 4 m, 8 m, 12 m, 16 m und 20 m. Das Tempo an den Punkten ist 0, 2, 4, 4, 4, 4 und 4 m/s. Während der Zug wirkt, wächst das Tempo. Danach bleibt es gleich.
+          Ein Klotz von 4 kg liegt auf einem Boden ohne Reibung. 2 s lang zieht ihn eine Kraft von 8 N nach rechts. Die Punkte im Takt von 1 s liegen bei 0 m, 1 m, 4 m, 8 m, 12 m, 16 m und 20 m. Das Tempo an den Punkten ist 0, 2, 4, 4, 4, 4 und 4 m/s. Während der Zug wirkt, wächst das Tempo. Danach bleibt es gleich.
   - type: section
     id: erklaerung
     title: Was eine Kraft bewirkt
@@ -55,17 +55,17 @@ blocks:
         explanation: Eine Kraft ist die Einwirkung eines Körpers auf einen anderen. Du erkennst sie an ihrer Wirkung. Das Formelzeichen ist $F$, die Einheit Newton (N).
       - type: text
         text: |
-          Eine Kraft kann zwei Dinge bewirken. Sie kann einen Körper **verformen**: Die Feder wird länger, ein Schwamm wird zusammengedrückt. Sie kann auch die **Bewegung ändern**: das Tempo, die Richtung oder beides. Am Klotz siehst du: Solange der Zug wirkt, wächst das Tempo. Nach 2 s zieht nichts mehr, und das Tempo bleibt, wie es ist.
+          Eine Kraft kann zwei Dinge bewirken. Sie kann einen Körper **verformen**: Die Feder wird länger, ein Schwamm wird zusammengedrückt. Sie kann auch die **Bewegung ändern**: das Tempo, die Richtung oder beides. Am Klotz siehst du: Solange der Zug wirkt, wächst das Tempo. Nach 2 s zieht nichts mehr, und das Tempo bleibt auf diesem glatten Boden, wie es ist.
 
-          Bei der Feder gehört zu doppelter Kraft die doppelte Dehnung. Das gilt nicht für jeden Körper, aber für Federn und viele Gummibänder.
+          Bei der Feder gehört zu doppelter Kraft die doppelte Dehnung. Das gilt nicht für jeden Körper, aber für Federn, solange man sie nicht überdehnt.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
-              Eine Kraft ändert eine Bewegung. Eine Bewegung braucht keine Kraft, die sie am Laufen hält. Im Alltag bremst die Reibung, darum rollt ein Wagen nicht ewig (siehe Seite „Reibung“).
+              Ändern sich Tempo oder Richtung, wirkt eine Kraft. Im Alltag bremst meist die Reibung, darum rollt ein Wagen nicht ewig (siehe Seite „Reibung“).
 
-              Eine Kraft ist auch keine Energie. Sie steckt nicht in einem Körper und wird nicht aufgebraucht. Sie ist da, solange ein Körper auf einen anderen einwirkt.
+              Eine Kraft ist keine Energie. Sie steckt nicht in einem Körper und wird nicht aufgebraucht.
   - type: section
     id: uebung
     title: Übung
@@ -82,63 +82,85 @@ blocks:
             right: Die Richtung ändert sich, das Tempo bleibt.
           - left: Ein Schwamm wird zusammengedrückt.
             right: Der Körper wird verformt.
-          - left: Eine Raumsonde fliegt weit weg von allen Planeten geradeaus mit gleichem Tempo.
-            right: Es ändert sich nichts, dafür braucht sie keine Kraft.
-        explanation: Tempo, Richtung und Form ändern sich nur durch eine Kraft. Bleibt alles gleich, ist keine Kraft nötig.
+          - left: Ein Auto fährt in eine Kurve und wird dabei langsamer.
+            right: Richtung und Tempo ändern sich.
+        explanation: Eine Kraft verformt einen Körper oder ändert Tempo und Richtung.
+      - type: single-choice
+        id: zug-kuerzer
+        text: Im Versuch zieht die Kraft den Klotz 2 s lang. Jetzt zieht dieselbe Kraft nur 1 s lang, sonst bleibt alles gleich. Was zeigen die Tempo-Werte?
+        options:
+          - text: Das Tempo wächst 1 s lang und sinkt danach wieder auf 0, weil nichts mehr zieht.
+            correct: false
+            info: Auf dem glatten Boden bremst nichts. Im Versuch blieb das Tempo nach dem Zug gleich.
+          - text: Das Tempo erreicht denselben Endwert wie im Versuch, nur früher.
+            correct: false
+            info: Die Kraft wirkt nur halb so lange, also wächst das Tempo auch nur halb so lange.
+          - text: Das Tempo wächst 1 s lang und bleibt dann auf dem erreichten Wert, der kleiner ist als im Versuch.
+            correct: true
+            info: Das Tempo ändert sich nur, solange die Kraft wirkt.
+          - text: Das Tempo wächst weiter, nur langsamer, solange der Klotz sich bewegt.
+            correct: false
+            info: Zieht nichts mehr, ändert sich das Tempo nicht. Im Versuch stehen nach 2 s gleiche Werte.
+        explanation: Das Tempo wächst nur, solange die Kraft wirkt.
       - type: single-choice
         id: klotz-gleitet
-        text: Ein Klotz gleitet auf einem Boden ohne Reibung und ohne Luft nach rechts. Die Punkte seiner Spur haben immer denselben Abstand. Was gilt?
+        text: Nach den 2 s zieht nichts mehr am Klotz. Er gleitet mit gleichem Tempo weiter, die Punkte haben denselben Abstand. Wie erklärst du das?
         options:
-          - text: Eine Kraft nach rechts hält ihn in Bewegung.
+          - text: Die Kraft hat ihm einen Vorrat an Kraft mitgegeben, der ihn jetzt weiterschiebt.
             correct: false
-            info: Am Klotz mit dem 2 s langen Zug blieb das Tempo auch ohne Zug gleich. Eine Kraft ändert die Bewegung, sie hält sie nicht am Laufen.
-          - text: Eine Kraft hat ihn angestoßen und ist jetzt aufgebraucht.
+            info: Eine Kraft ist kein Vorrat im Körper.
+          - text: Eine kleinere Kraft zieht ihn weiter, sie ist nur in der Zeichnung nicht zu sehen.
             correct: false
-            info: Eine Kraft ist kein Vorrat im Körper. Sie wirkt nur, solange ein anderer Körper auf ihn einwirkt.
-          - text: Ohne Kraft müsste er sofort stehen bleiben.
-            correct: false
-            info: Er bleibt nicht stehen, sondern gleich schnell. Stehen bleiben ist selbst eine Änderung des Tempos.
-          - text: Solange Tempo und Richtung gleich bleiben, braucht er keine Kraft.
+            info: Nach 2 s steht in der Zeichnung kein Zug mehr, und der Boden hat keine Reibung.
+          - text: Die Kraft hat sein Tempo erhöht, solange sie zog. Danach ändert nichts sein Tempo, also bleibt es.
             correct: true
-            info: Nur eine Änderung von Tempo oder Richtung braucht eine Kraft.
-        explanation: Eine Kraft ändert das Tempo oder die Richtung. Bleiben beide gleich, wirkt keine Kraft auf den Klotz in Bewegungsrichtung.
+            info: Eine Kraft ändert die Bewegung. Sie hält sie nicht am Laufen.
+          - text: Das kann nicht stimmen. Ohne Kraft müsste der Klotz sofort stehen bleiben.
+            correct: false
+            info: Stehen bleiben wäre selbst eine Änderung des Tempos. Der Versuch zeigt gleiche Werte.
+        explanation: Eine Kraft ändert das Tempo. Sie hält die Bewegung nicht am Laufen.
       - type: multiple-choice
         id: kraft-aussagen
-        text: Welche Aussagen stimmen?
+        text: Du trittst einen Fußball. Welche Aussagen stimmen?
         options:
-          - text: Eine Kraft kann die Richtung einer Bewegung ändern, auch wenn das Tempo gleich bleibt.
+          - text: Der Ball wird kurz verformt und bekommt ein anderes Tempo.
             correct: true
-            info: Die kreisende Kugel an der Kette zeigt das. Richtung und Tempo können sich unabhängig ändern.
-          - text: Ein Körper bewegt sich nur, solange eine Kraft in Bewegungsrichtung an ihm wirkt.
+            info: Dieselbe Kraft kann beide Wirkungen haben, verformen und die Bewegung ändern.
+          - text: Eine Kraft gibt es nur dort, wo sich etwas bewegt.
             correct: false
-            info: Der Klotz bewegt sich nach dem Zug weiter. Die Kraft hat nur sein Tempo geändert.
-          - text: Eine Kraft ist ein Vorrat in einem Körper, der sich beim Bewegen aufbraucht.
-            correct: false
-            info: Eine Kraft ist die Einwirkung eines Körpers auf einen anderen, kein Vorrat.
-          - text: Eine Kraft kann einen Körper verformen, ohne ihn zu bewegen.
-            correct: true
             info: Die Feder an der Wand dehnt sich, obwohl sie an ihrem Platz bleibt.
-        explanation: Verformen und Bewegung ändern sind die zwei Wirkungen. Eine Kraft ist weder ein Vorrat noch nötig, damit eine Bewegung weitergeht.
+          - text: Bei doppelter Kraft dehnt sich eine Feder doppelt so weit.
+            correct: true
+            info: Bei einer Feder wächst die Dehnung im gleichen Verhältnis wie die Kraft.
+          - text: Nach dem Tritt steckt die Kraft des Fußes im Ball und treibt ihn weiter an.
+            correct: false
+            info: Eine Kraft ist kein Vorrat. Sie wirkt nur, solange der Fuß den Ball berührt.
+        explanation: Verformen und die Bewegung ändern sind die zwei Wirkungen.
       - type: generated
-        id: feder-dehnung
+        id: feder-laenge
         given:
-          F1: { oneOf: [2, 3, 4, 5, 6] }
-          d1: { oneOf: [3, 4, 5, 6, 8, 9, 10, 12] }
-          F2: { oneOf: [7, 8, 9, 10] }
+          L0: { oneOf: [10, 12, 15, 20] }
+          L1: { int: [13, 28] }
+          F1: { oneOf: [2, 3, 4, 5] }
+          F2: { oneOf: [3, 4, 5, 6, 8, 9, 10] }
         where:
-          - "d1 != F1"
-          - "decimals(d1 * F2 / F1) <= 1"
+          - "F2 != F1"
+          - "L1 - L0 >= 2"
+          - "L1 - L0 <= 8"
+          - "decimals((L1 - L0) * F2 / F1) <= 1"
+          - "L0 + (L1 - L0) * F2 / F1 <= 40"
         task:
-          text: "Eine Feder dehnt sich bei {{F1}} N um {{d1}} cm. Um wie viel cm dehnt sich dieselbe Feder bei {{F2}} N?"
+          text: "Eine Feder ist ohne Zug {{L0}} cm lang. Bei {{F1}} N ist sie {{L1}} cm lang. Wie lang ist dieselbe Feder bei {{F2}} N?"
         answer:
-          { value: "d1 * F2 / F1", compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "cm" } } }
+          {
+            value: "L0 + (L1 - L0) * F2 / F1",
+            compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "cm" } },
+          }
         mistakes:
-          - value: "F2"
-            message: Du hast die Zahl der Newton als Zentimeter genommen. Die Dehnung hängt von der Feder ab.
-          - value: "d1 + F2 - F1"
-            message: Du hast den Unterschied der Kräfte zur Dehnung addiert. Die Dehnung wächst im gleichen Verhältnis wie die Kraft.
-          - value: "d1 * F2"
-            message: Du hast malgenommen. Doppelte Kraft heißt doppelte Dehnung, also wird die Dehnung im Verhältnis der Kräfte größer.
-        hint: Wie viel cm gehören zu 1 N?
+          - value: "L1 * F2 / F1"
+            message: Du hast die ganze Länge im Verhältnis der Kräfte vergrößert. Im Verhältnis der Kräfte wächst nur die Dehnung, nicht die Länge ohne Zug.
+          - value: "(L1 - L0) * F2 / F1"
+            message: Das ist nur die Dehnung. Gefragt ist die Länge der Feder.
+        hint: Wie viel cm wird die Feder bei {{F1}} N länger?
         steps:
-          - "Bei {{F1}} N sind es {{d1}} cm. Die Kraft wird mit $\\frac{{{F2}}}{{{F1}}}$ malgenommen, die Dehnung ebenso: {{answer}} cm."
+          - "Die Dehnung bei {{F1}} N ist {{L1}} cm − {{L0}} cm. Bei {{F2}} N wird sie mit $\\frac{{{F2}}}{{{F1}}}$ malgenommen. Dazu kommen {{L0}} cm: {{answer}} cm."
