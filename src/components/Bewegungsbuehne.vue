@@ -53,8 +53,8 @@ const props = defineProps<{
   abspielen?: number;
   /** Die ganze Spur steht von Anfang an da; „Los“ spielt sie noch einmal ab, wenn etwas stellbar ist. */
   fertig?: boolean;
-  /** Ob „Los“ oder „Noch einmal ablaufen“ da ist; die Aufgaben schalten es aus und spielen selbst ab. */
-  knopf?: boolean;
+  /** Blendet „Los“ und „Noch einmal ablaufen“ aus; die Aufgaben tun das und spielen selbst ab. */
+  ohneKnopf?: boolean;
   /** Lernende tippen einen Landepunkt auf den Boden. */
   tippen?: boolean;
   /** Der Tipp, den die Aufgabe hält, in m. */
@@ -457,7 +457,7 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
       </label>
     </div>
     <div class="aktionen">
-      <button v-if="knopf !== false && (!fertig || (stellbar ?? []).length > 0)" type="button" @click="los">
+      <button v-if="!ohneKnopf && (!fertig || (stellbar ?? []).length > 0)" type="button" @click="los">
         {{ laeuft ? "Neu starten" : fertig ? "Noch einmal ablaufen" : "Los" }}
       </button>
     </div>

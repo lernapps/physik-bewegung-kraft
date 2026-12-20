@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Beschleunigung, Fall und Wurf
+summary: Du misst, wie schnell sich das Tempo ändert, und beschreibst damit den freien Fall und den waagerechten Wurf.
+pages: [beschleunigung, freier-fall, waagerechter-wurf]

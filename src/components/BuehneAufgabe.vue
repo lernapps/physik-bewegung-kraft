@@ -68,7 +68,7 @@ const tipp = (x: number) => {
         :zeigen="zeigenVon(b.zeigen)"
         :fertig="b.fertig"
         :tippen="b.tippen && !checked"
-        :knopf="false"
+        :ohne-knopf="true"
         :abspielen="abspielen"
         @tipp="tipp"
       />

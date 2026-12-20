@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Freier Fall
+description: "Den freien Fall mit der Fallbeschleunigung g beschreiben: Tempo und Fallstrecke nach einer Zeit berechnen."
+competencies: [freier-fall]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du ausrechnen, wie schnell und wie weit ein fallender Körper nach einer Zeit ist.
+          Du kennst die Beschleunigung und die Gewichtskraft, die jeden Körper nach unten zieht.
+
+          Eine Kugel fällt aus der Ruhe. Die Kamera setzt alle 0,5 s einen Punkt. Die Skala links zeigt die Höhe in m.
+          Der Regler „Höhe“ stellt die Starthöhe ein, die Auswahl „Ort“ Erde, Mond oder Mars. „Los“ lässt die Kugel fallen.
+          Nach dem Aufprall steht unter der Bühne das Tempo am Ende. Lass die Kugel aus 20 m auf der Erde und auf dem Mond fallen.
+          Zähle die Punkte (je 0,5 s) und vergleiche Fallzeit und Tempo am Ende.
+      - type: vue-component
+        id: fall-ausprobieren
+        component: Bewegungsbuehne
+        props:
+          name: Eine Kugel fällt aus der Ruhe, die Kamera setzt alle 0,5 s einen Punkt.
+          art: wurf
+          form: kugel
+          hoehe: 20
+          takt: 0.5
+          dauer: 8
+          hoeheMax: 45
+          stellbar: [ort, hoehe]
+          zeigen: [hoehenlineal, tempo]
+        nojs: |
+          Eine Kugel fällt aus 20 m Höhe aus der Ruhe, alle 0,5 s setzt die Kamera einen Punkt. Auf der Erde fällt sie 2 s und ist am Ende 20 m/s schnell.
+          Auf dem Mond fällt sie 5 s und ist am Ende 8 m/s schnell. Auf dem Mars fällt sie etwa 3,3 s und ist am Ende etwa 12 m/s schnell.
+  - type: section
+    id: erklaerung
+    title: Fallen mit g
+    blocks:
+      - type: text
+        text: |
+          Beim **freien Fall** wirkt nur die Gewichtskraft, die Luft spielt keine Rolle. Das Tempo wächst gleichmäßig: Der Körper beschleunigt.
+          Diese Beschleunigung heißt **Fallbeschleunigung** $g$. Sie hängt nur vom Ort ab, nicht vom Körper. Es sind dieselben Zahlen wie beim Ortsfaktor, nur in m/s² (gerundet).
+      - type: table
+        caption: Die Fallbeschleunigung g an drei Orten
+        header: ["Ort", "g in m/s²"]
+        rows:
+          - ["Erde", "10"]
+          - ["Mond", "1,6"]
+          - ["Mars", "3,7"]
+      - type: text
+        text: |
+          Auf der Erde wächst das Tempo jede Sekunde um 10 m/s. Nach der Zeit $t$ gilt:
+      - type: formula
+        formula: 'v = g \cdot t'
+      - type: text
+        text: |
+          Das Tempo steigt von 0 auf $g \cdot t$, im Mittel ist es halb so groß. Mittleres Tempo mal Zeit gibt die Fallstrecke:
+      - type: formula
+        formula: 's = \frac{1}{2} \cdot g \cdot t^2'
+      - type: text
+        text: |
+          Beispiel Erde, $t = 3$ s: $v = 10 \cdot 3 = 30$ m/s und $s = \frac{1}{2} \cdot 10 \cdot 3^2 = 45$ m.
+          Ist die Höhe gegeben, stellst du um: $t^2 = \frac{2 \cdot s}{g}$. Aus 20 m auf der Erde folgt $t^2 = 4$, also $t = 2$ s.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Die Masse kommt in keiner Formel vor. Im luftleeren Fallturm und auf dem Mond fallen ein Hammer und eine Feder gleich schnell.
+              Auf der Erde bremst die Luft die Feder stärker.
+              Wegen $t^2$ braucht die vierfache Höhe nur die doppelte Fallzeit.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: single-choice
+        id: hammer-feder
+        text: Auf dem Mond lässt ein Astronaut einen Hammer und eine Feder zugleich los. Beide kommen gleichzeitig unten an. Auf der Erde fällt die Feder langsamer. Warum?
+        options:
+          - text: Auf dem Mond ist g für alle Körper gleich, auf der Erde hat jeder Körper ein anderes g.
+            correct: false
+            info: Auch auf der Erde ist g für alle Körper gleich. Den Unterschied macht etwas anderes.
+          - text: Auf der Erde bremst die Luft die Feder stärker als den Hammer. Auf dem Mond gibt es keine Luft.
+            correct: true
+            info: Ohne Luft wirkt nur die Gewichtskraft, und g ist für beide gleich.
+          - text: Schwere Körper fallen schneller. Auf dem Mond ist der Unterschied nur zu klein, um ihn zu sehen.
+            correct: false
+            info: Der Unterschied ist nicht klein, es gibt ihn ohne Luft nicht. g hängt nicht von der Masse ab.
+          - text: Die Erde zieht den Hammer stärker als die Feder, der Mond zieht beide gleich stark.
+            correct: false
+            info: Der Hammer wird stärker gezogen, ist aber auch schwerer zu beschleunigen. Beides gleicht sich aus.
+        explanation: Ohne Luft fallen alle Körper gleich. Auf der Erde ändert der Luftwiderstand die Fallzeit leichter Körper.
+      - type: vue-component
+        id: fallzeit-bestimmen
+        component: BuehneAufgabe
+        props:
+          art: fall
+          frage: Eine Kugel fällt aus der Ruhe. Wie lange fällt sie? Höhe und Ort stehen in der Bühne.
+        examples:
+          accepted:
+            - { answer: 2.5, seed: 1 }
+            - { answer: 1, seed: 7 }
+          rejected:
+            - { answer: 0.5, seed: 1 }
+            - { answer: 0.5, seed: 7 }
+      - type: generated
+        id: fallstrecke-berechnen
+        given:
+          e: { pick: 1, from: { data: fall-wurf-faelle } }
+          t: { int: [3, 8] }
+        task:
+          text: "Ein Stein fällt {{e.ort}} {{t}} s lang frei. Wie weit ist er gefallen? Die Luft spielt keine Rolle."
+        answer:
+          value: "e.g * t * t / 2"
+          compare: { number: { format: decimal, decimals: 2, tolerance: 0.05, unit: "m" } }
+        mistakes:
+          - value: "e.g * t"
+            message: "Das ist das Tempo am Ende, in m/s. Die Strecke ist mittleres Tempo mal Zeit."
+          - value: "e.g * t / 2"
+            message: "Du hast die Zeit nicht quadriert. Die Strecke wächst mit $t^2$."
+          - value: "e.g * t * t"
+            message: "Es fehlt der Faktor ½: Das Tempo ist im Mittel nur halb so groß wie am Ende."
+        hint: "Nimm g des Ortes aus der Tabelle: Erde 10, Mond 1,6, Mars 3,7 (m/s²)."
+        steps:
+          - '$g = {{e.g}}\ \text{m/s}^2$ gilt {{e.ort}}.'
+          - '$s = \frac{1}{2} \cdot {{e.g}} \cdot {{t}}^2 = {{answer}}\ \text{m}$.'
+      - type: generated
+        id: aufprall-tempo
+        given:
+          e: { pick: 1, from: { data: fall-wurf-faelle } }
+        task:
+          text: "Ein Stein fällt {{e.ort}} aus {{e.h}} m Höhe frei. Wie schnell ist er beim Aufprall in m/s?"
+        answer:
+          value: "e.g * e.t"
+          compare: { number: { format: decimal, decimals: 2, tolerance: 0.05, unit: "m/s" } }
+        mistakes:
+          - value: "e.g * e.h"
+            message: 'Du hast g mit der Höhe malgenommen. In $v = g \cdot t$ steht die Zeit. Suche zuerst die Fallzeit.'
+          - value: "e.h / e.t"
+            message: "Das ist das mittlere Tempo. Beim Aufprall ist der Stein doppelt so schnell."
+        hint: 'Suche mit $t^2 = \frac{2 \cdot s}{g}$ die Fallzeit und rechne dann das Tempo aus.'
+        steps:
+          - '$t^2 = \frac{2 \cdot {{e.h}}}{{{e.g}}}$ gibt die Fallzeit $t = {{e.t}}$ s.'
+          - '$v = {{e.g}} \cdot {{e.t}} = {{answer}}\ \text{m/s}$.'

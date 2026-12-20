@@ -6,11 +6,16 @@ import { expect, test } from "vite-plus/test";
 import { generate } from "../node_modules/@lernapps/app-templates/runtime/explainer/generated/values.ts";
 import { Fraction } from "../node_modules/@lernapps/app-templates/runtime/explainer/fraction.ts";
 
-type Wert = number | string | boolean | Wert[] | { [feld: string]: Wert };
-type Naiv = (v: Record<string, Wert>) => Wert;
+import type { Naiv, Wert } from "./naiv/typ.ts";
 
-/** Der naive Löser je Block: die Alltagsregel, die er anwendet, steht daneben. */
-const NAIV: Record<string, Naiv> = {};
+// Der naive Löser je Block steht in `test/naiv/<kapitel>.ts` (Standardexport: Block-ID → Löser; Dateien mit `_` am
+// Anfang zählen nicht). Die Alltagsregel, die er anwendet, steht als Kommentar daneben.
+// @ts-expect-error -- vp check kennt import.meta.glob nicht; Vite ersetzt den Aufruf beim Testlauf
+const dateien = import.meta.glob(["./naiv/*.ts", "!./naiv/_*.ts", "!./naiv/typ.ts"], {
+  eager: true,
+  import: "default",
+}) as Record<string, Record<string, Naiv>>;
+const NAIV: Record<string, Naiv> = Object.assign({}, ...Object.values(dateien));
 
 const SCHWELLE = 0.7;
 const SEEDS = Array.from({ length: 67 }, (_, i) => i + 1);

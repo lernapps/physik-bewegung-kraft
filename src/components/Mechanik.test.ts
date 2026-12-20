@@ -111,3 +111,11 @@ test("Echtzeit: der Wurf braucht die Fallzeit, und der Körper landet danach", (
   expect(zeigeBei(a, 1000).lage.y).toBe(0);
   expect(zeigeBei(a, 5000).lage.x).toBeCloseTo(6, 9);
 });
+
+test("Reibung: der Halt zählt als letzter Punkt, auch wenn er zwischen zwei Takten liegt", () => {
+  // 1 kg, Reibungszahl 0,6: Bremsbeschleunigung 6 m/s², aus 9 m/s steht der Körper nach 1,5 s
+  const lauf = simuliere(szene({ masse: 1, vx: 9, mu: 0.6, takt: 1, dauer: 10 }));
+  expect(lauf.endeArt).toBe("stillstand");
+  expect(lauf.ende.t).toBeCloseTo(1.5, 6);
+  expect(lauf.ende.x).toBeCloseTo(6.75, 6);
+});

@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Geschwindigkeit berechnen
+description: "Geschwindigkeit, Strecke oder Zeit aus den anderen beiden Größen berechnen und Einheiten umrechnen."
+competencies: [geschwindigkeit-berechnen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Los geht’s
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Geschwindigkeit, Strecke oder Zeit aus den beiden anderen Größen berechnen und zwischen m/s und km/h
+          umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke in einer Sekunde. Zuerst liest du sie noch einmal an einer Spur ab.
+      - type: vue-component
+        id: tempo-aus-spur
+        component: BuehneAufgabe
+        props:
+          art: tempo
+          frage: Lies an der Spur ab, wie schnell das Auto fährt. Zeit und Ort stehen an jedem Punkt.
+        examples:
+          accepted:
+            - { answer: 7, seed: 1 }
+            - { answer: 6, seed: 2 }
+          rejected:
+            - { answer: 3.5, seed: 1 }
+            - { answer: 12, seed: 2 }
+  - type: section
+    id: erklaerung
+    title: Rechnen mit v, s und t
+    blocks:
+      - type: text
+        text: |
+          Die Spur hat dir gezeigt: Die Geschwindigkeit $v$ ist die Strecke $s$ geteilt durch die Zeit $t$. Aus der Formel folgen die beiden
+          anderen Größen. Die Strecke erhältst du, wenn du die Geschwindigkeit mit der Zeit multiplizierst. Die Zeit erhältst du, wenn du die
+          Strecke durch die Geschwindigkeit teilst.
+      - type: formula
+        formula: 'v = \frac{s}{t} \qquad s = v \cdot t \qquad t = \frac{s}{v}'
+      - type: text
+        text: |
+          Achte auf die Einheiten. Rechnest du mit Metern und Sekunden, kommt m/s heraus. Bei Kilometern und Stunden kommt km/h heraus.
+          Passen die Einheiten nicht zusammen (Kilometer und Minuten), rechne zuerst um. Für m/s und km/h gilt: 1 m/s sind 3,6 km/h, denn
+          in einer Stunde (3600 s) legt man 3600 m, also 3,6 km zurück.
+      - type: table
+        caption: Umrechnen zwischen m/s und km/h
+        header: ["m/s", "km/h"]
+        rows:
+          - ["1", "3,6"]
+          - ["5", "18"]
+          - ["10", "36"]
+          - ["20", "72"]
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: Von m/s nach km/h multiplizierst du mit 3,6. Von km/h nach m/s teilst du durch 3,6. Eine größere Zahl vor der Einheit heißt nicht größere Geschwindigkeit, wenn die Einheiten verschieden sind.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: laeufer-vergleichen
+        given:
+          vm: { int: [5, 12], step: 1 }
+          kmh: { int: [18, 43], step: 1 }
+        where:
+          - "max(vm * 3.6, kmh) - min(vm * 3.6, kmh) <= 4"
+          - "vm * 3.6 != kmh"
+          - "vm * 3.6 > kmh"
+        task:
+          text: "Läuferin A rennt mit {{vm}} m/s, Läufer B mit {{kmh}} km/h. Wer ist schneller?"
+        answer: { value: '"A"', compare: { choice: ["A", "B"] } }
+        mistakes:
+          - value: '"B"'
+            message: Du hast die Zahlen verglichen. Die Einheiten sind verschieden. Rechne eine der beiden Geschwindigkeiten in die Einheit der anderen um.
+        hint: Rechne die m/s von A in km/h um. Du multiplizierst mit 3,6.
+      - type: generated
+        id: v-aus-km-und-min
+        given:
+          s: { int: [3, 15], step: 1 }
+          t: { oneOf: [10, 12, 15, 20, 30, 40, 45] }
+        where: ["decimals(s * 60 / t) <= 1"]
+        task:
+          text: "Ein Radfahrer legt {{s}} km in {{t}} min zurück. Wie schnell fährt er im Durchschnitt, in km/h?"
+        answer: { value: "s * 60 / t", compare: { number: { format: decimal, decimals: 1, unit: "km/h" } } }
+        mistakes:
+          - value: "s / t"
+            message: "Das sind km pro Minute. Eine Stunde hat 60 Minuten, also passen 60 : {{t}} solche Zeitstücke hinein."
+          - value: "s * t"
+            message: Du hast mit der Zeit multipliziert. Die Geschwindigkeit ist die Strecke geteilt durch die Zeit.
+        hint: Wie viele Strecken von {{s}} km passen in 60 Minuten?
+        steps:
+          - "$t = {{t}}$ min sind $\\frac{{{t}}}{60}$ h. Dann ist $v = \\frac{{{s}}\\ \\text{km}}{\\frac{{{t}}}{60}\\ \\text{h}} = {{answer}}$ km/h."
+      - type: generated
+        id: weg-aus-v-und-t
+        given:
+          v: { oneOf: [54, 72, 90, 108, 126, 144] }
+          t: { oneOf: [10, 20, 30, 40, 50] }
+        task:
+          text: "Ein Zug fährt {{t}} s lang mit {{v}} km/h. Wie viele Meter legt er zurück?"
+        answer: { value: "v * t / 3.6", compare: { number: { format: integer, unit: "m" } } }
+        mistakes:
+          - value: "v * t"
+            message: Du hast die km/h nicht in m/s umgerechnet. Die Zeit ist in Sekunden angegeben, also brauchst du m/s.
+          - value: "v / 3.6"
+            message: Das ist die Strecke in 1 s. Der Zug fährt {{t}} s lang.
+        hint: Rechne erst {{v}} km/h in m/s um, dann multiplizierst du mit der Zeit.
+        steps:
+          - "{{v}} km/h : 3,6 sind {{v}} / 3,6 m/s. Mal {{t}} s ergibt die Strecke: {{answer}} m."
+      - type: single-choice
+        id: umrechnen-54
+        text: Ein Auto fährt mit 54 km/h. Wie viele Meter legt es in einer Sekunde zurück?
+        options:
+          - text: 194,4 m, denn man rechnet 54 · 3,6.
+            correct: false
+            info: Mit 3,6 multiplizierst du, wenn du von m/s nach km/h rechnest. Hier ist es umgekehrt.
+          - text: 900 m, denn 54 km sind 54 000 m und eine Stunde hat 60 s.
+            correct: false
+            info: Eine Stunde hat 3600 s, nicht 60 s. Außerdem fragt die Aufgabe nach einer Sekunde.
+          - text: "0,9 m, denn 54 : 60."
+            correct: false
+            info: Das wären Kilometer in einer Minute. Die Frage verlangt Meter in einer Sekunde.
+          - text: "15 m, denn 54 : 3,6."
+            correct: true
+            info: 54 km/h sind 54 000 m in 3600 s, also 15 m in 1 s.
+        explanation: "Von km/h nach m/s teilst du durch 3,6. 54 : 3,6 = 15."

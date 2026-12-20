@@ -124,6 +124,8 @@ export function simuliere(s: Szene): Lauf {
   for (let i = 1; i <= schritte; i++) {
     const b = beschl();
     if (b.stehen) {
+      // der Körper ist in diesem Schritt zum Stehen gekommen: auch sein Halt gehört zur Spur
+      if (punkte[punkte.length - 1]!.t < t - 1e-9) punkte.push({ t, x, y, vx: 0, vy: 0, ax: 0, ay: 0 });
       endeArt = "stillstand";
       break;
     }
