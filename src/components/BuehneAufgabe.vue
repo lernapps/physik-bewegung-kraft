@@ -9,7 +9,7 @@ import type { Answer } from "./BuehneAufgabe.ts";
 
 const props = defineProps<{
   /** Die Art der Aufgabe. */
-  art: "spuren" | "tempo" | "landepunkt" | "kraft" | "beschleunigung" | "fall";
+  art: "spuren" | "tempo" | "landepunkt" | "kraft" | "aenderung" | "beschleunigung" | "fall";
   /** Die Frage über den Bühnen. */
   frage: string;
   /** Die Nummer der Aufgabe, die der Explainer gibt. */

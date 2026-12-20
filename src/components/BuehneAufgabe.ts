@@ -4,7 +4,7 @@
 import { ORTSFAKTOR, ORTSNAME, ablauf, nahe, simuliere, szene, wahl, zahl, zufall } from "./Mechanik.ts";
 import type { Boden, Ort } from "./Mechanik.ts";
 
-export type Art = "spuren" | "tempo" | "landepunkt" | "kraft" | "beschleunigung" | "fall";
+export type Art = "spuren" | "tempo" | "landepunkt" | "kraft" | "aenderung" | "beschleunigung" | "fall";
 
 export interface Props {
   art: Art;
@@ -246,9 +246,15 @@ const KRAFT_OPTIONEN = [
   { wert: "quer", text: "Eine Kraft quer zur Bewegungsrichtung" },
   { wert: "keine", text: "Keine Kraft, oder die Kräfte heben sich auf" },
 ];
+const AENDERUNG_OPTIONEN = [
+  { wert: "schneller", text: "Das Tempo wächst, die Bahn bleibt gerade" },
+  { wert: "langsamer", text: "Das Tempo sinkt, die Bahn bleibt gerade" },
+  { wert: "gleich", text: "Tempo und Richtung bleiben gleich" },
+  { wert: "kurve", text: "Die Bahn ist gekrümmt: die Richtung ändert sich" },
+];
 const KRAFT_FAELLE = ["gegen", "keine", "mit", "quer", "keine", "gegen", "quer", "mit"];
 
-function kraft(seed: number): Task {
+function kraft(seed: number, art: "kraft" | "aenderung" = "kraft"): Task {
   const next = zufall(seed);
   const fall = KRAFT_FAELLE[(seed - 1) % KRAFT_FAELLE.length] ?? "keine";
   const m = 2;
@@ -271,14 +277,15 @@ function kraft(seed: number): Task {
   }
   const dauer = fall === "quer" ? b.dauer : b.takt * 4;
   const ende = endeX({ ...b, dauer });
+  const aend = art === "aenderung";
   return {
-    art: "kraft",
+    art,
     buehnen: [
       { ...b, dauer, name: "Ein Körper mit Bewegungsspur", zeigen: ["zeiten", "orte"], weite: Math.ceil(ende * 1.1) },
     ],
-    richtig: fall,
+    richtig: aend ? ({ mit: "schneller", gegen: "langsamer", keine: "gleich", quer: "kurve" }[fall] ?? "gleich") : fall,
     eingabe: "wahl",
-    optionen: KRAFT_OPTIONEN,
+    optionen: aend ? AENDERUNG_OPTIONEN : KRAFT_OPTIONEN,
     einheit: "",
     daten: { fall },
     fall,
@@ -365,6 +372,8 @@ export function generate(seed: number, props?: Props): Task {
       return landepunkt(seed);
     case "kraft":
       return kraft(seed);
+    case "aenderung":
+      return kraft(seed, "aenderung");
     case "beschleunigung":
       return beschleunigung(seed);
     case "fall":
@@ -409,6 +418,8 @@ export function naiv(task: Task): Answer {
       return Number(d["v"]);
     case "kraft":
       return "mit";
+    case "aenderung":
+      return "gleich";
     case "beschleunigung": {
       const b = task.buehnen[0] as Buehne;
       const lauf = ablauf(szeneVon(b));
@@ -445,6 +456,8 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
         return "Bei einer Kraft gegen die Bewegungsrichtung würden die Abstände kleiner. Vergleiche die Abstände.";
       if (answer === "quer") return "Eine Kraft quer lenkt die Bahn ab. Prüfe, ob die Spur eine Kurve macht.";
       return "Ohne Kraft bleiben die Abstände gleich und die Spur bleibt eine Gerade. Prüfe beides.";
+    case "aenderung":
+      return "Vergleiche die Abstände der Punkte und schau, ob die Punkte auf einer Geraden liegen. Gleiche Abstände auf einer Geraden heißen: gleichbleibende Geschwindigkeit.";
     case "beschleunigung":
       return falsch
         ? "Du hast das Tempo am Ende durch die Zeit geteilt. Die Beschleunigung ist die Änderung des Tempos in einer Sekunde, nicht das Tempo selbst."
@@ -466,6 +479,7 @@ const lang = (task: Task): string => {
     case "landepunkt":
       return `Ort ${String(d["ort"])}, Höhe ${zahl(Number(d["h"]))} m, Tempo ${zahl(Number(d["v"]))} m/s.`;
     case "kraft":
+    case "aenderung":
       return `Die Spur zeigt eine Bewegung mit dem Fall „${String(d["fall"])}“.`;
     case "beschleunigung":
       return `Anfangstempo ${zahl(Number(d["v0"]))} m/s, Takt ${zahl(Number(d["takt"]))} s; die Tempowerte stehen an den Punkten.`;
@@ -501,7 +515,7 @@ export function mistakes(task: Task, _props?: Props): (Answer | undefined)[] {
   return ARTEN.map((art) => (art === task.art && gilt ? n : undefined));
 }
 
-const ARTEN: Art[] = ["spuren", "tempo", "landepunkt", "kraft", "beschleunigung", "fall"];
+const ARTEN: Art[] = ["spuren", "tempo", "landepunkt", "kraft", "aenderung", "beschleunigung", "fall"];
 
 const ABOUT: Record<Art, { task: string; mistake: string }> = {
   spuren: {
@@ -519,6 +533,10 @@ const ABOUT: Record<Art, { task: string; mistake: string }> = {
   kraft: {
     task: "Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine.",
     mistake: "„Jede Bewegung hat eine Kraft in Bewegungsrichtung“: ohne Kraft müsste der Körper anhalten.",
+  },
+  aenderung: {
+    task: "Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts.",
+    mistake: "Jede Bewegung bleibt in der Spur gleich: Tempo und Richtung ändern sich nicht von selbst.",
   },
   beschleunigung: {
     task: "Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an.",

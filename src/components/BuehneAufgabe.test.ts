@@ -15,7 +15,7 @@ import {
 } from "./BuehneAufgabe.ts";
 import type { Art } from "./BuehneAufgabe.ts";
 
-const ARTEN: Art[] = ["spuren", "tempo", "landepunkt", "kraft", "beschleunigung", "fall"];
+const ARTEN: Art[] = ["spuren", "tempo", "landepunkt", "kraft", "aenderung", "beschleunigung", "fall"];
 const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
 const props = (art: Art) => ({ art, frage: "Frage?" });
 
@@ -83,4 +83,9 @@ test("landepunkt: der Tipp zählt innerhalb von fünf Prozent oder einem halben 
   expect(check(task, x + 0.4)).toBe(true);
   expect(check(task, x * 1.3 + 2)).toBe(false);
   expect(reason(task, naiv(task), props("landepunkt"))).toContain("1 s");
+});
+
+test("aenderung: jeder der vier Fälle kommt vor", () => {
+  const lösungen = new Set(seeds.map((seed) => solution(generate(seed, props("aenderung")))));
+  expect(lösungen).toEqual(new Set(["schneller", "langsamer", "gleich", "kurve"]));
 });
