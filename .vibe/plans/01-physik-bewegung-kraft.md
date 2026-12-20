@@ -4,7 +4,7 @@
 archetype: explainer
 phase: code
 prePushFailures: 0
-failedChecks: {}
+failedChecks: { checks-pass: 1 }
 ---
 
 # Plan: physik-bewegung-kraft, first version
@@ -33,6 +33,7 @@ Lernende der Klassen 5 bis 10 messen Bewegungen an einer Bewegungsspur (Strobosk
 - Kein Recap: kein Baustein dieses Strangs verlangt etwas außerhalb des Strangs.
 - Keine Geschichte: die Bewegungsspur trägt die Seiten.
 - Rechenkern `src/components/Mechanik.ts` (der Auftrag nennt `mechanik.ts`; Komponentendateien sind PascalCase).
+- Kein `scope` in `src/app.yaml`: die App hat keine `open-task` und folgt keinem eigenen Material, der Tutor braucht ihn nicht.
 
 ## Notes
 
@@ -205,17 +206,17 @@ page, which a link. -->
 
 - [x] Load skill `lernapps-cli`. Create the app as its section "Create" says:
       `npx --no -- lernapps create --archetype explainer`.
-- [ ] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method": every heading,
+- [x] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method": every heading,
       no "FILL IN" left. Commit it before any content.
-- [ ] Load skill `lernapps-explainer`.
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+- [x] Load skill `lernapps-explainer`.
+- [x] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
       skill `lernapps-explainer` names for this app's content.
-- [ ] Decide whether the app needs `scope`, as "`scope`" in
+- [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-- [ ] Bauen: Rechenkern Mechanik.ts mit Test, Komponente Bewegungsbuehne und BuehneAufgabe mit Tests; die Musterseite geschwindigkeit/geschwindigkeit mit Figur, Merke und mindestens vier Übungen
+- [x] Bauen: Rechenkern Mechanik.ts mit Test, Komponente Bewegungsbuehne und BuehneAufgabe mit Tests; die Musterseite geschwindigkeit/geschwindigkeit mit Figur, Merke und mindestens vier Übungen
 <!-- tasks: pattern (1 added): the one page or screen that is the pattern for the others -->
-- [ ] Load skill `lernapps-learner-check` and do its learner check on the pattern page. Fix what it finds.
-- [ ] Do the subject check of skill `lernapps-learner-check` on the pattern page. Fix what it finds.
+- [x] Load skill `lernapps-learner-check` and do its learner check on the pattern page. Fix what it finds.
+- [x] Do the subject check of skill `lernapps-learner-check` on the pattern page. Fix what it finds.
 - [ ] **Checkpoint:** the pattern page. Show the creator the page and ask whether the others may follow it. Stop
       and wait. A change: change the pattern first.
 - [ ] Komponenten Kraefteplan, Messgeraet, Diagramm, Kraftwandler (Anzeige und Aufgabe) mit Tests

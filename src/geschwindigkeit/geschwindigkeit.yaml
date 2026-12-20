@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Geschwindigkeit
+description: "Geschwindigkeit als Strecke pro Zeit erklären: an der Bewegungsspur eines Autos."
+competencies: [geschwindigkeit]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, was Geschwindigkeit ist, und zwei Bewegungen an ihren Spuren vergleichen. Du sagst dazu vorher, was passiert, und siehst nach.
+          Du weißt schon, wie man Strecke und Zeit misst.
+
+          Ein Auto fährt an einer Kamera vorbei, die in gleichen Zeitabständen blitzt. Jeder Punkt zeigt, wo das Auto bei einem Blitz
+          war. Alle Punkte zusammen heißen **Bewegungsspur**. Die Zeit zwischen zwei Blitzen heißt **Takt**. Der Regler „Tempo“ stellt ein,
+          wie viele Meter das Auto in einer Sekunde fährt (Meter pro Sekunde, m/s). Ändere Tempo und Takt, die Spur ändert sich sofort.
+          Achte darauf, was sich an den Abständen der Punkte ändert. „Noch einmal ablaufen“ zeigt, wie die Punkte nacheinander entstehen.
+      - type: vue-component
+        id: spur-ausprobieren
+        component: Bewegungsbuehne
+        props:
+          name: Ein Auto fährt von links nach rechts, die Kamera setzt Punkte.
+          art: boden
+          form: auto
+          boden: ohne
+          tempo: 4
+          takt: 1
+          dauer: 6
+          weite: 60
+          tempoMax: 10
+          fertig: true
+          stellbar: [tempo, takt]
+          zeigen: [zeiten, lineal]
+        nojs: |
+          Ein Auto fährt mit 4 m/s nach rechts. Die Kamera blitzt alle 1 s. Die Punkte der Spur liegen bei 0 m, 4 m, 8 m, 12 m,
+          16 m, 20 m und 24 m, jeweils im Abstand von 4 m. Bei Takt 2 s und 4 m/s liegen sie 8 m auseinander.
+  - type: section
+    id: erklaerung
+    title: So liest du die Spur
+    blocks:
+      - type: text
+        text: |
+          Das Auto fährt hier **gleichförmig**: Es hat immer dieselbe Geschwindigkeit. Zwischen zwei Punkten vergeht dann immer gleich
+          viel Zeit, ein Takt. Der Abstand zweier Punkte ist die Strecke, die das Auto in einem Takt schafft. Beim Takt von 1 s und
+          4 m Abstand fährt das Auto 4 m in 1 s, also 4 Meter pro Sekunde. Man schreibt 4 m/s und liest es „vier Meter pro Sekunde“.
+          Der Regler „Tempo“ stellt diese Geschwindigkeit ein.
+      - type: definition
+        term: Geschwindigkeit
+        explanation: Die Geschwindigkeit $v$ sagt, wie viel Strecke $s$ ein Körper in einer bestimmten Zeit $t$ zurücklegt. Zum Vergleichen nimmt man die Strecke in einer Sekunde.
+      - type: formula
+        formula: 'v = \frac{s}{t}'
+      - type: text
+        text: |
+          Bei einem Takt von 2 s und 8 m Abstand ist das $v = \frac{8\ \text{m}}{2\ \text{s}} = 4\ \text{m/s}$. Es ist dieselbe Geschwindigkeit wie bei
+          4 m in 1 s: Der Abstand der Punkte wird größer, die Geschwindigkeit bleibt gleich.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Du kannst die Abstände zweier Spuren nur vergleichen, wenn der Takt gleich ist. Auf beiden Spuren muss außerdem derselbe Meter gleich lang gezeichnet sein. Ist der Takt verschieden, rechne die
+              Strecke für eine Sekunde aus. Erst dann zeigt die Zahl, wer schneller ist.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: number
+        id: spur-lesen
+        text: Die Punkte einer Spur liegen bei 0 m, 6 m und 12 m. Die Kamera blitzt alle 2 s, der erste Punkt gehört zu 0 s. Wie viele Meter ist das Auto nach 4 s gefahren?
+        answer: 12
+        tolerance: 0
+        unit: m
+        mistakes:
+          - answer: 24
+            message: Du hast 6 m mit den 4 s malgenommen. Die 6 m sind die Strecke eines Takts von 2 s. Zähle, wie viele Takte in 4 s passen, und lies den Punkt dazu ab.
+          - answer: 6
+            message: Das ist der Punkt bei 2 s. Nach 4 s ist das Auto schon einen Takt weiter.
+        explanation: In 4 s passen zwei Takte von je 2 s. Der zweite Punkt nach dem Start liegt bei 12 m.
+      - type: single-choice
+        id: takt-aendern
+        text: Ein Auto fährt 6 m/s. Die Kamera blitzt zuerst alle 1 s. Du stellst sie auf alle 0,5 s um. Das Auto fährt unverändert weiter. Was passiert mit der Spur?
+        options:
+          - text: Die Punkte liegen 3 m auseinander, das Auto ist langsamer geworden.
+            correct: false
+            info: Die Kamera ändert nur, wie oft sie blitzt. Das Auto fährt gleich schnell.
+          - text: Die Punkte liegen weiter 6 m auseinander, weil das Auto gleich schnell bleibt.
+            correct: false
+            info: Der Abstand ist die Strecke in einem Takt. Ist der Takt halb so lang, ist es auch die Strecke.
+          - text: Die Punkte liegen 3 m auseinander, die Geschwindigkeit bleibt 6 m/s.
+            correct: true
+            info: In 0,5 s legt das Auto halb so viel Strecke zurück wie in 1 s. Die Geschwindigkeit hängt nicht von der Kamera ab.
+          - text: Die Punkte liegen 12 m auseinander, weil doppelt so oft geblitzt wird.
+            correct: false
+            info: Bei doppelt so vielen Blitzen sind die Abstände kleiner, nicht größer. Dieselbe Strecke wird auf mehr Punkte verteilt.
+        explanation: Der Takt bestimmt, wie viel Strecke zwischen zwei Punkten liegt. Die Geschwindigkeit ist die Strecke je Sekunde und bleibt gleich.
+      - type: vue-component
+        id: spuren-vergleichen
+        component: BuehneAufgabe
+        props:
+          art: spuren
+          frage: Zwei Autos fahren gleichförmig. Beide Spuren sind mit derselben Meterskala gezeichnet. Der Takt kann verschieden sein.
+        examples:
+          accepted:
+            - { answer: gleich, seed: 1 }
+            - { answer: A, seed: 2 }
+          rejected:
+            - { answer: A, seed: 1 }
+            - { answer: B, seed: 2 }
+            - { answer: gleich, seed: 2 }
+      - type: generated
+        id: wer-ist-schneller
+        given:
+          e: { pick: 1, from: { data: spuren } }
+        task:
+          text: "Auto A legt {{e.sA}} m in {{e.tA}} s zurück, Auto B legt {{e.sB}} m in {{e.tB}} s zurück. Beide fahren gleichförmig. Welches Auto ist schneller, oder sind beide gleich schnell?"
+        answer: { value: "e.sieger", compare: { choice: ["A", "B", "gleich"] } }
+        mistakes:
+          - value: "e.weiter"
+            message: Die Strecken gehören zu verschiedenen Zeiten. Rechne für beide die Strecke in 1 s aus und vergleiche dann.
+        hint: Teile bei jedem Auto die Strecke durch die Zeit. Dann hast du für beide die Strecke in 1 s.
+      - type: generated
+        id: strecke-je-sekunde
+        given:
+          d: { int: [2, 12], step: 1 }
+          n: { oneOf: [2, 4, 5, 10] }
+        task:
+          text: "Die Punkte einer Bewegungsspur liegen {{d}} m auseinander. Die Kamera blitzt {{n}}-mal in jeder Sekunde. Wie schnell ist das Auto? Gib die Geschwindigkeit in m/s an."
+        answer: { value: "d * n", compare: { number: { format: integer, unit: "m/s" } } }
+        mistakes:
+          - value: "d"
+            message: Das ist die Strecke zwischen zwei Blitzen. Gefragt ist die Strecke in 1 s, und in 1 s gibt es {{n}} Blitze.
+          - value: "d / n"
+            message: In jeder Sekunde gibt es {{n}} Takte, nicht ein {{n}}-tel davon. Du musst die Strecke aller dieser Takte zusammenzählen, also malnehmen.
+        hint: Wie viele Takte passen in 1 s? So weit ist das Auto in jedem einzelnen Takt gefahren.
+        steps:
+          - "In 1 s gibt es {{n}} Takte mit je {{d}} m Strecke: ${{d}} \\cdot {{n}} = {{answer}}$, also {{answer}} m/s."
+      - type: single-choice
+        id: fehler-finden
+        text: "Mia sagt: Spur B (10 m alle 2 s) gehört zu einem Auto, das doppelt so schnell fährt wie das von Spur A (5 m alle 1 s), weil die Abstände doppelt so groß sind. Was stimmt?"
+        options:
+          - text: Mia hat recht. B fährt 10 m/s.
+            correct: false
+            info: 10 m gelten für 2 s. Erst die Strecke in 1 s ist die Geschwindigkeit.
+          - text: A ist schneller, weil A öfter blitzt.
+            correct: false
+            info: Wie oft die Kamera blitzt, sagt nichts über die Geschwindigkeit des Autos.
+          - text: Man kann die beiden nicht vergleichen, weil die Takte verschieden sind.
+            correct: false
+            info: Man kann sie vergleichen, wenn man für beide die Strecke in 1 s ausrechnet.
+          - text: Mia irrt sich. Beide Autos fahren 5 m/s.
+            correct: true
+            info: B legt 10 m in 2 s zurück, das sind 5 m in 1 s. A legt 5 m in 1 s zurück. Der Abstand ist bei B größer, weil der Takt länger ist.
+        explanation: Verschiedene Takte heißen verschiedene Abstände bei gleicher Geschwindigkeit. Verglichen wird die Strecke je Sekunde.

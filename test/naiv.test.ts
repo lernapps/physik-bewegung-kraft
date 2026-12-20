@@ -1,0 +1,75 @@
+// Naiver Löser je generated-Block: rechnet nach Alltagsregeln, ohne die Seite zu kennen. Auf den meisten Aufgaben
+// muss er falsch liegen, sonst ist der Bereich der Werte zu leicht (Regel exercise-needs-the-page).
+// Jeder generated-Block der App braucht hier einen Eintrag; ein Block ohne Eintrag lässt den Test fehlschlagen.
+import { parse } from "yaml";
+import { expect, test } from "vite-plus/test";
+import { generate } from "../node_modules/@lernapps/app-templates/runtime/explainer/generated/values.ts";
+import { Fraction } from "../node_modules/@lernapps/app-templates/runtime/explainer/fraction.ts";
+
+type Wert = number | string | boolean | Wert[] | { [feld: string]: Wert };
+type Naiv = (v: Record<string, Wert>) => Wert;
+
+/** Der naive Löser je Block: die Alltagsregel, die er anwendet, steht daneben. */
+const NAIV: Record<string, Naiv> = {
+  // „Weiter gekommen heißt schneller“, ohne auf die Zeit zu achten
+  "wer-ist-schneller": (v) => ((v.e as { sA: number; sB: number }).sA > (v.e as { sB: number }).sB ? "A" : "B"),
+  // „Der Abstand der Punkte ist die Geschwindigkeit“, ohne durch die Zeit zu teilen
+  "strecke-je-sekunde": (v) => v.d as number,
+};
+
+const SCHWELLE = 0.7;
+const SEEDS = Array.from({ length: 67 }, (_, i) => i + 1);
+
+// @ts-expect-error -- vp check kennt import.meta.glob nicht; Vite ersetzt den Aufruf beim Testlauf
+const yamlDateien = import.meta.glob("../src/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<
+  string,
+  string
+>;
+
+function einfach(w: unknown): Wert {
+  if (w instanceof Fraction) return w.toNumber();
+  if (Array.isArray(w)) return w.map(einfach);
+  if (w !== null && typeof w === "object")
+    return Object.fromEntries(Object.entries(w).map(([k, x]) => [k, einfach(x)]));
+  return w as Wert;
+}
+function bloecke(knoten: unknown, into: Record<string, unknown>[] = []): Record<string, unknown>[] {
+  if (Array.isArray(knoten)) knoten.forEach((k) => bloecke(k, into));
+  else if (knoten !== null && typeof knoten === "object") {
+    const o = knoten as Record<string, unknown>;
+    if (o.type === "generated") into.push(o);
+    Object.values(o).forEach((k) => bloecke(k, into));
+  }
+  return into;
+}
+
+const daten: Record<string, Record<string, unknown>[]> = {};
+const seiten: unknown[] = [];
+for (const [pfad, text] of Object.entries(yamlDateien)) {
+  if (pfad.includes("/src/data/")) daten[pfad.replace(/^.*\//, "").replace(".yaml", "")] = parse(text);
+  else seiten.push(parse(text));
+}
+const alle = bloecke(seiten);
+
+test("jeder generated-Block hat einen naiven Löser", () => {
+  expect(alle.map((b) => b.id as string).filter((id) => !(id in NAIV))).toEqual([]);
+});
+
+for (const block of alle) {
+  const naiv = NAIV[block.id as string];
+  if (naiv === undefined) continue;
+  test(`naiver Löser liegt bei ${String(block.id)} meistens falsch`, () => {
+    let falsch = 0;
+    for (const seed of SEEDS) {
+      const task = generate(
+        block as unknown as Parameters<typeof generate>[0],
+        seed,
+        daten as unknown as Parameters<typeof generate>[2],
+      );
+      const richtig = einfach(task.answer);
+      const werte = einfach(task.values) as Record<string, Wert>;
+      if (naiv(werte) !== richtig) falsch++;
+    }
+    expect(falsch / SEEDS.length).toBeGreaterThanOrEqual(SCHWELLE);
+  });
+}
