@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Kraft darstellen und messen
+description: "Eine Kraft mit Betrag und Richtung als Pfeil nach Maßstab zeichnen und mit einem Kraftmesser messen."
+competencies: [kraft-darstellen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du eine Kraft als Pfeil nach Maßstab zeichnen und mit einem Kraftmesser messen. Du weißt schon: Eine Kraft kann eine Feder dehnen, und die Dehnung wächst mit der Kraft.
+
+          Die Zeichnung zeigt wieder die Feder, jetzt mit einem Kraftpfeil. Oben links steht der **Maßstab**: Der Balken ist ein Kästchen lang und gilt für 2 N. Stelle mit dem Regler „Kraft“ verschiedene Kräfte ein. Wie oft passt der Balken in den Pfeil? Vergleiche das mit der Zahl der Newton.
+      - type: vue-component
+        id: pfeil-ausprobieren
+        component: Kraefteplan
+        props:
+          name: Eine Feder wird nach rechts gezogen, die Kraft F ist als Pfeil gezeichnet, oben links steht der Maßstab.
+          art: feder
+          kraftA: 6
+          massstab: 2
+          stellbar: [kraftA]
+          zeigen: [werte]
+        nojs: |
+          Eine Feder ist links an einer Wand befestigt. Die Kraft F zieht sie nach rechts. Ein Kästchen im Maßstab sind 2 N. Eine Kraft von 6 N ist ein Pfeil von 3 Kästchen, 4 N sind 2 Kästchen, 10 N sind 5 Kästchen.
+      - type: text
+        text: |
+          Die zweite Zeichnung zeigt einen **Kraftmesser**. Das ist eine Feder mit einer Skala in N. Je größer die Kraft, desto weiter dehnt sich die Feder und desto weiter wandert der Zeiger. Der Regler „Kraft“ stellt die Kraft ein. Schau, wie viel N ein Strich zwischen zwei Zahlen ist.
+      - type: vue-component
+        id: kraftmesser-ausprobieren
+        component: Messgeraet
+        props:
+          name: Ein Kraftmesser mit Feder, Zeiger und Skala in Newton.
+          art: kraftmesser
+          wert: 3.5
+          bereich: 5
+          teilung: 0.5
+          zahlen: 1
+          einheit: N
+          stellbar: true
+        nojs: |
+          Ein Kraftmesser mit einer Feder und einer Skala von 0 bis 5 N. Zwischen zwei Zahlen liegt ein Strich bei einem halben Newton. Der Zeiger steht bei 3,5 N.
+  - type: section
+    id: erklaerung
+    title: Der Kraftpfeil
+    blocks:
+      - type: text
+        text: |
+          Ein Kraftpfeil zeigt drei Dinge. Sein Fuß steht dort, wo die Kraft angreift (**Angriffspunkt**). Die Spitze zeigt die **Richtung**. Die Länge zeigt den **Betrag**, das ist die Größe der Kraft in N. Wie lang der Pfeil für einen Betrag ist, legt der Maßstab fest.
+      - type: formula
+        formula: '\text{Länge} = \frac{F}{\text{Maßstab}}'
+      - type: text
+        text: |
+          Beispiel: Ein Kästchen sind 2 N. Eine Kraft von 6 N ist dann $\frac{6\ \text{N}}{2\ \text{N je Kästchen}} = 3$ Kästchen lang. Bei einem anderen Maßstab, zum Beispiel 3 N je Kästchen, sind es nur 2 Kästchen.
+
+          Beim Kraftmesser liest du die Kraft an der Skala ab. Zähle nicht einfach die Striche. Schau, wie viel N zwischen zwei Zahlen liegen und in wie viele Teile die Striche diesen Abstand teilen. Daraus folgt, wie viel N ein Strich ist.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: Die Zahl der Newton ist nicht die Länge des Pfeils. Die Länge folgt aus der Zahl und dem Maßstab. Zwei Pfeile gleicher Länge stellen nur dann gleich große Kräfte dar, wenn ihr Maßstab gleich ist.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: kraftmesser-ablesen
+        component: MessgeraetAufgabe
+        props:
+          art: kraftmesser
+          frage: Wie groß ist die Kraft? Lies sie am Kraftmesser ab.
+        examples:
+          accepted:
+            - { answer: 6.5, seed: 1 }
+            - { answer: 7.5, seed: 2 }
+          rejected:
+            - { answer: 13, seed: 1 }
+            - { answer: 6, seed: 2 }
+      - type: single-choice
+        id: massstaebe-vergleichen
+        text: "Zwei Kraftpfeile: Pfeil A ist 3 cm lang, der Maßstab ist 1 cm für 10 N. Pfeil B ist 2 cm lang, der Maßstab ist 1 cm für 20 N. Welche Kraft ist größer?"
+        options:
+          - text: Kraft A, weil ihr Pfeil länger ist.
+            correct: false
+            info: Pfeile mit verschiedenem Maßstab darfst du nicht nach der Länge vergleichen. Rechne erst jede Länge in N um.
+          - text: Die Kräfte sind gleich groß.
+            correct: false
+            info: Beide Pfeile sind nur ähnlich lang. Der Maßstab verändert, wie viel N zu einem Zentimeter gehören.
+          - text: Kraft B, weil ein Zentimeter in ihrer Zeichnung mehr N bedeutet.
+            correct: true
+            info: A sind 3 · 10 N = 30 N, B sind 2 · 20 N = 40 N.
+          - text: Das lässt sich nicht sagen, weil die Pfeile verschieden lang sind.
+            correct: false
+            info: Man kann sie vergleichen. Länge mal Maßstab gibt für jeden Pfeil den Betrag.
+        explanation: Der Betrag ist Länge mal Maßstab. Erst dann lassen sich Pfeile aus verschiedenen Zeichnungen vergleichen.
+      - type: vue-component
+        id: pfeil-zeichnen
+        component: KraefteAufgabe
+        props:
+          art: pfeil
+          frage: Wie lang muss der Kraftpfeil sein? Stelle die Länge in Kästchen ein. Kraft und Maßstab stehen in der Zeichnung.
+        examples:
+          accepted:
+            - { answer: 2, seed: 1 }
+            - { answer: 5, seed: 2 }
+          rejected:
+            - { answer: 3.5, seed: 1 }
+            - { answer: 6.5, seed: 2 }
+      - type: generated
+        id: pfeillaenge-berechnen
+        given:
+          F: { int: [20, 90], step: 5 }
+          M: { oneOf: [4, 5, 10, 20, 25] }
+        where:
+          - "decimals(F / M) <= 1"
+          - "F / M >= 1"
+          - "F / M <= 12"
+        task:
+          text: "Eine Kraft von {{F}} N soll als Pfeil gezeichnet werden. Der Maßstab ist 1 cm für {{M}} N. Wie lang ist der Pfeil in cm?"
+        answer: { value: "F / M", compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "cm" } } }
+        mistakes:
+          - value: "F"
+            message: Du hast die Zahl der Newton als Länge genommen. Der Maßstab sagt, wie viel N ein Zentimeter ist.
+          - value: "F * M"
+            message: Du hast mit dem Maßstab malgenommen. Ein Zentimeter steht für mehrere N, also brauchst du weniger cm als N.
+        hint: Wie oft passen {{M}} N in {{F}} N?
+        steps:
+          - "Je {{M}} N ist der Pfeil 1 cm lang. Die Länge ist $\\frac{{{F}}\\ \\text{N}}{{{M}}\\ \\text{N je cm}} = {{answer}}$ cm."

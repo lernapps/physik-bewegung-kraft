@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Kräfte erkennen und zeichnen
+summary: Du erkennst, was Kräfte bewirken, zeichnest sie als Pfeile, misst sie und beschreibst Kraft und Gegenkraft sowie die Reibung.
+pages: [kraft-wirkungen, kraft-darstellen, wechselwirkungsprinzip, reibung]

@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Masse
+description: "Masse als Eigenschaft eines Körpers erklären und mit der Waage messen, in kg und g."
+competencies: [masse]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, was die Masse eines Körpers ist, und sie mit einer Waage messen. Eine Küchenwaage und eine Tüte Mehl kennst du aus dem Alltag.
+
+          Hier siehst du eine Zeigerwaage. Ihre Skala geht bis 5 Kilogramm (kg). Der Regler „Masse“ legt etwas Schwereres oder Leichteres auf die Waage. Der Zeiger zeigt die Masse. Unter der Waage steht, was sie anzeigt. Schiebe den Regler und achte auf die Striche zwischen den Zahlen.
+      - type: vue-component
+        id: zeigerwaage-ausprobieren
+        component: Messgeraet
+        props:
+          name: Eine Zeigerwaage mit einer Skala in Kilogramm bis 5 kg.
+          art: waage
+          wert: 3.4
+          bereich: 5
+          einheit: kg
+          stellbar: true
+          zeigeWert: true
+        nojs: |
+          Eine Zeigerwaage mit einer Skala bis 5 kg. Der Zeiger steht bei 3,4 kg. Zwischen zwei Zahlen liegen mehrere Striche. 0,5 kg sind 500 g.
+  - type: section
+    id: erklaerung
+    title: Masse messen
+    blocks:
+      - type: text
+        text: |
+          Die **Masse** sagt, wie viel Stoff in einem Körper steckt. Sie gehört zum Körper selbst. Sie hängt nicht davon ab, wie viel Platz der Körper braucht, und nicht davon, wie er aussieht. Man misst sie in Kilogramm (kg) oder Gramm (g).
+      - type: table
+        caption: Masse umrechnen
+        header: ["kg", "g"]
+        rows:
+          - ["1", "1000"]
+          - ["0,5", "500"]
+          - ["0,75", "750"]
+          - ["0,05", "50"]
+      - type: text
+        text: |
+          Von g nach kg teilst du durch 1000, von kg nach g malnimmst du mit 1000. Drückst du einen Körper zusammen, bleibt seine Masse gleich. Bei der **Balkenwaage** liegen links der Körper und rechts Gewichtsstücke. Die Masse des Körpers ist so groß wie die Summe der Stücke, wenn der Balken waagerecht steht.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              1 kg Federn und 1 kg Eisen haben dieselbe Masse. Die Federn brauchen nur viel mehr Platz. Auch der Anzeigewert braucht die Einheit: Steht „750“ da, sind es 750 g oder 750 kg?
+  - type: section
+    id: ausprobieren
+    title: Balkenwaage
+    blocks:
+      - type: text
+        text: |
+          Hier siehst du eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke in Gramm. Der Regler „Masse“ ändert den Körper, die Stücke passen sich an. Unter der Waage steht die Summe der Stücke. Zähle selbst nach.
+      - type: vue-component
+        id: balkenwaage-ausprobieren
+        component: Messgeraet
+        props:
+          name: Eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke in Gramm.
+          art: waage
+          variante: balken
+          wert: 870
+          einheit: g
+          bereich: 2000
+          stellbar: true
+          zeigeWert: true
+        nojs: |
+          Eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke. Zusammen sind sie 870 g schwer. Der Körper hat eine Masse von 870 g, das sind 0,87 kg.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: waage-lesen
+        component: MessgeraetAufgabe
+        props:
+          art: waage
+          frage: Wie groß ist die Masse des Körpers? Gib sie in der Einheit an, die unter dem Feld steht.
+        examples:
+          accepted:
+            - { answer: 3300, seed: 1 }
+            - { answer: 1.415, seed: 2 }
+          rejected:
+            - { answer: 3.3, seed: 1 }
+            - { answer: 1415, seed: 2 }
+      - type: generated
+        id: g-in-kg
+        given:
+          g: { oneOf: [350, 450, 650, 750, 1250, 1750, 2400] }
+        task:
+          text: "Ein Paket hat eine Masse von {{g}} g. Wie viele Kilogramm sind das?"
+        answer:
+          { value: "g / 1000", compare: { number: { format: decimal, decimals: 3, tolerance: 0.0005, unit: "kg" } } }
+        mistakes:
+          - value: "g / 100"
+            message: Ein Kilogramm hat 1000 Gramm, nicht 100.
+          - value: "g * 1000"
+            message: Du hast mit 1000 malgenommen. Von g nach kg teilst du.
+        hint: Wie viele Gramm hat 1 kg?
+        steps:
+          - "1 kg sind 1000 g. Also sind {{g}} g gleich {{g}} : 1000 = {{answer}} kg."
+      - type: generated
+        id: kaese-aepfel
+        given:
+          a: { oneOf: [250, 400, 600, 750] }
+          b: { oneOf: [1.5, 2, 2.5, 3] }
+        task:
+          text: "Du kaufst {{a}} g Käse und {{b}} kg Äpfel. Wie viele Kilogramm sind das zusammen?"
+        answer: { value: "a / 1000 + b", compare: { number: { format: decimal, decimals: 2, unit: "kg" } } }
+        mistakes:
+          - value: "a + b"
+            message: Du hast g und kg einfach addiert. Rechne den Käse zuerst in kg um.
+          - value: "a / 100 + b"
+            message: Ein Kilogramm hat 1000 Gramm, nicht 100.
+        hint: Rechne die {{a}} g in kg um, dann addierst du.
+        steps:
+          - "{{a}} g sind {{a}} : 1000 kg. Dazu kommen {{b}} kg. Zusammen sind das {{answer}} kg."
+      - type: single-choice
+        id: watte-druecken
+        text: Eine Tüte Watte hat eine Masse von 200 g und füllt einen Karton. Du drückst sie fest zusammen, bis sie in eine Tasse passt. Nichts geht verloren. Welche Masse zeigt die Waage danach?
+        options:
+          - text: Weniger als 200 g, weil die Watte jetzt weniger Platz braucht.
+            correct: false
+            info: Wie viel Platz ein Körper braucht, ändert seine Masse nicht.
+          - text: Mehr als 200 g, weil die Watte jetzt dichter ist.
+            correct: false
+            info: Drückt man etwas zusammen, ändert das nur die Form. Die Masse bleibt.
+          - text: Die Waage kann das nicht messen, weil die Watte zu leicht ist.
+            correct: false
+            info: Jede Waage mit passender Skala misst auch kleine Massen.
+          - text: 200 g, weil die Masse zum Körper gehört und nicht zu seiner Form.
+            correct: true
+            info: Die Masse ist eine Eigenschaft des Körpers. Zusammendrücken ändert sie nicht.
+        explanation: Die Masse bleibt gleich, auch wenn sich Form und Platzbedarf ändern.

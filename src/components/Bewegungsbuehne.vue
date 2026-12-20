@@ -49,6 +49,8 @@ const props = defineProps<{
   stellbar?: Stell[];
   /** Was sichtbar ist. */
   zeigen?: Zeige[];
+  /** Name des Reglers für den Zug, wenn „Zugkraft“ noch nicht passt (Standard: Zugkraft). */
+  zugText?: string;
   /** Zählt hoch, wenn die Bühne den Ablauf in Echtzeit vorführen soll, zum Beispiel nach „Prüfen“. */
   abspielen?: number;
   /** Die ganze Spur steht von Anfang an da; „Los“ spielt sie noch einmal ab, wenn etwas stellbar ist. */
@@ -429,7 +431,7 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
       </label>
       <label v-if="st('zug')">
         <span
-          >Zugkraft: <b>{{ zahl(zug) }}</b> N</span
+          >{{ zugText ?? "Zugkraft" }}: <b>{{ zahl(zug) }}</b> N</span
         >
         <input v-model.number="zug" type="range" min="0" :max="zugMax ?? 20" step="1" />
       </label>

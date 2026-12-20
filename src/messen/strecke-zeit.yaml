@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Strecke und Zeit messen
+description: "Länge mit dem Maßband und Zeit mit der Stoppuhr messen, ablesen und in passenden Einheiten angeben."
+competencies: [strecke-und-zeit-messen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Strecken und Zeiten messen und in passenden Einheiten angeben. Ein Lineal und eine Uhr kennst du schon aus dem Alltag.
+
+          Hier siehst du ein Maßband. Seine Einheit ist Zentimeter (cm). Ein Gegenstand liegt daran, er beginnt nicht bei 0. Der Regler „Ende des Gegenstands“ schiebt sein rechtes Ende. Der Anfang bleibt stehen. Unter dem Band steht, von wo bis wo der Gegenstand reicht. Schiebe den Regler. Wie lang ist der Gegenstand jedes Mal?
+      - type: vue-component
+        id: massband-ausprobieren
+        component: Messgeraet
+        props:
+          name: Ein Maßband in Zentimetern. Ein Gegenstand liegt daran und beginnt nicht bei null.
+          art: massband
+          wert: 61
+          anfang: 23
+          bereich: 70
+          einheit: cm
+          teilung: 1
+          zahlen: 5
+          stellbar: true
+          zeigeWert: true
+        nojs: |
+          Ein Maßband in Zentimetern. Ein Gegenstand liegt daran. Sein Anfang steht bei 23 cm, sein Ende bei 61 cm. Er ist 61 − 23 = 38 cm lang.
+          Schiebt man das Ende auf 50 cm, ist er 27 cm lang.
+  - type: section
+    id: erklaerung
+    title: Länge und Zeit angeben
+    blocks:
+      - type: text
+        text: |
+          Eine **Strecke** misst du in Metern (m), Zentimetern (cm) oder Millimetern (mm). Nimm die Einheit, die zur Sache passt. Beginnt der Gegenstand bei 23 cm und endet bei 61 cm, ist er $61 - 23 = 38$ cm lang. Die Länge ist der Unterschied zwischen Ende und Anfang.
+      - type: table
+        caption: Einheiten für Strecke und Zeit
+        header: ["Größe", "Umrechnung"]
+        rows:
+          - ["Strecke", "1 m = 100 cm"]
+          - ["Strecke", "1 cm = 10 mm"]
+          - ["Zeit", "1 min = 60 s"]
+      - type: text
+        text: |
+          Eine **Zeit** misst du in Sekunden (s) und Minuten (min). Die Stoppuhr zeigt „1:35,4“. Das heißt 1 min, 35 s und 4 Zehntelsekunden. In Sekunden sind das $60 + 35 = 95$ s und 0,4 s dazu, also 95,4 s.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Die Zahl am Ende des Gegenstands ist nicht seine Länge, wenn das Band nicht bei 0 beginnt. Eine Minute hat 60 Sekunden, nicht 100. Nach 1:59 kommt 2:00.
+  - type: section
+    id: ausprobieren
+    title: Stoppuhr und Spur
+    blocks:
+      - type: text
+        text: |
+          Das ist eine Stoppuhr. Der Regler „Zeit“ stellt eine Zeit ein, „Start“ lässt die Uhr in echter Zeit laufen, „Stopp“ hält sie an und „Auf 0 stellen“ setzt sie zurück. Stelle 1:35,4 ein und vergleiche mit dem Text oben.
+      - type: vue-component
+        id: stoppuhr-ausprobieren
+        component: Messgeraet
+        props:
+          name: Eine Stoppuhr mit Zeiger und Digitalanzeige für Minuten, Sekunden und Zehntelsekunden.
+          art: stoppuhr
+          wert: 95.4
+          zeigeWert: true
+          stellbar: true
+        nojs: |
+          Eine Stoppuhr zeigt 1:35,4. Das sind 1 min, 35 s und 4 Zehntelsekunden, zusammen 95,4 s.
+      - type: text
+        text: |
+          Auch Bewegungen misst du mit Strecke und Zeit. Eine Kamera blitzt in gleichen Zeitabständen. Jeder Punkt zeigt, wo ein Auto bei einem Blitz war. Alle Punkte zusammen heißen **Bewegungsspur**. Unter jedem Punkt steht die Zeit, darunter die Skala in Metern. Der Regler „Takt“ stellt ein, wie viele Sekunden zwischen zwei Blitzen vergehen. Das Auto fährt immer gleich. Wie ändern sich die Punkte, wenn du den Takt änderst?
+      - type: vue-component
+        id: spur-ausprobieren
+        component: Bewegungsbuehne
+        props:
+          name: Ein Auto fährt von links nach rechts, die Kamera setzt Punkte mit Zeit und Meterskala.
+          art: boden
+          form: auto
+          boden: ohne
+          tempo: 4
+          takt: 1
+          dauer: 8
+          weite: 40
+          fertig: true
+          stellbar: [takt]
+          zeigen: [zeiten, lineal]
+        nojs: |
+          Ein Auto fährt nach rechts. Die Kamera blitzt alle 1 s. Die Punkte liegen bei 0 m, 4 m, 8 m, 12 m und so weiter, unter ihnen stehen die Zeiten 0 s, 1 s, 2 s und so weiter.
+          Bei einem Takt von 2 s liegen die Punkte bei 0 m, 8 m, 16 m. Die Strecke zwischen zwei Punkten ist der Unterschied ihrer Orte.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: massband-lesen
+        component: MessgeraetAufgabe
+        props:
+          art: massband
+          frage: Wie lang ist der Gegenstand am Maßband? Gib die Länge in der Einheit an, die unter dem Feld steht.
+        examples:
+          accepted:
+            - { answer: 0.12, seed: 1 }
+            - { answer: 24, seed: 2 }
+          rejected:
+            - { answer: 0.47, seed: 1 }
+            - { answer: 88, seed: 2 }
+      - type: vue-component
+        id: stoppuhr-lesen
+        component: MessgeraetAufgabe
+        props:
+          art: stoppuhr
+          frage: Wie viele Sekunden zeigt die Stoppuhr insgesamt?
+        examples:
+          accepted:
+            - { answer: 123.5, seed: 1 }
+            - { answer: 201.2, seed: 2 }
+          rejected:
+            - { answer: 2.03, seed: 1 }
+            - { answer: 321, seed: 2 }
+      - type: generated
+        id: zeit-in-sekunden
+        given:
+          m: { int: [1, 4], step: 1 }
+          s: { int: [10, 55], step: 5 }
+        task:
+          text: "Eine Läuferin braucht für die Runde {{m}}:{{s}} min. Wie viele Sekunden sind das?"
+        answer: { value: "m * 60 + s", compare: { number: { format: integer, unit: "s" } } }
+        mistakes:
+          - value: "m * 100 + s"
+            message: Eine Minute hat 60 Sekunden, nicht 100. Du hast „{{m}}:{{s}}“ wie eine Dezimalzahl gelesen.
+          - value: "m + s"
+            message: Du hast Minuten und Sekunden einfach addiert. Rechne die Minuten zuerst in Sekunden um.
+        hint: Wie viele Sekunden sind {{m}} Minuten?
+        steps:
+          - "{{m}} min sind {{m}} · 60 s. Dazu kommen {{s}} s. Zusammen sind das {{answer}} s."
+      - type: generated
+        id: faden-rest-mm
+        given:
+          cm: { int: [12, 30], step: 1 }
+          mm: { int: [20, 90], step: 5 }
+        task:
+          text: "Ein Faden ist {{cm}} cm lang. Du schneidest {{mm}} mm ab. Wie viele Millimeter bleiben übrig?"
+        answer: { value: "cm * 10 - mm", compare: { number: { format: integer, unit: "mm" } } }
+        mistakes:
+          - value: "cm * 100 - mm"
+            message: Ein Zentimeter hat 10 Millimeter, nicht 100.
+          - value: "cm - mm"
+            message: Du hast cm und mm ohne Umrechnen abgezogen. Rechne beide in dieselbe Einheit.
+        hint: Rechne zuerst die Zentimeter in Millimeter um.
+        steps:
+          - "{{cm}} cm sind {{cm}} · 10 mm. Davon gehen {{mm}} mm ab. Es bleiben {{answer}} mm."
+      - type: vue-component
+        id: spur-lesen
+        component: Bewegungsbuehne
+        props:
+          name: Ein Auto fährt von links nach rechts, die Kamera setzt Punkte. An jedem Punkt stehen Zeit und Ort.
+          art: boden
+          form: auto
+          boden: ohne
+          tempo: 4
+          takt: 2
+          dauer: 8
+          weite: 40
+          fertig: true
+          ohneKnopf: true
+          zeigen: [zeiten, orte]
+        nojs: |
+          Ein Auto fährt nach rechts, die Kamera blitzt alle 2 s. Die fünf Punkte liegen bei 0 m, 8 m, 16 m, 24 m und 32 m. Unter ihnen stehen die Zeiten 0 s, 2 s, 4 s, 6 s und 8 s.
+      - type: number
+        id: spur-strecke
+        text: Die Spur über dieser Frage zeigt ein Auto. Wie viele Meter fährt es vom zweiten bis zum fünften Punkt, von links gezählt?
+        answer: 24
+        tolerance: 0
+        unit: m
+        mistakes:
+          - answer: 32
+            message: Das ist der Ort des fünften Punktes. Gefragt ist die Strecke zwischen zwei Punkten.
+          - answer: 8
+            message: Das ist nur die Strecke zwischen zwei Nachbarpunkten. Die Frage reicht über mehrere Takte.
+        explanation: Die Strecke ist der Unterschied der Orte, nicht der Ort selbst.
+      - type: number
+        id: spur-zeit
+        text: Wie viele Sekunden vergehen in derselben Spur vom zweiten bis zum fünften Punkt?
+        answer: 6
+        tolerance: 0
+        unit: s
+        mistakes:
+          - answer: 8
+            message: Das ist die Zeit am fünften Punkt. Gefragt ist die Zeit zwischen zwei Punkten.
+          - answer: 4
+            message: Du hast Punkte gezählt. Gefragt sind Sekunden zwischen zwei Zeiten.
+        explanation: Die Zeit dazwischen ist der Unterschied der Zeiten, nicht eine Anzahl von Punkten.

@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Wechselwirkungsprinzip
+description: "Kraft und Gegenkraft zwischen zwei Körpern erkennen und beschreiben."
+competencies: [wechselwirkungsprinzip]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Kraft und Gegenkraft zwischen zwei Körpern erkennen und beschreiben. Du kannst schon eine Kraft als Pfeil zeichnen und weißt, dass der Pfeil Betrag, Richtung und Angriffspunkt zeigt.
+
+          Die Zeichnung zeigt zwei Körper A und B, die sich berühren. A drückt B nach rechts. Der Regler „Kraft“ stellt ein, wie stark. Die Regler „Masse von A“ und „Masse von B“ stellen ein, wie schwer die Körper sind. Die Größe der Körper wächst mit ihrer Masse. Zwei Pfeile sitzen am Berührpunkt: Der eine ist die Kraft auf B, der andere die Kraft auf A. Stelle die Massen sehr verschieden ein und vergleiche die Pfeile. Was bleibt gleich, was ändert sich?
+      - type: vue-component
+        id: pfeilpaar-ausprobieren
+        component: Kraefteplan
+        props:
+          name: Zwei Körper A und B berühren sich, A drückt B nach rechts, zwei Kraftpfeile sitzen am Berührpunkt.
+          art: pfeilpaar
+          kraftA: 30
+          masse: 2
+          masseB: 6
+          stellbar: [kraftA, masse, masseB]
+          zeigen: [werte]
+        nojs: |
+          Zwei Körper A (2 kg) und B (6 kg) berühren sich. A drückt B mit 30 N nach rechts. B drückt A mit 30 N nach links zurück. Beide Pfeile sind gleich lang. Der eine greift an B an, der andere an A. Mit anderen Massen oder einer anderen Kraft bleiben die beiden Pfeile gleich lang.
+  - type: section
+    id: erklaerung
+    title: Kraft und Gegenkraft
+    blocks:
+      - type: definition
+        term: Wechselwirkungsprinzip
+        explanation: Übt ein Körper A auf einen Körper B eine Kraft aus, dann übt B auf A zugleich eine Gegenkraft aus. Beide Kräfte sind gleich groß und zeigen in entgegengesetzte Richtungen. Sie greifen an verschiedenen Körpern an.
+      - type: text
+        text: |
+          Du drückst mit der Hand gegen eine Wand. Die Kraft deiner Hand greift an der Wand an. Die Gegenkraft der Wand greift an deiner Hand an. Zwei Kinder A und B stehen sich auf Rollschuhen gegenüber. A schiebt B weg. B rollt weg, und A rollt in die andere Richtung. Die Gegenkraft von B hat A bewegt.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Kraft und Gegenkraft haben immer denselben Betrag, egal wie schwer die Körper sind. Der schwerere Körper drückt nicht stärker.
+
+              Sie heben sich nicht gegenseitig auf. Jede wirkt auf einen anderen Körper und kann dort etwas ändern. Zwei Kräfte, die am selben Körper angreifen, sind kein Paar aus Kraft und Gegenkraft.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: single-choice
+        id: lkw-fahrrad
+        text: Ein schwerer Lkw fährt gegen ein Fahrrad und schiebt es weg. Was gilt in diesem Moment für die Kraft des Lkw auf das Fahrrad und die Kraft des Fahrrads auf den Lkw?
+        options:
+          - text: Beide Kräfte sind gleich groß.
+            correct: true
+            info: Das Fahrrad wird stark verformt, weil es leichter nachgibt. Die Kräfte sind trotzdem gleich.
+          - text: Der Lkw drückt stärker, denn er ist viel schwerer.
+            correct: false
+            info: Die Masse bestimmt nicht, wie groß die Kraft ist. Kraft und Gegenkraft haben denselben Betrag.
+          - text: Das Fahrrad übt keine Kraft aus, es wird nur geschoben.
+            correct: false
+            info: Wer eine Kraft erfährt, übt immer auch eine aus. Das Fahrrad drückt auf den Lkw zurück.
+          - text: Die Kräfte heben sich auf, also bleibt das Fahrrad stehen.
+            correct: false
+            info: Beide Kräfte greifen an verschiedenen Körpern an. Die Kraft auf das Fahrrad wird nicht von der Kraft auf den Lkw aufgehoben.
+        explanation: Kraft und Gegenkraft sind immer gleich groß, auch bei sehr verschiedenen Körpern. Sie greifen an zwei Körpern an.
+      - type: vue-component
+        id: gegenkraft-betrag
+        component: KraefteAufgabe
+        props:
+          art: gegenkraft
+          frage: Ein Körper drückt auf einen anderen. Wie groß ist die Gegenkraft? Alles Nötige steht in der Zeichnung.
+        examples:
+          accepted:
+            - { answer: 30, seed: 1 }
+            - { answer: 20, seed: 2 }
+          rejected:
+            - { answer: 40, seed: 1 }
+            - { answer: 30, seed: 2 }
+      - type: vue-component
+        id: gegenkraft-angriff
+        component: KraefteAufgabe
+        props:
+          art: angriff
+          frage: Ein Körper drückt auf einen anderen. An welchem Körper greift die Gegenkraft an?
+        examples:
+          accepted:
+            - { answer: A, seed: 1 }
+            - { answer: B, seed: 2 }
+          rejected:
+            - { answer: B, seed: 1 }
+            - { answer: A, seed: 2 }
+      - type: multiple-choice
+        id: kraftpaare
+        text: Welche zwei Kräfte sind Kraft und Gegenkraft?
+        options:
+          - text: Die Erde zieht einen Stein nach unten. Der Stein zieht die Erde nach oben.
+            correct: true
+            info: Die Erde wirkt auf den Stein, der Stein wirkt auf die Erde. Die Kräfte sind gleich groß.
+          - text: Die Erde zieht einen Stein nach unten. Der Tisch, auf dem der Stein liegt, drückt ihn nach oben.
+            correct: false
+            info: Beide Kräfte greifen am Stein an. Die Gegenkraft zur Kraft der Erde greift an der Erde an.
+          - text: Ein Schläger drückt gegen einen Ball. Der Ball drückt gegen den Schläger.
+            correct: true
+            info: Schläger und Ball wirken aufeinander. Die Kräfte haben denselben Betrag und entgegengesetzte Richtungen.
+          - text: Der Motor schiebt ein Auto nach vorn. Die Luft bremst das Auto.
+            correct: false
+            info: Beide Kräfte greifen am Auto an. Kraft und Gegenkraft greifen an zwei Körpern an.
+        explanation: Kraft und Gegenkraft haben zwei Körper und zwei Angriffspunkte. Zwei Kräfte an einem Körper sind kein Paar.

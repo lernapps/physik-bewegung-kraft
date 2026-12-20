@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Kräfte umformen
+summary: Mit Hebel, Rolle und Flaschenzug brauchst du weniger Kraft. Dafür zahlst du mit einem längeren Weg.
+pages: [hebel, rollen-flaschenzug, goldene-regel]
