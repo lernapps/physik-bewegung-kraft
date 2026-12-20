@@ -52,7 +52,7 @@ Interaktiv: Eine Kiste mit 200 N hängt an einer festen Rolle. Zieht man 1 m Sei
 ### Tragende Seile zählen
 
 Die feste Rolle **lenkt** die Kraft nur **um**. Zugkraft und Last sind gleich, Handweg und Hubhöhe auch.
-Bei der **losen Rolle** hängt die Kiste an der Rolle. Das Seil ist an der Decke befestigt, läuft unter der Rolle durch und nach oben zur Hand. Zwei Seilstücke ziehen die Kiste nach oben: die **tragenden Seile**. Im Bild zählen Zahlen sie durch.
+Bei der **losen Rolle** hängt die Kiste an der Rolle. Das Seil ist an der Decke befestigt, läuft unter der Rolle durch und nach oben zur Hand. Zwei Seilstücke ziehen die Kiste nach oben: die **tragenden Seile**.
 
 - **Tragende Seile**: Die Seilstücke, die an der beweglichen Rolle oder an der Kiste ziehen. Das Stück, das nur zu deiner Hand läuft, trägt nichts (wenn du nach unten ziehst).
 
