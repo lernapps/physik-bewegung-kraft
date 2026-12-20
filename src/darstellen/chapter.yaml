@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Bewegungen darstellen
+summary: Du beschreibst, wie sich eine Bewegung ändert, und liest sie in Diagrammen ab.
+pages: [geschwindigkeitsaenderung, bewegungsdiagramme]

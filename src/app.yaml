@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+format: 2
+strand: physik/mechanik
+title: Bewegung und Kraft
+intro: |
+  Wie schnell ist etwas, und warum ändert sich eine Bewegung? Auf einer **Bewegungsspur** hält eine Kamera in gleichen
+  Zeitabständen fest, wo ein Körper ist. Mit ihr misst du Bewegungen, stellst sie dar und siehst, was Kräfte bewirken.
+  Du sagst vorher, was passiert, und siehst nach, ob es stimmt.
+languages: [de]
+chapters: [messen, geschwindigkeit, darstellen, kraefte, umformen, bewegung-kraft, masse-gewicht, fall-wurf]

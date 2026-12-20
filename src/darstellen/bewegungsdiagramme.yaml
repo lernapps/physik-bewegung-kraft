@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Bewegungsdiagramme
+description: "Eine Bewegung im Weg-Zeit- und im Geschwindigkeit-Zeit-Diagramm darstellen und ablesen."
+competencies: [bewegungsdiagramme]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du eine Bewegung in einem Weg-Zeit-Diagramm und in einem Geschwindigkeit-Zeit-Diagramm ablesen. Du weißt schon, wie du aus Strecke und Zeit das Tempo berechnest.
+
+          Ein Fahrrad fährt 3 s mit 4 m/s, steht dann 2 s still und fährt danach 4 s mit 2 m/s weiter. Das Tempo springt bei jedem Wechsel sofort auf den neuen Wert, ein Übergang wird nicht gezeichnet. Oben steht das **Weg-Zeit-Diagramm** (s-t): waagerecht die Zeit $t$ in s, senkrecht der Weg $s$ in m, also wie weit das Fahrrad vom Start entfernt ist. Darunter steht das **Geschwindigkeit-Zeit-Diagramm** (v-t): senkrecht das Tempo $v$ in m/s. Unter beiden liegt die Bahn als gerade Linie mit dem Wagen. Der Regler „Zeit t“ schiebt die Zeit. Schiebe ihn langsam und achte auf beide Linien.
+      - type: vue-component
+        id: diagramme-ausprobieren
+        component: Diagramm
+        props:
+          name: Ein Fahrrad fährt, hält an und fährt mit kleinerem Tempo weiter. Oben das Weg-Zeit-Diagramm, unten das Geschwindigkeit-Zeit-Diagramm.
+          art: beide
+          abschnitte:
+            - { dauer: 3, v: 4 }
+            - { dauer: 2, v: 0 }
+            - { dauer: 4, v: 2 }
+          zeitregler: true
+          zeigen: [raster, werte, spur]
+        nojs: |
+          Ein Fahrrad fährt 3 s mit 4 m/s, steht 2 s und fährt dann 4 s mit 2 m/s. Das Weg-Zeit-Diagramm hat die Punkte (0 s | 0 m), (3 s | 12 m), (5 s | 12 m) und (9 s | 20 m). Das Geschwindigkeit-Zeit-Diagramm zeigt nacheinander 4 m/s, 0 m/s und 2 m/s.
+  - type: section
+    id: erklaerung
+    title: So liest du die Diagramme
+    blocks:
+      - type: text
+        text: |
+          Ein Punkt im s-t-Diagramm sagt: Zu dieser Zeit ist das Fahrrad so weit vom Start entfernt. Das Tempo siehst du am Anstieg der Linie. Die gestrichelten Linien $\Delta t$ (Zeit) und $\Delta s$ (Weg) zeigen, wie viele Meter das Fahrrad in wie vielen Sekunden schafft. Wird die Linie steiler, wird das Fahrrad schneller. Wird sie flacher, wird es langsamer. Das Bild zeigt die Linie des ersten Abschnitts, in dem das Fahrrad 3 s lang mit gleichem Tempo fährt.
+      - type: vue-component
+        id: steigung-zeigen
+        component: Diagramm
+        props:
+          name: Das Weg-Zeit-Diagramm des Fahrrads mit den Linien für Zeit und Weg im ersten Abschnitt.
+          art: st
+          abschnitte:
+            - { dauer: 3, v: 4 }
+            - { dauer: 2, v: 0 }
+            - { dauer: 4, v: 2 }
+          zeigen: [raster, steigung]
+          abschnitt: 0
+          ohneKnopf: true
+        nojs: |
+          Das Weg-Zeit-Diagramm des Fahrrads. Im ersten Abschnitt steigt die Linie in 3 s um 12 m. Die Linien zeigen 12 m in 3 s, das sind 4 m/s.
+      - type: table
+        caption: Linien in den beiden Diagrammen
+        header: ["Bewegung", "Linie im s-t", "Linie im v-t"]
+        rows:
+          - ["Stehen", "waagerecht", "auf 0"]
+          - ["Gleichförmig fahren (gleiches Tempo)", "gerade, ansteigend", "waagerecht über 0"]
+          - ["Schneller fahren", "steiler", "höher"]
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Ein Diagramm ist kein Bild der Bahn. Steigt die Linie im s-t, wächst der Weg. Es geht nicht bergauf. Waagerecht im s-t heißt Stehen. Waagerecht im v-t heißt gleiches Tempo, nicht Stehen.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: weg-ablesen
+        component: DiagrammAufgabe
+        props:
+          art: weg-ablesen
+          frage: Wo ist das Fahrzeug zur markierten Zeit? Lies den Weg in m ab.
+        examples:
+          accepted:
+            - { answer: 8, seed: 1 }
+            - { answer: 14, seed: 2 }
+          rejected:
+            - { answer: 15, seed: 1 }
+            - { answer: 21, seed: 2 }
+      - type: vue-component
+        id: tempo-ablesen
+        component: DiagrammAufgabe
+        props:
+          art: tempo-ablesen
+          frage: Wie schnell fährt das Fahrzeug im markierten Abschnitt?
+        examples:
+          accepted:
+            - { answer: 4, seed: 1 }
+            - { answer: 6, seed: 2 }
+          rejected:
+            - { answer: 11, seed: 1 }
+            - { answer: 13, seed: 2 }
+      - type: single-choice
+        id: lena-waagerecht
+        text: "Lena sieht das Geschwindigkeit-Zeit-Diagramm eines Fahrrads. Die Linie liegt zwischen 2 s und 6 s waagerecht bei 3 m/s. Lena sagt: „Da steht das Fahrrad, die Linie bleibt ja waagerecht.“ Was stimmt?"
+        options:
+          - text: Lena hat recht, denn waagerecht heißt, dass sich nichts ändert.
+            correct: false
+            info: Prüfe, was auf der senkrechten Achse des v-t steht. Lies damit ab, was die Höhe der Linie bedeutet.
+          - text: "Lena irrt: Das Fahrrad fährt in dieser Zeit mit 3 m/s weiter."
+            correct: true
+            info: Im s-t wäre waagerecht Stehen. Im v-t liegt Stehen auf der Linie bei 0 m/s.
+          - text: Lena hat recht, denn der Weg wächst in dieser Zeit nicht mehr.
+            correct: false
+            info: Bei 3 m/s legt das Fahrrad in jeder Sekunde 3 m zurück. Der Weg wächst also.
+          - text: "Lena irrt: Das Fahrrad wird in dieser Zeit immer schneller."
+            correct: false
+            info: Wird das Fahrrad schneller, steigt die Linie im v-t. Hier bleibt sie auf gleicher Höhe.
+        explanation: Im v-t zeigt die Höhe das Tempo. Eine waagerechte Linie über 0 heißt gleiches Tempo.
+      - type: vue-component
+        id: diagramm-zuordnen
+        component: DiagrammAufgabe
+        props:
+          art: zuordnen
+          frage: Welches Geschwindigkeit-Zeit-Diagramm gehört zum Weg-Zeit-Diagramm?
+        examples:
+          accepted:
+            - { answer: A, seed: 1 }
+            - { answer: B, seed: 2 }
+          rejected:
+            - { answer: B, seed: 1 }
+            - { answer: A, seed: 2 }
+      - type: vue-component
+        id: diagramm-geschichte
+        component: DiagrammAufgabe
+        props:
+          art: geschichte
+          frage: Welche Aussage kannst du aus dem Diagramm sicher ablesen?
+        examples:
+          accepted:
+            - { answer: B, seed: 1 }
+            - { answer: C, seed: 2 }
+          rejected:
+            - { answer: A, seed: 1 }
+            - { answer: B, seed: 2 }
+      - type: single-choice
+        id: schnittpunkt
+        text: Zwei Fahrräder starten am selben Punkt. Das zweite startet 2 s später als das erste. Im Weg-Zeit-Diagramm schneiden sich die beiden Linien bei 4 s und 16 m. Das Diagramm des zweiten Fahrrads ist steiler. Was bedeutet das?
+        options:
+          - text: Bei 4 s sind beide gleich weit weg. Das zweite fährt schneller und liegt danach vorn.
+            correct: true
+            info: Am Schnittpunkt haben beide denselben Weg. Danach liegt die steilere Linie vorn.
+          - text: Bei 4 s sind beide 16 m vom Start entfernt, also fahren sie ab dann gleich schnell.
+            correct: false
+            info: Prüfe, was am Schnittpunkt gleich ist und woran du das Tempo erkennst. Vergleiche mit der Angabe zum Anstieg.
+          - text: Das zweite Fahrrad hat die steilere Linie, also ist es bei 4 s schon vor dem ersten.
+            correct: false
+            info: Prüfe, was der Schnittpunkt über den Weg beider Fahrräder bei 4 s aussagt.
+          - text: Das erste Fahrrad hatte 2 s Vorsprung, also ist es das schnellere der beiden.
+            correct: false
+            info: Wie früh eine Linie beginnt, sagt nichts über ihr Tempo. Vergleiche die Anstiege.
+        explanation: Am Schnittpunkt sind beide gleich weit vom Start. Die steilere Linie ist das schnellere Fahrrad.

@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Strecke, Zeit und Masse messen
+summary: Du liest Maßband, Stoppuhr und Waage richtig ab und rechnest Einheiten um.
+pages: [strecke-zeit, masse]

@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Kraft darstellen und messen
+description: "Eine Kraft mit Betrag und Richtung als Pfeil nach Maßstab zeichnen und mit einem Kraftmesser messen."
+competencies: [kraft-darstellen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du eine Kraft als Pfeil nach Maßstab zeichnen und mit einem Kraftmesser messen. Du weißt schon: Eine Kraft kann eine Feder dehnen, und die Dehnung wächst mit der Kraft.
+
+          Die Zeichnung zeigt wieder die Feder, jetzt mit einem Kraftpfeil. Oben links steht der **Maßstab**: Der Balken ist ein Kästchen lang und gilt für 2 N. Stelle mit dem Regler „Kraft“ verschiedene Kräfte ein. Wie oft passt der Balken in den Pfeil? Vergleiche das mit der Zahl der Newton.
+      - type: vue-component
+        id: pfeil-ausprobieren
+        component: Kraefteplan
+        props:
+          name: Eine Feder wird nach rechts gezogen, die Kraft F ist als Pfeil gezeichnet, oben links steht der Maßstab.
+          art: feder
+          kraftA: 6
+          massstab: 2
+          stellbar: [kraftA]
+          zeigen: [werte]
+        nojs: |
+          Eine Feder ist links an einer Wand befestigt. Die Kraft F zieht sie nach rechts. Ein Kästchen im Maßstab sind 2 N. Eine Kraft von 6 N ist ein Pfeil von 3 Kästchen, 4 N sind 2 Kästchen, 10 N sind 5 Kästchen.
+      - type: text
+        text: |
+          Die zweite Zeichnung zeigt einen **Kraftmesser**. Das ist eine Feder mit einer Skala in N. Je größer die Kraft, desto weiter dehnt sich die Feder und desto weiter wandert der Zeiger. Der Regler „Kraft“ stellt die Kraft ein. Schau, wie viel N ein Strich zwischen zwei Zahlen ist.
+      - type: vue-component
+        id: kraftmesser-ausprobieren
+        component: Messgeraet
+        props:
+          name: Ein Kraftmesser mit Feder, Zeiger und Skala in Newton.
+          art: kraftmesser
+          wert: 3.5
+          bereich: 5
+          teilung: 0.5
+          zahlen: 1
+          einheit: N
+          stellbar: true
+        nojs: |
+          Ein Kraftmesser mit einer Feder und einer Skala von 0 bis 5 N. Zwischen zwei Zahlen liegt ein Strich bei einem halben Newton. Der Zeiger steht bei 3,5 N.
+  - type: section
+    id: erklaerung
+    title: Der Kraftpfeil
+    blocks:
+      - type: text
+        text: |
+          Ein Kraftpfeil zeigt drei Dinge. Sein Fuß steht dort, wo die Kraft angreift (**Angriffspunkt**). Die Spitze zeigt die **Richtung**. Die Länge zeigt den **Betrag**, das ist die Größe der Kraft in N. Wie lang der Pfeil für einen Betrag ist, legt der Maßstab fest: Er sagt, für wie viel N ein Kästchen oder 1 cm steht.
+      - type: formula
+        formula: '\text{Länge} = \frac{F}{\text{Maßstab}}'
+      - type: text
+        text: |
+          Beispiel: Ein Kästchen sind 2 N. Eine Kraft von 6 N ist dann $\frac{6\ \text{N}}{2\ \text{N je Kästchen}} = 3$ Kästchen lang. Bei einem anderen Maßstab, zum Beispiel 3 N je Kästchen, sind es nur 2 Kästchen.
+
+          Beim Kraftmesser liest du die Kraft an der Skala ab. Zähle nicht einfach die Striche. Schau, wie viel N zwischen zwei Zahlen liegen und in wie viele Teile die Striche diesen Abstand teilen. Daraus folgt, wie viel N ein Strich ist.
+
+          Prüfe vor dem Messen den Zeiger: Ohne Kraft muss er auf 0 stehen. Steht er daneben, ziehst du diesen Wert vom Ergebnis ab. Halte den Kraftmesser in der Richtung, in der die Kraft wirkt.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: Die Zahl der Newton ist nicht die Länge des Pfeils. Die Länge folgt aus der Zahl und dem Maßstab. Zwei Pfeile gleicher Länge stellen nur dann gleich große Kräfte dar, wenn ihr Maßstab gleich ist.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: kraftmesser-ablesen
+        component: MessgeraetAufgabe
+        props:
+          art: kraftmesser
+          frage: Wie groß ist die Kraft? Lies sie am Kraftmesser ab.
+        examples:
+          accepted:
+            - { answer: 6.5, seed: 1 }
+            - { answer: 7.5, seed: 2 }
+          rejected:
+            - { answer: 13, seed: 1 }
+            - { answer: 6, seed: 2 }
+      - type: vue-component
+        id: pfeil-zeichnen
+        component: KraefteAufgabe
+        props:
+          art: pfeil
+          frage: Wie lang muss der Kraftpfeil sein? Stelle die Länge in Kästchen ein. Kraft und Maßstab stehen in der Zeichnung.
+        examples:
+          accepted:
+            - { answer: 2, seed: 1 }
+            - { answer: 5, seed: 2 }
+          rejected:
+            - { answer: 3.5, seed: 1 }
+            - { answer: 6.5, seed: 2 }
+      - type: single-choice
+        id: nullpunkt
+        text: Ein Kraftmesser zeigt ohne Kraft schon 0,5 N an. Du hängst einen Körper an, und der Zeiger steht bei 3,5 N. Wie groß ist die Kraft, die an der Feder zieht?
+        options:
+          - text: 3,5 N, denn das zeigt der Zeiger.
+            correct: false
+            info: Der Zeiger zeigt hier 0,5 N zu viel an, weil er ohne Kraft nicht auf 0 steht.
+          - text: 4 N, denn der Wert ohne Kraft kommt zum abgelesenen Wert dazu.
+            correct: false
+            info: Der Wert ohne Kraft steckt schon in der Anzeige und macht sie zu groß. Er kommt nicht dazu.
+          - text: 0,5 N, denn nur der Wert, bei dem der Zeiger schon steht, ist die Kraft des Körpers.
+            correct: false
+            info: Der Zeiger stand schon vor dem Anhängen dort. Die Kraft des Körpers ist der Teil, um den der Zeiger weiterwandert.
+          - text: 3 N, denn die Anzeige ohne Kraft wird abgezogen.
+            correct: true
+            info: Der Zeiger ist um 0,5 N vom Nullpunkt verschoben. Nur der Weg von dort bis 3,5 N gehört zur Kraft.
+        explanation: Ohne Kraft muss der Zeiger auf 0 stehen. Steht er daneben, gehört nur der Weg von diesem Wert an zur Kraft.
+      - type: single-choice
+        id: angriffspunkt
+        text: Eine Person steht rechts von einem Wagen und zieht ihn mit einem Seil nach rechts. Du zeichnest die Kraft auf den Wagen als Pfeil. Wo steht der Fuß des Pfeils, und wohin zeigt die Spitze?
+        options:
+          - text: Der Fuß steht an der Hand der Person, die Spitze zeigt zum Wagen.
+            correct: false
+            info: Die Kraft auf den Wagen greift am Wagen an, nicht an der Hand. Der Fuß steht dort, wo die Kraft angreift.
+          - text: Der Fuß steht am Wagen, die Spitze zeigt nach rechts, zur Person.
+            correct: true
+            info: Der Angriffspunkt ist am Wagen. Die Spitze zeigt in die Richtung, in die die Kraft den Wagen zieht.
+          - text: Der Fuß steht am Wagen, die Spitze zeigt nach links, vom Seil weg.
+            correct: false
+            info: Die Spitze zeigt in die Richtung der Kraft, nicht in die Richtung, in die sich das Seil entfernt.
+          - text: Der Fuß steht in der Mitte des Seils, die Spitze zeigt nach rechts.
+            correct: false
+            info: Das Seil wirkt auf den Wagen dort, wo es am Wagen befestigt ist. Dort steht der Fuß.
+        explanation: Der Pfeil beginnt dort, wo die Kraft angreift, und zeigt in ihre Richtung.
+      - type: generated
+        id: kraft-aus-pfeil
+        given:
+          L: { oneOf: [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5] }
+          M: { oneOf: [10, 20, 25, 40, 50] }
+        where:
+          - "decimals(L * M) <= 1"
+        task:
+          text: "Anna hat eine Kraft als Pfeil gezeichnet. Der Pfeil ist {{L}} cm lang, der Maßstab ist 1 cm für {{M}} N. Wie groß ist die Kraft?"
+        answer: { value: "L * M", compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "N" } } }
+        mistakes:
+          - value: "L"
+            message: Du hast die Zahl der Zentimeter als Newton genommen. Der Maßstab sagt, wie viel N ein Zentimeter ist.
+          - value: "L / M"
+            message: Du hast durch den Maßstab geteilt. Das macht man, um aus der Kraft die Länge zu berechnen.
+        hint: Wie viel N sind 1 cm? Wie viele cm hat der Pfeil?
+        steps:
+          - "Jeder Zentimeter steht für {{M}} N. Bei {{L}} cm ist die Kraft $F = {{L}} \\cdot {{M}}\\ \\text{N} = {{answer}}$ N."

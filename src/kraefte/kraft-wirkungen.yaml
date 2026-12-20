@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Wirkungen von Kräften
+description: "Erklären, dass eine Kraft einen Körper verformen oder seine Bewegung ändern kann."
+competencies: [kraft-wirkungen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, dass eine Kraft einen Körper verformen oder seine Bewegung ändern kann. Du weißt schon, wie sich Tempo und Richtung ändern. Jetzt suchst du die Ursache.
+
+          Die erste Zeichnung zeigt eine Feder, die links an einer Wand hängt. Rechts zieht eine Kraft an ihr. Eine Kraft misst man in Newton (N). Der Pfeil zeigt, in welche Richtung sie zieht. Der Regler „Kraft“ stellt sie von 0 bis 10 N ein. Die Skala unter der Feder zeigt in cm, wie weit sich die Feder dehnt. Diese **Dehnung** ist die Verlängerung gegenüber der Feder ohne Zug. Stelle verschiedene Kräfte ein und vergleiche die Dehnung.
+      - type: vue-component
+        id: feder-ausprobieren
+        component: Kraefteplan
+        props:
+          name: Eine Feder ist links an einer Wand befestigt, rechts zieht eine Kraft an ihr.
+          art: feder
+          kraftA: 6
+          stellbar: [kraftA]
+          zeigen: [werte, ergebnis]
+        nojs: |
+          Eine Feder ist links an einer Wand befestigt, rechts zieht eine Kraft an ihr. Bei 6 N dehnt sie sich um 3 cm, bei 4 N um 2 cm, bei 10 N um 5 cm. Je 2 N wird sie 1 cm länger.
+      - type: text
+        text: |
+          Die zweite Zeichnung zeigt einen Klotz auf einem glatten Boden ohne Reibung. Der Klotz hat 4 kg. Der Regler „Zugkraft“ stellt ein, mit wie viel Newton eine Kraft ihn nach rechts zieht, und zwar nur in den ersten 2 s. Alle 1 s setzt die Kamera einen Punkt und schreibt das Tempo dazu. Sage vorher, wie sich die Tempo-Werte ändern. Stelle dann eine Kraft ein, drücke „Noch einmal ablaufen“ und lies die Werte von links nach rechts. Wann ändern sie sich, und was geschieht nach den 2 s?
+      - type: vue-component
+        id: klotz-ausprobieren
+        component: Bewegungsbuehne
+        props:
+          name: Ein Klotz auf glattem Boden wird zwei Sekunden lang nach rechts gezogen, die Kamera setzt Punkte.
+          art: boden
+          form: klotz
+          boden: ohne
+          masse: 4
+          zug: 8
+          zugBis: 2
+          zugMax: 16
+          takt: 1
+          dauer: 6
+          weite: 40
+          fertig: true
+          stellbar: [zug]
+          zeigen: [zeiten, lineal, tempoWerte, zug]
+        nojs: |
+          Ein Klotz von 4 kg liegt auf einem Boden ohne Reibung. 2 s lang zieht ihn eine Kraft von 8 N nach rechts. Die Punkte im Takt von 1 s liegen bei 0 m, 1 m, 4 m, 8 m, 12 m, 16 m und 20 m. Das Tempo an den Punkten ist 0, 2, 4, 4, 4, 4 und 4 m/s. Während der Zug wirkt, wächst das Tempo. Danach bleibt es gleich.
+  - type: section
+    id: erklaerung
+    title: Was eine Kraft bewirkt
+    blocks:
+      - type: definition
+        term: Kraft
+        explanation: Eine Kraft ist die Einwirkung eines Körpers auf einen anderen. Du erkennst sie an ihrer Wirkung. Das Formelzeichen ist $F$, die Einheit Newton (N).
+      - type: text
+        text: |
+          Eine Kraft kann zwei Dinge bewirken. Sie kann einen Körper **verformen**: Die Feder wird länger, ein Schwamm wird zusammengedrückt. Sie kann auch die **Bewegung ändern**: das Tempo, die Richtung oder beides. Am Klotz siehst du: Solange der Zug wirkt, wächst das Tempo. Nach 2 s zieht nichts mehr, und das Tempo bleibt auf diesem glatten Boden, wie es ist.
+
+          Bei der Feder gehört zu doppelter Kraft die doppelte Dehnung. Das gilt nicht für jeden Körper, aber für Federn, solange man sie nicht überdehnt.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Ändern sich Tempo oder Richtung, wirkt eine Kraft. Im Alltag bremst meist die Reibung, darum rollt ein Wagen nicht ewig (siehe Seite „Reibung“).
+
+              Eine Kraft ist keine Energie. Sie steckt nicht in einem Körper und wird nicht aufgebraucht.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: matching
+        id: wirkungen-zuordnen
+        text: Ordne jeder Lage zu, was sich ändert.
+        pairs:
+          - left: Eine Radfahrerin tritt an und fährt aus dem Stand los.
+            right: Das Tempo wird größer.
+          - left: Ein Auto bremst vor einer roten Ampel.
+            right: Das Tempo wird kleiner.
+          - left: Ein Hammerwerfer lässt die Kugel an der Kette gleichmäßig kreisen.
+            right: Die Richtung ändert sich, das Tempo bleibt.
+          - left: Ein Schwamm wird zusammengedrückt.
+            right: Der Körper wird verformt.
+          - left: Ein Auto fährt in eine Kurve und wird dabei langsamer.
+            right: Richtung und Tempo ändern sich.
+        explanation: Eine Kraft verformt einen Körper oder ändert Tempo und Richtung.
+      - type: single-choice
+        id: zug-kuerzer
+        text: Im Versuch zieht die Kraft den Klotz 2 s lang. Jetzt zieht dieselbe Kraft nur 1 s lang, sonst bleibt alles gleich. Was zeigen die Tempo-Werte?
+        options:
+          - text: Das Tempo wächst 1 s lang und sinkt danach auf 0, weil nichts mehr zieht.
+            correct: false
+            info: Auf dem glatten Boden bremst nichts. Im Versuch blieb das Tempo nach dem Zug gleich.
+          - text: Das Tempo erreicht trotzdem denselben Endwert wie im Versuch, nur früher.
+            correct: false
+            info: Die Kraft wirkt nur halb so lange. Vergleiche, wie lange das Tempo dann wachsen kann.
+          - text: Das Tempo wächst nach dem Zug langsamer weiter, solange der Klotz gleitet.
+            correct: false
+            info: Zieht nichts mehr, ändert sich das Tempo nicht. Im Versuch stehen nach 2 s gleiche Werte.
+          - text: Das Tempo wächst 1 s lang und bleibt dann gleich, auf einem kleineren Wert.
+            correct: true
+            info: Das Tempo ändert sich nur, solange die Kraft wirkt.
+        explanation: Das Tempo wächst nur, solange die Kraft wirkt.
+      - type: single-choice
+        id: klotz-gleitet
+        text: Nach den 2 s zieht nichts mehr am Klotz. Er gleitet mit gleichem Tempo weiter, die Punkte haben denselben Abstand. Wie erklärst du das?
+        options:
+          - text: Das Tempo ändert sich nur, wenn eine Kraft wirkt. Jetzt wirkt keine, also bleibt es gleich.
+            correct: true
+            info: Eine Kraft ändert die Bewegung. Sie hält sie nicht am Laufen.
+          - text: Die Kraft wirkt noch nach und klingt langsam ab, darum gleitet er weiter.
+            correct: false
+            info: Würde die Kraft abklingen, würde das Tempo noch wachsen. Die Werte nach 2 s sind gleich.
+          - text: Eine kleinere Kraft zieht ihn weiter, sie ist nur in der Zeichnung nicht zu sehen.
+            correct: false
+            info: Nach 2 s steht in der Zeichnung kein Zug mehr, und der Boden hat keine Reibung.
+          - text: Das kann nicht stimmen. Ohne Zug müsste der Klotz sofort stehen bleiben, weil jede Bewegung eine Kraft braucht.
+            correct: false
+            info: Stehen bleiben wäre selbst eine Änderung des Tempos. Der Versuch zeigt gleiche Werte.
+        explanation: Eine Kraft ändert das Tempo. Sie hält die Bewegung nicht am Laufen.
+      - type: multiple-choice
+        id: kraft-aussagen
+        text: Du trittst einen Fußball. Welche Aussagen stimmen?
+        options:
+          - text: Der Ball wird kurz verformt und bekommt ein anderes Tempo.
+            correct: true
+            info: Dieselbe Kraft kann beide Wirkungen haben, verformen und die Bewegung ändern.
+          - text: Eine Kraft gibt es nur dort, wo sich etwas bewegt.
+            correct: false
+            info: Die Feder an der Wand dehnt sich, obwohl sie an ihrem Platz bleibt.
+          - text: Bei doppelter Kraft dehnt sich eine Feder doppelt so weit.
+            correct: true
+            info: Bei einer Feder wächst die Dehnung im gleichen Verhältnis wie die Kraft.
+          - text: Nach dem Tritt steckt die Kraft des Fußes im Ball und treibt ihn weiter an.
+            correct: false
+            info: Eine Kraft ist kein Vorrat. Sie wirkt nur, solange der Fuß den Ball berührt.
+        explanation: Verformen und die Bewegung ändern sind die zwei Wirkungen.
+      - type: generated
+        id: feder-laenge
+        given:
+          L0: { oneOf: [10, 12, 15, 20] }
+          L1: { int: [13, 28] }
+          F1: { oneOf: [2, 3, 4, 5] }
+          F2: { oneOf: [3, 4, 5, 6, 8, 9, 10] }
+        where:
+          - "F2 != F1"
+          - "L1 - L0 >= 2"
+          - "L1 - L0 <= 8"
+          - "decimals((L1 - L0) * F2 / F1) <= 1"
+          - "L0 + (L1 - L0) * F2 / F1 <= 40"
+        task:
+          text: "Eine Feder ist ohne Zug {{L0}} cm lang. Bei {{F1}} N ist sie {{L1}} cm lang. Wie lang ist dieselbe Feder bei {{F2}} N?"
+        answer:
+          {
+            value: "L0 + (L1 - L0) * F2 / F1",
+            compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "cm" } },
+          }
+        mistakes:
+          - value: "L1 * F2 / F1"
+            message: Du hast die ganze Länge im Verhältnis der Kräfte vergrößert. Im Verhältnis der Kräfte wächst nur die Dehnung, nicht die Länge ohne Zug.
+          - value: "(L1 - L0) * F2 / F1"
+            message: Das ist nur die Dehnung. Gefragt ist die Länge der Feder.
+        hint: Wie viel cm wird die Feder bei {{F1}} N länger?
+        steps:
+          - "Die Dehnung bei {{F1}} N ist {{L1}} cm − {{L0}} cm. Bei {{F2}} N wird sie mit $\\frac{{{F2}}}{{{F1}}}$ malgenommen. Dazu kommen {{L0}} cm: {{answer}} cm."

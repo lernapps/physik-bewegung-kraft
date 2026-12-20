@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Wie schnell?
+summary: Aus der Bewegungsspur liest du, wie schnell ein Körper ist.
+pages: [geschwindigkeit, geschwindigkeit-berechnen]

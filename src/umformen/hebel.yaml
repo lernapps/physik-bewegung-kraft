@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Hebel
+description: "Das Hebelgesetz F₁ · a₁ = F₂ · a₂ nennen und anwenden: an der Wippe und am Hebel."
+competencies: [hebel]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du das Hebelgesetz nennen und anwenden. Du kennst schon Kräfte in Newton (N) und ihre Pfeile.
+
+          Lisa (30 kg) und Ben (40 kg) sitzen auf einer Wippe. Sie dreht sich um den **Drehpunkt** in der Mitte. Die Plätze sind auf jeder Seite von 1 bis 5 nummeriert, Platz 1 liegt am nächsten am Drehpunkt. Lisa sitzt auf Platz 4, Ben zuerst auch. Der Pfeil an jedem Kind zeigt seine Gewichtskraft in N: Jedes Kilogramm zieht auf der Erde mit etwa 10 N nach unten (g = 10 N/kg). Unter der Wippe steht „Masse · Platz“ für beide Kinder. Stelle mit den Reglern „Platz von Ben“ und „Ben“ (seine Masse) das Gleichgewicht ein. Suche den Platz für 40 kg, dann für 60 kg.
+      - type: vue-component
+        id: wippe-ausprobieren
+        component: Kraftwandler
+        props:
+          name: Eine Wippe mit Lisa links und Ben rechts. Unter der Wippe stehen Masse mal Platz für beide Kinder.
+          art: wippe
+          massLinks: 30
+          platzLinks: 4
+          massRechts: 40
+          platzRechts: 4
+          stellbar: [platzRechts, massRechts]
+          zeigen: [rechnung, kraefte]
+        nojs: |
+          Lisa (30 kg) sitzt auf Platz 4, Ben (40 kg) sitzt zuerst auch auf Platz 4. Masse mal Platz ergibt bei Lisa 120 und bei Ben 160, die Wippe kippt zu Ben.
+          Auf Platz 3 ergibt es bei Ben 120: Gleichgewicht. Mit 60 kg passt Platz 2, mit 30 kg Platz 4.
+  - type: section
+    id: erklaerung
+    title: Das Hebelgesetz
+    blocks:
+      - type: text
+        text: |
+          Die Wippe ist ein **Hebel**: ein Balken, der sich um einen Drehpunkt dreht. Der **Hebelarm** ist der Abstand zwischen dem Drehpunkt und der Stelle, an der die Kraft angreift. Die Plätze liegen gleich weit auseinander, darum zählt der Platz wie der Abstand. Die Seite sinkt, auf der „Kraft mal Hebelarm“ größer ist.
+          Weil die Gewichtskraft zur Masse gehört, darfst du bei der Wippe „Masse mal Platz“ vergleichen.
+      - type: definition
+        term: Hebelgesetz
+        explanation: Ein Hebel ist im Gleichgewicht, wenn auf beiden Seiten Kraft mal Hebelarm gleich ist.
+      - type: formula
+        formula: 'F_1 \cdot a_1 = F_2 \cdot a_2'
+      - type: text
+        text: |
+          $F_1$ und $a_1$ gehören zu einer Seite, $F_2$ und $a_2$ zur anderen. Das Produkt schreibst du in N·m. Beispiel: Eine Last von 60 N hängt 0,4 m vom Drehpunkt. Du drückst 0,6 m vom Drehpunkt auf der anderen Seite. Links ist das Produkt $60\ \text{N} \cdot 0{,}4\ \text{m} = 24\ \text{N·m}$. Rechts muss es auch 24 N·m sein: $F = \frac{24\ \text{N·m}}{0{,}6\ \text{m}} = 40\ \text{N}$.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Ein langer Hebelarm braucht eine kleinere Kraft. Das leichtere Kind sitzt deshalb weiter außen.
+  - type: section
+    id: ausprobieren
+    title: Am Hebel
+    blocks:
+      - type: text
+        text: |
+          Links hängt eine Last, rechts drückst du mit einer Kraft nach unten. Die Zahlen an der Skala sind Abstände vom Drehpunkt in m, auf beiden Seiten von der Mitte aus gezählt. Der Regler „Kraft“ stellt deine Kraft ein, der Regler „Last“ die Last. Unter dem Hebel steht Kraft mal Hebelarm für beide Seiten. Finde die Kraft für das Gleichgewicht. Stelle dann die Last auf 90 N, rechne die nötige Kraft und prüfe sie am Regler.
+      - type: vue-component
+        id: hebel-ausprobieren
+        component: Kraftwandler
+        props:
+          name: Ein Hebel mit einem Drehpunkt. Links hängt eine Last, rechts drückt eine Kraft nach unten, beide mit ihrem Abstand vom Drehpunkt.
+          art: hebel
+          last: 60
+          hebelarmLast: 0.4
+          hebelarmKraft: 0.6
+          kraft: 20
+          stellbar: [kraft, last]
+          zeigen: [rechnung]
+        nojs: |
+          Ein Hebel mit einer Last von 60 N im Abstand 0,4 m links vom Drehpunkt. Rechts drückt eine Kraft im Abstand 0,6 m. Links ist Kraft mal Hebelarm 24 N·m.
+          Die Kraft von 40 N ergibt rechts auch 24 N·m: Gleichgewicht. Mit 20 N ergibt sich rechts 12 N·m, der Hebel kippt zur Last.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: wippe-platz
+        component: KraftwandlerAufgabe
+        props:
+          art: wippe
+          frage: Wo muss Ben sitzen, damit die Wippe im Gleichgewicht ist?
+        examples:
+          accepted:
+            - { answer: 1, seed: 1 }
+            - { answer: 2, seed: 2 }
+          rejected:
+            - { answer: 2, seed: 1 }
+            - { answer: 4, seed: 2 }
+      - type: single-choice
+        id: wippe-vorhersage
+        text: Lisa (40 kg) sitzt auf Platz 3, Ben (30 kg) auf Platz 4. Die Wippe ist im Gleichgewicht. Beide rücken einen Platz nach außen, Lisa auf Platz 4, Ben auf Platz 5. Was geschieht, und warum?
+        options:
+          - text: Bens Seite sinkt, denn er sitzt weiter außen.
+            correct: false
+            info: Auch Lisa sitzt jetzt weiter außen, und sie hat die größere Masse. Der Platz allein entscheidet nicht.
+          - text: Es bleibt im Gleichgewicht, denn beide rücken gleich weit.
+            correct: false
+            info: Gleich weit gerückt heißt nicht gleiche Wirkung. Die Wirkung hängt von Masse und Platz zusammen ab.
+          - text: Lisas Seite sinkt, denn bei ihr ist Masse mal Platz größer.
+            correct: true
+            info: Vergleiche die beiden Produkte Masse mal Platz.
+          - text: Lisas Seite sinkt, denn die Masse zählt mehr als der Platz.
+            correct: false
+            info: Es gibt keine solche Rangfolge. Ben sitzt jetzt weiter außen. Vergleiche Masse mal Platz auf beiden Seiten.
+        explanation: Lisa 40 kg · Platz 4 = 160, Ben 30 kg · Platz 5 = 150. Die Seite mit dem größeren Produkt sinkt.
+      - type: vue-component
+        id: hebel-kraft
+        component: KraftwandlerAufgabe
+        props:
+          art: hebel
+          frage: Welche Kraft hält den Hebel im Gleichgewicht?
+        examples:
+          accepted:
+            - { answer: 160, seed: 1 }
+            - { answer: 60, seed: 2 }
+          rejected:
+            - { answer: 1, seed: 1 }
+            - { answer: 6, seed: 2 }
+      - type: single-choice
+        id: toms-rechnung
+        text: "Ein Hebel hält eine Last von 90 N im Abstand 0,2 m vom Drehpunkt. Tom drückt auf der anderen Seite im Abstand 0,5 m. Er rechnet: F = 90 N · 0,5 m : 0,2 m = 225 N. Ohne nachzurechnen: Warum kann das nicht stimmen?"
+        options:
+          - text: Sein Arm ist länger als der der Last, also müsste die Kraft kleiner als 90 N sein.
+            correct: true
+            info: Der längere Hebelarm braucht die kleinere Kraft.
+          - text: Nichts, denn ein Hebel macht die Kraft immer größer, 225 N ist plausibel.
+            correct: false
+            info: Ein langer Kraftarm kann die Kraft kleiner machen als die Last. Auf welcher Seite ist der Arm hier länger?
+          - text: Tom hätte die Hebelarme erst in cm umrechnen müssen, dann stimmt es.
+            correct: false
+            info: Die Einheit der Arme ändert nichts, solange beide gleich sind. Es geht um die Größe des Ergebnisses.
+          - text: Tom hätte die beiden Hebelarme addieren müssen, also 0,2 m + 0,5 m.
+            correct: false
+            info: Das Hebelgesetz vergleicht Produkte aus Kraft und Hebelarm. Eine Summe der Arme kommt darin nicht vor.
+        explanation: Der Kraftarm (0,5 m) ist länger als der Lastarm (0,2 m). Darum ist die Kraft kleiner als die Last.
+      - type: generated
+        id: brecheisen-kraft
+        given:
+          L: { oneOf: [150, 200, 250, 300, 400, 450, 500, 600] }
+          la: { oneOf: [0.1, 0.2, 0.25, 0.3, 0.4, 0.5] }
+          g: { oneOf: [1, 1.2, 1.5, 1.8, 2] }
+        where:
+          - "g - la >= 2 * la"
+          - "decimals(L * la / (g - la)) == 0"
+        task:
+          text: "Du hebst mit einem Brecheisen eine Last von {{L}} N an. Das Brecheisen ist {{g}} m lang. Der Drehpunkt liegt {{la}} m von der Last entfernt, du drückst am anderen Ende. Wie groß ist deine Kraft, wenn der Hebel im Gleichgewicht ist?"
+        answer: { value: "L * la / (g - la)", compare: { number: { format: integer, unit: "N" } } }
+        mistakes:
+          - value: "L * la / g"
+            message: Du hast die ganze Länge als Kraftarm genommen. Der Kraftarm reicht nur vom Drehpunkt bis zu deiner Hand.
+          - value: "L * (g - la) / la"
+            message: Du hast die Hebelarme vertauscht. Die Last gehört zu ihrem Hebelarm, deine Kraft zu ihrem.
+          - value: "L + la - (g - la)"
+            message: Du hast addiert. Kraft und Hebelarm werden multipliziert.
+        hint: Rechne zuerst Kraft mal Hebelarm für die Last in N·m. Der Kraftarm ist die Länge ohne den Lastarm.
+        steps:
+          - "Last mal Lastarm: ${{L}}\\ \\text{N} \\cdot {{la}}\\ \\text{m}$. Das muss gleich Kraft mal Kraftarm sein: $F \\cdot ({{g}} - {{la}})\\ \\text{m}$."
+          - "Es folgt $F = {{answer}}\\ \\text{N}$."

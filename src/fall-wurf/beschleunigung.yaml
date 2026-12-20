@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Beschleunigung
+description: "Beschleunigung als Änderung des Tempos pro Sekunde erklären: an einem Auto, das anfährt."
+competencies: [beschleunigung]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du die Beschleunigung berechnen: wie stark sich das Tempo in einer Sekunde ändert.
+          Du weißt schon, dass ein Auto beim Anfahren schneller wird und beim Bremsen langsamer. Mit „Tempo“ meinen wir den Betrag der Geschwindigkeit, also die Zahl in m/s.
+
+          Ein Modellauto mit 1 kg Masse steht still und fährt an. Die Kamera setzt jede Sekunde einen Punkt. Unter jedem Punkt stehen die Zeit und das Tempo in m/s.
+          Der Regler „Antrieb“ stellt in N ein, wie stark das Auto angetrieben wird. Das Auto startet immer mit Tempo 0.
+          Stelle den Antrieb auf 1, auf 2 und auf 4 und vergleiche: Wie viele m/s kommen in jeder Sekunde dazu? „Noch einmal ablaufen“ zeigt die Fahrt in Echtzeit.
+      - type: vue-component
+        id: anfahren-ausprobieren
+        component: Bewegungsbuehne
+        props:
+          name: Ein Modellauto mit 1 kg Masse fährt an, die Kamera setzt jede Sekunde einen Punkt mit Zeit und Tempo.
+          art: boden
+          form: auto
+          boden: ohne
+          masse: 1
+          tempo: 0
+          zug: 2
+          zugText: Antrieb
+          takt: 1
+          dauer: 5
+          zugMax: 4
+          fertig: true
+          stellbar: [zug]
+          zeigen: [zeiten, tempoWerte, lineal]
+        nojs: |
+          Ein Modellauto mit 1 kg Masse startet mit Tempo 0. Die Kamera setzt jede Sekunde einen Punkt. Bei Antrieb 2 N zeigen die Punkte das Tempo 0, 2, 4, 6, 8 und 10 m/s
+          nach 0, 1, 2, 3, 4 und 5 s. Das Tempo wächst jede Sekunde um 2 m/s. Bei Antrieb 4 N wächst es jede Sekunde um 4 m/s, bei Antrieb 1 N um 1 m/s.
+  - type: section
+    id: erklaerung
+    title: Tempo je Sekunde
+    blocks:
+      - type: text
+        text: |
+          Bei Antrieb 2 wächst das Tempo jede Sekunde um 2 m/s, bei Antrieb 4 um 4 m/s. Das Tempo ändert sich gleichmäßig.
+          Wie stark, sagt die **Beschleunigung**.
+      - type: definition
+        term: Beschleunigung
+        explanation: Die Beschleunigung $a$ sagt, um wie viel m/s das Tempo in einer Sekunde wächst. Man teilt die Änderung des Tempos $\Delta v$ (Endtempo minus Anfangstempo) durch die Zeit $\Delta t$, in der sie geschieht.
+      - type: formula
+        formula: 'a = \frac{\Delta v}{\Delta t}'
+      - type: text
+        text: |
+          Ein Auto fährt mit 4 m/s los und hat nach 3 s ein Tempo von 13 m/s. Das Tempo hat sich in 3 s um 9 m/s geändert.
+      - type: formula
+        formula: 'a = \frac{13\ \text{m/s} - 4\ \text{m/s}}{3\ \text{s}} = \frac{9\ \text{m/s}}{3\ \text{s}} = 3\ \text{m/s}^2'
+      - type: text
+        text: |
+          Die Einheit ist m/s², gesprochen „Meter pro Sekunde zum Quadrat“. 3 m/s² heißt: In jeder Sekunde kommen 3 m/s dazu.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Teile die Änderung $\Delta v$, nicht das Endtempo. Startet das Auto nicht bei 0, ist $\Delta v$ kleiner als das Endtempo.
+              Rechne km/h zuerst in m/s um (km/h geteilt durch 3,6). Bremst ein Auto, wird das Tempo kleiner. Dann sind $\Delta v$ und $a$ negativ.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: single-choice
+        id: tempo-oder-aenderung
+        text: Ein Zug fährt gleichmäßig mit 30 m/s. Ein Fahrrad fährt an und hat nach 2 s ein Tempo von 4 m/s. Was stimmt?
+        options:
+          - text: Der Zug hat die größere Beschleunigung, denn er ist schneller.
+            correct: false
+            info: Das Tempo des Zuges bleibt gleich. Die Beschleunigung misst, wie sich das Tempo ändert, nicht wie groß es ist.
+          - text: Das Fahrrad beschleunigt mit 2 m/s², der Zug gar nicht.
+            correct: true
+            info: Das Fahrrad ändert sein Tempo um 4 m/s in 2 s, also um 2 m/s je Sekunde. Der Zug ändert sein Tempo nicht.
+          - text: Der Zug hat 30 m/s², denn er legt jede Sekunde 30 m zurück.
+            correct: false
+            info: 30 m je Sekunde ist sein Tempo. Die Änderung seines Tempos ist 0.
+          - text: Das Fahrrad beschleunigt mit 4 m/s², weil es nach 2 s 4 m/s hat.
+            correct: false
+            info: 4 m/s ist die Änderung in 2 s. Die Beschleunigung ist die Änderung in einer Sekunde.
+        explanation: Die Beschleunigung ist die Änderung des Tempos in einer Sekunde. Ein hohes Tempo allein heißt nicht, dass ein Körper beschleunigt.
+      - type: vue-component
+        id: beschleunigung-lesen
+        component: BuehneAufgabe
+        props:
+          art: beschleunigung
+          frage: Das Auto fährt gleichmäßig beschleunigt. Wie groß ist seine Beschleunigung? Zeit und Tempo stehen an den Punkten.
+        examples:
+          accepted:
+            - { answer: 4, seed: 2 }
+            - { answer: 2, seed: 8 }
+          rejected:
+            - { answer: 8, seed: 2 }
+            - { answer: 4, seed: 8 }
+      - type: generated
+        id: beschleunigung-berechnen
+        given:
+          v0: { int: [2, 8] }
+          v1: { int: [10, 30] }
+          t: { oneOf: [2, 3, 4, 5] }
+        where:
+          - "decimals((v1 - v0) / t) <= 1"
+          - "(v1 - v0) / t >= 1"
+          - "(v1 - v0) / t <= 5"
+        task:
+          text: "Ein Auto fährt mit {{v0}} m/s an einem Schild vorbei und gibt Gas. {{t}} s später fährt es {{v1}} m/s. Wie groß ist seine Beschleunigung in m/s²?"
+        answer:
+          value: "(v1 - v0) / t"
+          compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "m/s²" } }
+        mistakes:
+          - value: "v1 / t"
+            message: "Du hast das Endtempo durch die Zeit geteilt. Das Auto startet nicht bei 0: Nimm die Änderung des Tempos."
+          - value: "v1 - v0"
+            message: "Das ist die Änderung des Tempos in {{t}} s. Die Beschleunigung gilt für eine Sekunde: Teile durch die Zeit."
+        hint: "Rechne erst aus, um wie viel m/s das Tempo wächst, und teile dann durch die Zeit."
+        steps:
+          - '$\Delta v = {{v1}}\ \text{m/s} - {{v0}}\ \text{m/s}$: So viel ändert sich das Tempo.'
+          - '$a = \frac{\Delta v}{{{t}}\ \text{s}} = {{answer}}\ \text{m/s}^2$: Die Änderung geschieht in {{t}} s.'
+      - type: generated
+        id: beschleunigung-kmh
+        given:
+          v0: { int: [18, 72], step: 18 }
+          v1: { int: [36, 126], step: 18 }
+          t: { oneOf: [2, 4, 5, 10] }
+        where:
+          - "v1 > v0"
+          - "decimals((v1 - v0) * 5 / (18 * t)) <= 2"
+          - "(v1 - v0) * 5 / (18 * t) <= 4"
+        task:
+          text: "Ein Auto fährt mit {{v0}} km/h an einem Schild vorbei. {{t}} s später zeigt der Tacho {{v1}} km/h. Wie groß ist seine Beschleunigung in m/s²?"
+        answer:
+          value: "(v1 - v0) * 5 / (18 * t)"
+          compare: { number: { format: decimal, decimals: 2, tolerance: 0.01, unit: "m/s²" } }
+        mistakes:
+          - value: "(v1 - v0) / t"
+            message: "Du hast km/h nicht in m/s umgerechnet. Die Einheit m/s² braucht m/s: km/h geteilt durch 3,6."
+          - value: "(v1 - v0) * 5 / 18"
+            message: "Das ist die Änderung des Tempos in m/s. Teile noch durch die Zeit, in der sie geschieht."
+          - value: "v1 * 5 / (18 * t)"
+            message: "Du hast das Endtempo genommen. Das Auto fährt schon am Schild mit {{v0}} km/h: Nimm die Änderung."
+        hint: "Rechne beide Tempi in m/s um (geteilt durch 3,6), dann die Änderung, dann durch die Zeit."
+        steps:
+          - '$\Delta v = {{v1}}\ \text{km/h} - {{v0}}\ \text{km/h}$, in m/s geteilt durch 3,6.'
+          - '$a = \frac{\Delta v}{{{t}}\ \text{s}} = {{answer}}\ \text{m/s}^2$.'
+      - type: number
+        id: bremsen-beschleunigung
+        text: Ein Auto bremst gleichmäßig. Die Tabelle zeigt sein Tempo zu drei Zeiten. Gib seine Beschleunigung in m/s² an.
+        material:
+          - type: table
+            caption: Tempo eines bremsenden Autos
+            header: ["Zeit in s", "Tempo in m/s"]
+            rows:
+              - ["0", "20"]
+              - ["2", "14"]
+              - ["5", "5"]
+        answer: -3
+        tolerance: 0.05
+        unit: m/s²
+        mistakes:
+          - answer: 3
+            message: Prüfe das Vorzeichen. Wird das Tempo größer oder kleiner?
+          - answer: -15
+            message: Das ist die Änderung über die ganze Zeit. Die Beschleunigung gilt für eine Sekunde.
+          - answer: 1
+            message: Du hast das Endtempo durch die Zeit geteilt. Das Auto startet nicht bei 0.
+        explanation: Das Tempo ändert sich in 5 s um $\Delta v = -15$ m/s. Also ist $a = -15 / 5 = -3$ m/s².

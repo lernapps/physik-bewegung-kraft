@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Kraft ändert Bewegung
+summary: Du setzt Kräfte zusammen und erklärst, wie eine Kraft die Geschwindigkeit ändert und warum ohne Kraft die Geschwindigkeit gleich bleibt.
+pages: [kraefte-zusammensetzen, kraft-aendert-geschwindigkeit, traegheitsprinzip]

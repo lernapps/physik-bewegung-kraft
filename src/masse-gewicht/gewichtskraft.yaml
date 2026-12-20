@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Masse und Gewichtskraft
+description: "Masse und Gewichtskraft unterscheiden und erklären, dass die Gewichtskraft vom Ort abhängt, die Masse nicht."
+competencies: [gewichtskraft]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Masse und Gewichtskraft unterscheiden und erklären, dass die Gewichtskraft vom Ort abhängt.
+          Du kennst die Masse in kg und den Kraftmesser mit dem Kraftpfeil.
+
+          Ein Körper hängt an einem Kraftmesser. Der Pfeil nach unten ist die Kraft, mit der ein Himmelskörper (hier Erde, Mond oder Mars) ihn anzieht. Der Regler „Masse“ stellt die Masse in kg ein, die Auswahl „Ort“ den Himmelskörper. Unter dem Bild stehen die Zahl der N je kg am Ort und die Länge des Pfeils in N.
+          Stelle 5 kg ein und wechsle den Ort. Achte darauf, was sich am Pfeil ändert und was an der Masse. Ändere dann die Masse.
+      - type: vue-component
+        id: gewicht-ausprobieren
+        component: Kraefteplan
+        props:
+          name: Ein Körper hängt an einem Kraftmesser, ein Pfeil nach unten zeigt die Kraft, mit der der Himmelskörper ihn anzieht.
+          art: gewicht
+          masse: 5
+          ort: erde
+          stellbar: [masse, ort]
+          zeigen: [werte]
+        nojs: |
+          Ein Körper von 5 kg hängt an einem Kraftmesser. Auf der Erde (10 N je kg) zeigt der Kraftmesser 50 N, auf dem Mond (1,6 N je kg) 8 N und auf dem Mars (3,7 N je kg) 18,5 N.
+          Die Masse bleibt an allen drei Orten 5 kg. Mit 10 kg ist der Pfeil an jedem Ort doppelt so lang.
+  - type: section
+    id: erklaerung
+    title: Zwei verschiedene Größen
+    blocks:
+      - type: text
+        text: |
+          Die **Masse** eines Körpers hat zwei Wirkungen. Die **Trägheit**: Je größer die Masse ist, desto mehr Kraft braucht es, um sein Tempo zu ändern. Die **Schwere**: Je größer die Masse ist, desto stärker zieht ihn ein Himmelskörper an. Du gibst die Masse in kg an und misst sie mit einer Waage. Sie ist überall gleich: auf der Erde, auf dem Mond und im All.
+          Die **Gewichtskraft** ist die Kraft, mit der ein Himmelskörper einen Körper anzieht. Du gibst sie in N an und misst sie mit einem Kraftmesser. Wie stark der Ort zieht, sagt der **Ortsfaktor** $g$ in N je kg.
+      - type: table
+        caption: Masse und Gewichtskraft
+        header: ["Größe", "Masse", "Gewichtskraft"]
+        rows:
+          - ["Einheit", "kg", "N"]
+          - ["Messgerät", "Waage", "Kraftmesser"]
+          - ["Hängt vom Ort ab?", "nein", "ja"]
+      - type: table
+        caption: Der Ortsfaktor g (gerundet)
+        header: ["Ort", "g in N/kg"]
+        rows:
+          - ["Erde", "10"]
+          - ["Mond", "1,6"]
+          - ["Mars", "3,7"]
+      - type: text
+        text: |
+          Dieselbe Kiste mit 2 kg steht auf dem Mond. Die Balkenwaage vergleicht sie mit Gewichtsstücken. Sie zeigt dort dasselbe wie auf der Erde: 2 kg. Der Kraftmesser zeigt auf dem Mond nur 3,2 N, auf der Erde wären es 20 N.
+      - type: vue-component
+        id: waage-mond
+        component: Messgeraet
+        props:
+          name: Eine Balkenwaage auf dem Mond, auf der einen Seite die Kiste, auf der anderen Gewichtsstücke.
+          art: waage
+          variante: balken
+          wert: 2
+          einheit: kg
+          zeigeWert: true
+        nojs: |
+          Eine Balkenwaage auf dem Mond ist im Gleichgewicht, wenn auf der anderen Seite zwei Gewichtsstücke zu je 1000 g liegen. Die Kiste hat 2 kg, genau wie auf der Erde.
+      - type: vue-component
+        id: kraftmesser-mond
+        component: Messgeraet
+        props:
+          name: Ein Kraftmesser auf dem Mond mit der Kiste von 2 kg.
+          art: kraftmesser
+          wert: 3.2
+          bereich: 5
+          teilung: 0.2
+          zahlen: 1
+          zeigeWert: true
+        nojs: |
+          Ein Kraftmesser auf dem Mond zeigt für die Kiste von 2 kg eine Kraft von 3,2 N.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Im Alltag sagt man „wiegen“ und meint die Masse in kg. In der Physik sind Masse und Gewichtskraft zwei Größen. Eine Federwaage ist ein Kraftmesser, dessen Skala in kg beschriftet ist.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: single-choice
+        id: tom-mond
+        text: "Tom sagt: Auf dem Mond ist alles leichter. Mein Koffer hat auf der Erde 18 kg, dort hat er nur noch etwa 3 kg. Was stimmt an Toms Satz nicht?"
+        options:
+          - text: Es sind nicht 3 kg, sondern 2,88 kg, denn der Mond zieht mit 1,6 N je kg.
+            correct: false
+            info: Mit 1,6 N je kg rechnest du eine Kraft aus, keine Masse.
+          - text: Nichts. Der Mond zieht schwächer, also hat der Koffer dort weniger Masse.
+            correct: false
+            info: Prüfe, ob sich am Koffer selbst etwas ändert, wenn er den Ort wechselt. Was ändert der Ort?
+          - text: Die Masse bleibt 18 kg. Nur die Gewichtskraft des Koffers wird kleiner.
+            correct: true
+            info: Der Ort ändert, wie stark der Koffer angezogen wird, nicht seine Masse.
+          - text: Die Zahl stimmt, aber auf dem Mond muss die Masse in N angegeben werden.
+            correct: false
+            info: Die Einheit ist nicht das Problem. Überlege, ob sich die Masse am Mond ändert.
+        explanation: Die Masse ist an jedem Ort gleich. Der Mond zieht den Koffer schwächer an, also sinkt die Gewichtskraft, nicht die Masse.
+      - type: multiple-choice
+        id: kiste-zum-mars
+        text: Eine Kiste wird von der Erde zum Mars gebracht. Was ändert sich dabei?
+        options:
+          - text: Die Anzeige einer Balkenwaage mit Stücken.
+            correct: false
+            info: Überlege, was die Balkenwaage vergleicht. Kiste und Gewichtsstücke stehen am selben Ort.
+          - text: Die Gewichtskraft der Kiste.
+            correct: true
+            info: Der Mars zieht mit 3,7 N je kg, die Erde mit 10 N je kg.
+          - text: Die Masse der Kiste in kg.
+            correct: false
+            info: Die Masse gehört zur Kiste selbst. Prüfe, ob sich an der Kiste etwas ändert, wenn sie den Ort wechselt.
+          - text: Die Anzeige eines Kraftmessers.
+            correct: true
+            info: Der Kraftmesser zeigt die Gewichtskraft, und die ist am Mars kleiner.
+        explanation: Die Gewichtskraft und die Anzeige des Kraftmessers ändern sich. Die Masse und die Anzeige der Balkenwaage bleiben gleich.
+      - type: matching
+        id: ort-aus-anzeige
+        text: Ein Körper von 3 kg hängt an drei Orten am Kraftmesser. Ordne jeder Anzeige den Ort zu.
+        pairs:
+          - { left: "Der Kraftmesser zeigt 11,1 N", right: Mars }
+          - { left: "Der Kraftmesser zeigt 30 N", right: Erde }
+          - { left: "Der Kraftmesser zeigt 4,8 N", right: Mond }
+        explanation: "Teile jede Anzeige durch 3 kg: 30 N gibt 10 N/kg (Erde), 4,8 N gibt 1,6 (Mond), 11,1 N gibt 3,7 (Mars)."
+      - type: single-choice
+        id: federwaage-mond
+        text: Eine Federwaage mit einer Skala in kg zeigt für einen Obstkorb auf der Erde 2 kg. Sie wird mit dem Korb auf den Mond gebracht. Was zeigt sie dort?
+        options:
+          - text: Wieder 2 kg, denn die Masse des Korbs bleibt auf dem Mond gleich.
+            correct: false
+            info: Prüfe, was die Feder dehnt. Misst sie eine Masse oder eine Kraft?
+          - text: Mehr als 2 kg, denn der Mond zieht den Korb dort stärker an.
+            correct: false
+            info: Vergleiche die N je kg von Mond und Erde in der Tabelle.
+          - text: Weniger als 2 kg, denn der Korb hat auf dem Mond weniger Masse.
+            correct: false
+            info: Die Masse des Korbs ändert sich nicht. Überlege, was sich sonst am Mond ändert.
+          - text: Weniger als 2 kg, denn die Feder misst Kräfte, keine Massen.
+            correct: true
+            info: Die Skala in kg gilt nur auf der Erde. Die Masse des Korbs bleibt gleich, seine Gewichtskraft nicht.
+        explanation: Die Federwaage zeigt die Gewichtskraft in der Skala der Erde. Auf dem Mond ist die Gewichtskraft kleiner, die Masse nicht.

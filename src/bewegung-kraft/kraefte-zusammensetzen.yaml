@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Kräfte zusammensetzen
+description: "Kräfte in einer Linie addieren oder abziehen, das Kräfteparallelogramm zeichnen und das Kräftegleichgewicht erkennen."
+competencies: [kraefte-zusammensetzen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Kräfte auf einen Körper zu einer Gesamtkraft zusammensetzen und erkennen, wann Kräftegleichgewicht herrscht.
+          Du weißt schon: Ein Kraftpfeil zeigt mit der Länge den Betrag in N und mit der Spitze die Richtung.
+
+          Das Seil ist ein Modell für zwei Kräfte an einem Körper: Wir betrachten nur die Seilmitte, an der zwei Mannschaften ziehen. Die Pfeile dort zeigen die Kraft von A nach links und die von B nach rechts. Die Regler „Kraft von A“ und „Kraft von B“ stellen beide ein, der Maßstab unten zeigt die Länge von 100 N. Unter dem Bild steht die Gesamtkraft. Das Lineal unter dem Seil misst den Weg der Seilmitte ab „Start“ (erst in der Übung nötig).
+          Stelle erst verschiedene, dann gleiche Kräfte ein.
+      - type: vue-component
+        id: tauziehen-ausprobieren
+        component: Kraefteplan
+        props:
+          name: Zwei Mannschaften ziehen an einem Seil, an der Seilmitte zeigen zwei Kraftpfeile nach links und nach rechts.
+          art: tauziehen
+          kraftA: 200
+          kraftB: 350
+          stellbar: [kraftA, kraftB]
+          zeigen: [werte, ergebnis]
+        nojs: |
+          Mannschaft A zieht mit 200 N nach links, Mannschaft B mit 350 N nach rechts. Die Gesamtkraft an der Seilmitte ist 150 N nach rechts.
+          Bei zwei gleichen Kräften ist die Gesamtkraft 0 N, es gibt keine Richtung.
+  - type: section
+    id: erklaerung
+    title: Die Gesamtkraft
+    blocks:
+      - type: text
+        text: |
+          Alle Kräfte an einem Körper kannst du durch eine einzige Kraft ersetzen, die **Gesamtkraft** $F_{\text{ges}}$.
+          Zeigen zwei Kräfte in dieselbe Richtung, addierst du die Beträge. Zeigen sie gegeneinander, ziehst du die kleinere von der größeren ab. Die Gesamtkraft zeigt dann wie die größere.
+      - type: table
+        caption: Zwei Kräfte in einer Linie
+        header: ["Die Kräfte", "Die Gesamtkraft"]
+        rows:
+          - ["zeigen in dieselbe Richtung", "Beträge addieren, Richtung bleibt"]
+          - ["zeigen gegeneinander", "Beträge abziehen, Richtung der größeren"]
+          - ["sind gleich groß und zeigen gegeneinander", "0 N, ohne Richtung"]
+      - type: text
+        text: |
+          Beispiel: A zieht mit 250 N nach links, B mit 300 N nach rechts. Auf die Seilmitte wirkt insgesamt eine Kraft von 300 N − 250 N = 50 N nach rechts, nicht von 300 N.
+          Ist die Gesamtkraft 0 N, herrscht **Kräftegleichgewicht**: Die Kräfte heben ihre Wirkung auf, auch wenn jede groß ist.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Die Gesamtkraft ist bei Gegenkräften kleiner als die größere Einzelkraft. Beträge addierst du nur, wenn die Kräfte in dieselbe Richtung zeigen.
+  - type: section
+    id: ausprobieren
+    title: Kräfte im Winkel
+    blocks:
+      - type: text
+        text: |
+          Oft zeigen zwei Kräfte nicht in eine Linie, etwa wenn zwei Kinder einen Schlitten schräg ziehen. Dann zeichnest du ein **Kräfteparallelogramm**: Beide Pfeile starten am Angriffspunkt, gestrichelte Linien ergänzen sie zum Parallelogramm. Seine Diagonale ab dem Angriffspunkt ist die Gesamtkraft.
+          Im Bild liegt ein Raster, ein Kästchen sind 10 N. Die Regler „Winkel“, „Kraft F1“ und „Kraft F2“ stellen den Winkel zwischen den Kräften und ihre Beträge ein. Unter dem Bild steht die Gesamtkraft F.
+          Stelle 0°, 90° und 180° ein und vergleiche F mit F1 und F2. Bei 90° ist das Parallelogramm ein Rechteck. Seine Diagonale misst du am Raster oder rechnest sie mit dem Satz des Pythagoras.
+      - type: vue-component
+        id: parallelogramm-ausprobieren
+        component: Kraefteplan
+        props:
+          name: Zwei Kräfte greifen an einem Punkt an, ein Raster zeigt das Kräfteparallelogramm und die Gesamtkraft als Diagonale.
+          art: parallelogramm
+          kraftA: 20
+          kraftB: 30
+          winkel: 90
+          stellbar: [winkel, kraftA, kraftB]
+          zeigen: [werte, ergebnis, raster]
+        nojs: |
+          Zwei Kräfte, F1 = 20 N und F2 = 30 N, bilden einen Winkel von 90°. Das Parallelogramm ist ein Rechteck, seine Diagonale ist die Gesamtkraft: F = 36,1 N.
+          Bei 0° ist F = 50 N (die Summe), bei 180° ist F = 10 N (die Differenz).
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: gesamtkraft-ablesen
+        component: KraefteAufgabe
+        props:
+          art: ergebnis
+          frage: Mehrere Kräfte ziehen in einer Linie an einem Körper. Gib die Gesamtkraft nach Betrag und Richtung an. Nach „Prüfen“ läuft der Körper los.
+        examples:
+          accepted:
+            - { answer: 20, seed: 1 }
+            - { answer: 40, seed: 2 }
+          rejected:
+            - { answer: -20, seed: 1 }
+            - { answer: -40, seed: 2 }
+      - type: single-choice
+        id: moegliche-gesamtkraft
+        text: Zwei Kräfte mit 30 N und 40 N greifen an einem Körper an. Der Winkel zwischen ihnen kann beliebig sein. Welche Aussage über die Gesamtkraft stimmt?
+        options:
+          - text: Sie beträgt immer 70 N, weil sich die Beträge addieren.
+            correct: false
+            info: Beträge addierst du nur, wenn beide Kräfte in dieselbe Richtung zeigen. Was gilt bei anderen Winkeln?
+          - text: Sie kann 50 N betragen, wenn die Kräfte im rechten Winkel stehen.
+            correct: true
+            info: Zwischen den Grenzfällen bei 0° und 180° liegen alle anderen Winkel.
+          - text: Sie kann 5 N betragen, wenn die Kräfte fast gegeneinander zeigen.
+            correct: false
+            info: Am kleinsten wird die Gesamtkraft bei genau entgegengesetzten Kräften. Wie groß ist sie dann?
+          - text: Sie kann 0 N betragen, wenn die Kräfte genau gegeneinander zeigen.
+            correct: false
+            info: Aufheben können sich nur gleich große Kräfte, die gegeneinander zeigen. Hier sind die Beträge verschieden.
+        explanation: Die Gesamtkraft liegt zwischen der Differenz (10 N bei 180°) und der Summe (70 N bei 0°). Bei 90° sind es 50 N.
+      - type: vue-component
+        id: fehlende-kraft
+        component: KraefteAufgabe
+        props:
+          art: gleichgewicht
+          frage: Der Körper ruht. Eine Kraft ist nur gestrichelt gezeichnet, ihre Richtung ist bekannt. Wie groß ist sie?
+        examples:
+          accepted:
+            - { answer: 20, seed: 1 }
+            - { answer: 40, seed: 2 }
+          rejected:
+            - { answer: 0, seed: 1 }
+            - { answer: 30, seed: 1 }
+      - type: vue-component
+        id: gesamtkraft-im-winkel
+        component: KraefteAufgabe
+        props:
+          art: parallelogramm
+          frage: Zwei Kräfte greifen im rechten Winkel an einem Körper an. Wie groß ist die Gesamtkraft?
+        examples:
+          accepted:
+            - { answer: 25, seed: 1 }
+            - { answer: 130, seed: 2 }
+          rejected:
+            - { answer: 35, seed: 1 }
+            - { answer: 140, seed: 2 }
+      - type: generated
+        id: vierte-kraft
+        given:
+          a: { int: [30, 80], step: 10 }
+          b: { int: [20, 70], step: 10 }
+          c: { int: [10, 60], step: 10 }
+        where:
+          - "a + b - c >= 20"
+          - "a + b - c <= 120"
+        task:
+          text: "Ein Wagen ruht auf ebenem Boden, Reibung lassen wir weg. Zwei Kinder ziehen ihn nach rechts, mit {{a}} N und mit {{b}} N. Ein drittes Kind zieht mit {{c}} N nach links. Mit welcher Kraft muss ein viertes Kind nach links ziehen, damit der Wagen weiter ruht?"
+        answer: { value: "a + b - c", compare: { number: { format: integer, unit: "N" } } }
+        mistakes:
+          - value: "a + b + c"
+            message: Du hast alle Beträge addiert. Kräfte, die nach links zeigen, wirken gegen die Kräfte nach rechts.
+          - value: "a + b"
+            message: Du hast das dritte Kind vergessen. Es zieht schon nach links und gleicht einen Teil aus.
+        hint: Im Gleichgewicht ist die Summe der Kräfte nach links so groß wie die Summe der Kräfte nach rechts.
+        steps:
+          - '$F_4 = {{a}}\ \text{N} + {{b}}\ \text{N} - {{c}}\ \text{N} = {{answer}}\ \text{N}$'
