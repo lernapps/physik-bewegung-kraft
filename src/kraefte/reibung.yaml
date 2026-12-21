@@ -65,7 +65,7 @@ blocks:
           boden: holz
           masse: 4
           zug: 5
-          massstab: 10
+          massstab: 20
           stellbar: [zug, boden, masse]
           zeigen: [werte, ergebnis, bewegung, massstab]
         nojs: |

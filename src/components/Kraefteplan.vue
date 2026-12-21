@@ -424,10 +424,10 @@ const hatLos = computed(() => zg("bewegung") && (props.art === "tauziehen" || pr
         <path :d="pfeilPfad(160, paar.y, L(kraftA), 0)" class="pfeil" />
         <path :d="pfeilPfad(160, paar.y, -L(kraftA), 0)" class="pfeil" />
         <circle cx="160" :cy="paar.y" r="3" class="punkt" />
-        <text x="156" y="38" text-anchor="end" class="klein">Kraft auf A</text>
-        <text x="164" y="38" text-anchor="start" class="klein">Kraft auf B</text>
-        <text x="156" y="51" text-anchor="end" class="klein">von B{{ zg("werte") ? ": " + newton(kraftA) : "" }}</text>
-        <text x="164" y="51" text-anchor="start" class="klein">
+        <text x="156" y="36" text-anchor="end" class="klein">Kraft auf A</text>
+        <text x="164" y="36" text-anchor="start" class="klein">Kraft auf B</text>
+        <text x="156" y="53" text-anchor="end" class="klein">von B{{ zg("werte") ? ": " + newton(kraftA) : "" }}</text>
+        <text x="164" y="53" text-anchor="start" class="klein">
           von A{{ zg("werte") ? ": " + newton(kraftA) : "" }}
         </text>
       </g>
@@ -568,7 +568,7 @@ const hatLos = computed(() => zg("bewegung") && (props.art === "tauziehen" || pr
         <text v-if="zug > 0" :x="reibung.x + 18" y="100" class="klein">
           Z{{ zg("werte") ? " = " + zahl(zug) + " N" : "" }}
         </text>
-        <text v-if="reibung.reib > 0" :x="reibung.x - L(reibung.reib) - 4" y="137" text-anchor="end" class="klein">
+        <text v-if="reibung.reib > 0" :x="reibung.x - 8" y="140" text-anchor="end" class="klein">
           R{{ zg("werte") ? " = " + zahl(reibung.reib) + " N" : "" }}
         </text>
       </g>
