@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: explore
+phase: plan
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -93,8 +93,9 @@ In: alle Übungen aus Issue #2 und was der fremde Laientest neu meldet; Einführ
 - [x] Write under "Notes" the didactic approach per competency and the scope (in, out, data range).
 - [x] The increment needs a kind of content the guide does not cover (a new page structure, screen, component or kind
       of exercise): load skills `lernapps-explainer-design` and `lernapps-exercise-patterns`. Else skip this task.
-- [ ] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
+- [x] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
       scope, every "(guess)", the sources and what is unchecked. Stop and wait. Changes: change them, then ask again.
+      Creator: Ja, weiter zum Plan. Zweiter naiver Löser je Familie, jeder einzeln ≥ 70 % falsch. Jede Falle muss die Seite vorher lehren, sonst kurzen Block ergänzen oder Falle streichen. Lichtschranke als Zeigeruhr ok, ein Satz: echte haben oft Ziffernanzeige. 360-px-Skript über 67 Seeds: als Fund für lernapps/tooling melden, wenn allgemein tauglich. (Orchestrator)
 
 ### Answers
 
@@ -115,24 +116,33 @@ Der Orchestrator spricht für den Owner (Auftrag Runde 2, Epic lernapps/apps#376
 
 ### Tasks
 
-- [ ] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
+- [x] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
       order, one call each: `npx --no -- lernapps plan add --at slices "<task>"`. Say in each which sub-agent may
       write it in parallel, if any.
-- [ ] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
+- [x] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
       `lernapps-explainer-design` says, and say why the guide's patterns do not fit.
-- [ ] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
-- [ ] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
+- [x] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
+- [x] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
       what is new. At most 2 questions.
 - [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
 
 ### Content method
 
-<!-- One line each: the guide's patterns, figures and components used, and where; anything new, what it does and
-cannot. Something new goes into the guide in the slice that adds it. -->
-<!-- An explainer: per figure, model and component its learning action in two to four sentences
-(`explainer-representation-explained`); per page its prerequisites the app does not practise, and which get a recap
-page, which a link. -->
+Muster des Leitfadens bleiben (Ablesen `MessgeraetAufgabe`, Vorhersage-Bühne, Diagramm lesen, Pfeile setzen, Kraftwandler, Rechnen mit Einheit). Neu ist nur, was eine Aufgabe zusätzlich verlangt; keine neue Komponente.
+
+- **Einführung je Komponente** (neu im Leitfaden): beim ersten Einsatz ein Text vor der Komponente: (1) Szene in zwei, drei Sätzen, (2) was man sieht, (3) was man bedient. Später nur noch (3), mit denselben Wörtern.
+- **Stoppuhr** (strecke-zeit): Zeigeruhr mit Minutenzähler; Aufgabe zeigt zwei Stände (Start, Stopp). Die Seite zeigt vorher an einem Beispiel den Minutenübertrag (1 min 5 s − 50 s = 15 s). Lernaktion: Dauer = Stopp minus Start, in Sekunden.
+- **Maßband** (strecke-zeit): Gegenstand beginnt bei einem krummen Wert. Die Seite sagt vorher „Länge = Ende minus Anfang“ (schon da) und zeigt einen krummen Anfang.
+- **Spur** (strecke-zeit, geschwindigkeit): Takt 0,2 s bis 2 s; die Seite zeigt vorher: 5 Punkte sind 4 Abstände.
+- **Balkenwaage** (masse): Wägestücke auch auf der Seite des Körpers; die Seite zeigt vorher ein Beispiel „links Körper + 50 g, rechts 200 g“.
+- **Kraftmesser** (kraft-darstellen): Zeiger steht ohne Last nicht auf 0; die Seite lehrt den Nullpunkt schon (`nullpunkt`), ergänzt „sonst abziehen“.
+- **Lichtschranke** (geschwindigkeit-berechnen): zwei Zeigeruhren; ein Satz: echte Lichtschranken zeigen oft Ziffern.
+- **Rechnen** (geschwindigkeit-berechnen, beschleunigung): Werte aus Spur oder Zeichnung; Fälle mit zwei Abschnitten, Zuglänge im Tunnel, Anfangstempo; `mistakes` je Falle.
+- **Hebel, Wippe** (hebel, goldene-regel): Werte an der Skala; zwei Lasten auf einer Seite; Kraft nicht am Ende.
+- **Flaschenzug** (rollen-flaschenzug, goldene-regel): die Zahl der tragenden Seile nur in der Zeichnung; freies Ende oben oder unten; die Seite zeigt beides vorher.
+- **Tauziehen** (kraefte-zusammensetzen): Pfeile ohne Zahl, Maßstab an der Zeichnung, mehrere Kräfte je Seite.
+- **Prüfung**: je Generator der alte naive Löser und ein Dreisatz-Löser, jeder einzeln ≥ 70 % falsch über Seeds 1 bis 67; Skript prüft Überlappung der Beschriftungen bei 360 px über 67 Seeds; fremder Laientest je Kapitel.
 
 ## Code
 
@@ -153,7 +163,15 @@ page, which a link. -->
       skill `lernapps-explainer` names for this app's content.
 - [ ] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-<!-- tasks: slices: one per competency, as written in Plan -->
+- [ ] Musterseite messen/strecke-zeit (ich selbst): Einführung von Messgeraet und Bewegungsbuehne mit Geschichte; stoppuhr ohne Digitalanzeige, Dauer aus Start- und Stoppstand über die Minute; massband mit krummem Anfang; spur-strecke und spur-zeit mit Takt ≠ 1 s (Abstände zählen); strich-wert; zweiter naiver Löser (Dreisatz) je Generator; Seite lehrt jede Falle vorher; Skript für Überlappung bei 360 px über 67 Seeds
+- [ ] Fremder Laientest und Fachcheck auf der Musterseite (zwei Sub-Agenten), Funde in .vibe/laientest.md Runde 2, beheben
+- [ ] Messgeraet für die übrigen Seiten (ich selbst, vor den Sub-Agenten): messen/masse (Balkenwaage mit Wägestücken auf beiden Seiten, waage-strich, kaese-aepfel), kraftmesser mit verschobenem Nullpunkt (kraefte/kraft-darstellen lehrt ihn), Lichtschranke mit Zeigeruhren und dem Satz zur Ziffernanzeige (geschwindigkeit-berechnen)
+- [ ] Sub-Agent B (Worktree, Dateien: BuehneAufgabe.*, DiagrammAufgabe.*, Diagramm.vue, test/naiv/geschwindigkeit.ts, fall-wurf.ts, Seiten geschwindigkeit/*, darstellen/*, fall-wurf/*): spuren-vergleichen, tempo-lesen, laeufer-vergleichen, v-aus-km-und-min, weg-aus-v-und-t, zeit-im-tunnel, weg-ablesen, tempo-ablesen, beschleunigung-lesen, -berechnen, -kmh schwerer; Einführung Diagramm mit Geschichte
+- [ ] Sub-Agent C (Worktree, Dateien: Kraftwandler.vue, KraftwandlerAufgabe.*, WandlerRechnung.ts, test/naiv/umformen.ts, Seiten umformen/*): wippe-platz, hebel-kraft, brecheisen-kraft, hebel-weg, seilweg-lesen, seilweg-berechnen, zugkraft-aus-seilen, seile-noetig schwerer; Einführung Kraftwandler mit Geschichte; keine Überlappung bei 360 px
+- [ ] Sub-Agent D (Worktree, Dateien: Kraefteplan.vue, KraefteAufgabe.*, Kraefte.ts, test/naiv/bewegung-kraft.ts, kraefte.ts, Seiten bewegung-kraft/*, kraefte/kraft-wirkungen.yaml, reibung.yaml, wechselwirkungsprinzip.yaml): gesamtkraft-ablesen, fehlende-kraft, vierte-kraft schwerer (Pfeillänge und Maßstab); Einführung Kraefteplan mit Geschichte; keine Überlappung bei 360 px
+- [ ] Zusammenführen (ich): Zweige B, C, D mergen; Liste je Komponente im Leitfaden (Name, Bedienung, Begriffe, Beschriftung, Seite der Einführung); alle Seiten abgleichen; Ungenutztes (Legende, Regler, Größe, Begriff) entfernen; alter localStorage-Stand bricht keine Seite
+- [ ] Fremder Laientest und Fachcheck je Kapitel auf den überarbeiteten Seiten, Funde in .vibe/laientest.md Runde 2, beheben; Rest je Aufgabe begründen
+<!-- tasks: slices (8 added): one per competency, as written in Plan -->
 - [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
 - [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
 - [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
