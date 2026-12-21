@@ -97,3 +97,43 @@ Behoben:
 
 Weiter offen und dem Owner zur Entscheidung vorgelegt: Ablese- und Rechenaufgaben, die den Baustein selbst prüfen (siehe Tabelle
 oben). Überlappungen einzelner Beschriftungen bei 360 px im Kräfteplan und im Kraftwandler (`seile-noetig`, `seilweg-lesen`).
+
+## Runde 2 (Auftrag Runde 2, Epic lernapps/apps#376, Issue #2)
+
+Prüfer: frische Sub-Agenten ohne Kontext. Der Laie bekam nur Adresse, Klassenstufe, Vorwissen und die Brief-Vorlage
+`lernapps-learner-check/references/page.md` (dazu: zuerst nur den Abschnitt „Übung“ lösen, Aufgaben 1 bis 5). Der
+Fachprüfer bekam die Vorlage `subject.md`. Keine Lösungen, keine Absicht.
+
+### Musterseite `messen/strecke-zeit` (nach dem Umbau)
+
+**Laientest, ohne die Seite gelöst:** alle Übungen. `massband-lesen` 1–5, `stoppuhr-lesen` 1–5 (Zeiger auf die Sekunde
+genau abgelesen), `zeiger-ohne-minuten`, `strich-wert` 1–5, `spur-strecke`, `spur-zeit`. Die Fallen (Minute als 100 s,
+Strich durch Zahl der Striche, Punkte statt Abstände, Anfang vergessen) fing nur die Rückmeldung.
+
+**Behoben:**
+- Eingabe mit Einheit („0,13 m“) galt als leer: alle Zahlenfelder lesen jetzt Einheit, Plus, „−“ und Komma.
+- Erklärung: „keine Ziffern“ → „keine Ziffernanzeige, sie hat Zeiger“; woher „205 − 50“ kommt, steht jetzt da;
+  Umrechnen 38 cm = 0,38 m als Beispiel; ungenutzte Zeilen „1 km = 1000 m“, „1 h = 60 min“ gestrichen; „Merke“ kürzer,
+  ohne Wiederholung.
+- Stoppuhr zum Ausprobieren: beginnt bei 0, Regler in Sekunden („Zeit: 95 s“) statt „1:35,4 min:s“, Minutenzähler 0 bis
+  10 min (vorher 0 bis 30, eine Minute kaum zu sehen), die Uhr läuft nicht über das Ende des Reglers.
+- Maßband zum Ausprobieren: ohne die Zeile „Der Gegenstand reicht von … bis …“, Lernende lesen selbst an der Skala ab.
+- Bewegungsspur: „4 m/s“ (Klasse 5 kennt m/s nicht) → „in jeder Sekunde 4 m weit“; „Sage vorher“ ohne Feld → „Überlege
+  vorher“; „über jedem Punkt steht die Zeit“ → „über den Punkten stehen die Zeiten“.
+- Lösungsschritt `strich-wert` ohne „1 Striche“.
+
+**Fachcheck, behoben:** Rückmeldung zu `spur-zeit` nannte für 2,5 s „Zeit am fünften Punkt“ (falsch, dort sind 2 s);
+Stoppuhr-Kontext „Spielzeugauto, drei Minuten“ → Runde um den Sportplatz; Option „1 min 03 s“ (keine Fehlvorstellung) →
+„23 min 0 s“ (Zahlen am Rand für Minuten gehalten); `strich-wert` steht jetzt vor `massband-lesen` (Teilfertigkeit zuerst).
+
+**Weiter offen, an Sub-Agent B gemeldet (Komponente `Bewegungsbuehne`):** Bei kurzem Takt fehlen Zeitmarken und stehen
+gestaffelt, nicht über ihrem Punkt; im Standbild verdeckt das Auto den ersten Punkt; Meterskala nur mit Zahlen, ohne
+kleine Striche.
+
+**Rest mit Begründung (ohne die Seite lösbar):**
+
+| Aufgabe | Warum sie bleibt |
+|---|---|
+| `massband-lesen`, `stoppuhr-lesen`, `strich-wert` | Der Baustein ist „Strecken und Zeiten messen“: Ablesen und Umrechnen selbst. Wer Lineal, Uhr und 1 min = 60 s sicher kann, hat den Baustein schon. Jede Aufgabe verlangt zwei Ablesungen und einen Unterschied, über eine Minute oder einen Strich ohne Zahl; die naiven Löser (Ende ablesen, nicht umrechnen, Zaunpfahl, Minute = 100 s, nur Stopp, nur Sekundenzeiger) liegen je ≥ 70 % falsch. |
+| `zeiger-ohne-minuten` | Prüft, dass der Zeiger nur die Sekunden zeigt. Ein Kind, das nur die Digitalanzeige kennt, scheitert hier; ein Erwachsener nicht. |
+| `spur-strecke`, `spur-zeit` | Brauchen die Zeichnung (Orte an der Meterskala, Takt aus dem Text). Die Falle „Punkte statt Abstände“ ist die Fehlvorstellung der Stufe; ein LLM-Laie löst sie durch Nachdenken. |
