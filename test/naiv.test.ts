@@ -14,8 +14,9 @@ import type { Naiv, Wert } from "./naiv/typ.ts";
 const dateien = import.meta.glob(["./naiv/*.ts", "!./naiv/_*.ts", "!./naiv/typ.ts"], {
   eager: true,
   import: "default",
-}) as Record<string, Record<string, Naiv>>;
-const NAIV: Record<string, Naiv> = Object.assign({}, ...Object.values(dateien));
+}) as Record<string, Record<string, Naiv | Naiv[]>>;
+// Ein Block kann mehrere naive Löser haben (Alltagsregel, Dreisatz …); jeder muss für sich meistens falsch liegen.
+const NAIV: Record<string, Naiv | Naiv[]> = Object.assign({}, ...Object.values(dateien));
 
 const SCHWELLE = 0.7;
 const SEEDS = Array.from({ length: 67 }, (_, i) => i + 1);
@@ -56,20 +57,23 @@ test("jeder generated-Block hat einen naiven Löser", () => {
 });
 
 for (const block of alle) {
-  const naiv = NAIV[block.id as string];
-  if (naiv === undefined) continue;
-  test(`naiver Löser liegt bei ${String(block.id)} meistens falsch`, () => {
-    let falsch = 0;
-    for (const seed of SEEDS) {
-      const task = generate(
-        block as unknown as Parameters<typeof generate>[0],
-        seed,
-        daten as unknown as Parameters<typeof generate>[2],
-      );
-      const richtig = einfach(task.answer);
-      const werte = einfach(task.values) as Record<string, Wert>;
-      if (naiv(werte) !== richtig) falsch++;
-    }
-    expect(falsch / SEEDS.length).toBeGreaterThanOrEqual(SCHWELLE);
+  const eintrag = NAIV[block.id as string];
+  if (eintrag === undefined) continue;
+  const loeser = Array.isArray(eintrag) ? eintrag : [eintrag];
+  loeser.forEach((naiv, nr) => {
+    test(`naiver Löser ${nr + 1} liegt bei ${String(block.id)} meistens falsch`, () => {
+      let falsch = 0;
+      for (const seed of SEEDS) {
+        const task = generate(
+          block as unknown as Parameters<typeof generate>[0],
+          seed,
+          daten as unknown as Parameters<typeof generate>[2],
+        );
+        const richtig = einfach(task.answer);
+        const werte = einfach(task.values) as Record<string, Wert>;
+        if (naiv(werte) !== richtig) falsch++;
+      }
+      expect(falsch / SEEDS.length).toBeGreaterThanOrEqual(SCHWELLE);
+    });
   });
 }

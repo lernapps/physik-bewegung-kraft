@@ -8,7 +8,7 @@ phase: code
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
-failedChecks: {}
+failedChecks: { checks-pass: 1 }
 ---
 
 # Increment: runde-2
@@ -159,10 +159,10 @@ Muster des Leitfadens bleiben (Ablesen `MessgeraetAufgabe`, Vorhersage-Bühne, D
 - [x] (skipped: Branch runde-2 ab origin/main nach Auftrag des Orchestrators; Plan darauf committet) `git switch -c increment/<NN>-<short name>` from `main`. Commit this plan on it.
 - [x] Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
       findings before any content. The update replaces the `lernapps-*` skills: read again those you use.
-- [ ] Load skill `lernapps-explainer` and the content guide.
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+- [x] Load skill `lernapps-explainer` and the content guide.
+- [x] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
       skill `lernapps-explainer` names for this app's content.
-- [ ] Decide whether the app needs `scope`, as "`scope`" in
+- [x] (skipped: Entscheidung aus Plan 01 gilt: kein scope (keine open-task, kein eigenes Material); Runde 2 ändert daran nichts) Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
 - [ ] Musterseite messen/strecke-zeit (ich selbst): Einführung von Messgeraet und Bewegungsbuehne mit Geschichte; stoppuhr ohne Digitalanzeige, Dauer aus Start- und Stoppstand über die Minute; massband mit krummem Anfang; spur-strecke und spur-zeit mit Takt ≠ 1 s (Abstände zählen); strich-wert; zweiter naiver Löser (Dreisatz) je Generator; Seite lehrt jede Falle vorher; Skript für Überlappung bei 360 px über 67 Seeds
 - [ ] Fremder Laientest und Fachcheck auf der Musterseite (zwei Sub-Agenten), Funde in .vibe/laientest.md Runde 2, beheben

@@ -35,6 +35,8 @@ const props = defineProps<{
   abspielen?: number;
   /** Blendet „Start“, „Stopp“ und „Los“ aus; die Aufgaben tun das und spielen selbst ab. */
   ohneKnopf?: boolean;
+  /** Stoppuhr: der Minutenzähler ist verdeckt, nur das Zifferblatt ist zu sehen. */
+  ohneMinuten?: boolean;
 }>();
 
 const W = 320;
@@ -358,7 +360,7 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
       </g>
       <text x="160" y="140" text-anchor="middle" class="klein">s</text>
       <!-- Minutenzähler: springt jede volle Minute ein Strich weiter (0 bis 30 min) -->
-      <g v-if="!zeigeWert">
+      <g v-if="!zeigeWert && !ohneMinuten">
         <line x1="40" y1="226" x2="280" y2="226" class="strich" />
         <g v-for="m in 31" :key="m">
           <line

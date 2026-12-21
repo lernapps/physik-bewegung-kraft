@@ -19,6 +19,11 @@ const props = defineProps<{
 const emit = defineEmits<{ answer: [number | undefined] }>();
 
 const task = computed(() => generate(props.seed, props));
+// Stoppuhr: zwei Bilder derselben Uhr, beim Start und beim Stopp
+const uhren = computed(() => [
+  { text: "Beim Start", wert: task.value.geraet.start },
+  { text: "Beim Stopp", wert: task.value.geraet.wert },
+]);
 const text = ref("");
 const abspielen = ref(0);
 // nach „Prüfen“ läuft der Vorgang in Echtzeit ab
@@ -38,7 +43,20 @@ function eingabe(e: Event): void {
 <template>
   <div class="messgeraet-aufgabe">
     <p>{{ frage }}</p>
+    <div v-if="task.geraet.start >= 0" class="zwei-uhren">
+      <figure v-for="u in uhren" :key="u.text" class="uhr">
+        <figcaption>{{ u.text }}</figcaption>
+        <Messgeraet
+          :name="`${task.geraet.name} ${u.text}.`"
+          art="stoppuhr"
+          :wert="u.wert"
+          :bereich="task.geraet.bereich"
+          ohne-knopf
+        />
+      </figure>
+    </div>
     <Messgeraet
+      v-else
       :name="task.geraet.name"
       :art="task.geraet.art"
       :wert="task.geraet.wert"
@@ -65,6 +83,17 @@ function eingabe(e: Event): void {
 .messgeraet-aufgabe {
   display: grid;
   gap: 0.75rem;
+}
+.zwei-uhren {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+.uhr {
+  margin: 0;
+}
+.uhr figcaption {
+  font-weight: 600;
 }
 .zahl {
   display: grid;

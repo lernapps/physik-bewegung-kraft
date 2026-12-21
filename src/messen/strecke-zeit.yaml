@@ -11,7 +11,9 @@ blocks:
         text: |
           Nach dieser Seite kannst du Strecken und Zeiten messen und in passenden Einheiten angeben.
 
-          Hier siehst du ein Maßband in Zentimetern (cm). Ein Gegenstand liegt daran, er beginnt nicht bei 0. Der Regler „Ende des Gegenstands“ schiebt sein rechtes Ende, der Anfang bleibt stehen. Unter dem Band steht, von wo bis wo der Gegenstand reicht. Schiebe den Regler. Wie lang ist der Gegenstand jedes Mal?
+          Stell dir vor, deine Klasse lässt Spielzeugautos über den Schulflur rollen. Wer gewinnt, soll nicht das Gefühl entscheiden. Darum messt ihr: die Strecke mit einem Maßband, die Zeit mit einer Stoppuhr.
+
+          Hier siehst du ein Stück Maßband in Zentimetern (cm). Darüber liegt ein Gegenstand, der nicht bei 0 beginnt. Der Regler „Ende des Gegenstands“ schiebt sein rechtes Ende, der Anfang bleibt stehen. Unter dem Band steht, von wo bis wo der Gegenstand reicht. Schiebe den Regler. Wie lang ist der Gegenstand jedes Mal?
       - type: vue-component
         id: massband-ausprobieren
         component: Messgeraet
@@ -36,6 +38,8 @@ blocks:
       - type: text
         text: |
           Eine **Strecke** misst du in Metern (m), Zentimetern (cm) oder Millimetern (mm). Beginnt der Gegenstand bei 23 cm und endet bei 61 cm, ist er $61 - 23 = 38$ cm lang. Die Länge ist der Unterschied zwischen Ende und Anfang.
+
+          Nicht jeder Strich hat eine Zahl. Den Wert eines Strichs rechnest du aus. Auf dem Maßband oben stehen die Zahlen alle 5 cm, dazwischen liegen 4 Striche. Vier Striche teilen die 5 cm in **5** gleiche Stücke, ein Strich ist also $5\ \text{cm} : 5 = 1$ cm wert. Es gibt immer ein Stück mehr als Striche. Auf einem anderen Maßband mit Zahlen alle 2 cm und 3 Strichen dazwischen ist ein Strich $2\ \text{cm} : 4 = 0{,}5$ cm wert.
       - type: table
         caption: Einheiten für Strecke und Zeit
         header: ["Größe", "Umrechnung"]
@@ -47,42 +51,44 @@ blocks:
           - ["Zeit", "1 h = 60 min"]
       - type: text
         text: |
-          Den Wert eines Strichs rechnest du aus. Nimm zwei Zahlen nebeneinander, zum Beispiel 10 cm und 11 cm, und zähle die Striche dazwischen, hier 9. Neun Striche teilen die Strecke in 10 gleiche Stücke, ein Strich ist also $1\ \text{cm} : 10 = 1\ \text{mm}$ wert. Es gibt immer ein Stück mehr als Striche.
-      - type: text
-        text: |
-          Eine **Zeit** misst du in Sekunden (s) und Minuten (min). Die Stoppuhr zeigt „1:35,4“. Das heißt 1 min, 35 s und 4 Zehntelsekunden. In Sekunden sind das $60 + 35 + 0{,}4 = 95{,}4$ s.
+          Eine **Zeit** misst du in Sekunden (s) und Minuten (min). Unsere Stoppuhr hat keine Ziffern. Der große **Sekundenzeiger** macht in 60 s eine Runde, die Zahlen am Rand sind Sekunden. Darunter zählt der **Minutenzähler** die vollen Minuten: Sein Dreieck springt nach jeder Runde einen Strich weiter.
+
+          Eine **Dauer** ist wie eine Länge ein Unterschied: Stand beim Stopp minus Stand beim Start. Steht die Uhr beim Start auf 0 min 50 s und beim Stopp auf 2 min 5 s, rechnest du beide erst in Sekunden um: 50 s und $2 \cdot 60 + 5 = 125$ s. Die Dauer ist $125 - 50 = 75$ s. Rechnest du „205 − 50“, zählst du die Minute als 100 Sekunden.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
-              Die Zahl am Ende des Gegenstands ist nicht seine Länge, wenn das Band nicht bei 0 beginnt. Eine Minute hat 60 Sekunden, nicht 100. Der Zeiger der Stoppuhr zeigt nur die Sekunden der laufenden Minute.
+              Länge = Ende minus Anfang, Dauer = Stopp minus Start. Eine Minute hat 60 Sekunden, nicht 100: Rechne Minuten erst in Sekunden um, dann ziehe ab. Ein Strich ohne Zahl ist der Abstand zweier Zahlen geteilt durch die Zahl der Stücke.
   - type: section
     id: ausprobieren
-    title: Stoppuhr und Spur
+    title: Stoppuhr und Bewegungsspur
     blocks:
       - type: text
         text: |
-          Die Stoppuhr hat Zeiger und Digitalanzeige. Der Zeiger macht in 60 s eine Runde, die Zahlen am Rand sind Sekunden. Die Minuten stehen nur in der Digitalanzeige. Der Regler „Zeit“ stellt eine Zeit ein, „Start“, „Stopp“ und „Auf 0 stellen“ steuern die Uhr. Stelle erst 1:35,4 ein und sieh nach, wo der Zeiger steht. Stelle dann 2:35,4 ein. Was bleibt gleich, was ändert sich?
+          Die Stoppuhr unten hat einen Sekundenzeiger und einen Minutenzähler. „Start“ lässt sie laufen, „Stopp“ hält sie an, „Auf 0 stellen“ setzt sie zurück. Der Regler „Zeit“ stellt eine Zeit direkt ein. Stelle 1:35,4 ein: Wo steht der Zeiger, wo der Minutenzähler? Stelle dann 2:35,4 ein. Was bleibt gleich, was ändert sich?
       - type: vue-component
         id: stoppuhr-ausprobieren
         component: Messgeraet
         props:
-          name: Eine Stoppuhr mit Zeiger und Digitalanzeige für Minuten, Sekunden und Zehntelsekunden.
+          name: Eine Stoppuhr mit Sekundenzeiger und Minutenzähler, ohne Ziffern.
           art: stoppuhr
           wert: 95.4
-          zeigeWert: true
           stellbar: true
         nojs: |
-          Eine Stoppuhr zeigt 1:35,4. Das sind 1 min, 35 s und 4 Zehntelsekunden, zusammen 95,4 s.
+          Eine Stoppuhr ohne Ziffern. Der Sekundenzeiger steht kurz nach 35 s, der Minutenzähler auf 1 min. Zusammen sind das 1 min 35,4 s, also 95,4 s.
       - type: text
         text: |
-          Eine Kamera blitzt in gleichen Zeitabständen, so misst man Bewegungen. Jeder Punkt zeigt, wo ein Auto bei einem Blitz war. Alle Punkte zusammen heißen **Bewegungsspur**. Unter jedem Punkt steht die Zeit. Der Regler „Takt“ stellt ein, wie viele Sekunden zwischen zwei Blitzen vergehen. Das Auto fährt mit 4 m/s. Sage vorher, wie weit die Punkte bei einem Takt von 2 s auseinander liegen, und stelle ihn dann ein.
+          Stell dir vor, ein Auto fährt nachts an einer Kamera vorbei. Die Kamera blitzt in gleichen Zeitabständen und hält bei jedem Blitz fest, wo das Auto gerade ist. Alle Punkte zusammen heißen **Bewegungsspur**. Die Zeit zwischen zwei Blitzen heißt **Takt**.
+
+          Unter der Spur liegt eine Meterskala, über jedem Punkt steht die Zeit des Blitzes. Der Regler „Takt“ stellt ein, wie viele Sekunden zwischen zwei Blitzen vergehen. Das Auto fährt mit 4 m/s. Sage vorher, wie weit die Punkte bei einem Takt von 2 s auseinander liegen, und stelle ihn dann ein.
+
+          Zähle beim Ablesen die Abstände, nicht die Punkte: Vom ersten bis zum fünften Punkt sind es **4** Takte. Bei einem Takt von 1 s sind das 4 s, nicht 5 s.
       - type: vue-component
         id: spur-ausprobieren
         component: Bewegungsbuehne
         props:
-          name: Ein Auto fährt von links nach rechts, die Kamera setzt Punkte mit Zeit und Meterskala.
+          name: Ein Auto fährt von links nach rechts, die Kamera setzt Punkte mit Zeit über einer Meterskala.
           art: boden
           form: auto
           boden: ohne
@@ -94,8 +100,8 @@ blocks:
           stellbar: [takt]
           zeigen: [zeiten, lineal]
         nojs: |
-          Ein Auto fährt nach rechts. Die Kamera blitzt alle 1 s. Die Punkte liegen bei 0 m, 4 m, 8 m, 12 m und so weiter, unter ihnen stehen die Zeiten 0 s, 1 s, 2 s und so weiter.
-          Bei einem Takt von 2 s liegen die Punkte bei 0 m, 8 m, 16 m. Die Strecke zwischen zwei Punkten ist der Unterschied ihrer Orte.
+          Ein Auto fährt nach rechts. Die Kamera blitzt alle 1 s. Die Punkte liegen bei 0 m, 4 m, 8 m, 12 m und so weiter, über ihnen stehen die Zeiten 0 s, 1 s, 2 s und so weiter.
+          Bei einem Takt von 2 s liegen die Punkte bei 0 m, 8 m, 16 m. Vom ersten bis zum fünften Punkt vergehen 4 Takte.
   - type: section
     id: uebung
     title: Übung
@@ -108,108 +114,116 @@ blocks:
           frage: Wie lang ist der Gegenstand am Maßband? Rechne in die Einheit um, die über dem Eingabefeld steht.
         examples:
           accepted:
-            - { answer: 0.12, seed: 1 }
-            - { answer: 24, seed: 2 }
+            - { answer: 0.13, seed: 1 }
+            - { answer: 30, seed: 2 }
           rejected:
-            - { answer: 0.47, seed: 1 }
-            - { answer: 88, seed: 2 }
+            - { answer: 0.365, seed: 1 }
+            - { answer: 95, seed: 2 }
       - type: vue-component
         id: stoppuhr-lesen
         component: MessgeraetAufgabe
         props:
           art: stoppuhr
-          frage: Wie viele Sekunden zeigt die Stoppuhr insgesamt?
+          frage: Mia stoppt die Fahrt ihres Autos. Die Bilder zeigen die Stoppuhr beim Start und beim Stopp. Wie viele Sekunden dauerte die Fahrt?
         examples:
           accepted:
-            - { answer: 123.5, seed: 1 }
-            - { answer: 201.2, seed: 2 }
+            - { answer: 175, seed: 1 }
+            - { answer: 163, seed: 2 }
           rejected:
-            - { answer: 2.03, seed: 1 }
-            - { answer: 321, seed: 2 }
+            - { answer: 295, seed: 1 }
+            - { answer: 283, seed: 2 }
       - type: vue-component
         id: zeiger-ohne-anzeige
         component: Messgeraet
         props:
-          name: Eine Stoppuhr, nur das Zifferblatt. Der Zeiger steht auf 23 Sekunden, die Digitalanzeige fehlt.
+          name: Eine Stoppuhr, nur das Zifferblatt. Der Sekundenzeiger steht auf 23 Sekunden, der Minutenzähler ist verdeckt.
           art: stoppuhr
           wert: 143
           ohneKnopf: true
+          ohneMinuten: true
         nojs: |
-          Eine Stoppuhr, nur das Zifferblatt ohne Digitalanzeige. Der Zeiger steht genau auf 23 Sekunden.
+          Eine Stoppuhr, nur das Zifferblatt, der Minutenzähler ist verdeckt. Der Sekundenzeiger steht genau auf 23 Sekunden.
       - type: multiple-choice
         id: zeiger-ohne-minuten
-        text: Von der Stoppuhr über dieser Frage ist nur das Zifferblatt zu sehen, die Digitalanzeige ist verdeckt. Welche Anzeigen sind möglich?
+        text: Von der Stoppuhr über dieser Frage ist nur das Zifferblatt zu sehen, der Minutenzähler ist verdeckt. Welche Zeiten sind möglich?
         options:
-          - text: "2:32,0"
+          - text: "2 min 32 s"
             correct: false
             info: Minuten und Sekunden sind vertauscht. Der Zeiger gibt die Sekunden an. Lies ab, wo er steht.
-          - text: "1:23,0"
+          - text: "1 min 23 s"
             correct: true
             info: Der Zeiger hat eine Runde gemacht und steht wieder bei den Sekunden. Eine Runde sind 60 s.
-          - text: "0:23,0"
+          - text: "0 min 23 s"
             correct: true
             info: Der Zeiger zeigt die Sekunden der laufenden Minute. Wie viele Minuten schon vergangen sind, sieht man am Zeiger nicht.
-          - text: "1:03,0"
+          - text: "1 min 03 s"
             correct: false
-            info: Bei dieser Anzeige stünde der Zeiger an einer anderen Stelle. Vergleiche die Sekunden mit dem Zeiger.
-          - text: "2:23,0"
+            info: Bei dieser Zeit stünde der Zeiger an einer anderen Stelle. Vergleiche die Sekunden mit dem Zeiger.
+          - text: "2 min 23 s"
             correct: true
             info: Auch nach zwei Runden steht der Zeiger an derselben Stelle.
-        explanation: Der Zeiger zeigt nur die Sekunden. Die Minuten zeigt allein die Digitalanzeige.
+        explanation: Der Zeiger zeigt nur die Sekunden. Die vollen Minuten zeigt allein der Minutenzähler.
       - type: generated
         id: strich-wert
         given:
-          d: { oneOf: [1, 2, 5, 10] }
-          n: { oneOf: [4, 9] }
+          p: { pick: 1, from: { data: strich-teilungen } }
+          k: { int: [1, 9] }
+          Z: { int: [2, 60] }
+        where:
+          - "k <= p.n"
+          - "Z / p.d == round(Z / p.d, 0)"
         task:
-          text: "Auf einem Maßband stehen die Zahlen alle {{d}} cm. Zwischen zwei Zahlen liegen {{n}} Striche. Wie viele Millimeter ist der Abstand von einem Strich zum nächsten?"
-        answer: { value: "d * 10 / (n + 1)", compare: { number: { format: integer, unit: "mm" } } }
+          text: "Auf einem Maßband stehen die Zahlen alle {{p.d}} cm. Zwischen zwei Zahlen liegen {{p.n}} Striche ohne Zahl. Ein Bleistift endet genau am {{k}}. Strich nach der Zahl {{Z}}. Bei wie vielen Zentimetern endet er?"
+        answer: { value: "Z + k * p.d / (p.n + 1)", compare: { number: { decimals: 2, unit: "cm" } } }
         mistakes:
-          - value: "d * 10 / n"
-            message: Du hast durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich lange Stücke entstehen zwischen den beiden Zahlen?
-          - value: "d / (n + 1)"
-            message: Das ist der Abstand in cm. Gefragt sind mm.
-        hint: Zwei Zahlen sind {{d}} cm voneinander entfernt. Wie viele Stücke liegen dazwischen, wenn {{n}} Striche sie teilen?
+          - value: "Z + k * p.d / p.n"
+            message: Du hast den Abstand der Zahlen durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich lange Stücke entstehen zwischen zwei Zahlen?
+          - value: "Z + k"
+            message: Ein Strich ist hier nicht 1 cm wert. Bestimme zuerst, was ein Strich wert ist.
+        hint: "{{p.n}} Striche teilen die {{p.d}} cm zwischen zwei Zahlen. In wie viele Stücke?"
         steps:
-          - "{{n}} Striche teilen die {{d}} cm in {{n}} + 1 gleiche Stücke. {{d}} cm sind {{d}} · 10 mm. Ein Stück ist {{answer}} mm."
+          - "{{p.n}} Striche teilen die {{p.d}} cm in {{p.n}} + 1 gleiche Stücke. Ein Strich ist also {{p.d}} cm : ({{p.n}} + 1) wert."
+          - "Der Bleistift endet {{k}} Striche nach {{Z}} cm, also bei {{answer}} cm."
       - type: vue-component
         id: spur-lesen
         component: Bewegungsbuehne
         props:
-          name: Ein Auto fährt von links nach rechts, die Kamera setzt Punkte. An jedem Punkt stehen Zeit und Ort.
+          name: Ein Auto fährt von links nach rechts über eine Meterskala, die Kamera setzt Punkte.
           art: boden
           form: auto
           boden: ohne
           tempo: 4
-          takt: 2
-          dauer: 8
-          weite: 40
+          takt: 0.5
+          dauer: 3
+          weite: 14
           fertig: true
           ohneKnopf: true
-          zeigen: [zeiten, orte]
+          zeigen: [lineal]
         nojs: |
-          Ein Auto fährt nach rechts, die Kamera blitzt alle 2 s. Die fünf Punkte liegen bei 0 m, 8 m, 16 m, 24 m und 32 m. Unter ihnen stehen die Zeiten 0 s, 2 s, 4 s, 6 s und 8 s.
+          Ein Auto fährt nach rechts über eine Meterskala, die Kamera blitzt alle 0,5 s. Die sieben Punkte liegen bei 0 m, 2 m, 4 m, 6 m, 8 m, 10 m und 12 m.
       - type: number
         id: spur-strecke
-        text: Die Spur über dieser Frage zeigt ein Auto. Wie viele Meter fährt es vom zweiten bis zum fünften Punkt, von links gezählt?
-        answer: 24
+        text: Die Kamera über dieser Spur blitzt alle 0,5 s. Wie viele Meter fährt das Auto vom zweiten bis zum fünften Punkt, von links gezählt?
+        answer: 6
         tolerance: 0
         unit: m
         mistakes:
-          - answer: 32
-            message: Das ist der Ort des fünften Punktes. Gefragt ist die Strecke zwischen zwei Punkten.
           - answer: 8
+            message: Das ist der Ort des fünften Punktes. Gefragt ist die Strecke zwischen zwei Punkten.
+          - answer: 2
             message: Das ist nur die Strecke zwischen zwei Nachbarpunkten. Die Frage reicht über mehrere Takte.
-        explanation: Die Strecke ist der Unterschied der Orte, nicht der Ort selbst.
+        explanation: Die Strecke ist der Unterschied der Orte, die du an der Meterskala abliest, nicht der Ort selbst.
       - type: number
         id: spur-zeit
         text: Wie viele Sekunden vergehen in derselben Spur vom zweiten bis zum fünften Punkt?
-        answer: 6
+        answer: 1.5
         tolerance: 0
         unit: s
         mistakes:
-          - answer: 8
+          - answer: 2
+            message: Du hast die Punkte gezählt. Zähle die Abstände zwischen ihnen. Jeder Abstand dauert einen Takt.
+          - answer: 2.5
             message: Das ist die Zeit am fünften Punkt. Gefragt ist die Zeit zwischen zwei Punkten.
-          - answer: 4
-            message: Du hast Punkte gezählt. Gefragt sind Sekunden zwischen zwei Zeiten.
-        explanation: Die Zeit dazwischen ist der Unterschied der Zeiten, nicht eine Anzahl von Punkten.
+          - answer: 3
+            message: Du hast mit einem Takt von 1 s gerechnet. Die Kamera blitzt aber öfter.
+        explanation: Vom zweiten bis zum fünften Punkt liegen drei Abstände, jeder dauert einen Takt.

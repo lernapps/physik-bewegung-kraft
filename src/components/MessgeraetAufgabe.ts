@@ -2,7 +2,7 @@
 // Die Zahlen einer Aufgabe stehen im Gerät (Skala, Zeiger, Anzeige), nicht im Aufgabentext. Die Antwort ist immer eine
 // Zahl in der Einheit der Aufgabe, mit Komma oder Punkt.
 import { wahl, zahl, zufall } from "./Mechanik.ts";
-import { fest, lichtLaenge, lichtZeit, rund, zeitText } from "./Messen.ts";
+import { fest, lichtLaenge, lichtZeit, rund } from "./Messen.ts";
 import type { Geraet } from "./Messen.ts";
 
 export type Art = Geraet;
@@ -28,6 +28,8 @@ export interface Anzeige {
   variante: "zeiger" | "balken";
   teilung: number;
   zahlen: number;
+  /** Stoppuhr: der Stand beim Start in s; die Aufgabe zeigt dann zwei Uhren (Start und Stopp). -1: nur eine Uhr. */
+  start: number;
 }
 
 export interface Task {
@@ -55,6 +57,7 @@ const standard: Anzeige = {
   variante: "zeiger",
   teilung: 1,
   zahlen: 5,
+  start: -1,
 };
 const geraet = (teil: Partial<Anzeige>): Anzeige => ({ ...standard, ...teil });
 
@@ -68,34 +71,43 @@ const ganz = (next: () => number, von: number, bis: number, schritt = 1): number
 function massband(seed: number): Task {
   const next = zufall(seed);
   const cm = seed % 2 === 1;
+  // Band in cm: Zahlen alle 2 cm, Striche alle 0,5 cm. Band in m: Zahlen alle 20 cm, Striche alle 5 cm. Beide Male
+  // liegen 3 Striche zwischen zwei Zahlen. Anfang und Ende stehen auf verschiedenen Strichen nach der letzten Zahl,
+  // damit der Wert eines Strichs zählt (wer durch die Zahl der Striche teilt, liegt falsch).
+  const teil = 5; // in mm (cm-Band) oder cm (m-Band)
+  const zahlAbstand = 20;
+  const proZahl = zahlAbstand / teil;
+  let a = 0;
+  let b = 0;
+  for (let i = 0; i < 50; i++) {
+    a = cm ? ganz(next, 100, 400, 5) : ganz(next, 20, 80, 5);
+    b = a + (cm ? ganz(next, 60, 200, 5) : ganz(next, 15, 60, 5));
+    const ka = (a % zahlAbstand) / teil;
+    const kb = (b % zahlAbstand) / teil;
+    if (ka !== kb && ka !== 0 && kb !== 0) break;
+  }
+  const laenge = b - a;
   if (cm) {
-    // Band in cm, Länge in m
-    const a = ganz(next, 10, 50);
-    const laenge = ganz(next, 12, 45);
-    const b = a + laenge;
+    // a und b in mm; das Band zeigt cm
     return {
       art: "massband",
       form: "cm",
       geraet: geraet({
         name: "Ein Maßband in Zentimetern. Ein Gegenstand liegt daran, sein Anfang und sein Ende stehen an der Skala.",
         art: "massband",
-        wert: b,
-        anfang: a,
+        wert: b / 10,
+        anfang: a / 10,
         einheit: "cm",
-        bereich: Math.ceil((b + 6) / 5) * 5,
-        teilung: 1,
-        zahlen: 5,
+        bereich: Math.ceil((b / 10 + 3) / 2) * 2,
+        teilung: 0.5,
+        zahlen: 2,
       }),
-      richtig: rund(laenge / 100, 4),
+      richtig: rund(laenge / 1000, 4),
       einheit: "m",
-      toleranz: 0.005,
-      daten: { a, b, band: "cm", faktor: 0.01 },
+      toleranz: 0.001,
+      daten: { a: a / 10, b: b / 10, band: "cm", faktor: 0.01, proZahl, zahlen: 2 },
     };
   }
-  // Band in m mit Strichen alle 2 cm, Länge in cm
-  const a = ganz(next, 20, 80, 2);
-  const laenge = ganz(next, 14, 44, 2);
-  const b = a + laenge;
   return {
     art: "massband",
     form: "m",
@@ -105,48 +117,56 @@ function massband(seed: number): Task {
       wert: b / 100,
       anfang: a / 100,
       einheit: "m",
-      bereich: rund((Math.ceil((b + 8) / 10) * 10) / 100, 4),
-      teilung: 0.02,
-      zahlen: 0.1,
+      bereich: rund((Math.ceil((b + 10) / 20) * 20) / 100, 4),
+      teilung: 0.05,
+      zahlen: 0.2,
     }),
     richtig: laenge,
     einheit: "cm",
     toleranz: 1,
-    daten: { a: a / 100, b: b / 100, band: "m", faktor: 100 },
+    daten: { a: a / 100, b: b / 100, band: "m", faktor: 100, proZahl, zahlen: 0.2 },
   };
+}
+
+/** Wer den Wert eines Strichs als Zahlenabstand durch die Zahl der Striche nimmt (Zaunpfahl), liest `x` so ab. */
+function zaunpfahl(x: number, zahlen: number, proZahl: number): number {
+  const n = Math.floor(x / zahlen + 1e-9) * zahlen;
+  const k = Math.round(((x - n) / zahlen) * proZahl);
+  return n + (k * zahlen) / (proZahl - 1);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
 // Stoppuhr: „m:ss,z“ in Sekunden
 
 function stoppuhr(seed: number): Task {
+  // Zwei Stände derselben Stoppuhr ohne Ziffern: beim Start und beim Stopp. Gefragt ist die Dauer. Meist steht der
+  // Sekundenzeiger beim Stopp vor dem beim Start (Übertrag über die volle Minute); die Dauer ist immer länger als eine
+  // Minute, damit der Zeiger allein nicht reicht.
   const next = zufall(seed);
-  const m = ganz(next, 1, 3);
-  const s = ganz(next, 3, 58);
-  const z0 = ganz(next, 0, 9);
-  // jede dritte Aufgabe hat die Digitalanzeige; sonst lesen Lernende Zeiger und Minutenzähler ab (ganze Sekunden)
-  const digital = seed % 3 === 1;
-  const z = digital ? z0 : 0;
-  const wert = rund(60 * m + s + z / 10, 1);
+  const m1 = ganz(next, 0, 2);
+  const s1 = ganz(next, 8, 57);
+  const ueber = seed % 4 !== 0;
+  const s2 = ueber ? ganz(next, 2, s1 - 4) : ganz(next, Math.min(s1 + 3, 58), 59);
+  const m2 = m1 + (ueber ? ganz(next, 2, 3) : ganz(next, 1, 2));
+  const start = 60 * m1 + s1;
+  const stopp = 60 * m2 + s2;
   return {
     art: "stoppuhr",
-    form: digital ? `${m}-min-digital` : `${m}-min-zeiger`,
+    form: ueber ? "ueber-die-minute" : "ohne-uebertrag",
     geraet: geraet({
-      name: digital
-        ? "Eine Stoppuhr mit Zeiger und Digitalanzeige. Die Anzeige zeigt Minuten, Sekunden und Zehntelsekunden."
-        : "Eine Stoppuhr mit Sekundenzeiger und einem kleinen Minutenzähler.",
+      name: "Zwei Bilder derselben Stoppuhr mit Sekundenzeiger und Minutenzähler: beim Start und beim Stopp.",
       art: "stoppuhr",
-      wert,
+      wert: stopp,
+      start,
       einheit: "s",
       bereich: 300,
-      zeigeWert: digital,
       teilung: 1,
       zahlen: 5,
     }),
-    richtig: wert,
+    richtig: stopp - start,
     einheit: "s",
-    toleranz: digital ? 0.05 : 0.5,
-    daten: { m, s, z },
+    toleranz: 0.5,
+    daten: { m1, s1, m2, s2 },
   };
 }
 
@@ -349,14 +369,35 @@ const FEHLER: { art: Art; text: string; antwort: (t: Task) => number }[] = [
     antwort: (t) => rund(num(t, "b") * num(t, "faktor"), 4),
   },
   {
-    art: "stoppuhr",
-    text: "Minuten und Sekunden wie eine Dezimalzahl gelesen: 1:35,4 als 1,35 s.",
-    antwort: (t) => rund(num(t, "m") + num(t, "s") / 100, 2),
+    art: "massband",
+    text: "Ende minus Anfang gerechnet, aber nicht in die gefragte Einheit umgerechnet.",
+    antwort: (t) => rund(num(t, "b") - num(t, "a"), 4),
+  },
+  {
+    art: "massband",
+    text: "Den Wert eines Strichs falsch bestimmt: den Abstand zweier Zahlen durch die Zahl der Striche geteilt statt durch die Zahl der Stücke.",
+    antwort: (t) =>
+      rund(
+        (zaunpfahl(num(t, "b"), num(t, "zahlen"), num(t, "proZahl")) -
+          zaunpfahl(num(t, "a"), num(t, "zahlen"), num(t, "proZahl"))) *
+          num(t, "faktor"),
+        4,
+      ),
   },
   {
     art: "stoppuhr",
-    text: "Eine Minute als hundert Sekunden gerechnet: 1:35,4 als 135 s.",
-    antwort: (t) => 100 * num(t, "m") + num(t, "s"),
+    text: "Die Zeiten wie Dezimalzahlen abgezogen: 2:05 minus 0:50 als 205 − 50.",
+    antwort: (t) => 100 * num(t, "m2") + num(t, "s2") - (100 * num(t, "m1") + num(t, "s1")),
+  },
+  {
+    art: "stoppuhr",
+    text: "Nur den Stand beim Stopp abgelesen und den Stand beim Start vergessen.",
+    antwort: (t) => 60 * num(t, "m2") + num(t, "s2"),
+  },
+  {
+    art: "stoppuhr",
+    text: "Nur die Sekundenzeiger verglichen und die Minuten vergessen.",
+    antwort: (t) => (((num(t, "s2") - num(t, "s1")) % 60) + 60) % 60,
   },
   {
     art: "waage",
@@ -383,6 +424,11 @@ export function naiv(task: Task): Answer {
   return (FEHLER.find((f) => f.art === task.art) as (typeof FEHLER)[number]).antwort(task);
 }
 
+/** Alle naiven Löser der Art dieser Aufgabe (Alltagsregel, Dreisatz, Zählen ohne die Seite). Jeder liegt meist falsch. */
+export function naiveLoeser(art: Art): ((task: Task) => Answer)[] {
+  return FEHLER.filter((f) => f.art === art).map((f) => f.antwort);
+}
+
 const nahAn = (a: number, b: number): boolean => Math.abs(a - b) <= Math.max(Math.abs(b) * 0.01, 1e-6);
 
 export function reason(task: Task, answer: Answer, _props?: Props, _lang?: string): string | undefined {
@@ -390,19 +436,22 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   const fehler = FEHLER.filter((f) => f.art === task.art);
   const treffer = fehler.findIndex((f) => nahAn(answer, f.antwort(task)));
   switch (task.art) {
-    case "massband": {
-      const laengeAnzeige = num(task, "b") - num(task, "a");
-      if (nahAn(answer, laengeAnzeige))
+    case "massband":
+      if (treffer === 1)
         return "Die Länge stimmt, aber in der Einheit des Maßbands. Gefragt ist eine andere Einheit: rechne um. Ein Meter hat hundert Zentimeter.";
       if (treffer === 0)
         return "Das ist die Marke am Ende des Gegenstands. Der Gegenstand beginnt aber nicht bei null. Lies auch die Marke am Anfang ab und ziehe sie ab.";
+      if (treffer === 2)
+        return "Ein Strich ist hier weniger wert, als du rechnest. Zwischen zwei Zahlen teilen die Striche die Strecke in ein Stück mehr, als es Striche sind.";
       return "Lies die Marke am Anfang und die Marke am Ende des Gegenstands ab. Die Länge ist der Unterschied. Rechne danach in die gefragte Einheit um.";
-    }
     case "stoppuhr":
       if (treffer === 0)
-        return "Der Doppelpunkt trennt Minuten und Sekunden, es ist keine Dezimalzahl. Rechne die Minuten in Sekunden um.";
-      if (treffer === 1) return "Eine Minute hat sechzig Sekunden, nicht hundert.";
-      return "Rechne die Minuten in Sekunden um und zähle die Sekunden dazu. Die Ziffer nach dem Komma sind Zehntelsekunden.";
+        return "Eine Minute hat sechzig Sekunden, nicht hundert. Rechne beide Stände erst ganz in Sekunden um und ziehe dann ab.";
+      if (treffer === 1)
+        return "Das ist der Stand beim Stopp. Die Uhr stand beim Start aber nicht auf null. Ziehe den Stand beim Start ab.";
+      if (treffer === 2)
+        return "Du hast nur die Sekundenzeiger verglichen. Sieh auch auf den Minutenzähler: Zwischen Start und Stopp liegt mehr als eine Runde.";
+      return "Lies beide Stände ab: Minutenzähler und Sekundenzeiger. Rechne jeden in Sekunden um und ziehe den Start vom Stopp ab.";
     case "waage":
       if (treffer === 0)
         return "Die Zahl an der Waage stimmt, aber sie steht in der anderen Einheit als in der Frage. Rechne um: In einem Kilogramm stecken tausend Gramm.";
@@ -427,7 +476,7 @@ export const angaben = (task: Task): string => {
     case "massband":
       return `Das Maßband zeigt ${String(d["band"])}. Der Gegenstand beginnt bei ${zahl(num(task, "a"), 3)} ${String(d["band"])} und endet bei ${zahl(num(task, "b"), 3)} ${String(d["band"])}.`;
     case "stoppuhr":
-      return `Die Stoppuhr zeigt ${zeitText(task.geraet.wert)} (Minuten, Sekunden, Zehntelsekunden).`;
+      return `Beim Start steht der Minutenzähler auf ${zahl(num(task, "m1"))} min und der Sekundenzeiger auf ${zahl(num(task, "s1"))} s. Beim Stopp steht der Minutenzähler auf ${zahl(num(task, "m2"))} min und der Sekundenzeiger auf ${zahl(num(task, "s2"))} s.`;
     case "waage":
       return task.form === "balken"
         ? `Die Balkenwaage ist im Gleichgewicht. Auf der rechten Schale liegen Gewichtsstücke mit zusammen ${zahl(num(task, "gramm"))} g.`
@@ -466,9 +515,9 @@ export function mistakes(task: Task, _props?: Props): (Answer | undefined)[] {
 
 const ABOUT: Record<Art, string> = {
   massband:
-    "Ein Maßband in cm oder m, Ausschnitt ohne Null. Ein Gegenstand liegt von einer Marke zur anderen. Das Kind liest beide Marken ab und gibt die Länge in der anderen Einheit an (cm in m oder m in cm).",
+    "Ein Maßband in cm (Zahlen alle 2 cm, Striche alle 0,5 cm) oder in m (Zahlen alle 0,2 m, Striche alle 5 cm), Ausschnitt ohne Null. Ein Gegenstand liegt zwischen zwei Strichen. Das Kind bestimmt den Wert eines Strichs, liest beide Marken ab und gibt die Länge in der anderen Einheit an.",
   stoppuhr:
-    "Eine Stoppuhr mit Zeiger und Digitalanzeige „m:ss,z“. Das Kind gibt die Zeit in s an. Nach „Prüfen“ läuft die Uhr die letzten Sekunden in Echtzeit.",
+    "Zwei Bilder einer Stoppuhr ohne Ziffern (Sekundenzeiger und Minutenzähler): beim Start und beim Stopp. Das Kind gibt die Dauer in s an; meist geht sie über eine volle Minute hinweg.",
   waage:
     "Eine Zeigerwaage in kg oder g, oder eine Balkenwaage mit Gewichtsstücken in g. Das Kind gibt die Masse in der anderen Einheit an.",
   kraftmesser:
