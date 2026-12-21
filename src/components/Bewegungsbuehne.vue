@@ -238,7 +238,7 @@ const oben = computed(() =>
   zg("tempoWerte") ? tempoAb.value + hoch(tempoReihe.value) : zg("zeiten") ? zeitAb + hoch(zeitReihe.value) : 30,
 );
 const unten = computed(() => (zg("orte") && !ortReihe.value.quer ? Math.max(36, 10 + ortReihe.value.laenge) : 36));
-const H = computed(() => (props.art === "wurf" ? YW + 36 : Math.max(150, oben.value + 8 + unten.value)));
+const H = computed(() => (props.art === "wurf" ? YW + 36 : Math.max(110, oben.value + 30 + unten.value)));
 const Y0 = computed(() => (props.art === "wurf" ? YW : H.value - unten.value));
 const py = (y: number) => Y0.value - y * k.value;
 const sichtbarAb = (r: Reihe) => r.marken.filter((m) => m.i < sichtbar.value.length);

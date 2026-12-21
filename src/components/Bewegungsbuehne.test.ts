@@ -72,8 +72,8 @@ test("die Meterskala hat kleine Striche zwischen den Zahlen", async () => {
     fertig: true,
     zeigen: ["lineal"],
   });
-  // Zahlen alle 5 m, dazwischen je 4 kleine Striche (1 m)
-  expect(html.match(/<line[^>]*y2="117"/g)?.length).toBe(32);
+  // Zahlen alle 5 m (9 Striche von 0 bis 40 m), dazwischen je 4 kleine Striche (1 m): 32
+  expect(html.match(/class="strich"/g)?.length).toBe(9 + 32);
 });
 
 test("Start und Startzeit verschieben Orte und Zeiten der Spur", async () => {

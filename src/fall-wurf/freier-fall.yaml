@@ -98,11 +98,11 @@ blocks:
           frage: "Eine Kugel fällt aus der Ruhe. Wie lange fällt sie? Höhe und Ort stehen in der Bühne. g in m/s²: Erde 10, Mond 1,6, Mars 3,7."
         examples:
           accepted:
-            - { answer: 2.5, seed: 1 }
-            - { answer: 1, seed: 7 }
+            - { answer: 2.83, seed: 1 }
+            - { answer: 1.26, seed: 7 }
           rejected:
-            - { answer: 0.5, seed: 1 }
-            - { answer: 0.5, seed: 7 }
+            - { answer: 4, seed: 1 }
+            - { answer: 0.8, seed: 7 }
       - type: generated
         id: fallstrecke-berechnen
         given:

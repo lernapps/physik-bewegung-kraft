@@ -52,7 +52,7 @@ const tipp = (x: number) => {
   <div class="buehne-aufgabe">
     <p>{{ frage }}</p>
     <div v-for="(b, i) in task.buehnen" :key="i" class="zeile">
-      <p v-if="task.buehnen.length > 1" class="titel">Spur {{ i === 0 ? "A" : "B" }}</p>
+      <p v-if="task.buehnen.length > 1" class="titel">Spur {{ "ABC"[i] }}</p>
       <Bewegungsbuehne
         :name="b.name"
         :art="b.art"
@@ -62,6 +62,8 @@ const tipp = (x: number) => {
         :masse="b.masse"
         :hoehe="b.hoehe"
         :tempo="b.tempo"
+        :start="b.start"
+        :start-zeit="b.startZeit"
         :zug="b.zug"
         :takt="b.takt"
         :dauer="b.dauer"
@@ -75,7 +77,7 @@ const tipp = (x: number) => {
       />
     </div>
     <fieldset v-if="task.eingabe === 'wahl'" class="wahl">
-      <legend>Deine Antwort</legend>
+      <legend>{{ task.art === "spuren" ? "Deine Reihenfolge, das schnellste Auto zuerst" : "Deine Antwort" }}</legend>
       <label v-for="o in task.optionen" :key="o.wert">
         <input type="radio" name="buehne-wahl" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
         <span>{{ o.text }}</span>

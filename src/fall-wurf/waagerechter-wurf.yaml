@@ -125,7 +125,7 @@ blocks:
           frage: Eine Kugel verlässt eine Kante waagerecht. Wo landet sie? Tippe auf den Boden oder gib die Weite in m ein, dann läuft der Wurf ab.
         examples:
           accepted:
-            - { answer: 9, seed: 1 }
+            - { answer: 12, seed: 1 }
             - { answer: 1.5, seed: 7 }
           rejected:
             - { answer: 3, seed: 1 }

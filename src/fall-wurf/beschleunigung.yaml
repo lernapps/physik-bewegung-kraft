@@ -90,14 +90,14 @@ blocks:
         component: BuehneAufgabe
         props:
           art: beschleunigung
-          frage: Das Auto fährt gleichmäßig beschleunigt. Wie groß ist seine Beschleunigung? Zeit und Tempo stehen an den Punkten.
+          frage: Das Auto fährt gleichmäßig beschleunigt. Über den Punkten stehen die Uhrzeit und das Tempo. Wie groß ist seine Beschleunigung?
         examples:
           accepted:
-            - { answer: 4, seed: 2 }
-            - { answer: 2, seed: 8 }
+            - { answer: 1.6, seed: 1 }
+            - { answer: 2.4, seed: 2 }
           rejected:
-            - { answer: 8, seed: 2 }
-            - { answer: 4, seed: 8 }
+            - { answer: 0.8, seed: 1 }
+            - { answer: 1.2, seed: 2 }
       - type: generated
         id: beschleunigung-berechnen
         given:
