@@ -3,7 +3,18 @@
 // Zeitabständen Punkte. Sie ist nur eine Anzeige: was Lernende stellen, steht in `stellbar`. Die Rechnung steht in
 // Mechanik.ts, dieselbe, mit der die Aufgabenkomponenten prüfen.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { BODENNAME, ORTSFAKTOR, ORTSNAME, REIBUNGSZAHL, ablauf, simuliere, szene, zahl, zeigeBei } from "./Mechanik.ts";
+import {
+  BODENNAME,
+  ORTSFAKTOR,
+  ORTSNAME,
+  REIBUNGSZAHL,
+  ablauf,
+  lesen,
+  simuliere,
+  szene,
+  zahl,
+  zeigeBei,
+} from "./Mechanik.ts";
 import type { Boden, Ort } from "./Mechanik.ts";
 
 type Stell = "tempo" | "winkel" | "ort" | "takt" | "zug" | "boden" | "masse" | "hoehe";
@@ -232,7 +243,7 @@ function setzeTipp(x: number): void {
 function tippEingabe(e: Event): void {
   const v = (e.target as HTMLInputElement).value;
   if (v === "") return;
-  setzeTipp(Number(v.replace(",", ".")));
+  setzeTipp(lesen(v));
 }
 
 const ergebnis = computed(() => {

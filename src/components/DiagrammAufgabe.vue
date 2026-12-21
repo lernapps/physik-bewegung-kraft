@@ -2,6 +2,7 @@
 // Aufgaben zu Weg-Zeit- und Geschwindigkeit-Zeit-Diagrammen. Die Logik steht in DiagrammAufgabe.ts. Die Komponente ist nur
 // die Eingabe der Aufgabe: sie zeigt das Diagramm und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue
 // Aufgabe“ kommen vom Explainer. Nach „Prüfen“ fährt der Wagen die Bewegung in Echtzeit ab, und das Ergebnis bleibt stehen.
+import { lesen } from "./Mechanik.ts";
 import { computed, ref, watch } from "vue";
 import Diagramm from "./Diagramm.vue";
 import { generate } from "./DiagrammAufgabe.ts";
@@ -37,7 +38,7 @@ const auswahl = (a: string) => {
 };
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", "."));
+  const n = lesen(text.value);
   emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
 }
 </script>

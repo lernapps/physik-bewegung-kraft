@@ -3,6 +3,7 @@
 // sie zeigt die Zeichnung und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“ kommen vom
 // Explainer. Nach „Prüfen“ läuft der Vorgang in Echtzeit mit der Antwort der Lernenden: die Wippe schwingt, das Seil
 // läuft. Die Lösung steht dabei nicht in der Zeichnung.
+import { lesen } from "./Mechanik.ts";
 import { computed, ref, useId, watch } from "vue";
 import Kraftwandler from "./Kraftwandler.vue";
 import { generate } from "./KraftwandlerAufgabe.ts";
@@ -65,7 +66,7 @@ const auswahl = (a: string | number) => {
 };
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", "."));
+  const n = lesen(text.value);
   const ok = text.value.trim() !== "" && Number.isFinite(n);
   wahl.value = ok ? n : undefined;
   emit("answer", ok ? n : undefined);

@@ -223,8 +223,20 @@ export const wurfweite = (v: number, h: number, g: number): number => v * fallze
 export const nahe = (a: number, b: number, relativ = 0.05, absolut = 0.5): boolean =>
   Math.abs(a - b) <= Math.max(absolut, Math.abs(b) * relativ);
 
-/** Ein Zahlen-Wert aus einem Text mit Komma oder Punkt, sonst NaN. */
-export const lesen = (text: string): number => Number(text.trim().replace(",", "."));
+/**
+ * Ein Zahlen-Wert aus der Eingabe von Lernenden, sonst NaN. Liest Komma und Punkt, ein Plus- oder Minuszeichen (auch
+ * „−“, U+2212), Leerzeichen und eine Einheit dahinter („6 N“, „0,5 m/s“, „6 e“).
+ */
+export function lesen(text: string): number {
+  const t = text
+    .trim()
+    .replace(/[\u2212\u2013]/g, "-")
+    .replace(/\s+/g, "");
+  const m = /^([+-]?)(\d+(?:[.,]\d*)?|[.,]\d+)([^\d.,].*)?$/.exec(t);
+  if (m === null) return Number.NaN;
+  const n = Number(((m[1] ?? "") + (m[2] ?? "")).replace(",", "."));
+  return n === 0 ? 0 : n;
+}
 
 /** Eine einfache Zufallsfolge aus einem Seed (mulberry32): dieselbe Aufgabe je Seed. */
 export function zufall(seed: number): () => number {

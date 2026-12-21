@@ -2,6 +2,7 @@
 // Aufgaben an der Bewegungsbühne. Die Logik steht in BuehneAufgabe.ts. Die Komponente ist nur die Eingabe der Aufgabe:
 // sie zeigt die Bühnen und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“ kommen vom
 // Explainer. Nach „Prüfen“ führt die Bühne den Vorgang in Echtzeit vor, und das Ergebnis bleibt stehen.
+import { lesen } from "./Mechanik.ts";
 import { computed, ref, watch } from "vue";
 import Bewegungsbuehne from "./Bewegungsbuehne.vue";
 import { generate } from "./BuehneAufgabe.ts";
@@ -38,7 +39,7 @@ const auswahl = (a: string) => {
 };
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", "."));
+  const n = lesen(text.value);
   emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
 }
 const tipp = (x: number) => {

@@ -3,7 +3,7 @@
 // zeichnet die Kräfte und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“ kommen vom
 // Explainer. Nach „Prüfen“ läuft bei „ergebnis“ und „reibung“ der Vorgang in Echtzeit, und die Lösung bleibt stehen.
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
-import { REIBUNGSZAHL, ablauf, szene as rechenSzene, zahl, zeigeBei } from "./Mechanik.ts";
+import { REIBUNGSZAHL, ablauf, lesen, szene as rechenSzene, zahl, zeigeBei } from "./Mechanik.ts";
 import { TAUZIEH_DAUER, laenge, pfeilPfad, startUhr, weg } from "./Kraefte.ts";
 import { check, describe, generate, reibungskraft } from "./KraefteAufgabe.ts";
 import type { Answer } from "./KraefteAufgabe.ts";
@@ -33,13 +33,11 @@ const text = ref("");
 const richtung = ref<"rechts" | "links" | undefined>(undefined);
 const wahl = ref<string | undefined>(undefined);
 
-const lesen = (t: string): number | undefined => {
-  const x = t.trim().replace(",", ".");
-  if (x === "") return undefined;
-  const n = Number(x);
+const zahlWert = computed(() => {
+  if (text.value.trim() === "") return undefined;
+  const n = lesen(text.value);
   return Number.isFinite(n) ? n : undefined;
-};
-const zahlWert = computed(() => lesen(text.value));
+});
 // die Zeichnung zeigt die Lösung erst, wenn die Antwort stimmt: nach einer falschen Antwort bleibt sie offen
 const letzte = ref<Answer | undefined>(undefined);
 const loest = computed(() => props.checked && letzte.value !== undefined && check(task.value, letzte.value));

@@ -2,6 +2,7 @@
 // Aufgaben am Messgerät. Die Logik steht in MessgeraetAufgabe.ts. Die Komponente ist nur die Eingabe der Aufgabe:
 // sie zeigt das Gerät und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“ kommen vom
 // Explainer. Nach „Prüfen“ führen Stoppuhr und Lichtschranke den Vorgang in Echtzeit vor.
+import { lesen } from "./Mechanik.ts";
 import { computed, ref, watch } from "vue";
 import Messgeraet from "./Messgeraet.vue";
 import { generate } from "./MessgeraetAufgabe.ts";
@@ -42,7 +43,7 @@ watch(
 );
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", "."));
+  const n = lesen(text.value);
   emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
 }
 </script>
