@@ -776,9 +776,9 @@ const status = computed(() => {
         <rect :x="unterBlock.mitte - KW / 2" :y="kisteTop" :width="KW" :height="KH" class="kiste" />
         <text :x="unterBlock.mitte" :y="kisteTop + 22" text-anchor="middle" class="klein">{{ kisteText }}</text>
         <g v-if="maxZug !== undefined">
-          <rect x="222" y="216" width="94" height="34" class="schild" />
-          <text x="228" y="230" class="klein">Kind: höchstens</text>
-          <text x="228" y="245" class="klein">{{ zahl(maxZug) }} N</text>
+          <rect x="204" y="190" width="110" height="34" class="schild" />
+          <text x="210" y="204" class="klein">Kind: höchstens</text>
+          <text x="210" y="219" class="klein">{{ zahl(maxZug) }} N</text>
         </g>
       </g>
     </svg>
