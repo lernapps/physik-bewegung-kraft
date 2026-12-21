@@ -19,11 +19,18 @@ const props = defineProps<{
 const emit = defineEmits<{ answer: [number | undefined] }>();
 
 const task = computed(() => generate(props.seed, props));
-// Stoppuhr: zwei Bilder derselben Uhr, beim Start und beim Stopp
-const uhren = computed(() => [
-  { text: "Beim Start", wert: task.value.geraet.start },
-  { text: "Beim Stopp", wert: task.value.geraet.wert },
-]);
+// Stoppuhr und Kraftmesser: zwei Bilder desselben Geräts, vorher und nachher
+const uhren = computed(() =>
+  task.value.art === "kraftmesser"
+    ? [
+        { text: "Ohne Last", wert: task.value.geraet.start },
+        { text: "Mit dem Körper", wert: task.value.geraet.wert },
+      ]
+    : [
+        { text: "Beim Start", wert: task.value.geraet.start },
+        { text: "Beim Stopp", wert: task.value.geraet.wert },
+      ],
+);
 const text = ref("");
 const abspielen = ref(0);
 // nach „Prüfen“ läuft der Vorgang in Echtzeit ab
@@ -43,14 +50,17 @@ function eingabe(e: Event): void {
 <template>
   <div class="messgeraet-aufgabe">
     <p>{{ frage }}</p>
-    <div v-if="task.geraet.start >= 0" class="zwei-uhren">
+    <div v-if="task.geraet.start >= 0" class="zwei-bilder">
       <figure v-for="u in uhren" :key="u.text" class="uhr">
         <figcaption>{{ u.text }}</figcaption>
         <Messgeraet
           :name="`${task.geraet.name} ${u.text}.`"
-          art="stoppuhr"
+          :art="task.geraet.art"
           :wert="u.wert"
+          :einheit="task.geraet.einheit"
           :bereich="task.geraet.bereich"
+          :teilung="task.geraet.teilung"
+          :zahlen="task.geraet.zahlen"
           ohne-knopf
         />
       </figure>
@@ -68,6 +78,7 @@ function eingabe(e: Event): void {
       :variante="task.geraet.variante"
       :teilung="task.geraet.teilung"
       :zahlen="task.geraet.zahlen"
+      :links="task.geraet.links"
       :abspielen="abspielen"
       ohne-knopf
     />
@@ -84,7 +95,7 @@ function eingabe(e: Event): void {
   display: grid;
   gap: 0.75rem;
 }
-.zwei-uhren {
+.zwei-bilder {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 0.75rem;

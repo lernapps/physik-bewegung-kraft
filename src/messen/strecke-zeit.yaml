@@ -106,6 +106,27 @@ blocks:
     id: uebung
     title: Übung
     blocks:
+      - type: generated
+        id: strich-wert
+        given:
+          p: { pick: 1, from: { data: strich-teilungen } }
+          k: { int: [1, 9] }
+          Z: { int: [2, 60] }
+        where:
+          - "k <= p.n"
+          - "Z / p.d == round(Z / p.d, 0)"
+        task:
+          text: "Auf einem Maßband stehen die Zahlen alle {{p.d}} cm. Zwischen zwei Zahlen liegen {{p.n}} Striche ohne Zahl. Ein Bleistift endet genau am {{k}}. Strich nach der Zahl {{Z}}. Bei wie vielen Zentimetern endet er?"
+        answer: { value: "Z + k * p.d / (p.n + 1)", compare: { number: { decimals: 2, unit: "cm" } } }
+        mistakes:
+          - value: "Z + k * p.d / p.n"
+            message: Du hast den Abstand der Zahlen durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich lange Stücke entstehen zwischen zwei Zahlen?
+          - value: "Z + k"
+            message: Ein Strich ist hier nicht 1 cm wert. Bestimme zuerst, was ein Strich wert ist.
+        hint: "{{p.n}} Striche teilen die {{p.d}} cm zwischen zwei Zahlen. In wie viele Stücke?"
+        steps:
+          - "{{p.n}} Striche teilen die {{p.d}} cm in {{p.n}} + 1 gleiche Stücke. Ein Strich ist also {{p.d}} cm : ({{p.n}} + 1) wert."
+          - "Der Bleistift endet {{k}} Striche nach {{Z}} cm, also bei {{answer}} cm."
       - type: vue-component
         id: massband-lesen
         component: MessgeraetAufgabe
@@ -124,7 +145,7 @@ blocks:
         component: MessgeraetAufgabe
         props:
           art: stoppuhr
-          frage: Mia stoppt die Fahrt ihres Autos. Die Bilder zeigen die Stoppuhr beim Start und beim Stopp. Wie viele Sekunden dauerte die Fahrt?
+          frage: Mia läuft eine Runde um den Sportplatz, Ben stoppt die Zeit. Die Bilder zeigen die Stoppuhr beim Start und beim Stopp. Wie viele Sekunden dauerte Mias Runde?
         examples:
           accepted:
             - { answer: 175, seed: 1 }
@@ -156,34 +177,13 @@ blocks:
           - text: "0 min 23 s"
             correct: true
             info: Der Zeiger zeigt die Sekunden der laufenden Minute. Wie viele Minuten schon vergangen sind, sieht man am Zeiger nicht.
-          - text: "1 min 03 s"
+          - text: "23 min 0 s"
             correct: false
-            info: Bei dieser Zeit stünde der Zeiger an einer anderen Stelle. Vergleiche die Sekunden mit dem Zeiger.
+            info: Die Zahlen am Rand des Zifferblatts sind Sekunden, keine Minuten. Die Minuten zählt nur der Minutenzähler.
           - text: "2 min 23 s"
             correct: true
             info: Auch nach zwei Runden steht der Zeiger an derselben Stelle.
         explanation: Der Zeiger zeigt nur die Sekunden. Die vollen Minuten zeigt allein der Minutenzähler.
-      - type: generated
-        id: strich-wert
-        given:
-          p: { pick: 1, from: { data: strich-teilungen } }
-          k: { int: [1, 9] }
-          Z: { int: [2, 60] }
-        where:
-          - "k <= p.n"
-          - "Z / p.d == round(Z / p.d, 0)"
-        task:
-          text: "Auf einem Maßband stehen die Zahlen alle {{p.d}} cm. Zwischen zwei Zahlen liegen {{p.n}} Striche ohne Zahl. Ein Bleistift endet genau am {{k}}. Strich nach der Zahl {{Z}}. Bei wie vielen Zentimetern endet er?"
-        answer: { value: "Z + k * p.d / (p.n + 1)", compare: { number: { decimals: 2, unit: "cm" } } }
-        mistakes:
-          - value: "Z + k * p.d / p.n"
-            message: Du hast den Abstand der Zahlen durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich lange Stücke entstehen zwischen zwei Zahlen?
-          - value: "Z + k"
-            message: Ein Strich ist hier nicht 1 cm wert. Bestimme zuerst, was ein Strich wert ist.
-        hint: "{{p.n}} Striche teilen die {{p.d}} cm zwischen zwei Zahlen. In wie viele Stücke?"
-        steps:
-          - "{{p.n}} Striche teilen die {{p.d}} cm in {{p.n}} + 1 gleiche Stücke. Ein Strich ist also {{p.d}} cm : ({{p.n}} + 1) wert."
-          - "Der Bleistift endet {{k}} Striche nach {{Z}} cm, also bei {{answer}} cm."
       - type: vue-component
         id: spur-lesen
         component: Bewegungsbuehne
@@ -221,9 +221,7 @@ blocks:
         unit: s
         mistakes:
           - answer: 2
-            message: Du hast die Punkte gezählt. Zähle die Abstände zwischen ihnen. Jeder Abstand dauert einen Takt.
-          - answer: 2.5
-            message: Das ist die Zeit am fünften Punkt. Gefragt ist die Zeit zwischen zwei Punkten.
+            message: Du hast die Punkte gezählt oder die Zeit am fünften Punkt genommen. Zähle die Abstände vom zweiten bis zum fünften Punkt. Jeder Abstand dauert einen Takt.
           - answer: 3
             message: Du hast mit einem Takt von 1 s gerechnet. Die Kamera blitzt aber öfter.
         explanation: Vom zweiten bis zum fünften Punkt liegen drei Abstände, jeder dauert einen Takt.

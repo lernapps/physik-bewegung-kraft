@@ -71,14 +71,14 @@ blocks:
         component: MessgeraetAufgabe
         props:
           art: kraftmesser
-          frage: Wie groß ist die Kraft? Lies sie am Kraftmesser ab.
+          frage: Ein Körper hängt am Kraftmesser. Die Bilder zeigen den Kraftmesser ohne Last und mit dem Körper. Wie groß ist die Kraft des Körpers?
         examples:
           accepted:
             - { answer: 6.5, seed: 1 }
             - { answer: 7.5, seed: 2 }
           rejected:
-            - { answer: 13, seed: 1 }
-            - { answer: 6, seed: 2 }
+            - { answer: 7, seed: 1 }
+            - { answer: 8.75, seed: 2 }
       - type: vue-component
         id: pfeil-zeichnen
         component: KraefteAufgabe

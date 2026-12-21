@@ -10,9 +10,14 @@ blocks:
       - type: text
         text: |
           Nach dieser Seite kannst du Geschwindigkeit, Strecke oder Zeit aus den beiden anderen Größen berechnen und zwischen m/s und km/h
-          umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke pro Zeit. Zuerst misst du sie mit zwei Lichtschranken.
-          Sie stehen an einer Bahn. Fährt ein Körper durch eine Schranke, hält ihre Uhr die Zeit seit dem Start fest. An der Skala steht
-          der Ort jeder Schranke. Die Aufgabe zeigt dir beides in der Zeichnung.
+          umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke pro Zeit.
+
+          Stell dir vor, beim Sportfest soll niemand mehr mit der Hand stoppen. Quer über die Bahn laufen zwei unsichtbare Lichtstrahlen,
+          die **Lichtschranken**. Wer hindurchfährt, unterbricht den Strahl, und eine Uhr hält die Zeit seit dem Start fest.
+
+          In der Zeichnung steht unten die Bahn mit einer Meterskala, die Masten 1 und 2 sind die Schranken. Oben hat jede Schranke ihre
+          Uhr: eine Zeitskala in Sekunden mit einem Zeiger. Echte Lichtschranken zeigen die Zeit oft mit Ziffern an; hier liest du sie wie
+          an jedem Messgerät an Zeiger und Skala ab.
       - type: vue-component
         id: lichtschranke-lesen
         component: MessgeraetAufgabe
@@ -24,7 +29,7 @@ blocks:
             - { answer: 4, seed: 1 }
             - { answer: 5, seed: 2 }
           rejected:
-            - { answer: 3.08, seed: 1 }
+            - { answer: 3.33, seed: 1 }
             - { answer: 4.5, seed: 2 }
   - type: section
     id: erklaerung

@@ -28,8 +28,11 @@ export interface Anzeige {
   variante: "zeiger" | "balken";
   teilung: number;
   zahlen: number;
-  /** Stoppuhr: der Stand beim Start in s; die Aufgabe zeigt dann zwei Uhren (Start und Stopp). -1: nur eine Uhr. */
+  /** Stoppuhr: der Stand beim Start in s; Kraftmesser: der Zeigerstand ohne Last in N. Die Aufgabe zeigt dann zwei
+   * Bilder desselben Geräts (vorher und nachher). -1: nur ein Bild. */
   start: number;
+  /** Balkenwaage: Gewichtsstücke in g links neben dem Körper. */
+  links: number;
 }
 
 export interface Task {
@@ -58,6 +61,7 @@ const standard: Anzeige = {
   teilung: 1,
   zahlen: 5,
   start: -1,
+  links: 0,
 };
 const geraet = (teil: Partial<Anzeige>): Anzeige => ({ ...standard, ...teil });
 
@@ -191,27 +195,34 @@ const ZEIGER: readonly ZeigerSkala[] = [
 
 function waage(seed: number): Task {
   const next = zufall(seed);
-  if (seed % 2 === 0) {
-    // Balkenwaage: die Gewichtsstücke in g zusammenzählen, gefragt in kg
-    const gramm = ganz(next, 105, 1885, 5);
+  if (seed % 4 !== 1) {
+    // Balkenwaage (drei von vier Aufgaben): rechts Gewichtsstücke, links der Körper und meist noch Gewichtsstücke. Im
+    // Gleichgewicht ist links so viel Masse wie rechts: Körper = rechts minus links. Gefragt in kg.
+    const koerper = ganz(next, 105, 1385, 5);
+    const links = seed % 4 === 0 ? 0 : wahl(next, [20, 50, 100, 200, 500]);
+    const rechts = koerper + links;
     return {
       art: "waage",
-      form: "balken",
+      form: links > 0 ? "balken-beidseitig" : "balken",
       geraet: geraet({
-        name: "Eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke.",
+        name:
+          links > 0
+            ? "Eine Balkenwaage im Gleichgewicht. Links liegen ein Körper und ein Gewichtsstück, rechts liegen Gewichtsstücke."
+            : "Eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke.",
         art: "waage",
         variante: "balken",
-        wert: gramm,
+        wert: rechts,
+        links,
         einheit: "g",
         bereich: 2000,
       }),
-      richtig: rund(gramm / 1000, 4),
+      richtig: rund(koerper / 1000, 4),
       einheit: "kg",
       toleranz: 0.0006,
-      daten: { gramm, anzeige: gramm, einheit: "g" },
+      daten: { gramm: rechts, links, anzeige: koerper, einheit: "g" },
     };
   }
-  const s = ZEIGER[Math.floor(seed / 2) % ZEIGER.length] as ZeigerSkala;
+  const s = ZEIGER[Math.floor(seed / 4) % ZEIGER.length] as ZeigerSkala;
   const n = ganz(next, s.von, s.bis);
   const wert = rund(n * s.teilung, 4);
   const inKg = s.einheit === "g";
@@ -261,13 +272,20 @@ function kraftmesser(seed: number): Task {
   // nie genau auf einer Zahl: dort bräuchte man die Teilung nicht
   const aufZahl = (k: number) => Math.abs((k * s.teilung) / s.zahlen - Math.round((k * s.teilung) / s.zahlen)) < 1e-6;
   while (aufZahl(n)) n = n + 1 > bis ? von : n + 1;
+  // Der Zeiger steht ohne Last meist nicht auf 0 (Nullpunkt verschoben, 1 bis 3 Striche); jede fünfte Aufgabe stimmt.
+  const o = seed % 5 === 0 ? 0 : ganz(next, 1, 3);
+  if (n + o > bis) n = bis - o;
+  while (aufZahl(n)) n = n - 1 < von ? bis - o : n - 1;
+  const null0 = rund(o * s.teilung, 4);
+  const mit = rund((n + o) * s.teilung, 4);
   return {
     art: "kraftmesser",
-    form: `${s.bereich}-N`,
+    form: o > 0 ? `${s.bereich}-N-verschoben` : `${s.bereich}-N`,
     geraet: geraet({
-      name: `Ein Federkraftmesser mit einer Skala bis ${s.bereich} N. Der Zeiger steht auf einem Strich.`,
+      name: `Zwei Bilder desselben Federkraftmessers mit einer Skala bis ${s.bereich} N: ohne Last und mit dem Körper.`,
       art: "kraftmesser",
-      wert: rund(n * s.teilung, 4),
+      wert: mit,
+      start: null0,
       einheit: "N",
       bereich: s.bereich,
       teilung: s.teilung,
@@ -276,7 +294,7 @@ function kraftmesser(seed: number): Task {
     richtig: rund(n * s.teilung, 4),
     einheit: "N",
     toleranz: rund(s.teilung * 0.1, 4),
-    daten: { n, teilung: s.teilung, zahlen: s.zahlen, bereich: s.bereich },
+    daten: { n: n + o, o, null0, mit, teilung: s.teilung, zahlen: s.zahlen, bereich: s.bereich },
   };
 }
 
@@ -291,12 +309,13 @@ interface Licht {
 /** Alle Messungen, bei denen die Zeiten auf zwei Stellen aufgehen, der Lauf höchstens 8 s dauert und der naive Weg abweicht. */
 const LICHT: readonly Licht[] = (() => {
   const liste: Licht[] = [];
-  for (const v of [1, 2, 2.5, 3, 4, 5, 6, 8])
+  for (const v of [1, 2, 2.5, 4, 5, 8])
     for (const x1 of [1, 2, 3, 4])
       for (let d = 2; d <= 12; d++) {
         const t1 = x1 / v;
         const t2 = (x1 + d) / v;
-        const glatt = (t: number) => Math.abs(rund(t, 2) - t) < 1e-9;
+        // die Uhren haben Striche alle 0,1 s: die Zeiten liegen auf einem Strich
+        const glatt = (t: number) => Math.abs(rund(t, 1) - t) < 1e-9;
         if (glatt(t1) && glatt(t2) && lichtLaenge(x1, d) / v <= 8 && Math.abs(d / t2 - v) > 0.2)
           liste.push({ v, x1, d });
       }
@@ -312,7 +331,7 @@ function lichtschranke(seed: number): Task {
     art: "lichtschranke",
     form: "tempo",
     geraet: geraet({
-      name: "Eine Bahn mit zwei Lichtschranken. Ein Körper fährt hindurch. An jeder Schranke steht die Zeit der Uhr, an der Skala der Ort.",
+      name: "Eine Bahn mit zwei Lichtschranken. Ein Körper fährt hindurch. Über der Bahn zeigt für jede Schranke eine Uhr mit Zeiger und Skala die Zeit, unten zeigt die Skala den Ort.",
       art: "lichtschranke",
       wert: v,
       einheit: "m",
@@ -361,6 +380,8 @@ export function wrong(task: Task): Answer {
 
 const num = (task: Task, key: string): number => Number(task.daten[key]);
 
+const istBalken = (t: Task): boolean => t.form.startsWith("balken");
+
 /** Typische Fehler mit der Antwort, die sie geben: je Eintrag von `about.mistakes` einer. */
 const FEHLER: { art: Art; text: string; antwort: (t: Task) => number }[] = [
   {
@@ -401,13 +422,23 @@ const FEHLER: { art: Art; text: string; antwort: (t: Task) => number }[] = [
   },
   {
     art: "waage",
-    text: "Die Zahl an der Waage genommen, ohne in die gefragte Einheit umzurechnen (g und kg).",
+    text: "Die Masse abgelesen, aber nicht in die gefragte Einheit umgerechnet (g und kg).",
     antwort: (t) => num(t, "anzeige"),
+  },
+  {
+    art: "waage",
+    text: "Bei der Balkenwaage nur die Gewichtsstücke rechts zusammengezählt und die Gewichtsstücke neben dem Körper vergessen.",
+    antwort: (t) => (istBalken(t) ? rund(num(t, "gramm") / 1000, 4) : num(t, "anzeige")),
   },
   {
     art: "kraftmesser",
     text: "Teilstriche gezählt und die Zahl der Striche als Newton genommen.",
     antwort: (t) => num(t, "n"),
+  },
+  {
+    art: "kraftmesser",
+    text: "Nur das Bild mit dem Körper abgelesen und den verschobenen Nullpunkt nicht abgezogen.",
+    antwort: (t) => num(t, "mit"),
   },
   {
     art: "lichtschranke",
@@ -454,14 +485,18 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       return "Lies beide Stände ab: Minutenzähler und Sekundenzeiger. Rechne jeden in Sekunden um und ziehe den Start vom Stopp ab.";
     case "waage":
       if (treffer === 0)
-        return "Die Zahl an der Waage stimmt, aber sie steht in der anderen Einheit als in der Frage. Rechne um: In einem Kilogramm stecken tausend Gramm.";
-      return task.form === "balken"
-        ? "Zähle die Zahlen auf den Gewichtsstücken zusammen. Sie stehen in Gramm. Rechne dann in die gefragte Einheit um."
+        return "Die Masse stimmt, aber sie steht in der anderen Einheit als in der Frage. Rechne um: In einem Kilogramm stecken tausend Gramm.";
+      if (treffer === 1 && istBalken(task))
+        return "Links liegt neben dem Körper noch ein Gewichtsstück. Im Gleichgewicht ist links so viel Masse wie rechts. Ziehe das Gewichtsstück neben dem Körper ab.";
+      return istBalken(task)
+        ? "Zähle die Gewichtsstücke rechts zusammen und ziehe die Gewichtsstücke links neben dem Körper ab. Sie stehen in Gramm. Rechne dann in die gefragte Einheit um."
         : "Lies zuerst ab, wo der Zeiger steht: Zähle die Striche seit der letzten Zahl und frage dich, was ein Strich wert ist. Rechne dann um.";
     case "kraftmesser":
       if (treffer === 0)
         return "Du hast Striche gezählt. Ein Strich ist hier nicht ein Newton. Sieh nach, wie viele Striche zwischen zwei Zahlen liegen.";
-      return "Sieh dir zwei Zahlen an der Skala an und zähle die Striche dazwischen. Daraus folgt, was ein Strich wert ist. Zähle dann ab der letzten Zahl.";
+      if (treffer === 1)
+        return "Sieh dir das Bild ohne Last an: Der Zeiger steht dort nicht auf 0. Die Kraft ist nur der Weg des Zeigers ab dieser Stelle.";
+      return "Bestimme, was ein Strich wert ist. Lies beide Bilder ab und ziehe den Stand ohne Last vom Stand mit dem Körper ab.";
     default:
       if (treffer === 0)
         return "Du hast durch die zweite Uhrzeit geteilt. Die Uhr lief schon, bevor der Körper die erste Schranke erreichte. Zähle nur die Zeit zwischen den Schranken.";
@@ -478,13 +513,13 @@ export const angaben = (task: Task): string => {
     case "stoppuhr":
       return `Beim Start steht der Minutenzähler auf ${zahl(num(task, "m1"))} min und der Sekundenzeiger auf ${zahl(num(task, "s1"))} s. Beim Stopp steht der Minutenzähler auf ${zahl(num(task, "m2"))} min und der Sekundenzeiger auf ${zahl(num(task, "s2"))} s.`;
     case "waage":
-      return task.form === "balken"
-        ? `Die Balkenwaage ist im Gleichgewicht. Auf der rechten Schale liegen Gewichtsstücke mit zusammen ${zahl(num(task, "gramm"))} g.`
+      return istBalken(task)
+        ? `Die Balkenwaage ist im Gleichgewicht. Auf der rechten Schale liegen Gewichtsstücke mit zusammen ${zahl(num(task, "gramm"))} g${num(task, "links") > 0 ? `, auf der linken neben dem Körper ein Gewichtsstück mit ${zahl(num(task, "links"))} g` : ""}.`
         : `Der Zeiger der Waage steht bei ${zahl(num(task, "anzeige"), 3)} ${String(d["einheit"])}.`;
     case "kraftmesser":
-      return `Die Skala geht bis ${zahl(num(task, "bereich"))} N, die Zahlen stehen alle ${zahl(num(task, "zahlen"))} N, ein Strich ist ${zahl(num(task, "teilung"), 3)} N. Der Zeiger steht bei ${zahl(task.richtig, 3)} N.`;
+      return `Die Skala geht bis ${zahl(num(task, "bereich"))} N, die Zahlen stehen alle ${zahl(num(task, "zahlen"))} N, ein Strich ist ${zahl(num(task, "teilung"), 3)} N. Ohne Last steht der Zeiger bei ${zahl(num(task, "null0"), 3)} N, mit dem Körper bei ${zahl(num(task, "mit"), 3)} N.`;
     default:
-      return `Der Körper passiert die erste Schranke bei ${zahl(num(task, "x1"))} m nach ${fest(num(task, "t1"), 2)} s und die zweite bei ${zahl(num(task, "x2"))} m nach ${fest(num(task, "t2"), 2)} s.`;
+      return `Der Körper passiert die erste Schranke bei ${zahl(num(task, "x1"))} m; ihre Uhr zeigt ${fest(num(task, "t1"), 1)} s. Die zweite steht bei ${zahl(num(task, "x2"))} m; ihre Uhr zeigt ${fest(num(task, "t2"), 1)} s.`;
   }
 };
 
@@ -519,11 +554,11 @@ const ABOUT: Record<Art, string> = {
   stoppuhr:
     "Zwei Bilder einer Stoppuhr ohne Ziffern (Sekundenzeiger und Minutenzähler): beim Start und beim Stopp. Das Kind gibt die Dauer in s an; meist geht sie über eine volle Minute hinweg.",
   waage:
-    "Eine Zeigerwaage in kg oder g, oder eine Balkenwaage mit Gewichtsstücken in g. Das Kind gibt die Masse in der anderen Einheit an.",
+    "Eine Zeigerwaage in kg oder g, oder eine Balkenwaage mit Gewichtsstücken in g, oft auch links neben dem Körper. Das Kind gibt die Masse des Körpers in der anderen Einheit an.",
   kraftmesser:
-    "Ein Federkraftmesser mit ungewöhnlicher Teilung (zum Beispiel 4 Striche auf 5 N). Das Kind gibt die Kraft in N an.",
+    "Zwei Bilder eines Federkraftmessers mit ungewöhnlicher Teilung (zum Beispiel 4 Striche auf 5 N): ohne Last (Zeiger meist nicht auf 0) und mit dem Körper. Das Kind gibt die Kraft in N an.",
   lichtschranke:
-    "Eine Bahn mit zwei Lichtschranken. An den Schranken stehen zwei Uhrzeiten, der Ort an der Skala. Das Kind gibt das Tempo in m/s an; danach fährt der Körper in Echtzeit durch.",
+    "Eine Bahn mit zwei Lichtschranken. Für jede Schranke zeigt eine Uhr mit Zeiger und Skala die Zeit, den Ort zeigt die Skala der Bahn. Das Kind gibt das Tempo in m/s an; danach fährt der Körper in Echtzeit durch.",
 };
 
 export const about = {

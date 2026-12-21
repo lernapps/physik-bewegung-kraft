@@ -101,6 +101,29 @@ Siehe Tabelle unten. Harte Bedingung des Owners (Regel `exercise-needs-the-page`
 - Die Zahlen einer Aufgabe mit Zeichnung stehen in der Zeichnung (Skala, Zeit- und Ortsmarken), nicht im Aufgabentext.
 - Jede Komponente bleibt unter 20 kB gzip.
 
+## Komponenten: Einführung, Bedienung, Begriffe
+
+Jede Anzeigekomponente wird beim **ersten Einsatz** mit einer kleinen Geschichte eingeführt, in einem Text direkt davor:
+(1) eine Szene in zwei bis drei Sätzen („Stell dir vor, …“), (2) was man sieht, (3) was man bedient und worauf man
+achtet. Später steht nur (3), mit denselben Wörtern wie hier. Die Aufgabenkomponenten zeigen dieselbe Zeichnung und
+heißen dort genauso. Was eine Komponente zeigen kann, kommt auf der Seite nur vor, wenn die Seite es nutzt (`zeigen`,
+`stellbar`): keine Legende, kein Regler, keine Größe, die der Text nicht braucht.
+
+Allgemein: Regler heißen „Größe: **Wert** Einheit“ (zum Beispiel „Takt: **0,5** s“). Ein Knopf, der einen Vorgang
+startet, heißt „Los“, während er läuft „Neu starten“; ist das Bild schon fertig, heißt er „Noch einmal ablaufen“. Die
+Aufgaben haben keinen eigenen Knopf: nach „Prüfen“ läuft der Vorgang von selbst ab, in Echtzeit.
+
+| Komponente | Einführung (Seite, Geschichte) | Bedienung | Begriffe | Beschriftung im Bild |
+|---|---|---|---|---|
+| `Messgeraet` | `messen/strecke-zeit`: Spielzeugautos auf dem Schulflur, gemessen mit Maßband und Stoppuhr | Regler „Ende des Gegenstands“, „Zeit“, „Masse“, „Kraft“, „Tempo“, „Abstand“; Stoppuhr: „Start“, „Stopp“, „Auf 0 stellen“; Lichtschranke: „Los“ | Maßband, Strich, Wert eines Strichs, Länge = Ende minus Anfang; Stoppuhr, Sekundenzeiger, Minutenzähler, Dauer = Stopp minus Start; Zeigerwaage, Balkenwaage, Gewichtsstück; Kraftmesser, Nullpunkt; Lichtschranke, Uhr 1, Uhr 2 | Skala mit Einheit am Ende („cm“, „m“, „s“, „g“, „kg“, „N“); „Gegenstand“; „Minutenzähler in min“; „Körper“; „Gewichtsstücke in g“ |
+| `Bewegungsbuehne` | `messen/strecke-zeit`: ein Auto fährt nachts an einer Kamera vorbei, die in gleichen Zeitabständen blitzt | Regler „Takt“, „Tempo“, „Winkel“, „Höhe“, „Masse“, „Zugkraft“; Auswahl „Ort“, „Boden“; Knopf „Los“ / „Noch einmal ablaufen“; Aufgaben: „Dein Tipp in m“ | Bewegungsspur, Punkt, Takt (Zeit zwischen zwei Punkten), Abstand, Meterskala | Zeiten über den Punkten („0,5 s“), Meterskala mit „m“, Pfeile mit Namen der Kraft |
+| `Kraefteplan` | `kraefte/kraft-wirkungen` | Regler „Kraft“, „Kraft von A“, „Kraft von B“, „Kraft F1“, „Kraft F2“, „Masse“, „Winkel“, „Zugkraft“; Auswahl „Ort“, „Boden“; Knopf „Los“ | Kraftpfeil, Betrag, Richtung, Angriffspunkt, Maßstab, Gesamtkraft | Maßstab, Namen der Kräfte |
+| `Diagramm` | `darstellen/bewegungsdiagramme` | Regler „Zeit t“; Knopf „Los“ | Weg-Zeit-Diagramm (s-t), Geschwindigkeit-Zeit-Diagramm (v-t), Steigung | Achsen „t in s“, „s in m“, „v in m/s“ |
+| `Kraftwandler` | `umformen/hebel` | Regler „<Name>: kg“, „Platz von <Name>“, „Kraft“, „Last“, „Tragende Seile“, „Zug“; Auswahl „Zugrichtung“; Knopf „Seil ziehen“ | Wippe, Hebel, Drehpunkt, Hebelarm (Kraftarm, Lastarm), feste Rolle, lose Rolle, Flaschenzug, tragende Seile, Seilweg, Hubhöhe | Plätze 1 bis 5, Last in N, Lineale „Handweg“ und „Hubhöhe“ |
+
+Die Spalten der Zeilen `Kraefteplan`, `Diagramm` und `Kraftwandler` prüfen die Sub-Agenten ihrer Kapitel in Runde 2 und
+ergänzen die Geschichte.
+
 ## Sources
 
 Karte `map/physik.yaml` (Quellen KMK, HE, BY, NW stehen dort je Baustein). Keine Fremdbilder, keine Zitate. Die Werte

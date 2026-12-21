@@ -134,9 +134,13 @@ test("stoppuhr: zwei Stände ohne Ziffern, die Dauer ist länger als eine Minute
 
 test("waage: Zeiger in kg und in g und die Balkenwaage kommen vor, gefragt ist immer die andere Einheit", () => {
   const formen = new Set(seeds.map((s) => gen("waage", s).form));
-  expect(formen).toEqual(new Set(["balken", "zeiger-kg", "zeiger-g"]));
+  expect(formen).toEqual(new Set(["balken", "balken-beidseitig", "zeiger-kg", "zeiger-g"]));
   for (const seed of seeds) {
     const t = gen("waage", seed);
+    if (t.form.startsWith("balken")) {
+      expect(t.richtig).toBeCloseTo((t.geraet.wert - t.geraet.links) / 1000, 6);
+      continue;
+    }
     if (t.form === "zeiger-kg") {
       expect(t.einheit).toBe("g");
       expect(t.richtig).toBeCloseTo(t.geraet.wert * 1000, 6);
@@ -162,7 +166,11 @@ test("kraftmesser: jede Teilung kommt vor, der Zeiger steht nie auf einer Zahl, 
     expect(Math.abs(q - Math.round(q))).toBeGreaterThan(1e-6);
     expect(t.geraet.teilung).not.toBe(1);
     expect(t.richtig).toBeLessThan(t.geraet.bereich);
+    expect(t.geraet.wert).toBeLessThan(t.geraet.bereich);
+    expect(t.richtig).toBeCloseTo(t.geraet.wert - t.geraet.start, 6);
   }
+  const verschoben = seeds.filter((s) => gen("kraftmesser", s).geraet.start > 0).length;
+  expect(verschoben / seeds.length).toBeGreaterThan(0.7);
 });
 
 test("lichtschranke: Tempo 1 bis 8 m/s, Abstand 2 bis 12 m, Zeiten gehen auf, der Lauf dauert höchstens 8 s", () => {

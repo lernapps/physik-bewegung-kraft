@@ -24,14 +24,14 @@ test("zeigeWert blendet die Zeile mit dem Wert ein", async () => {
   expect(html).toContain("Der Gegenstand reicht von 23 cm bis 61 cm.");
 });
 
-test("die Stoppuhr zeigt die Digitalanzeige nur mit zeigeWert, und Start steht da", async () => {
-  const mit = await render({ name: "Uhr", art: "stoppuhr", wert: 95.4, zeigeWert: true });
-  expect(mit).toContain("1:35,4");
-  expect(mit).toContain("Start");
-  const ohne = await render({ name: "Uhr", art: "stoppuhr", wert: 95.4 });
-  expect(ohne).not.toContain("1:35,4");
-  const still = await render({ name: "Uhr", art: "stoppuhr", wert: 95.4, zeigeWert: true, ohneKnopf: true });
-  expect(still).not.toContain("Start");
+test("die Stoppuhr hat keine Ziffern, einen Minutenzähler (außer mit ohneMinuten) und Start", async () => {
+  const uhr = await render({ name: "Uhr", art: "stoppuhr", wert: 95.4 });
+  expect(uhr).not.toContain("1:35,4");
+  expect(uhr).toContain("Minutenzähler in min");
+  expect(uhr).toContain("Start");
+  const verdeckt = await render({ name: "Uhr", art: "stoppuhr", wert: 95.4, ohneMinuten: true, ohneKnopf: true });
+  expect(verdeckt).not.toContain("Minutenzähler in min");
+  expect(verdeckt).not.toContain("Start");
 });
 
 test("die Zeigerwaage hat eine Skala bis zum Ende, die Balkenwaage Gewichtsstücke", async () => {
@@ -43,6 +43,15 @@ test("die Zeigerwaage hat eine Skala bis zum Ende, die Balkenwaage Gewichtsstüc
   expect(balken).toContain(">100<");
   expect(balken).toContain(">50<");
   expect(balken).toContain(">20<");
+  const beidseitig = await render({
+    name: "Waage",
+    art: "waage",
+    variante: "balken",
+    wert: 870,
+    links: 50,
+    einheit: "g",
+  });
+  expect(beidseitig.match(/>50</g)?.length).toBe(2);
 });
 
 test("der Kraftmesser hat Zahlen an der Teilung und einen Regler, wenn er stellbar ist", async () => {
@@ -60,10 +69,11 @@ test("der Kraftmesser hat Zahlen an der Teilung und einen Regler, wenn er stellb
   expect(html).toContain("3,75");
 });
 
-test("die Lichtschranke zeigt beide Uhren und das Tempo nur mit zeigeWert", async () => {
+test("die Lichtschranke zeigt zwei Uhren mit Zeitskala und das Tempo nur mit zeigeWert", async () => {
   const html = await render({ name: "Bahn", art: "lichtschranke", wert: 4, abstand: 8, anfang: 2, ohneKnopf: true });
-  expect(html).toContain("Uhr 1: 0,50 s");
-  expect(html).toContain("Uhr 2: 2,50 s");
+  expect(html).toContain("Uhr 1 (Schranke 1), Zeit in s");
+  expect(html).toContain("Uhr 2 (Schranke 2), Zeit in s");
+  expect(html).not.toContain("0,50 s");
   expect(html).not.toContain("Tempo 4");
   const mit = await render({ name: "Bahn", art: "lichtschranke", wert: 4, abstand: 8, anfang: 2, zeigeWert: true });
   expect(mit).toContain("Zeitunterschied 2,00 s bei 8 m Abstand: Tempo 4 m/s.");

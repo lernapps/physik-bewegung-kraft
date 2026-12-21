@@ -14,7 +14,7 @@ Frage: Wie lange lief Mia? Antwort in s.  [___] s   Prüfen
 ## Maßband mit krummem Anfang (`massband-lesen`)
 Stift liegt von 3,4 cm bis 15,1 cm; Antwort in m. Falle: 15,1 cm (Ende) oder 0,151.
 
-## Balkenwaage mit Wägestücken auf beiden Seiten (`waage-lesen`)
+## Balkenwaage mit Gewichtsstücken auf beiden Seiten (`waage-lesen`)
 ```
    [Apfel][50 g]        [200 g][100 g]
   ======================^======================
