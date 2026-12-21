@@ -5,7 +5,7 @@
 import { lesen } from "./Mechanik.ts";
 import { computed, ref, watch } from "vue";
 import Diagramm from "./Diagramm.vue";
-import { check, generate } from "./DiagrammAufgabe.ts";
+import { angaben, check, generate } from "./DiagrammAufgabe.ts";
 import type { Answer } from "./DiagrammAufgabe.ts";
 
 const props = defineProps<{
@@ -70,11 +70,14 @@ function eingabe(e: Event): void {
       :beschleunigung="task.haupt.beschleunigung as never"
       :abschnitt="task.haupt.abschnitt as never"
       :marke="task.haupt.marke as never"
+      :marke2="task.haupt.marke2 as never"
+      nur-name
       :bis="task.haupt.bis as never"
       :zeigen="zeigen"
       ohne-knopf
       :abspielen="abspielen"
     />
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <fieldset v-if="task.eingabe === 'wahl'" class="wahl">
       <legend>Deine Antwort</legend>
       <label v-for="o in task.optionen" :key="o.wert" :class="{ mitbild: o.bild }">
@@ -89,6 +92,7 @@ function eingabe(e: Event): void {
           :klein="true as never"
           :beschriftung="o.bild.beschriftung as never"
           :vmax="o.bild.vmax as never"
+          nur-name
           :zeigen="['raster']"
           ohne-knopf
         />
@@ -102,6 +106,16 @@ function eingabe(e: Event): void {
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .diagramm-aufgabe {
   display: grid;
   gap: 0.75rem;

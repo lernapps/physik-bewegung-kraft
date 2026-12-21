@@ -5,7 +5,7 @@
 import { lesen } from "./Mechanik.ts";
 import { computed, ref, watch } from "vue";
 import Bewegungsbuehne from "./Bewegungsbuehne.vue";
-import { check, generate } from "./BuehneAufgabe.ts";
+import { angaben, check, generate } from "./BuehneAufgabe.ts";
 import type { Answer } from "./BuehneAufgabe.ts";
 
 const props = defineProps<{
@@ -93,6 +93,7 @@ const tipp = (x: number) => {
         @tipp="tipp"
       />
     </div>
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <fieldset v-if="task.eingabe === 'wahl'" class="wahl">
       <legend>{{ task.art === "spuren" ? "Deine Reihenfolge, das schnellste Auto zuerst" : "Deine Antwort" }}</legend>
       <label v-for="o in task.optionen" :key="o.wert">
@@ -108,6 +109,16 @@ const tipp = (x: number) => {
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .buehne-aufgabe {
   display: grid;
   gap: 0.75rem;

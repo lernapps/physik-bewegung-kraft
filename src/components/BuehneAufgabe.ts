@@ -545,6 +545,27 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   }
 }
 
+/**
+ * Was die Bühnen zeigen, für Bildschirmleser: dieselben Zahlen wie in der Zeichnung (Punkte mit Ort, Höhe, Uhrzeit und
+ * Tempo, soweit die Bühne sie zeigt), keine Lösung. Eine Spur, die erst nach „Prüfen“ abläuft, nennt nur die Angaben.
+ */
+export const angaben = (task: Task): string =>
+  task.buehnen
+    .map((b, i) => {
+      const kopf = task.buehnen.length > 1 ? `Spur ${BUCHSTABEN[i] ?? ""}: ` : "";
+      if (!b.fertig)
+        return `${kopf}${ORTSNAME[b.ort]}, Höhe ${zahl(b.hoehe, 2)} m${b.tempo > 0 ? `, Tempo beim Abwurf ${zahl(b.tempo)} m/s` : ""}.`;
+      const punkte = simuliere(szeneVon(b)).punkte.map((p) => {
+        const teile = [`${zahl(p.x, 1)} m`];
+        if (b.art === "wurf") teile.push(`Höhe ${zahl(p.y, 1)} m`);
+        if (b.zeigen.includes("zeiten")) teile.push(`${zahl(p.t + b.startZeit, 2)} s`);
+        if (b.zeigen.includes("tempoWerte")) teile.push(`${zahl(Math.hypot(p.vx, p.vy), 1)} m/s`);
+        return teile.join(", ");
+      });
+      return `${kopf}${punkte.length} Punkte, je Punkt Ort${b.zeigen.includes("zeiten") ? " und Zeit" : ""}${b.zeigen.includes("tempoWerte") ? " und Tempo" : ""}: ${punkte.join("; ")}.`;
+    })
+    .join(" ");
+
 const lang = (task: Task): string => {
   const d = task.daten;
   switch (task.art) {

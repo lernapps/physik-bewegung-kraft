@@ -9,6 +9,7 @@ import {
   generate,
   mistakes,
   naiv,
+  naiveLoeser,
   params,
   reason,
   show,
@@ -40,6 +41,24 @@ for (const art of ARTEN) {
       return !check(task, naiv(task));
     }).length;
     expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
+  });
+
+  test(`${art}: jeder naive Löser liegt einzeln auf mindestens 70 % der Aufgaben falsch`, () => {
+    const loeser = naiveLoeser(art);
+    expect(loeser.length).toBeGreaterThanOrEqual(2);
+    loeser.forEach((l) => {
+      const falsch = seeds.filter((seed) => !check(generate(seed, props(art)), l(generate(seed, props(art))))).length;
+      expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
+    });
+  });
+
+  test(`${art}: keine Antwort ist bei mehr als 30 % der Aufgaben richtig`, () => {
+    const zaehl = new Map<string, number>();
+    for (const seed of seeds) {
+      const key = JSON.stringify(solution(generate(seed, props(art))));
+      zaehl.set(key, (zaehl.get(key) ?? 0) + 1);
+    }
+    expect(Math.max(...zaehl.values()) / seeds.length).toBeLessThanOrEqual(0.3);
   });
 
   test(`${art}: Rückmeldung nennt die Lösung nicht, Tutor-Tabelle passt zur Prüfung`, () => {
@@ -79,16 +98,16 @@ for (const art of ARTEN) {
   });
 }
 
-test("weg-ablesen: die markierte Zeit liegt zwischen zwei Knicken, Weg und Zeit sind verschieden", () => {
+test("weg-ablesen: zwei markierte Zeiten, beide Orte auf dem Raster, gefragt ist die Strecke dazwischen", () => {
   for (const seed of seeds) {
     const task = generate(seed, props("weg-ablesen"));
     const ts = teileVon(task.haupt);
-    const t = task.haupt.marke as number;
-    expect(Number.isInteger(t)).toBe(true);
-    expect(ts.some((p) => p.t0 === t)).toBe(false);
-    expect(t).toBeLessThan(gesamtDauer(ts));
-    expect(Math.abs((solution(task) as number) - t)).toBeGreaterThanOrEqual(2);
-    expect(ortBei(ts, t)).toBe(solution(task));
+    const t1 = task.haupt.marke as number;
+    const t2 = task.haupt.marke2 as number;
+    expect(Number.isInteger(t1) && Number.isInteger(t2)).toBe(true);
+    expect(t2 - t1).toBeGreaterThanOrEqual(2);
+    expect(ortBei(ts, t1)).toBeGreaterThan(0);
+    expect(solution(task)).toBe(ortBei(ts, t2) - ortBei(ts, t1));
   }
 });
 
@@ -97,7 +116,7 @@ test("weg-ablesen: die Antwort zählt innerhalb eines halben Meters", () => {
   const s = solution(task) as number;
   expect(check(task, s + 0.4)).toBe(true);
   expect(check(task, s + 1)).toBe(false);
-  expect(reason(task, naiv(task), props("weg-ablesen"))).toContain("Zeit");
+  expect(reason(task, naiv(task), props("weg-ablesen"))).toContain("Ort");
 });
 
 test("tempo-ablesen: die Lösung ist die Steigung des markierten Abschnitts, auch bei Stillstand", () => {
@@ -108,18 +127,21 @@ test("tempo-ablesen: die Lösung ist die Steigung des markierten Abschnitts, auc
     const ts = teileVon(task.haupt);
     const p = ts[task.haupt.abschnitt as number]!;
     expect(solution(task)).toBe(p.v0);
+    // der Abschnitt beginnt nicht bei 0 s und 0 m
+    expect(p.t0).toBeGreaterThan(0);
+    expect(p.s0).toBeGreaterThan(0);
     expect(task.nach).toContain("steigung");
   }
 });
 
-test("zuordnen: drei verschiedene Diagramme, alle drei Buchstaben kommen als Lösung vor, die Form-Wahl ist falsch", () => {
+test("zuordnen: vier verschiedene Diagramme, alle vier Buchstaben kommen als Lösung vor, die Form-Wahl ist falsch", () => {
   const lösungen = new Set(seeds.map((s) => solution(generate(s, props("zuordnen")))));
-  expect(lösungen).toEqual(new Set(["A", "B", "C"]));
+  expect(lösungen).toEqual(new Set(["A", "B", "C", "D"]));
   for (const seed of seeds) {
     const task = generate(seed, props("zuordnen"));
-    expect(task.optionen).toHaveLength(3);
+    expect(task.optionen).toHaveLength(4);
     const texte = task.optionen.map((o) => JSON.stringify(o.bild?.abschnitte));
-    expect(new Set(texte).size).toBe(3);
+    expect(new Set(texte).size).toBe(4);
     // die richtige Option folgt der Steigung des Weg-Zeit-Diagramms in jedem Abschnitt
     const richtig = task.optionen.find((o) => o.wert === solution(task));
     const ts = teileVon(task.haupt);
@@ -173,7 +195,7 @@ test("die Aufgabe rendert auf dem Server mit dem Diagramm und der Eingabe", asyn
   const wahlHtml = await renderToString(
     createSSRApp(Aufgabe, { art: "zuordnen", frage: "Welches?", seed: 1, checked: false }),
   );
-  expect(wahlHtml.match(/type="radio"/g)).toHaveLength(3);
+  expect(wahlHtml.match(/type="radio"/g)).toHaveLength(4);
   expect(wahlHtml).toContain("Diagramm A");
   expect(wahlHtml).not.toContain("Los");
 });
