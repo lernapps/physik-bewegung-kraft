@@ -14,12 +14,12 @@ const naiv: Record<string, Naiv | Naiv[]> = {
     // Zaunpfahl: Abstand der Zahlen durch die Zahl der Striche
     (w) => {
       const p = w["p"] as Record<string, number>;
-      return (Number(w["z"]) * Number(p["d"]) + (Number(w["k"]) * Number(p["d"])) / Number(p["n"])) * 1000;
+      return (Number(w["Z"]) + (Number(w["k"]) * Number(p["d"])) / Number(p["n"])) * 1000;
     },
     // „Ein Strich ist 100 g“: die übliche Küchenwaage im Kopf
     (w) => {
       const p = w["p"] as Record<string, number>;
-      return (Number(w["z"]) * Number(p["d"]) + Number(w["k"]) * 0.1) * 1000;
+      return (Number(w["Z"]) + Number(w["k"]) * 0.1) * 1000;
     },
   ],
   "kaese-aepfel": [

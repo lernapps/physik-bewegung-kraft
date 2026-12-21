@@ -137,3 +137,30 @@ kleine Striche.
 | `massband-lesen`, `stoppuhr-lesen`, `strich-wert` | Der Baustein ist „Strecken und Zeiten messen“: Ablesen und Umrechnen selbst. Wer Lineal, Uhr und 1 min = 60 s sicher kann, hat den Baustein schon. Jede Aufgabe verlangt zwei Ablesungen und einen Unterschied, über eine Minute oder einen Strich ohne Zahl; die naiven Löser (Ende ablesen, nicht umrechnen, Zaunpfahl, Minute = 100 s, nur Stopp, nur Sekundenzeiger) liegen je ≥ 70 % falsch. |
 | `zeiger-ohne-minuten` | Prüft, dass der Zeiger nur die Sekunden zeigt. Ein Kind, das nur die Digitalanzeige kennt, scheitert hier; ein Erwachsener nicht. |
 | `spur-strecke`, `spur-zeit` | Brauchen die Zeichnung (Orte an der Meterskala, Takt aus dem Text). Die Falle „Punkte statt Abstände“ ist die Fehlvorstellung der Stufe; ein LLM-Laie löst sie durch Nachdenken. |
+
+### `messen/masse` (fremder Laientest, Klasse 5)
+
+**Ohne die Seite gelöst:** `kaese-aepfel` (1–5), `balken-kippt`, `knete-wurst`, `waage-lesen` 4 und 5. **Gescheitert ohne
+die Seite:** `waage-lesen` 2 und 3 (Gewichtsstück neben dem Körper addiert statt abgezogen), 1 (Zeiger zu kurz).
+
+**Behoben:**
+- `waage-strich` widersprach sich („die 0 mitgezählt“, Lösung zählte sie nicht): Die Aufgabe nennt jetzt die Zahl selbst
+  („nach der Zahl 2 kg“); die Seite zeigt das Ablesen am Strich an einem Beispiel (3 + 3 · 0,1 = 3,3 kg).
+- Zeiger von Waage und Stoppuhr reichen bis in die Striche und liegen unter den Zahlen (verdeckten „7“, „0“, „3,5“).
+- Zeigerwaage: Szene „Kuchen backen, Mehl abwiegen“ vor der Komponente; „Masse“ wird dort benannt; die Zeile „Die Waage
+  zeigt 3,4 kg“ gestrichen (verriet die Ablesung); „Regler legt etwas auf“ → „Regler spielt die Dinge, die du auflegst“.
+- „Körper“ und „Stoff“ erklärt; „auf der Waage oben“ → „im Abschnitt „Ausprobieren““; die Balkenwaage wird jetzt erst im
+  Abschnitt „Balkenwaage“ erklärt, direkt vor ihr, das Beispiel 920 g − 50 g steht nur noch einmal; Merke beantwortet
+  seine Frage (Einheit dazuschreiben).
+- Balkenwaage: Regler heißt „Masse rechts“ und beginnt über dem Gewichtsstück links (keine negative Masse); keine Zeile
+  mit der fertigen Summe mehr; „Gewichtsstücke in g“ steht unter der rechten Schale; „1000“ passt in sein Stück; die
+  Knete-Waage trägt „Knete“ statt „Körper“.
+
+**Rest mit Begründung:**
+
+| Aufgabe | Warum sie bleibt |
+|---|---|
+| `kaese-aepfel` | Umrechnen g ↔ kg ist Teil des Bausteins „Masse“; Pool jetzt groß (a in 5-g-Schritten), zwei naive Löser (g + kg, 1 kg = 100 g) liegen je ≥ 70 % falsch. Für einen Erwachsenen trivial, für Klasse 5 die Kernfertigkeit. |
+| `balken-kippt`, `knete-wurst` | Prüfen Fehlvorstellungen der Stufe („Form ändert die Masse“, „sinken = genau gleich“); ein Erwachsener löst sie aus dem Alltag. |
+| `waage-lesen` (Zeiger) | Ablesen ist der Baustein; die Balkenwaage mit Gewichtsstück links fängt den Alltagsweg. |
+| Balkenwaage kippt nie | Die Komponente zeigt nur das Gleichgewicht; Kippen beschreibt der Text. Offen für eine spätere Runde. |

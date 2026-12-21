@@ -39,6 +39,8 @@ const props = defineProps<{
   ohneMinuten?: boolean;
   /** Balkenwaage: Gewichtsstücke in g, die links neben dem Körper liegen. Der Körper hat dann `wert` minus diese Masse. */
   links?: number;
+  /** Balkenwaage: der Name auf dem Körper links (Standard: Körper), zum Beispiel „Knete“. */
+  koerper?: string;
 }>();
 
 const W = 320;
@@ -132,14 +134,14 @@ const zeigerEnde = (winkel: number, laenge: number, cy = 112) => {
     y: Math.round((cy - laenge * Math.cos(a)) * 100) / 100,
   };
 };
-const waageZeiger = computed(() => zeigerEnde(zeigerWinkel(stand.value), 76));
+const waageZeiger = computed(() => zeigerEnde(zeigerWinkel(stand.value), 84));
 
 // ---------------------------------------------------------------------------------------------------------------
 // Balkenwaage: Gewichtsstücke rechts, der Körper links; der Balken ist im Gleichgewicht
 
 const gramm = computed(() => (eh.value === "kg" ? stand.value * 1000 : stand.value));
 const stuckListe = computed(() =>
-  stuecke(gramm.value).map((g, i) => ({ g, x: 229 + (i % 3) * 31, y: 89 - Math.floor(i / 3) * 17 })),
+  stuecke(gramm.value).map((g, i) => ({ g, x: 227 + (i % 3) * 33, y: 89 - Math.floor(i / 3) * 17 })),
 );
 // links neben dem Körper: Gewichtsstücke übereinander
 const linksListe = computed(() => stuecke(props.links ?? 0).map((g, i) => ({ g, x: 82, y: 89 - i * 17 })));
@@ -174,7 +176,7 @@ const feder = computed(() => {
 const zeitJetzt = computed(() => lauf.value ?? stand.value);
 const uhrStriche = zifferblatt(160, 100, 84, 0, 59.999, 1, 5, (s) => (s / 60) * 360);
 const uhrWinkel = computed(() => ((zeitJetzt.value % 60) / 60) * 360);
-const uhrZeiger = computed(() => zeigerEnde(uhrWinkel.value, 70, 100));
+const uhrZeiger = computed(() => zeigerEnde(uhrWinkel.value, 80, 100));
 const uhrZeigerHub = computed(() => zeigerEnde(uhrWinkel.value + 180, 14, 100));
 // Minutenzähler: springt jede volle Minute weiter, höchstens bis 10
 const minutenStand = computed(() => Math.min(10, Math.floor(zeitJetzt.value / 60)));
@@ -247,10 +249,10 @@ const regler = computed(() => {
     case "waage":
       return props.variante === "balken"
         ? {
-            min: 0,
+            min: (props.links ?? 0) + (eh.value === "kg" ? 0.01 : 10),
             max: props.bereich ?? (eh.value === "kg" ? 2 : 2000),
             step: eh.value === "kg" ? 0.01 : 10,
-            text: "Masse",
+            text: "Masse rechts",
           }
         : { min: 0, max: waageBereich.value, step: waageSkala.value.teilung, text: "Masse" };
     case "kraftmesser":
@@ -266,7 +268,7 @@ const wertZeile = computed(() => {
       return `Der Gegenstand reicht von ${zahl(bandVon.value, 3)} ${eh.value} bis ${zahl(stand.value, 3)} ${eh.value}.`;
     case "waage":
       return props.variante === "balken"
-        ? `Gewichtsstücke rechts: ${stuckListe.value.map((s) => s.g).join(" g + ")} g = ${zahl(gramm.value, 3)} g.`
+        ? `Gewichtsstücke rechts: ${stuckListe.value.length > 0 ? stuckListe.value.map((s) => s.g).join(" g + ") : "0"} g = ${zahl(gramm.value, 3)} g.`
         : `Die Waage zeigt ${zahl(stand.value, 3)} ${eh.value}.`;
     case "kraftmesser":
       return `Der Kraftmesser zeigt ${zahl(stand.value, 3)} N.`;
@@ -313,12 +315,13 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
     <!-- Zeigerwaage -->
     <svg v-else-if="art === 'waage' && variante !== 'balken'" :viewBox="`0 0 ${W} 222`" role="img" :aria-label="name">
       <circle cx="160" cy="112" r="96" class="platte" />
+      <!-- der Zeiger liegt unter den Zahlen, damit er keine Zahl verdeckt -->
+      <line x1="160" y1="112" :x2="waageZeiger.x" :y2="waageZeiger.y" class="zeiger" />
       <g v-for="s in waageStriche" :key="s.wert">
         <line :x1="s.x1" :y1="s.y1" :x2="s.x2" :y2="s.y2" class="strich" />
         <text v-if="s.grob" :x="s.tx" :y="s.ty" text-anchor="middle" class="klein">{{ s.text }}</text>
       </g>
       <text x="160" y="160" text-anchor="middle" class="klein">{{ eh }}</text>
-      <line x1="160" y1="112" :x2="waageZeiger.x" :y2="waageZeiger.y" class="zeiger" />
       <circle cx="160" cy="112" r="5" class="nabe" />
       <rect x="90" y="208" width="140" height="10" rx="3" class="platte" />
     </svg>
@@ -336,17 +339,19 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
       </g>
       <!-- links der Körper, daneben vielleicht Gewichtsstücke -->
       <rect :x="linksListe.length > 0 ? 16 : 38" y="68" width="44" height="38" class="gegenstand" />
-      <text :x="linksListe.length > 0 ? 38 : 60" y="92" text-anchor="middle" class="klein">Körper</text>
+      <text :x="linksListe.length > 0 ? 38 : 60" y="92" text-anchor="middle" class="klein">
+        {{ koerper ?? "Körper" }}
+      </text>
       <g v-for="(s, i) in linksListe" :key="'l' + i">
-        <rect :x="s.x - 14" :y="s.y" width="28" height="16" class="stueck" />
+        <rect :x="s.x - (s.g >= 1000 ? 16 : 14)" :y="s.y" :width="s.g >= 1000 ? 32 : 28" height="16" class="stueck" />
         <text :x="s.x" :y="s.y + 12" text-anchor="middle" class="klein">{{ s.g }}</text>
       </g>
       <!-- rechts die Gewichtsstücke -->
       <g v-for="(s, i) in stuckListe" :key="i">
-        <rect :x="s.x - 14" :y="s.y" width="28" height="16" class="stueck" />
+        <rect :x="s.x - (s.g >= 1000 ? 16 : 14)" :y="s.y" :width="s.g >= 1000 ? 32 : 28" height="16" class="stueck" />
         <text :x="s.x" :y="s.y + 12" text-anchor="middle" class="klein">{{ s.g }}</text>
       </g>
-      <text x="160" y="188" text-anchor="middle" class="klein">Gewichtsstücke in g</text>
+      <text x="260" y="128" text-anchor="middle" class="klein">Gewichtsstücke in g</text>
     </svg>
 
     <!-- Kraftmesser -->
@@ -370,6 +375,7 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
     <svg v-else-if="art === 'stoppuhr'" :viewBox="`0 0 ${W} 256`" role="img" :aria-label="name">
       <rect x="148" y="0" width="24" height="9" class="platte" />
       <circle cx="160" cy="100" r="96" class="platte" />
+      <line :x1="uhrZeigerHub.x" :y1="uhrZeigerHub.y" :x2="uhrZeiger.x" :y2="uhrZeiger.y" class="zeiger" />
       <g v-for="s in uhrStriche" :key="s.wert">
         <line :x1="s.x1" :y1="s.y1" :x2="s.x2" :y2="s.y2" class="strich" />
         <text v-if="s.grob" :x="s.tx" :y="s.ty" text-anchor="middle" class="klein">{{ s.text }}</text>
@@ -387,7 +393,6 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
         <path :d="`M${40 + minutenStand * 24} 227 l-6 -11 h12 z`" class="zeiger" />
         <text x="160" y="214" text-anchor="middle" class="klein">Minutenzähler in min</text>
       </g>
-      <line :x1="uhrZeigerHub.x" :y1="uhrZeigerHub.y" :x2="uhrZeiger.x" :y2="uhrZeiger.y" class="zeiger" />
       <circle cx="160" cy="100" r="5" class="nabe" />
     </svg>
 
