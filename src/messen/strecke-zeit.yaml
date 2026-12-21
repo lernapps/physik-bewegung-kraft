@@ -185,7 +185,7 @@ blocks:
         id: spur-lesen
         component: Bewegungsbuehne
         props:
-          name: Ein Auto fährt von links nach rechts über eine Meterskala, die Kamera setzt Punkte.
+          name: Ein Auto fährt von links nach rechts über eine Meterskala, die Kamera setzt Punkte. Von links liegen die Punkte an der Meterskala bei 0 m, 2 m, 4 m, 6 m, 8 m, 10 m und 12 m.
           art: boden
           form: auto
           boden: ohne

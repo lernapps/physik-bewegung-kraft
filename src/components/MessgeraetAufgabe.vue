@@ -5,7 +5,7 @@
 import { lesen } from "./Mechanik.ts";
 import { computed, ref, watch } from "vue";
 import Messgeraet from "./Messgeraet.vue";
-import { generate } from "./MessgeraetAufgabe.ts";
+import { angaben, generate } from "./MessgeraetAufgabe.ts";
 
 const props = defineProps<{
   /** Das Gerät der Aufgabe. */
@@ -83,7 +83,8 @@ function eingabe(e: Event): void {
       :abspielen="abspielen"
       ohne-knopf
     />
-    <!-- für Bildschirmleser: dieselben Angaben wie im Bild -->
+    <!-- für Bildschirmleser: dieselben Angaben wie im Bild (Zeigerstand mit Skala, Marken, Gewichtsstücke) -->
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <label class="zahl">
       <span>Deine Antwort in {{ task.einheit }}</span>
       <input type="text" inputmode="decimal" autocomplete="off" :value="text" @input="eingabe" />
@@ -106,6 +107,17 @@ function eingabe(e: Event): void {
 }
 .uhr figcaption {
   font-weight: 600;
+}
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 .zahl {
   display: grid;
