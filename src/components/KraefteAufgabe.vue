@@ -124,7 +124,7 @@ onBeforeUnmount(stoppen);
 // Zeichnung
 
 const W = 320;
-const KIND = { pfeil: 150, ergebnis: 150, gleichgewicht: 112, gegenkraft: 146, reibung: 128 };
+const KIND = { pfeil: 150, ergebnis: 150, gleichgewicht: 118, gegenkraft: 180, reibung: 128 };
 
 // Maßstab: ein Balken über `balken` Kästchen, daneben sein Wert in N
 const massstabBalken = computed(() => {
@@ -173,16 +173,17 @@ const rasterLinie = Array.from({ length: 7 }, (_, i) => i);
 
 // gegenkraft: A und B berühren sich bei x = 160; A ist eine ganze Zahl Kästchen breit, damit das Raster an seiner Kante beginnt
 const groesse = (m: number) => ({ w: 28 + 14 * Math.sqrt(m), h: 20 + 6 * Math.sqrt(m) });
+const CX = 176;
 const paar = computed(() => {
   const u = s.value.einheit;
   const a = groesse(s.value.masseA);
   const b = groesse(s.value.masseB);
   const aw = Math.ceil(a.w / u) * u;
-  return { a: { w: aw, h: a.h }, b, links: 160 - aw };
+  return { a: { w: aw, h: a.h }, b, links: CX - aw };
 });
 const paarRaster = computed(() => {
   const u = s.value.einheit;
-  return Array.from({ length: Math.floor(300 / u) + 1 }, (_, i) => 160 - Math.floor(150 / u) * u + i * u).filter(
+  return Array.from({ length: Math.floor(320 / u) + 1 }, (_, i) => CX - Math.floor(CX / u) * u + i * u).filter(
     (x) => x >= 6 && x <= 314,
   );
 });
@@ -324,27 +325,27 @@ const eingabeName = computed(
         </text>
       </g>
 
-      <!-- gegenkraft: eine Hand schiebt A, A schiebt B; Pfeile über den Körpern auf einem Raster -->
+      <!-- gegenkraft: eine Hand schiebt A, A schiebt B; die Pfeile liegen über den Körpern auf einem Raster -->
       <g v-else-if="art === 'gegenkraft'">
-        <line v-for="x in paarRaster" :key="'g' + x" :x1="x" y1="30" :x2="x" y2="72" class="raster" />
-        <line x1="8" y1="118" x2="312" y2="118" class="linie" />
-        <rect :x="paar.links" :y="114 - paar.a.h" :width="paar.a.w" :height="paar.a.h" class="koerper" />
-        <rect x="160" :y="114 - paar.b.h" :width="paar.b.w" :height="paar.b.h" class="koerper muster" />
-        <circle :cx="paar.links + 8" cy="114" r="4" class="koerper" />
-        <circle cx="152" cy="114" r="4" class="koerper" />
-        <circle cx="168" cy="114" r="4" class="koerper" />
-        <circle :cx="160 + paar.b.w - 8" cy="114" r="4" class="koerper" />
-        <text x="156" y="136" text-anchor="end" class="klein">A: {{ zahl(s.masseA) }} kg</text>
-        <text x="164" y="136" text-anchor="start" class="klein">B: {{ zahl(s.masseB) }} kg</text>
+        <line v-for="x in paarRaster" :key="'g' + x" :x1="x" y1="40" :x2="x" y2="84" class="raster" />
+        <line x1="8" y1="154" x2="312" y2="154" class="linie" />
+        <rect :x="paar.links" :y="150 - paar.a.h" :width="paar.a.w" :height="paar.a.h" class="koerper" />
+        <rect :x="CX" :y="150 - paar.b.h" :width="paar.b.w" :height="paar.b.h" class="koerper muster" />
+        <circle :cx="paar.links + 8" cy="150" r="4" class="koerper" />
+        <circle :cx="CX - 8" cy="150" r="4" class="koerper" />
+        <circle :cx="CX + 8" cy="150" r="4" class="koerper" />
+        <circle :cx="CX + paar.b.w - 8" cy="150" r="4" class="koerper" />
+        <text :x="CX - 4" y="172" text-anchor="end" class="klein">A: {{ zahl(s.masseA) }} kg</text>
+        <text :x="CX + 4" y="172" text-anchor="start" class="klein">B: {{ zahl(s.masseB) }} kg</text>
         <!-- Angriffspunkte: linke Kante von A, Berührstelle von A und B -->
-        <line :x1="paar.links" y1="40" :x2="paar.links" :y2="114 - paar.a.h" class="linie duenn punktiert" />
-        <line x1="160" y1="62" x2="160" :y2="114 - Math.min(paar.a.h, paar.b.h)" class="linie duenn punktiert" />
-        <path :d="pfeilPfad(paar.links, 40, L(s.hand), 0)" class="pfeil" />
-        <text :x="paar.links" y="30" class="klein halo">Hand auf A</text>
-        <path :d="pfeilPfad(160, 62, L(s.kraft), 0)" class="pfeil" />
-        <text x="164" y="56" class="klein halo">A auf B</text>
-        <path :d="pfeilPfad(160, 62, -(loest ? L(s.kraft) : 24), 0)" class="pfeil gestrichelt" />
-        <text x="156" y="56" text-anchor="end" class="klein halo">B auf A{{ loest ? "" : ": ?" }}</text>
+        <line :x1="paar.links" y1="50" :x2="paar.links" :y2="150 - paar.a.h" class="linie duenn punktiert" />
+        <line :x1="CX" y1="74" :x2="CX" :y2="150 - Math.min(paar.a.h, paar.b.h)" class="linie duenn punktiert" />
+        <path :d="pfeilPfad(paar.links, 50, L(s.hand), 0)" class="pfeil" />
+        <text :x="paar.links" y="34" class="klein">Hand auf A</text>
+        <path :d="pfeilPfad(CX, 74, L(s.kraft), 0)" class="pfeil" />
+        <text :x="CX + 4" y="102" class="klein">A auf B</text>
+        <path :d="pfeilPfad(CX, 74, -(loest ? L(s.kraft) : 24), 0)" class="pfeil gestrichelt" />
+        <text :x="CX - 4" y="102" text-anchor="end" class="klein">B auf A{{ loest ? "" : ": ?" }}</text>
       </g>
 
       <!-- reibung: ein gleitender Klotz; der Reibungspfeil erscheint nach der richtigen Antwort -->

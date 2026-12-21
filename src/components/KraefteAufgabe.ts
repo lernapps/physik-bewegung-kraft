@@ -306,7 +306,7 @@ function gegenkraft(seed: number): Task {
     art: "gegenkraft",
     szene: szene({
       massstab: p.massstab,
-      einheit: 14,
+      einheit: 16,
       masseA: p.mA,
       masseB: p.mB,
       kraft: F,
