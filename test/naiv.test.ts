@@ -77,3 +77,33 @@ for (const block of alle) {
     });
   });
 }
+
+// Zusatztest je Block: Keine feste Antwort und nicht „die größte Zahl der Aufgabe“ trifft bei mehr als 30 % der Seeds.
+const zahlen = (w: Wert): number[] =>
+  typeof w === "number"
+    ? [w]
+    : Array.isArray(w)
+      ? w.flatMap(zahlen)
+      : typeof w === "object"
+        ? Object.values(w).flatMap(zahlen)
+        : [];
+for (const block of alle) {
+  test(`${String(block.id)}: keine feste Antwort und nicht die größte Zahl bei mehr als 30 %`, () => {
+    const antworten = new Map<string, number>();
+    let groesste = 0;
+    for (const seed of SEEDS) {
+      const task = generate(
+        block as unknown as Parameters<typeof generate>[0],
+        seed,
+        daten as unknown as Parameters<typeof generate>[2],
+      );
+      const richtig = einfach(task.answer);
+      const key = JSON.stringify(richtig);
+      antworten.set(key, (antworten.get(key) ?? 0) + 1);
+      const z = zahlen(einfach(task.values));
+      if (z.length > 0 && Math.max(...z) === richtig) groesste++;
+    }
+    expect(Math.max(...antworten.values()) / SEEDS.length).toBeLessThanOrEqual(0.3);
+    expect(groesste / SEEDS.length).toBeLessThanOrEqual(0.3);
+  });
+}

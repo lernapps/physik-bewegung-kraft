@@ -34,6 +34,8 @@ Die Übungen der App brauchen die Seite: Ablesen, Rechnen, Hebel, Flaschenzug un
 - Branch `runde-2` ab `origin/main` (Auftrag des Orchestrators), nicht `increment/02-runde-2`, wie die Vorlage des Plans sagt.
 - Keine neuen Bausteine, Seiten-IDs, URLs und Tutorregeln bleiben gleich (Auftrag).
 - Übungs-IDs bleiben, auch wenn die Art einer Übung wechselt; ein gespeicherter Stand der alten Art darf die Seite nicht brechen (Test oder Browser-Check mit altem localStorage) (Nachtrag des Orchestrators).
+- Zusatztest je Generator: keine feste Antwort und nicht „die größte Zahl“ bei mehr als 30 % der 67 Seeds; generierte Auswahl mit mindestens 4 etwa gleich oft richtigen Antworten, sonst Zahl, Reihenfolge oder Auswahl aus mehreren Teilen (Nachtrag des Orchestrators).
+- Rückmeldung verrät das Ergebnis auch verdeckt nicht (kein „nicht X“ bei zwei Antworten); sie nennt den Gedanken der Seite (Nachtrag des Orchestrators).
 
 ## Notes
 
