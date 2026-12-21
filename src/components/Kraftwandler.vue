@@ -677,8 +677,8 @@ const status = computed(() => {
           <line :x1="start[0]" :y1="start[1]" :x2="hand[0]" :y2="hand[1]" class="seil" />
           <g v-if="zg('kraefte')">
             <g v-for="(z, i) in nummern" :key="'n' + i">
-              <rect :x="z.x + 3" :y="z.y - 8" width="12" height="14" class="nummer" />
-              <text :x="z.x + 9" :y="z.y + 3" text-anchor="middle" class="klein">{{ i + 1 }}</text>
+              <rect :x="z.x - 15" :y="z.y - 8" width="12" height="14" class="nummer" />
+              <text :x="z.x - 9" :y="z.y + 3" text-anchor="middle" class="klein">{{ i + 1 }}</text>
             </g>
             <text v-if="!auf" :x="start[0] + 8" :y="YUP + 18" class="klein">Zugseil</text>
           </g>
