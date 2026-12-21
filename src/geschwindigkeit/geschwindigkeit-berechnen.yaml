@@ -69,11 +69,18 @@ blocks:
         given:
           e: { pick: 1, from: { data: geschwindigkeit-laeufer } }
         task:
-          text: "{{e.text}} Wer ist schneller? Wähle „gleich“, wenn beide gleich schnell sind."
-        answer: { value: "e.loesung", compare: { choice: ["A", "B", "gleich"] } }
-        hint: Die Einheiten sind verschieden, die Zahlen allein sagen nichts. Rechne eine der beiden Geschwindigkeiten in die Einheit der anderen um.
+          text: "{{e.text}} Wer schneller ist, steht nicht in den Zahlen allein. Um wie viele km/h ist der schnellere Läufer schneller als der andere?"
+        answer:
+          { value: "e.diff", compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "km/h" } } }
+        mistakes:
+          - value: "e.kmh - e.vm"
+            message: Du hast die Zahlen abgezogen, ohne auf die Einheiten zu achten. m/s und km/h kannst du erst vergleichen, wenn beide in derselben Einheit stehen.
+          - value: "e.diff / 3.6"
+            message: Dein Unterschied ist in m/s. Gefragt ist er in km/h.
+        hint: Rechne die Geschwindigkeit in m/s in km/h um. Dann ziehst du die kleinere von der größeren ab.
         steps:
-          - "{{e.vm}} m/s sind {{e.vm}} · 3,6 = {{e.umgerechnet}} km/h. Vergleiche das mit {{e.kmh}} km/h."
+          - "{{e.vm}} m/s sind {{e.vm}} · 3,6 = {{e.umgerechnet}} km/h."
+          - "Der Unterschied zu {{e.kmh}} km/h ist {{answer}} km/h. {{e.schneller}} ist schneller."
       - type: generated
         id: zeit-im-tunnel
         given:

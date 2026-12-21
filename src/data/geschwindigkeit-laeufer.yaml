@@ -1,514 +1,131 @@
-# Zwei Läufer, einer mit m/s, einer mit km/h: Text, Lösung (A, B oder gleich), Läufer mit km/h (kmhLaeufer), Zahlen (vm in m/s, kmh in km/h)
-# und vm in km/h (umgerechnet). Die Zahl bei km/h ist immer größer als die bei m/s, die Aufgabe prüft die Einheit, nicht die Zahl.
+# Zwei Läufer, einer mit m/s, einer mit km/h. Gefragt: um wie viele km/h der schnellere schneller ist (diff).
+# vm in m/s, kmh in km/h, umgerechnet = vm · 3,6 in km/h, schneller: Name des Schnelleren. Die Zahl bei km/h ist immer
+# größer als die bei m/s; wer die Zahlen ohne Einheit vergleicht oder abzieht, liegt falsch.
+- { text: "Lea rennt mit 2 m/s, Tim mit 4 km/h.", schneller: "Lea", vm: 2, kmh: 4, umgerechnet: 7.2, diff: 3.2 }
+- { text: "Mia rennt mit 5 km/h, Ben mit 2 m/s.", schneller: "Ben", vm: 2, kmh: 5, umgerechnet: 7.2, diff: 2.2 }
+- { text: "Ella rennt mit 2 m/s, Noah mit 6 km/h.", schneller: "Ella", vm: 2, kmh: 6, umgerechnet: 7.2, diff: 1.2 }
+- { text: "Lina rennt mit 7 km/h, Paul mit 2 m/s.", schneller: "Paul", vm: 2, kmh: 7, umgerechnet: 7.2, diff: 0.2 }
+- { text: "Emma rennt mit 2 m/s, Finn mit 8 km/h.", schneller: "Finn", vm: 2, kmh: 8, umgerechnet: 7.2, diff: 0.8 }
+- { text: "Sofia rennt mit 9 km/h, Jonas mit 2 m/s.", schneller: "Sofia", vm: 2, kmh: 9, umgerechnet: 7.2, diff: 1.8 }
+- { text: "Lea rennt mit 2 m/s, Tim mit 10 km/h.", schneller: "Tim", vm: 2, kmh: 10, umgerechnet: 7.2, diff: 2.8 }
+- { text: "Mia rennt mit 11 km/h, Ben mit 2 m/s.", schneller: "Mia", vm: 2, kmh: 11, umgerechnet: 7.2, diff: 3.8 }
+- { text: "Ella rennt mit 3 m/s, Noah mit 7 km/h.", schneller: "Ella", vm: 3, kmh: 7, umgerechnet: 10.8, diff: 3.8 }
+- { text: "Lina rennt mit 8 km/h, Paul mit 3 m/s.", schneller: "Paul", vm: 3, kmh: 8, umgerechnet: 10.8, diff: 2.8 }
+- { text: "Emma rennt mit 3 m/s, Finn mit 9 km/h.", schneller: "Emma", vm: 3, kmh: 9, umgerechnet: 10.8, diff: 1.8 }
 - {
-    text: "Läuferin A rennt mit 3 m/s, Läufer B mit 12 km/h.",
-    loesung: "B",
-    kmhLaeufer: "B",
+    text: "Sofia rennt mit 10 km/h, Jonas mit 3 m/s.",
+    schneller: "Jonas",
     vm: 3,
-    kmh: 12,
+    kmh: 10,
     umgerechnet: 10.8,
+    diff: 0.8,
   }
+- { text: "Lea rennt mit 3 m/s, Tim mit 11 km/h.", schneller: "Tim", vm: 3, kmh: 11, umgerechnet: 10.8, diff: 0.2 }
+- { text: "Mia rennt mit 12 km/h, Ben mit 3 m/s.", schneller: "Mia", vm: 3, kmh: 12, umgerechnet: 10.8, diff: 1.2 }
+- { text: "Ella rennt mit 3 m/s, Noah mit 13 km/h.", schneller: "Noah", vm: 3, kmh: 13, umgerechnet: 10.8, diff: 2.2 }
+- { text: "Lina rennt mit 14 km/h, Paul mit 3 m/s.", schneller: "Lina", vm: 3, kmh: 14, umgerechnet: 10.8, diff: 3.2 }
+- { text: "Emma rennt mit 4 m/s, Finn mit 11 km/h.", schneller: "Emma", vm: 4, kmh: 11, umgerechnet: 14.4, diff: 3.4 }
 - {
-    text: "Läuferin A rennt mit 12 km/h, Läufer B mit 3 m/s.",
-    loesung: "A",
-    kmhLaeufer: "A",
-    vm: 3,
-    kmh: 12,
-    umgerechnet: 10.8,
-  }
-- {
-    text: "Läuferin A rennt mit 3 m/s, Läufer B mit 10,8 km/h.",
-    loesung: "gleich",
-    kmhLaeufer: "B",
-    vm: 3,
-    kmh: 10.8,
-    umgerechnet: 10.8,
-  }
-- {
-    text: "Läuferin A rennt mit 10,8 km/h, Läufer B mit 3 m/s.",
-    loesung: "gleich",
-    kmhLaeufer: "A",
-    vm: 3,
-    kmh: 10.8,
-    umgerechnet: 10.8,
-  }
-- {
-    text: "Läuferin A rennt mit 4 m/s, Läufer B mit 11 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 4,
-    kmh: 11,
-    umgerechnet: 14.4,
-  }
-- {
-    text: "Läuferin A rennt mit 11 km/h, Läufer B mit 4 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 4,
-    kmh: 11,
-    umgerechnet: 14.4,
-  }
-- {
-    text: "Läuferin A rennt mit 4 m/s, Läufer B mit 12 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
+    text: "Sofia rennt mit 12 km/h, Jonas mit 4 m/s.",
+    schneller: "Jonas",
     vm: 4,
     kmh: 12,
     umgerechnet: 14.4,
+    diff: 2.4,
   }
+- { text: "Lea rennt mit 4 m/s, Tim mit 13 km/h.", schneller: "Lea", vm: 4, kmh: 13, umgerechnet: 14.4, diff: 1.4 }
+- { text: "Mia rennt mit 14 km/h, Ben mit 4 m/s.", schneller: "Ben", vm: 4, kmh: 14, umgerechnet: 14.4, diff: 0.4 }
+- { text: "Ella rennt mit 4 m/s, Noah mit 15 km/h.", schneller: "Noah", vm: 4, kmh: 15, umgerechnet: 14.4, diff: 0.6 }
+- { text: "Lina rennt mit 16 km/h, Paul mit 4 m/s.", schneller: "Lina", vm: 4, kmh: 16, umgerechnet: 14.4, diff: 1.6 }
+- { text: "Emma rennt mit 4 m/s, Finn mit 17 km/h.", schneller: "Finn", vm: 4, kmh: 17, umgerechnet: 14.4, diff: 2.6 }
 - {
-    text: "Läuferin A rennt mit 12 km/h, Läufer B mit 4 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
+    text: "Sofia rennt mit 18 km/h, Jonas mit 4 m/s.",
+    schneller: "Sofia",
     vm: 4,
-    kmh: 12,
-    umgerechnet: 14.4,
-  }
-- {
-    text: "Läuferin A rennt mit 4 m/s, Läufer B mit 13 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 4,
-    kmh: 13,
-    umgerechnet: 14.4,
-  }
-- {
-    text: "Läuferin A rennt mit 13 km/h, Läufer B mit 4 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 4,
-    kmh: 13,
-    umgerechnet: 14.4,
-  }
-- {
-    text: "Läuferin A rennt mit 4 m/s, Läufer B mit 15 km/h.",
-    loesung: "B",
-    kmhLaeufer: "B",
-    vm: 4,
-    kmh: 15,
-    umgerechnet: 14.4,
-  }
-- {
-    text: "Läuferin A rennt mit 15 km/h, Läufer B mit 4 m/s.",
-    loesung: "A",
-    kmhLaeufer: "A",
-    vm: 4,
-    kmh: 15,
-    umgerechnet: 14.4,
-  }
-- {
-    text: "Läuferin A rennt mit 4 m/s, Läufer B mit 14,4 km/h.",
-    loesung: "gleich",
-    kmhLaeufer: "B",
-    vm: 4,
-    kmh: 14.4,
-    umgerechnet: 14.4,
-  }
-- {
-    text: "Läuferin A rennt mit 14,4 km/h, Läufer B mit 4 m/s.",
-    loesung: "gleich",
-    kmhLaeufer: "A",
-    vm: 4,
-    kmh: 14.4,
-    umgerechnet: 14.4,
-  }
-- {
-    text: "Läuferin A rennt mit 5 m/s, Läufer B mit 15 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 5,
-    kmh: 15,
-    umgerechnet: 18,
-  }
-- {
-    text: "Läuferin A rennt mit 15 km/h, Läufer B mit 5 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 5,
-    kmh: 15,
-    umgerechnet: 18,
-  }
-- {
-    text: "Läuferin A rennt mit 5 m/s, Läufer B mit 16 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 5,
-    kmh: 16,
-    umgerechnet: 18,
-  }
-- {
-    text: "Läuferin A rennt mit 16 km/h, Läufer B mit 5 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 5,
-    kmh: 16,
-    umgerechnet: 18,
-  }
-- {
-    text: "Läuferin A rennt mit 5 m/s, Läufer B mit 17 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 5,
-    kmh: 17,
-    umgerechnet: 18,
-  }
-- {
-    text: "Läuferin A rennt mit 17 km/h, Läufer B mit 5 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 5,
-    kmh: 17,
-    umgerechnet: 18,
-  }
-- {
-    text: "Läuferin A rennt mit 5 m/s, Läufer B mit 19 km/h.",
-    loesung: "B",
-    kmhLaeufer: "B",
-    vm: 5,
-    kmh: 19,
-    umgerechnet: 18,
-  }
-- {
-    text: "Läuferin A rennt mit 19 km/h, Läufer B mit 5 m/s.",
-    loesung: "A",
-    kmhLaeufer: "A",
-    vm: 5,
-    kmh: 19,
-    umgerechnet: 18,
-  }
-- {
-    text: "Läuferin A rennt mit 5 m/s, Läufer B mit 18 km/h.",
-    loesung: "gleich",
-    kmhLaeufer: "B",
-    vm: 5,
     kmh: 18,
-    umgerechnet: 18,
+    umgerechnet: 14.4,
+    diff: 3.6,
   }
+- { text: "Lea rennt mit 5 m/s, Tim mit 14 km/h.", schneller: "Lea", vm: 5, kmh: 14, umgerechnet: 18, diff: 4 }
+- { text: "Mia rennt mit 15 km/h, Ben mit 5 m/s.", schneller: "Ben", vm: 5, kmh: 15, umgerechnet: 18, diff: 3 }
+- { text: "Ella rennt mit 5 m/s, Noah mit 16 km/h.", schneller: "Ella", vm: 5, kmh: 16, umgerechnet: 18, diff: 2 }
+- { text: "Lina rennt mit 17 km/h, Paul mit 5 m/s.", schneller: "Paul", vm: 5, kmh: 17, umgerechnet: 18, diff: 1 }
+- { text: "Emma rennt mit 5 m/s, Finn mit 19 km/h.", schneller: "Finn", vm: 5, kmh: 19, umgerechnet: 18, diff: 1 }
+- { text: "Sofia rennt mit 20 km/h, Jonas mit 5 m/s.", schneller: "Sofia", vm: 5, kmh: 20, umgerechnet: 18, diff: 2 }
+- { text: "Lea rennt mit 5 m/s, Tim mit 21 km/h.", schneller: "Tim", vm: 5, kmh: 21, umgerechnet: 18, diff: 3 }
+- { text: "Mia rennt mit 22 km/h, Ben mit 5 m/s.", schneller: "Mia", vm: 5, kmh: 22, umgerechnet: 18, diff: 4 }
+- { text: "Ella rennt mit 6 m/s, Noah mit 18 km/h.", schneller: "Ella", vm: 6, kmh: 18, umgerechnet: 21.6, diff: 3.6 }
+- { text: "Lina rennt mit 19 km/h, Paul mit 6 m/s.", schneller: "Paul", vm: 6, kmh: 19, umgerechnet: 21.6, diff: 2.6 }
+- { text: "Emma rennt mit 6 m/s, Finn mit 20 km/h.", schneller: "Emma", vm: 6, kmh: 20, umgerechnet: 21.6, diff: 1.6 }
 - {
-    text: "Läuferin A rennt mit 18 km/h, Läufer B mit 5 m/s.",
-    loesung: "gleich",
-    kmhLaeufer: "A",
-    vm: 5,
-    kmh: 18,
-    umgerechnet: 18,
-  }
-- {
-    text: "Läuferin A rennt mit 6 m/s, Läufer B mit 19 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 6,
-    kmh: 19,
-    umgerechnet: 21.6,
-  }
-- {
-    text: "Läuferin A rennt mit 19 km/h, Läufer B mit 6 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 6,
-    kmh: 19,
-    umgerechnet: 21.6,
-  }
-- {
-    text: "Läuferin A rennt mit 6 m/s, Läufer B mit 20 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 6,
-    kmh: 20,
-    umgerechnet: 21.6,
-  }
-- {
-    text: "Läuferin A rennt mit 20 km/h, Läufer B mit 6 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 6,
-    kmh: 20,
-    umgerechnet: 21.6,
-  }
-- {
-    text: "Läuferin A rennt mit 6 m/s, Läufer B mit 21 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
+    text: "Sofia rennt mit 21 km/h, Jonas mit 6 m/s.",
+    schneller: "Jonas",
     vm: 6,
     kmh: 21,
     umgerechnet: 21.6,
+    diff: 0.6,
   }
+- { text: "Lea rennt mit 6 m/s, Tim mit 22 km/h.", schneller: "Tim", vm: 6, kmh: 22, umgerechnet: 21.6, diff: 0.4 }
+- { text: "Mia rennt mit 23 km/h, Ben mit 6 m/s.", schneller: "Mia", vm: 6, kmh: 23, umgerechnet: 21.6, diff: 1.4 }
+- { text: "Ella rennt mit 6 m/s, Noah mit 24 km/h.", schneller: "Noah", vm: 6, kmh: 24, umgerechnet: 21.6, diff: 2.4 }
+- { text: "Lina rennt mit 25 km/h, Paul mit 6 m/s.", schneller: "Lina", vm: 6, kmh: 25, umgerechnet: 21.6, diff: 3.4 }
+- { text: "Emma rennt mit 7 m/s, Finn mit 22 km/h.", schneller: "Emma", vm: 7, kmh: 22, umgerechnet: 25.2, diff: 3.2 }
 - {
-    text: "Läuferin A rennt mit 21 km/h, Läufer B mit 6 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 6,
-    kmh: 21,
-    umgerechnet: 21.6,
-  }
-- {
-    text: "Läuferin A rennt mit 6 m/s, Läufer B mit 23 km/h.",
-    loesung: "B",
-    kmhLaeufer: "B",
-    vm: 6,
-    kmh: 23,
-    umgerechnet: 21.6,
-  }
-- {
-    text: "Läuferin A rennt mit 23 km/h, Läufer B mit 6 m/s.",
-    loesung: "A",
-    kmhLaeufer: "A",
-    vm: 6,
-    kmh: 23,
-    umgerechnet: 21.6,
-  }
-- {
-    text: "Läuferin A rennt mit 6 m/s, Läufer B mit 21,6 km/h.",
-    loesung: "gleich",
-    kmhLaeufer: "B",
-    vm: 6,
-    kmh: 21.6,
-    umgerechnet: 21.6,
-  }
-- {
-    text: "Läuferin A rennt mit 21,6 km/h, Läufer B mit 6 m/s.",
-    loesung: "gleich",
-    kmhLaeufer: "A",
-    vm: 6,
-    kmh: 21.6,
-    umgerechnet: 21.6,
-  }
-- {
-    text: "Läuferin A rennt mit 7 m/s, Läufer B mit 22 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 7,
-    kmh: 22,
-    umgerechnet: 25.2,
-  }
-- {
-    text: "Läuferin A rennt mit 22 km/h, Läufer B mit 7 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 7,
-    kmh: 22,
-    umgerechnet: 25.2,
-  }
-- {
-    text: "Läuferin A rennt mit 7 m/s, Läufer B mit 23 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
+    text: "Sofia rennt mit 23 km/h, Jonas mit 7 m/s.",
+    schneller: "Jonas",
     vm: 7,
     kmh: 23,
     umgerechnet: 25.2,
+    diff: 2.2,
   }
+- { text: "Lea rennt mit 7 m/s, Tim mit 24 km/h.", schneller: "Lea", vm: 7, kmh: 24, umgerechnet: 25.2, diff: 1.2 }
+- { text: "Mia rennt mit 25 km/h, Ben mit 7 m/s.", schneller: "Ben", vm: 7, kmh: 25, umgerechnet: 25.2, diff: 0.2 }
+- { text: "Ella rennt mit 7 m/s, Noah mit 26 km/h.", schneller: "Noah", vm: 7, kmh: 26, umgerechnet: 25.2, diff: 0.8 }
+- { text: "Lina rennt mit 27 km/h, Paul mit 7 m/s.", schneller: "Lina", vm: 7, kmh: 27, umgerechnet: 25.2, diff: 1.8 }
+- { text: "Emma rennt mit 7 m/s, Finn mit 28 km/h.", schneller: "Finn", vm: 7, kmh: 28, umgerechnet: 25.2, diff: 2.8 }
 - {
-    text: "Läuferin A rennt mit 23 km/h, Läufer B mit 7 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
+    text: "Sofia rennt mit 29 km/h, Jonas mit 7 m/s.",
+    schneller: "Sofia",
     vm: 7,
-    kmh: 23,
-    umgerechnet: 25.2,
-  }
-- {
-    text: "Läuferin A rennt mit 7 m/s, Läufer B mit 24 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 7,
-    kmh: 24,
-    umgerechnet: 25.2,
-  }
-- {
-    text: "Läuferin A rennt mit 24 km/h, Läufer B mit 7 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 7,
-    kmh: 24,
-    umgerechnet: 25.2,
-  }
-- {
-    text: "Läuferin A rennt mit 7 m/s, Läufer B mit 26 km/h.",
-    loesung: "B",
-    kmhLaeufer: "B",
-    vm: 7,
-    kmh: 26,
-    umgerechnet: 25.2,
-  }
-- {
-    text: "Läuferin A rennt mit 26 km/h, Läufer B mit 7 m/s.",
-    loesung: "A",
-    kmhLaeufer: "A",
-    vm: 7,
-    kmh: 26,
-    umgerechnet: 25.2,
-  }
-- {
-    text: "Läuferin A rennt mit 7 m/s, Läufer B mit 25,2 km/h.",
-    loesung: "gleich",
-    kmhLaeufer: "B",
-    vm: 7,
-    kmh: 25.2,
-    umgerechnet: 25.2,
-  }
-- {
-    text: "Läuferin A rennt mit 25,2 km/h, Läufer B mit 7 m/s.",
-    loesung: "gleich",
-    kmhLaeufer: "A",
-    vm: 7,
-    kmh: 25.2,
-    umgerechnet: 25.2,
-  }
-- {
-    text: "Läuferin A rennt mit 8 m/s, Läufer B mit 26 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 8,
-    kmh: 26,
-    umgerechnet: 28.8,
-  }
-- {
-    text: "Läuferin A rennt mit 26 km/h, Läufer B mit 8 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 8,
-    kmh: 26,
-    umgerechnet: 28.8,
-  }
-- {
-    text: "Läuferin A rennt mit 8 m/s, Läufer B mit 27 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 8,
-    kmh: 27,
-    umgerechnet: 28.8,
-  }
-- {
-    text: "Läuferin A rennt mit 27 km/h, Läufer B mit 8 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 8,
-    kmh: 27,
-    umgerechnet: 28.8,
-  }
-- {
-    text: "Läuferin A rennt mit 8 m/s, Läufer B mit 28 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 8,
-    kmh: 28,
-    umgerechnet: 28.8,
-  }
-- {
-    text: "Läuferin A rennt mit 28 km/h, Läufer B mit 8 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 8,
-    kmh: 28,
-    umgerechnet: 28.8,
-  }
-- {
-    text: "Läuferin A rennt mit 8 m/s, Läufer B mit 30 km/h.",
-    loesung: "B",
-    kmhLaeufer: "B",
-    vm: 8,
-    kmh: 30,
-    umgerechnet: 28.8,
-  }
-- {
-    text: "Läuferin A rennt mit 30 km/h, Läufer B mit 8 m/s.",
-    loesung: "A",
-    kmhLaeufer: "A",
-    vm: 8,
-    kmh: 30,
-    umgerechnet: 28.8,
-  }
-- {
-    text: "Läuferin A rennt mit 8 m/s, Läufer B mit 28,8 km/h.",
-    loesung: "gleich",
-    kmhLaeufer: "B",
-    vm: 8,
-    kmh: 28.8,
-    umgerechnet: 28.8,
-  }
-- {
-    text: "Läuferin A rennt mit 28,8 km/h, Läufer B mit 8 m/s.",
-    loesung: "gleich",
-    kmhLaeufer: "A",
-    vm: 8,
-    kmh: 28.8,
-    umgerechnet: 28.8,
-  }
-- {
-    text: "Läuferin A rennt mit 9 m/s, Läufer B mit 29 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 9,
     kmh: 29,
-    umgerechnet: 32.4,
+    umgerechnet: 25.2,
+    diff: 3.8,
   }
+- { text: "Lea rennt mit 8 m/s, Tim mit 25 km/h.", schneller: "Lea", vm: 8, kmh: 25, umgerechnet: 28.8, diff: 3.8 }
+- { text: "Mia rennt mit 26 km/h, Ben mit 8 m/s.", schneller: "Ben", vm: 8, kmh: 26, umgerechnet: 28.8, diff: 2.8 }
+- { text: "Ella rennt mit 8 m/s, Noah mit 27 km/h.", schneller: "Ella", vm: 8, kmh: 27, umgerechnet: 28.8, diff: 1.8 }
+- { text: "Lina rennt mit 28 km/h, Paul mit 8 m/s.", schneller: "Paul", vm: 8, kmh: 28, umgerechnet: 28.8, diff: 0.8 }
+- { text: "Emma rennt mit 8 m/s, Finn mit 29 km/h.", schneller: "Finn", vm: 8, kmh: 29, umgerechnet: 28.8, diff: 0.2 }
 - {
-    text: "Läuferin A rennt mit 29 km/h, Läufer B mit 9 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 9,
-    kmh: 29,
-    umgerechnet: 32.4,
-  }
-- {
-    text: "Läuferin A rennt mit 9 m/s, Läufer B mit 30 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 9,
+    text: "Sofia rennt mit 30 km/h, Jonas mit 8 m/s.",
+    schneller: "Sofia",
+    vm: 8,
     kmh: 30,
-    umgerechnet: 32.4,
+    umgerechnet: 28.8,
+    diff: 1.2,
   }
+- { text: "Lea rennt mit 8 m/s, Tim mit 31 km/h.", schneller: "Tim", vm: 8, kmh: 31, umgerechnet: 28.8, diff: 2.2 }
+- { text: "Mia rennt mit 32 km/h, Ben mit 8 m/s.", schneller: "Mia", vm: 8, kmh: 32, umgerechnet: 28.8, diff: 3.2 }
+- { text: "Ella rennt mit 9 m/s, Noah mit 29 km/h.", schneller: "Ella", vm: 9, kmh: 29, umgerechnet: 32.4, diff: 3.4 }
+- { text: "Lina rennt mit 30 km/h, Paul mit 9 m/s.", schneller: "Paul", vm: 9, kmh: 30, umgerechnet: 32.4, diff: 2.4 }
+- { text: "Emma rennt mit 9 m/s, Finn mit 31 km/h.", schneller: "Emma", vm: 9, kmh: 31, umgerechnet: 32.4, diff: 1.4 }
 - {
-    text: "Läuferin A rennt mit 30 km/h, Läufer B mit 9 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
+    text: "Sofia rennt mit 32 km/h, Jonas mit 9 m/s.",
+    schneller: "Jonas",
     vm: 9,
-    kmh: 30,
+    kmh: 32,
     umgerechnet: 32.4,
+    diff: 0.4,
   }
-- {
-    text: "Läuferin A rennt mit 9 m/s, Läufer B mit 31 km/h.",
-    loesung: "A",
-    kmhLaeufer: "B",
-    vm: 9,
-    kmh: 31,
-    umgerechnet: 32.4,
-  }
-- {
-    text: "Läuferin A rennt mit 31 km/h, Läufer B mit 9 m/s.",
-    loesung: "B",
-    kmhLaeufer: "A",
-    vm: 9,
-    kmh: 31,
-    umgerechnet: 32.4,
-  }
-- {
-    text: "Läuferin A rennt mit 9 m/s, Läufer B mit 33 km/h.",
-    loesung: "B",
-    kmhLaeufer: "B",
-    vm: 9,
-    kmh: 33,
-    umgerechnet: 32.4,
-  }
-- {
-    text: "Läuferin A rennt mit 33 km/h, Läufer B mit 9 m/s.",
-    loesung: "A",
-    kmhLaeufer: "A",
-    vm: 9,
-    kmh: 33,
-    umgerechnet: 32.4,
-  }
-- {
-    text: "Läuferin A rennt mit 9 m/s, Läufer B mit 32,4 km/h.",
-    loesung: "gleich",
-    kmhLaeufer: "B",
-    vm: 9,
-    kmh: 32.4,
-    umgerechnet: 32.4,
-  }
-- {
-    text: "Läuferin A rennt mit 32,4 km/h, Läufer B mit 9 m/s.",
-    loesung: "gleich",
-    kmhLaeufer: "A",
-    vm: 9,
-    kmh: 32.4,
-    umgerechnet: 32.4,
-  }
+- { text: "Lea rennt mit 9 m/s, Tim mit 33 km/h.", schneller: "Tim", vm: 9, kmh: 33, umgerechnet: 32.4, diff: 0.6 }
+- { text: "Mia rennt mit 34 km/h, Ben mit 9 m/s.", schneller: "Mia", vm: 9, kmh: 34, umgerechnet: 32.4, diff: 1.6 }
+- { text: "Ella rennt mit 9 m/s, Noah mit 35 km/h.", schneller: "Noah", vm: 9, kmh: 35, umgerechnet: 32.4, diff: 2.6 }
+- { text: "Lina rennt mit 36 km/h, Paul mit 9 m/s.", schneller: "Lina", vm: 9, kmh: 36, umgerechnet: 32.4, diff: 3.6 }
+- { text: "Emma rennt mit 10 m/s, Finn mit 32 km/h.", schneller: "Emma", vm: 10, kmh: 32, umgerechnet: 36, diff: 4 }
+- { text: "Sofia rennt mit 33 km/h, Jonas mit 10 m/s.", schneller: "Jonas", vm: 10, kmh: 33, umgerechnet: 36, diff: 3 }
+- { text: "Lea rennt mit 10 m/s, Tim mit 34 km/h.", schneller: "Lea", vm: 10, kmh: 34, umgerechnet: 36, diff: 2 }
+- { text: "Mia rennt mit 35 km/h, Ben mit 10 m/s.", schneller: "Ben", vm: 10, kmh: 35, umgerechnet: 36, diff: 1 }
+- { text: "Ella rennt mit 10 m/s, Noah mit 37 km/h.", schneller: "Noah", vm: 10, kmh: 37, umgerechnet: 36, diff: 1 }
+- { text: "Lina rennt mit 38 km/h, Paul mit 10 m/s.", schneller: "Lina", vm: 10, kmh: 38, umgerechnet: 36, diff: 2 }
+- { text: "Emma rennt mit 10 m/s, Finn mit 39 km/h.", schneller: "Finn", vm: 10, kmh: 39, umgerechnet: 36, diff: 3 }
+- { text: "Sofia rennt mit 40 km/h, Jonas mit 10 m/s.", schneller: "Sofia", vm: 10, kmh: 40, umgerechnet: 36, diff: 4 }
