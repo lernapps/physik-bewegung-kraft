@@ -43,8 +43,9 @@ const props = defineProps<{
   massstab?: number;
   /** Was Lernende ändern dürfen. */
   stellbar?: ("kraftA" | "kraftB" | "masse" | "masseB" | "ort" | "boden" | "winkel" | "zug")[];
-  /** Was sichtbar ist. */
-  zeigen?: ("ergebnis" | "werte" | "bewegung" | "raster")[];
+  /** Was sichtbar ist: Zahlen an den Pfeilen (werte), die Gesamtkraft (ergebnis), Lauf mit Lineal und „Los“
+   * (bewegung), Raster aus Kästchen (raster), der Maßstab oben links (massstab), Skala und Dehnung der Feder (dehnung). */
+  zeigen?: ("ergebnis" | "werte" | "bewegung" | "raster" | "massstab" | "dehnung")[];
   /** Zählt hoch, wenn der Vorgang in Echtzeit ablaufen soll, zum Beispiel nach „Prüfen“. */
   abspielen?: number;
 }>();
@@ -310,22 +311,24 @@ const hatLos = computed(() => zg("bewegung") && (props.art === "tauziehen" || pr
 <template>
   <div class="kraefteplan">
     <svg :viewBox="`0 0 ${W} ${HOEHE[art]}`" role="img" :aria-label="beschreibung">
-      <!-- Maßstab -->
-      <g>
-        <text x="8" y="11" class="klein">Maßstab</text>
-        <path :d="`M64 4 v12 M64 10 h${einheit} M${64 + einheit} 4 v12`" class="linie" />
-        <text :x="64 + einheit + 6" y="11" class="klein">{{ zahl(massstab) }} N</text>
+      <!-- Maßstab: ein Balken über ein Kästchen und sein Wert -->
+      <g v-if="zg('massstab')">
+        <text x="8" y="14" class="klein">Maßstab</text>
+        <path :d="`M70 4 v12 M70 10 h${einheit} M${70 + einheit} 4 v12`" class="linie" />
+        <text :x="70 + einheit + 6" y="14" class="klein">= {{ zahl(massstab) }} N</text>
       </g>
 
       <!-- Tauziehen -->
       <g v-if="art === 'tauziehen'">
         <line x1="8" y1="104" x2="312" y2="104" class="seil" />
         <line x1="8" y1="126" x2="312" y2="126" class="linie" />
-        <g v-for="k in ruler" :key="'r' + k">
-          <line :x1="160 + k * PX_JE_M" y1="126" :x2="160 + k * PX_JE_M" y2="131" class="linie" />
-          <text v-if="k % 4 === 0" :x="160 + k * PX_JE_M" y="144" text-anchor="middle" class="klein">
-            {{ k === 0 ? "Start" : Math.abs(k) + " m" }}
-          </text>
+        <g v-if="zg('bewegung')">
+          <g v-for="k in ruler" :key="'r' + k">
+            <line :x1="160 + k * PX_JE_M" y1="126" :x2="160 + k * PX_JE_M" y2="131" class="linie" />
+            <text v-if="k % 4 === 0" :x="160 + k * PX_JE_M" y="144" text-anchor="middle" class="klein">
+              {{ k === 0 ? "Start" : Math.abs(k) + " m" }}
+            </text>
+          </g>
         </g>
         <text x="64" y="144" text-anchor="middle" class="klein">Mannschaft A</text>
         <text x="256" y="144" text-anchor="middle" class="klein">Mannschaft B</text>
@@ -402,21 +405,33 @@ const hatLos = computed(() => zg("bewegung") && (props.art === "tauziehen" || pr
         <rect x="4" y="34" width="10" height="44" class="koerper muster" />
         <path :d="federPfad(14, 56, feder.x0 - 14 + feder.d * 12, 8, 8)" class="linie" />
         <circle :cx="feder.ende + 3" cy="56" r="3" class="koerper" />
-        <path :d="pfeilPfad(feder.ende + 6, 56, L(kraftA), 0)" class="pfeil" />
-        <text :x="feder.ende + 8" y="44" class="klein">F{{ zg("werte") ? " = " + newton(kraftA) : "" }}</text>
-        <line :x1="feder.x0" y1="38" :x2="feder.x0" y2="88" class="linie punktiert" />
-        <line :x1="feder.ende" y1="64" :x2="feder.ende" y2="88" class="linie punktiert" />
-        <g v-for="i in 7" :key="'z' + i">
-          <line :x1="feder.x0 + (i - 1) * 12" y1="88" :x2="feder.x0 + (i - 1) * 12" y2="93" class="linie" />
-          <text v-if="(i - 1) % 2 === 0" :x="feder.x0 + (i - 1) * 12" y="106" text-anchor="middle" class="klein">
-            {{ i - 1 }}
-          </text>
+        <g v-if="zg('raster')">
+          <line
+            v-for="k in 8"
+            :key="'k' + k"
+            :x1="feder.ende + 6 + (k - 1) * einheit"
+            y1="47"
+            :x2="feder.ende + 6 + (k - 1) * einheit"
+            y2="65"
+            class="raster"
+          />
         </g>
-        <line :x1="feder.x0" y1="88" :x2="feder.x0 + 72" y2="88" class="linie" />
-        <text :x="feder.x0 + 80" y="106" class="klein">cm</text>
-        <path :d="pfeilPfad(feder.x0, 118, feder.d * 12, 0, 5)" class="pfeil duenn" />
-        <text :x="feder.x0 + feder.d * 12 + 6" y="122" class="klein">Dehnung {{ zahl(feder.d) }} cm</text>
-        <text x="312" y="11" text-anchor="end" class="klein">Wirkung: Verformung</text>
+        <path :d="pfeilPfad(feder.ende + 6, 56, L(kraftA), 0)" class="pfeil" />
+        <text :x="feder.ende + 8" y="42" class="klein">F{{ zg("werte") ? " = " + newton(kraftA) : "" }}</text>
+        <g v-if="zg('dehnung')">
+          <line :x1="feder.x0" y1="38" :x2="feder.x0" y2="88" class="linie punktiert" />
+          <line :x1="feder.ende" y1="64" :x2="feder.ende" y2="88" class="linie punktiert" />
+          <g v-for="i in 7" :key="'z' + i">
+            <line :x1="feder.x0 + (i - 1) * 12" y1="88" :x2="feder.x0 + (i - 1) * 12" y2="93" class="linie" />
+            <text v-if="(i - 1) % 2 === 0" :x="feder.x0 + (i - 1) * 12" y="106" text-anchor="middle" class="klein">
+              {{ i - 1 }}
+            </text>
+          </g>
+          <line :x1="feder.x0" y1="88" :x2="feder.x0 + 72" y2="88" class="linie" />
+          <text :x="feder.x0 + 80" y="106" class="klein">cm</text>
+          <path :d="pfeilPfad(feder.x0, 118, feder.d * 12, 0, 5)" class="pfeil duenn" />
+          <text :x="feder.x0 + feder.d * 12 + 6" y="122" class="klein">Dehnung {{ zahl(feder.d) }} cm</text>
+        </g>
       </g>
 
       <!-- Parallelogramm -->
