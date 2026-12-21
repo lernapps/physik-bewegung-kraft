@@ -6,7 +6,7 @@
 import { lesen } from "./Mechanik.ts";
 import { computed, ref, useId, watch } from "vue";
 import Kraftwandler from "./Kraftwandler.vue";
-import { generate } from "./KraftwandlerAufgabe.ts";
+import { angaben, generate } from "./KraftwandlerAufgabe.ts";
 import type { Answer, Bild } from "./KraftwandlerAufgabe.ts";
 
 const props = defineProps<{
@@ -107,6 +107,8 @@ const beschriftung = computed(() => {
       :ohne-knopf="true"
       :zeigen="bild.zeigen as never"
     />
+    <!-- für Bildschirmleser: dieselben Angaben wie im Bild (Massen, Plätze, Lasten, Abstände, Lage der Seile) -->
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <fieldset v-if="task.eingabe === 'platz'" class="wahl reihe">
       <legend>Auf welchen Platz setzt sich Ben?</legend>
       <label v-for="p in 5" :key="p">
@@ -142,6 +144,17 @@ const beschriftung = computed(() => {
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
+}
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 .zahl {
   display: grid;

@@ -267,7 +267,7 @@ const GROUND = 252;
 const KH = 36;
 const KW = 46;
 const HAND0 = 118;
-const HB0 = 150;
+const HB0 = 120;
 const aufbau = computed(() => (props.art === "flaschenzug" ? (props.aufbau ?? "unten") : "unten"));
 const nS = computed(() => {
   if (props.art === "feste-rolle") return 1;
@@ -512,7 +512,7 @@ const status = computed(() => {
             </g>
             <text
               :x="kindPos(k)[0]"
-              :y="kindPos(k)[1] + (k.art === 'steht' ? 16 : -62)"
+              :y="kindPos(k)[1] + (k.art === 'steht' ? 16 : -63)"
               text-anchor="middle"
               class="klein"
             >
@@ -520,7 +520,7 @@ const status = computed(() => {
             </text>
             <text
               :x="kindPos(k)[0]"
-              :y="kindPos(k)[1] + (k.art === 'steht' ? 28 : -50)"
+              :y="kindPos(k)[1] + (k.art === 'steht' ? 31 : -48)"
               text-anchor="middle"
               class="klein"
             >
@@ -701,7 +701,7 @@ const status = computed(() => {
             <template v-if="auf">
               <line :x1="hand[0]" :y1="hand[1] - 7" :x2="hand[0]" :y2="hand[1] - 35" class="pfeil" />
               <path :d="pfeilKopf(hand[0], hand[1] - 35, 0, -1)" class="pfeil kopf" />
-              <text :x="hand[0] + 10" :y="hand[1] - 22" class="klein">Zug</text>
+              <text :x="hand[0] + 10" :y="hand[1] - 25" class="klein">Zug</text>
               <text :x="hand[0] + 10" :y="hand[1] - 10" class="klein">{{ zahl(zugKraft, 1) }} N</text>
             </template>
             <template v-else>
@@ -724,7 +724,7 @@ const status = computed(() => {
                 class="pfeil kopf"
               />
               <text :x="hand[0] + 10" :y="hand[1] + 24" class="klein">Zug</text>
-              <text :x="hand[0] + 10" :y="hand[1] + 36" class="klein">{{ zahl(zugKraft, 1) }} N</text>
+              <text :x="hand[0] + 10" :y="hand[1] + 39" class="klein">{{ zahl(zugKraft, 1) }} N</text>
             </template>
           </g>
 
@@ -741,8 +741,8 @@ const status = computed(() => {
               <line :x1="hand[0] + 8" :y1="hand[1]" x2="302" :y2="hand[1]" class="strich punktiert" />
               <path :d="`M302 ${hand[1]} l8 -5 v10 z`" class="marker" />
             </g>
-            <text x="316" :y="auf ? HB0 + 20 : HAND0 - 22" text-anchor="end" class="klein">Handweg</text>
-            <text x="316" :y="auf ? HB0 + 32 : HAND0 - 10" text-anchor="end" class="klein">{{ zahl(zugW, 2) }} m</text>
+            <text x="316" :y="auf ? HB0 + 20 : HAND0 - 25" text-anchor="end" class="klein">Handweg</text>
+            <text x="316" :y="auf ? HB0 + 35 : HAND0 - 10" text-anchor="end" class="klein">{{ zahl(zugW, 2) }} m</text>
             <line x1="22" :y1="GROUND - KH" x2="22" :y2="hubOben" class="strich" />
             <g v-for="t in hubSkala" :key="'hb' + t.w">
               <line
@@ -758,31 +758,27 @@ const status = computed(() => {
             </g>
             <line x1="22" :y1="kisteTop" :x2="unterBlock.mitte - KW / 2" :y2="kisteTop" class="strich punktiert" />
             <path :d="`M22 ${kisteTop} l-8 -5 v10 z`" class="marker" />
-            <text x="4" :y="hubOben - 26" class="klein">Hubhöhe</text>
+            <text x="4" :y="hubOben - 29" class="klein">Hubhöhe</text>
             <text x="4" :y="hubOben - 14" class="klein">{{ zahl(hub, 2) }} m</text>
           </g>
           <g v-if="ziel !== undefined">
             <line
-              x1="22"
+              x1="4"
               :y1="GROUND - KH - ziel * ps"
               :x2="unterBlock.mitte - KW / 2"
               :y2="GROUND - KH - ziel * ps"
               class="strich punktiert"
             />
-            <text :x="unterBlock.mitte - KW / 2 - 4" :y="GROUND - KH - ziel * ps - 17" text-anchor="end" class="klein">
-              Ziel
-            </text>
-            <text :x="unterBlock.mitte - KW / 2 - 4" :y="GROUND - KH - ziel * ps - 5" text-anchor="end" class="klein">
-              {{ zahl(ziel, 2) }} m
-            </text>
+            <text x="4" :y="GROUND - KH - ziel * ps - 20" class="klein">Ziel</text>
+            <text x="4" :y="GROUND - KH - ziel * ps - 5" class="klein">{{ zahl(ziel, 2) }} m</text>
           </g>
         </template>
         <rect :x="unterBlock.mitte - KW / 2" :y="kisteTop" :width="KW" :height="KH" class="kiste" />
         <text :x="unterBlock.mitte" :y="kisteTop + 22" text-anchor="middle" class="klein">{{ kisteText }}</text>
         <g v-if="maxZug !== undefined">
-          <rect x="222" y="222" width="94" height="28" class="schild" />
-          <text x="228" y="235" class="klein">Kind: höchstens</text>
-          <text x="228" y="247" class="klein">{{ zahl(maxZug) }} N</text>
+          <rect x="222" y="216" width="94" height="34" class="schild" />
+          <text x="228" y="230" class="klein">Kind: höchstens</text>
+          <text x="228" y="245" class="klein">{{ zahl(maxZug) }} N</text>
         </g>
       </g>
     </svg>

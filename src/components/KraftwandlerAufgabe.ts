@@ -288,15 +288,14 @@ function seile(seed: number): Task {
 
 const AUFBAU_FOLGE: Aufbau[] = ["unten", "oben", "umlenk", "umlenk"];
 const aufbauText = (p: Plan): string => {
-  const rollen = `Rollen: ${p.rollenOben} am oberen Block, ${p.rollenUnten} am unteren Block${p.aufbau === "umlenk" ? ", dazu eine Umlenkrolle an der Decke" : ""}.`;
-  const fest = `Das feste Seilende hängt am ${p.haken === "oben" ? "oberen" : "unteren"} Block.`;
+  const umlenk = p.aufbau === "umlenk" ? " und eine Umlenkrolle" : "";
   const frei =
     p.aufbau === "oben"
-      ? "Das freie Seilende läuft von einer unteren Rolle nach oben zur Hand."
+      ? "von einer unteren Rolle nach oben"
       : p.aufbau === "umlenk"
-        ? "Das freie Seilende läuft von einer oberen Rolle zur Umlenkrolle und von dort nach unten zur Hand."
-        : "Das freie Seilende läuft von einer oberen Rolle nach unten zur Hand.";
-  return `${rollen} ${fest} ${frei}`;
+        ? "über die Umlenkrolle nach unten"
+        : "von einer oberen Rolle nach unten";
+  return `Rollen: ${p.rollenOben} oben, ${p.rollenUnten} unten${umlenk}. ${p.m} Seilstücke zwischen den Blöcken, festes Ende ${p.haken}. Das freie Ende läuft ${frei} zur Hand.`;
 };
 
 // Seilweg: die Kiste soll bis zur Linie „Ziel“ steigen. Seilweg = tragende Seile mal Hubhöhe.
@@ -316,14 +315,14 @@ function seilweg(seed: number): Task {
   return {
     art: "seilweg",
     bild: {
-      name: "Ein Flaschenzug mit einer Kiste. Links misst ein Lineal die Hubhöhe, eine gestrichelte Linie zeigt das Ziel. Rechts misst ein Lineal den Handweg.",
+      name: "Ein Flaschenzug mit einer Kiste. Links zeigt eine gestrichelte Linie mit ihrer Höhe das Ziel der Kiste.",
       art: "flaschenzug",
       last: L,
       seile: n,
       aufbau,
       ziel: h,
       zugMax: Math.min(6, Math.ceil(n * h - 1e-9) + extra),
-      zeigen: ["lineale"],
+      zeigen: [],
     },
     richtig: rund(n * h),
     eingabe: "zahl",
@@ -708,7 +707,10 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   }
 }
 
-const lang = (task: Task): string => {
+/** Die Angaben der Zeichnung als Text: für Bildschirmleser (visuell versteckt), den Tutor und ohne JavaScript. */
+export const angaben = (task: Task): string => lang(task);
+
+function lang(task: Task): string {
   switch (task.art) {
     case "wippe":
       return d(task, "mT") > 0
@@ -725,7 +727,7 @@ const lang = (task: Task): string => {
     default:
       return `Die Kiste hat ${zahl(d(task, "m"))} kg. ${String(task.daten["plan"])}`;
   }
-};
+}
 
 export const show = (answer: Answer, task?: Task, _props?: Props, _lang?: string): string => {
   if (task?.art === "wippe") return `Platz ${zahl(answer)}`;
