@@ -9,8 +9,8 @@
     "prepare": "lernapps hooks"
   },
   "devDependencies": {
-    "@lernapps/app-templates": "^0.45.1",
-    "@lernapps/tooling": "^0.26.6",
+    "@lernapps/app-templates": "^0.45.5",
+    "@lernapps/tooling": "^0.26.7",
     "typescript": "6.0.3",
     "vite-plus": "1.4.0",
     "vue-tsc": "3.3.11"
