@@ -11,7 +11,11 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wie feste und lose Rollen und Flaschenzüge Kräfte umlenken und verkleinern. Du weißt schon: Um eine Kiste anzuheben, ziehst du nach oben mit mindestens so viel Kraft, wie die Last (die Gewichtskraft der Kiste) groß ist.
 
-          Eine Kiste hängt an einem Seil über einer **festen Rolle** an der Decke, die sich nur dreht. Du ziehst am freien Seilende. Der Pfeil „Zug“ zeigt deine Zugkraft in N, die Marken liegen 0,5 m auseinander. Das rechte Lineal misst den Handweg (das gezogene Seil), das linke die Hubhöhe der Kiste. Ziehe mit dem Regler „Seil ziehen“ 1 m Seil und lies Hubhöhe und Zug ab. Wähle dann bei „Zugrichtung“ „schräg nach unten“.
+          Stell dir vor, auf einer Baustelle soll eine schwere Kiste mit Werkzeug nach oben. Oben an der Decke hängt eine Rolle, darüber läuft ein Seil. Unten zieht jemand am Seil. Hilft die Rolle beim Heben?
+
+          Die Zeichnung zeigt das von der Seite: Die Kiste hängt an einem Seil über einer **festen Rolle** an der Decke, die sich nur dreht. Die Hand zieht am freien Seilende, der Pfeil „Zug“ zeigt ihre Zugkraft in N. Die kleinen Zahlen auf dem Seil nummerieren die Seilstücke, die die Kiste tragen. Auf dem Zugseil liegen Marken alle 0,5 m. Das Lineal rechts misst den Handweg (so viel Seil zieht die Hand), das Lineal links die Hubhöhe der Kiste.
+
+          Der Regler „Seil ziehen“ zieht das Seil Stück für Stück, der Knopf „Seil ziehen“ lässt es in Echtzeit laufen. Ziehe 1 m Seil und lies Hubhöhe und Zug ab. Wähle dann bei „Zugrichtung“ „schräg nach unten“. Was ändert sich an der Zugkraft?
       - type: vue-component
         id: feste-rolle-ausprobieren
         component: Kraftwandler
@@ -24,7 +28,7 @@ blocks:
           stellbar: [zug, richtung]
           zeigen: [lineale, marken, kraefte]
         nojs: |
-          Eine Kiste mit 200 N hängt an einer festen Rolle. Zieht man 1 m Seil, steigt die Kiste 1 m. Die Zugkraft ist 200 N, senkrecht und auch schräg nach unten gezogen.
+          Eine Kiste mit 200 N hängt an einer festen Rolle, ein Seilstück trägt sie. Zieht man 1 m Seil, steigt die Kiste 1 m. Die Zugkraft ist 200 N, senkrecht und auch schräg nach unten gezogen.
           Die Marken auf dem Seil liegen 0,5 m auseinander, ein Lineal misst den Handweg, ein zweites die Hubhöhe.
   - type: section
     id: erklaerung
@@ -32,44 +36,66 @@ blocks:
     blocks:
       - type: text
         text: |
-          Die feste Rolle **lenkt** die Kraft nur **um**. Zugkraft und Last sind gleich, Handweg und Hubhöhe auch.
-          Bei der **losen Rolle** hängt die Kiste an der Rolle. Das Seil ist an der Decke befestigt, läuft unter der Rolle durch und nach oben zur Hand. Zwei Seilstücke ziehen die Kiste nach oben: die **tragenden Seile**.
+          Die feste Rolle **lenkt** die Kraft nur **um**. Zugkraft und Last sind gleich, Handweg und Hubhöhe auch, egal ob du senkrecht oder schräg ziehst.
+          Bei der **losen Rolle** hängt die Kiste an der Rolle, und die Rolle fährt mit nach oben. Das Seil ist an der Decke befestigt, läuft unter der losen Rolle durch und wieder nach oben. Zwei Seilstücke ziehen die Kiste nach oben: die **tragenden Seile**.
       - type: definition
         term: Tragende Seile
-        explanation: Die Seilstücke, die an der beweglichen Rolle oder an der Kiste ziehen. Das Stück, das nur zu deiner Hand läuft, trägt nichts (wenn du nach unten ziehst).
+        explanation: Die Seilstücke, die am unteren Rollenblock oder an der Kiste nach oben ziehen. Das freie Ende zur Hand trägt nur, wenn es von einer losen (unteren) Rolle nach oben läuft. Läuft es von einer festen Rolle nach unten, trägt es nicht.
       - type: formula
         formula: 'F_\text{Zug} = \frac{F_\text{Last}}{n}'
       - type: text
         text: |
-          $n$ ist die Zahl der tragenden Seile. Die lose Rolle hat $n = 2$, also ist die Zugkraft nur halb so groß wie die Last. Ein **Flaschenzug** hat mehrere Rollen in zwei Blöcken. Auch hier zählst du tragende Seile, nicht Rollen. Bei 600 N Last und 4 tragenden Seilen ziehst du mit $600\ \text{N} : 4 = 150\ \text{N}$. Eine Kiste mit 1 kg Masse hat 10 N Last (g = 10 N/kg). Reibung und das Gewicht der Rollen lassen wir weg.
+          $n$ ist die Zahl der tragenden Seile. Die lose Rolle hat $n = 2$, also ist die Zugkraft nur halb so groß wie die Last. Ein **Flaschenzug** hat mehrere Rollen in zwei Blöcken: oben fest, unten lose. Auch hier zählst du tragende Seile, nicht Rollen. Bei 600 N Last und 4 tragenden Seilen ziehst du mit $600\ \text{N} : 4 = 150\ \text{N}$.
+
+          Zwei Fallen beim Zählen: Eine **Umlenkrolle** an der Decke lenkt das Seil nur um. Sie ist eine Rolle mehr, aber kein tragendes Seil mehr. Und läuft das freie Ende von der unteren Rolle **nach oben** zur Hand, zieht es an der Kiste mit: Dann gibt es ein tragendes Seil mehr als Seilstücke zwischen den Blöcken.
+
+          Steht auf der Kiste ihre Masse in kg, rechnest du zuerst die Last in N aus: Eine Kiste mit 1 kg Masse hat 10 N Last (g = 10 N/kg). Eine Kiste mit 30 kg hat also 300 N. Reibung und das Gewicht der Rollen lassen wir weg.
       - type: note
         title: Merke
         blocks:
           - type: text
-            text: Nicht jede Rolle spart Kraft. Es zählen die tragenden Seile.
+            text: Nicht jede Rolle spart Kraft. Zähle die Seilstücke am unteren Block, nicht die Rollen. Das freie Ende zählt nur, wenn es nach oben zur Hand läuft.
   - type: section
     id: ausprobieren
     title: Lose Rolle und Flaschenzug
     blocks:
       - type: text
         text: |
-          Ziehe bei der losen Rolle 1 m Seil und vergleiche mit der festen Rolle.
+          Ziehe bei der losen Rolle mit dem Regler „Seil ziehen“ 1 m Seil und vergleiche Zug und Hubhöhe mit der festen Rolle. Die Nummern zeigen dir die tragenden Seile.
       - type: vue-component
         id: lose-rolle-ausprobieren
         component: Kraftwandler
         props:
-          name: Eine Kiste hängt an einer losen Rolle. Das Seil ist an der Decke befestigt und läuft über eine feste Rolle zur Hand.
+          name: Eine Kiste hängt an einer losen Rolle. Das Seil ist an der Decke befestigt und läuft über eine feste Rolle nach unten zur Hand.
           art: lose-rolle
           last: 200
           zug: 0
           zugMax: 2
           stellbar: [zug]
-          zeigen: [rechnung, lineale, marken, kraefte]
+          zeigen: [lineale, marken, kraefte]
         nojs: |
-          Eine Kiste mit 200 N hängt an einer losen Rolle, zwei Seile tragen sie. Die Zugkraft ist 100 N. Zieht man 1 m Seil, steigt die Kiste nur 0,5 m.
+          Eine Kiste mit 200 N hängt an einer losen Rolle, zwei Seile tragen sie. Das freie Ende läuft von der festen Rolle nach unten und trägt nicht. Die Zugkraft ist 100 N. Zieht man 1 m Seil, steigt die Kiste nur 0,5 m.
       - type: text
         text: |
-          Nun der Flaschenzug mit 600 N Last. Der Regler „Tragende Seile“ stellt die Zahl der tragenden Seile ein. Stelle 1, 2, 3 und 4 Seile ein und ziehe jedes Mal 2 m Seil. Wie hängen Zugkraft und Hubhöhe mit den Seilen zusammen?
+          Hier fehlt die feste Rolle oben: Die Hand steht auf einem Gerüst und zieht das freie Ende von der losen Rolle aus nach oben. Zähle die Nummern. Ziehe 1 m Seil.
+      - type: vue-component
+        id: lose-rolle-oben
+        component: Kraftwandler
+        props:
+          name: Eine Kiste hängt an einer losen Rolle. Das Seil ist an der Decke befestigt, läuft unter der losen Rolle durch und nach oben zur Hand.
+          art: flaschenzug
+          aufbau: oben
+          seile: 2
+          last: 200
+          zug: 0
+          zugMax: 2
+          stellbar: [zug]
+          zeigen: [lineale, kraefte]
+        nojs: |
+          Eine Kiste mit 200 N hängt an einer losen Rolle. Das freie Ende läuft von der losen Rolle nach oben zur Hand und trägt mit: zwei tragende Seile bei nur einer Rolle. Die Zugkraft ist 100 N, für 1 m Seil steigt die Kiste 0,5 m.
+      - type: text
+        text: |
+          Nun ein Flaschenzug mit 600 N Last. Der Regler „Tragende Seile“ stellt die Zahl der tragenden Seile ein, das freie Ende läuft immer von einer oberen Rolle nach unten. Stelle 1, 2, 3 und 4 Seile ein und ziehe jedes Mal 2 m Seil. Wie hängen Zugkraft und Hubhöhe mit den Seilen zusammen? Unter der Zeichnung steht die Rechnung.
       - type: vue-component
         id: flaschenzug-ausprobieren
         component: Kraftwandler
@@ -81,10 +107,28 @@ blocks:
           zug: 0
           zugMax: 4
           stellbar: [seile, zug]
-          zeigen: [rechnung, lineale, marken, kraefte]
+          zeigen: [rechnung, lineale, kraefte]
         nojs: |
           Ein Flaschenzug mit einer Last von 600 N. Bei 1 tragenden Seil ist die Zugkraft 600 N, bei 2 Seilen 300 N, bei 3 Seilen 200 N und bei 4 Seilen 150 N.
           Zieht man 2 m Seil, steigt die Last bei 1 Seil 2 m, bei 2 Seilen 1 m, bei 3 Seilen etwa 0,67 m und bei 4 Seilen 0,5 m.
+      - type: text
+        text: |
+          Dieser Flaschenzug hat oben eine Umlenkrolle an der Decke. Zähle zuerst die Rollen, dann die Nummern der tragenden Seile. Ziehe 1,5 m Seil.
+      - type: vue-component
+        id: flaschenzug-umlenk
+        component: Kraftwandler
+        props:
+          name: Ein Flaschenzug mit zwei Rollen oben und einer unten. Das freie Ende läuft über eine Umlenkrolle an der Decke nach unten zur Hand.
+          art: flaschenzug
+          aufbau: umlenk
+          seile: 3
+          last: 600
+          zug: 0
+          zugMax: 3
+          stellbar: [zug]
+          zeigen: [rechnung, kraefte]
+        nojs: |
+          Ein Flaschenzug mit 600 N Last: zwei Rollen oben, eine unten und eine Umlenkrolle, also vier Rollen. Am unteren Block ziehen drei Seilstücke, die Zugkraft ist 200 N. Das freie Ende läuft über die Umlenkrolle nach unten und trägt nicht.
   - type: section
     id: uebung
     title: Übung
@@ -94,14 +138,14 @@ blocks:
         component: KraftwandlerAufgabe
         props:
           art: rolle
-          frage: Welche Kraft muss man aufwenden?
+          frage: Die Hand hält die Kiste ruhig. Mit wie viel Newton zieht sie? Reibung und das Gewicht der Rollen lassen wir weg.
         examples:
           accepted:
-            - { answer: gleich, seed: 1 }
-            - { answer: halb, seed: 2 }
+            - { answer: 200, seed: 1 }
+            - { answer: 30, seed: 2 }
           rejected:
-            - { answer: halb, seed: 1 }
-            - { answer: doppelt, seed: 2 }
+            - { answer: 300, seed: 1 }
+            - { answer: 45, seed: 2 }
       - type: single-choice
         id: umhaengen
         text: Eine Kiste hängt an einer festen Rolle, du ziehst mit 200 N. Du hängst dieselbe Kiste jetzt an eine lose Rolle (zwei tragende Seile), und sie steigt gleich hoch. Was ändert sich?
@@ -132,38 +176,29 @@ blocks:
           - text: Es ist ein Viertel der Last, denn vier Seile tragen die Last.
             correct: true
             info: Zähle die Seilstücke zwischen den Blöcken. Die Last teilt sich auf sie auf.
-          - text: Es ist die ganze Last, denn die oberen Rollen sind fest und ändern die Kraft nicht.
+          - text: Es ist ein Fünftel der Last, denn fünf Seilstücke hängen herab.
             correct: false
-            info: Die festen Rollen ändern nur die Richtung. Aber die Seilstücke zwischen den Blöcken tragen die Kiste gemeinsam.
+            info: Das freie Ende läuft von der oberen Rolle nach unten zur Hand. Es zieht nicht an der Kiste.
         explanation: Die Zugkraft ist die Last geteilt durch die Zahl der tragenden Seile, hier 4.
-      - type: generated
+      - type: vue-component
         id: zugkraft-aus-seilen
-        given:
-          m: { oneOf: [12, 18, 24, 30, 36, 42, 48, 54, 60, 72] }
-          n: { int: [3, 6], step: 1 }
-        where:
-          - "decimals(m * 10 / n) == 0"
-        task:
-          text: "Eine Kiste mit {{m}} kg Masse hängt ruhig an einem Flaschenzug mit {{n}} tragenden Seilen. Mit welcher Kraft ziehst du am freien Seilende? Rechne mit g = 10 N/kg. Reibung und das Gewicht der Rollen lassen wir weg."
-        answer: { value: "m * 10 / n", compare: { number: { format: integer, unit: "N" } } }
-        mistakes:
-          - value: "m * 10 / 2"
-            message: Du hast nur halbiert. Nur die lose Rolle allein halbiert die Kraft. Hier teilst du durch die Zahl der tragenden Seile.
-          - value: "m / n"
-            message: Du hast die Masse in kg geteilt. Die Last, an der die Seile ziehen, ist die Gewichtskraft in N.
-          - value: "m * 10 * n"
-            message: Du hast mit der Zahl der Seile malgenommen. Mehr tragende Seile heißen weniger Zugkraft.
-          - value: "m * 10 / (n - 1)"
-            message: Du hast ein tragendes Seil nicht mitgezählt. Zähle alle Seilstücke, die an der unteren Rolle oder an der Kiste ziehen.
-        hint: Rechne zuerst die Masse in die Last in N um. Die Last teilt sich gleichmäßig auf die tragenden Seile auf.
-        steps:
-          - "Last: ${{m}}\\ \\text{kg} \\cdot 10\\ \\text{N/kg}$. Dann $F = \\frac{\\text{Last}}{{{n}}} = {{answer}}\\ \\text{N}$."
+        component: KraftwandlerAufgabe
+        props:
+          art: zugkraft
+          frage: Die Hand hält die Kiste am Flaschenzug ruhig. Mit wie viel Newton zieht sie? Zähle die tragenden Seile an der Zeichnung. Reibung und das Gewicht der Rollen lassen wir weg.
+        examples:
+          accepted:
+            - { answer: 30, seed: 1 }
+            - { answer: 140, seed: 2 }
+          rejected:
+            - { answer: 90, seed: 1 }
+            - { answer: 210, seed: 2 }
       - type: vue-component
         id: seile-noetig
         component: KraftwandlerAufgabe
         props:
           art: seile
-          frage: Wie viele Seile müssen die Kiste mindestens tragen? Reibung und das Gewicht der Rollen lassen wir weg.
+          frage: Das Kind will die Kiste mit einem Flaschenzug hochziehen. Wie viele tragende Seile braucht der Flaschenzug mindestens? Reibung und das Gewicht der Rollen lassen wir weg.
         examples:
           accepted:
             - { answer: 1, seed: 1 }
