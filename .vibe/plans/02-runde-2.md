@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: plan
+phase: code
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -124,8 +124,9 @@ Der Orchestrator spricht für den Owner (Auftrag Runde 2, Epic lernapps/apps#376
 - [x] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
 - [x] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
       what is new. At most 2 questions.
-- [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
+- [x] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
+      Creator: Plan: Ja, bau so. Musterseite zuerst, dann Checkpoint Musterseite mit Screenshots (360 px, Desktop) und Bericht des fremden Laientests. Sub-Agenten B, C, D bekommen vor dem Start die Komponentenliste aus der Musterseite. Nach dem Merge alle Tests, 360-px-Skript über 67 Seeds und lernapps-Checks über die ganze App. (Orchestrator)
 
 ### Content method
 
