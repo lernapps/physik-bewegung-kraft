@@ -41,3 +41,58 @@ test("der Ergebnistext nennt Landepunkt und Zeit aus demselben Lauf", async () =
   const html = await render({ name: "Wurf", art: "wurf", hoehe: 5, tempo: 6, fertig: true, zeigen: ["ergebnis"] });
   expect(html).toContain("Landepunkt 6 m vom Start, nach 1 s.");
 });
+
+test("bei kurzem Takt stehen alle Zeiten hochkant genau über ihrem Punkt", async () => {
+  const html = await render({
+    name: "Ein Auto fährt",
+    art: "boden",
+    boden: "ohne",
+    tempo: 4,
+    takt: 0.5,
+    dauer: 8,
+    weite: 40,
+    fertig: true,
+    zeigen: ["zeiten", "lineal"],
+  });
+  // 17 Punkte, 17 Zeiten, jede um ihren eigenen Punkt gedreht
+  expect(html.match(/rotate\(-90/g)?.length).toBe(17);
+  expect(html).toContain("7,5 s");
+  expect(html).toContain("0,5 s");
+});
+
+test("die Meterskala hat kleine Striche zwischen den Zahlen", async () => {
+  const html = await render({
+    name: "Auto",
+    art: "boden",
+    boden: "ohne",
+    tempo: 4,
+    takt: 1,
+    dauer: 8,
+    weite: 40,
+    fertig: true,
+    zeigen: ["lineal"],
+  });
+  // Zahlen alle 5 m, dazwischen je 4 kleine Striche (1 m)
+  expect(html.match(/<line[^>]*y2="117"/g)?.length).toBe(32);
+});
+
+test("Start und Startzeit verschieben Orte und Zeiten der Spur", async () => {
+  const html = await render({
+    name: "Auto",
+    art: "boden",
+    boden: "ohne",
+    tempo: 2,
+    takt: 1,
+    dauer: 3,
+    start: 3,
+    startZeit: 2,
+    weite: 12,
+    fertig: true,
+    zeigen: ["zeiten", "orte"],
+  });
+  expect(html).toContain("3 m");
+  expect(html).toContain("9 m");
+  expect(html).toContain("2 s");
+  expect(html).toContain("5 s");
+  expect(html).not.toContain(">0 s");
+});
