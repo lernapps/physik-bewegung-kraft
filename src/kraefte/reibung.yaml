@@ -55,7 +55,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Jetzt ziehst du den Klotz selbst. Die Pfeile: G ist die Kraft, mit der die Erde den Klotz nach unten zieht, N die Kraft, mit der der Boden ihn nach oben drückt (hier ist N keine Einheit), Z dein Zug nach rechts und R die Reibung nach links. Die Längen der Pfeile folgen dem Maßstab oben links. Die Regler „Zugkraft“, „Boden“ und „Masse“ stellen die Kräfte ein. Wähle Holz und 4 kg. Sage vorher, bei welchem Zug der Klotz losrutscht. Erhöhe dann den Zug in 5-N-Schritten und drücke jedes Mal „Los“.
+          Jetzt ziehst du den Klotz selbst. Die Pfeile: G ist die Kraft, mit der die Erde den Klotz nach unten zieht, N die Kraft, mit der der Boden ihn nach oben drückt (hier ist N keine Einheit), Z dein Zug nach rechts und R die Reibung nach links. Die Längen der Pfeile folgen dem Maßstab oben links. Die Regler „Zugkraft“ und „Masse“ und die Auswahl „Boden“ stellen die Kräfte ein. Wähle Holz und 4 kg. Sage vorher, bei welchem Zug der Klotz losrutscht. Erhöhe dann den Zug in 5-N-Schritten und drücke jedes Mal „Los“.
       - type: vue-component
         id: reibung-ziehen
         component: Kraefteplan

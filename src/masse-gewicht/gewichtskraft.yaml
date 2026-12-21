@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du Masse und Gewichtskraft unterscheiden und erklären, dass die Gewichtskraft vom Ort abhängt.
           Du kennst die Masse in kg und den Kraftmesser mit dem Kraftpfeil.
 
-          Ein Körper hängt an einem Kraftmesser. Der Pfeil nach unten ist die Kraft, mit der ein Himmelskörper (hier Erde, Mond oder Mars) ihn anzieht. Der Regler „Masse“ stellt die Masse in kg ein, die Auswahl „Ort“ den Himmelskörper. Unter dem Bild stehen die Zahl der N je kg am Ort und die Länge des Pfeils in N.
+          Ein Körper hängt an einem Kraftmesser. Der Pfeil nach unten ist die Kraft, mit der ein Himmelskörper (hier Erde, Mond oder Mars) ihn anzieht. Der Regler „Masse“ stellt die Masse in kg ein, die Auswahl „Ort“ den Himmelskörper. Im Bild steht, wie viel N je kg der Ort hat. Am Pfeil und unter dem Bild steht die Kraft in N.
           Stelle 5 kg ein und wechsle den Ort. Achte darauf, was sich am Pfeil ändert und was an der Masse. Ändere dann die Masse.
       - type: vue-component
         id: gewicht-ausprobieren

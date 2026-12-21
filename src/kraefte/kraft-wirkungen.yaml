@@ -83,11 +83,11 @@ blocks:
           - left: Ein Auto bremst vor einer roten Ampel.
             right: Das Tempo wird kleiner.
           - left: Ein Hammerwerfer lässt die Kugel an der Kette gleichmäßig kreisen.
-            right: Die Richtung ändert sich, das Tempo bleibt.
+            right: Nur die Richtung.
           - left: Ein Schwamm wird zusammengedrückt.
-            right: Der Körper wird verformt.
+            right: Die Form des Körpers.
           - left: Ein Auto fährt in eine Kurve und wird dabei langsamer.
-            right: Richtung und Tempo ändern sich.
+            right: Tempo und Richtung.
         explanation: Eine Kraft verformt einen Körper oder ändert Tempo und Richtung.
       - type: single-choice
         id: zug-kuerzer
