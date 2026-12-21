@@ -5,7 +5,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { REIBUNGSZAHL, ablauf, lesen, szene as rechenSzene, zahl, zeigeBei } from "./Mechanik.ts";
 import { TAUZIEH_DAUER, laenge, pfeilPfad, startUhr, weg } from "./Kraefte.ts";
-import { check, describe, generate, reibungskraft } from "./KraefteAufgabe.ts";
+import { angaben, check, generate, reibungskraft } from "./KraefteAufgabe.ts";
 import type { Answer } from "./KraefteAufgabe.ts";
 
 const props = defineProps<{
@@ -23,7 +23,7 @@ const emit = defineEmits<{ answer: [Answer | undefined] }>();
 const uid = useId();
 const task = computed(() => generate(props.seed, props));
 const s = computed(() => task.value.szene);
-const beschreibung = computed(() => describe(task.value, props, "de").task);
+const beschreibung = computed(() => angaben(task.value));
 const L = (kraft: number) => laenge(kraft, s.value.massstab, s.value.einheit);
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -241,7 +241,7 @@ const eingabeName = computed(
 <template>
   <div class="kraefte-aufgabe">
     <p>{{ frage }}</p>
-    <svg :viewBox="`0 0 ${W} ${hoehe}`" role="img" :aria-label="beschreibung">
+    <svg :viewBox="`0 0 ${W} ${hoehe}`" aria-hidden="true">
       <!-- Maßstab: ein Balken über ein oder mehr Kästchen -->
       <g>
         <text x="8" y="14" class="klein">Maßstab</text>
@@ -422,6 +422,7 @@ const eingabeName = computed(
         </text>
       </g>
     </svg>
+    <p class="nur-vorlesen">{{ beschreibung }}</p>
 
     <div v-if="task.eingabe === 'laenge'" class="zeile schritte">
       <button type="button" aria-label="Pfeil kürzer" @click="schritt(-0.5)">−</button>
@@ -581,6 +582,16 @@ svg {
   background: var(--page-accent);
   color: var(--page-on-accent);
   font-size: 1.25rem;
+}
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .richtung {
   padding-block: 0.25rem;

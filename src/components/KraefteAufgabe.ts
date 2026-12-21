@@ -631,7 +631,7 @@ const massstabText = (s: Szene): string =>
     : `Maßstab: ${s.balken} Kästchen sind ${zahl(s.massstab * s.balken, 2)} N.`;
 
 /** Die Zeichnung als Text: die Zahlen der Aufgabe für Lesende ohne JavaScript und für den Tutor. */
-const lang = (task: Task): string => {
+export const angaben = (task: Task): string => {
   const s = task.szene;
   switch (task.art) {
     case "pfeil":
@@ -658,13 +658,13 @@ export function show(answer: Answer, task?: Task, _props?: Props, _lang?: string
 }
 
 export function describe(task: Task, props: Props, _lang: string): { task: string; solution: string } {
-  return { task: `${props.frage} ${lang(task)}`, solution: show(task.richtig, task) };
+  return { task: `${props.frage} ${angaben(task)}`, solution: show(task.richtig, task) };
 }
 
 export const template = (props: Props, _l: string): string => `${props.frage} {angaben}`;
 
 export function params(task: Task, _props: Props, _l: string): Record<string, string | number> {
-  return { angaben: lang(task) };
+  return { angaben: angaben(task) };
 }
 
 const ABOUT: Record<Art, string> = {

@@ -170,29 +170,78 @@ const feder = computed(() => {
 // ---------------------------------------------------------------------------------------------------------------
 // Parallelogramm: Ursprung bei (96, 150), y nach oben
 
-const O = { x: 96, y: 150 };
+const O = { x: 112, y: 150 };
+/** Abstand eines Punktes von der Strecke O → O + v. */
+function abstand(px: number, py: number, v: { x: number; y: number }): number {
+  const l2 = v.x * v.x + v.y * v.y || 1;
+  const t = Math.max(0, Math.min(1, (px * v.x + py * v.y) / l2));
+  return Math.hypot(px - t * v.x, py - t * v.y);
+}
+/** Die Beschriftung von F: hinter der Spitze oder seitlich daneben, wo sie F1 und F2 am wenigsten nahe kommt. */
+function beschriftungF(e: { x: number; y: number }, p2: { x: number; y: number }, le: number) {
+  const ux = e.x / le;
+  const uy = e.y / le;
+  const p1 = { x: para1.value, y: 0 };
+  const kandidaten = [
+    { x: e.x + ux * 12, y: e.y + uy * 12 },
+    { x: e.x + ux * 10 - uy * 10, y: e.y + uy * 10 + ux * 10 },
+    { x: e.x + ux * 10 + uy * 10, y: e.y + uy * 10 - ux * 10 },
+    { x: e.x - uy * 14, y: e.y + ux * 14 },
+    { x: e.x + uy * 14, y: e.y - ux * 14 },
+  ];
+  let best = kandidaten[0] as { x: number; y: number };
+  let weit = -1;
+  for (const k of kandidaten) {
+    const seite1 = abstand(k.x - p1.x, k.y - p1.y, { x: e.x - p1.x, y: e.y - p1.y });
+    const seite2 = abstand(k.x - p2.x, k.y - p2.y, { x: e.x - p2.x, y: e.y - p2.y });
+    const d = Math.min(abstand(k.x, k.y, p1), abstand(k.x, k.y, p2), abstand(k.x, k.y, e), seite1, seite2);
+    if (d > weit) {
+      weit = d;
+      best = k;
+    }
+  }
+  return { x: O.x + best.x, y: O.y + best.y + 4, anker: "middle" };
+}
+const para1 = computed(() => (kraftA.value * einheit.value) / massstab.value);
 const para = computed(() => {
   const u = einheit.value / massstab.value;
   const w = (winkel.value * Math.PI) / 180;
   const s = summe(kraftA.value, kraftB.value, winkel.value);
-  // liegen F1 und F2 auf einer Linie, werden die Pfeile nebeneinander gezeichnet
+  // liegen F1 und F2 auf einer Linie, werden die Pfeile untereinander gezeichnet: F2 darüber, F darunter
   const flach = winkel.value % 180 === 0;
   const p1 = { x: kraftA.value * u, y: 0 };
   const p2 = { x: kraftB.value * Math.cos(w) * u, y: -kraftB.value * Math.sin(w) * u };
   const e = { x: s.x * u, y: -s.y * u };
-  return { s, flach, p1, p2, e, o2: flach ? -8 : 0, oe: flach ? 8 : 0 };
+  const o2 = flach ? -22 : 0;
+  const oe = flach ? 22 : 0;
+  // Beschriftungen: F1 unter der Mitte von F1, F2 außen neben der Mitte von F2, F hinter der Spitze von F
+  const n = { x: -Math.sin(w), y: -Math.cos(w) };
+  const le = Math.hypot(e.x, e.y) || 1;
+  return {
+    s,
+    flach,
+    p1,
+    p2,
+    e,
+    o2,
+    oe,
+    l1: { x: O.x + p1.x / 2, y: flach ? O.y - 6 : O.y + 16, anker: "middle" },
+    l2: flach
+      ? { x: O.x + p2.x / 2, y: O.y + o2 - 6, anker: "middle" }
+      : {
+          x: O.x + p2.x / 2 + n.x * 10,
+          y: O.y + p2.y / 2 + n.y * 12 + 4,
+          anker: n.x < -0.35 ? "end" : "middle",
+        },
+    le: flach ? { x: O.x + e.x / 2, y: O.y + oe - 6, anker: "middle" } : beschriftungF(e, p2, le),
+  };
 });
 const bogen = computed(() => {
   const w = (winkel.value * Math.PI) / 180;
-  const r = 22;
-  const grosz = winkel.value > 180 ? 1 : 0;
-  return {
-    d: `M${O.x + r} ${O.y} A${r} ${r} 0 ${grosz} 0 ${O.x + r * Math.cos(w)} ${O.y - r * Math.sin(w)}`,
-    tx: O.x + 42 * Math.cos(w / 2) - 6,
-    ty: O.y - 42 * Math.sin(w / 2) + 4,
-  };
+  const r = 18;
+  return `M${O.x + r} ${O.y} A${r} ${r} 0 0 0 ${O.x + r * Math.cos(w)} ${O.y - r * Math.sin(w)}`;
 });
-const rasterX = Array.from({ length: 20 }, (_, i) => i - 5);
+const rasterX = Array.from({ length: 21 }, (_, i) => i - 7);
 const rasterY = Array.from({ length: 11 }, (_, i) => i - 2);
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -468,27 +517,21 @@ const hatLos = computed(() => zg("bewegung") && (props.art === "tauziehen" || pr
         </g>
         <path :d="pfeilPfad(O.x, O.y, para.p1.x, 0)" class="pfeil" />
         <path :d="pfeilPfad(O.x, O.y + para.o2, para.p2.x, para.p2.y)" class="pfeil" />
-        <path v-if="winkel > 0 && winkel < 180" :d="bogen.d" class="linie duenn" />
-        <text v-if="winkel >= 30 && winkel < 180" :x="bogen.tx" :y="bogen.ty" class="klein">
-          {{ zahl(winkel, 0) }}°
-        </text>
+        <path v-if="winkel > 0 && winkel < 180" :d="bogen" class="linie duenn" />
         <g v-if="zg('ergebnis')">
           <path :d="pfeilPfad(O.x, O.y + para.oe, para.e.x, para.e.y)" class="pfeil gestrichelt" />
-          <text :x="O.x + para.e.x + 6" :y="O.y + para.e.y + para.oe + (para.e.y === 0 ? 14 : -4)" class="klein">
-            F = {{ zahl(para.s.betrag) }} N
+          <text
+            v-if="para.s.betrag > 0.01"
+            :x="para.le.x"
+            :y="para.le.y"
+            :text-anchor="para.le.anker"
+            class="klein halo"
+          >
+            F
           </text>
         </g>
-        <text :x="O.x + para.p1.x / 2" :y="O.y + 16 + (para.flach ? 8 : 0)" text-anchor="middle" class="klein">
-          F1{{ zg("werte") ? " " + zahl(kraftA) + " N" : "" }}
-        </text>
-        <text
-          :x="O.x + para.p2.x + (O.x + para.p2.x < 70 ? -4 : -6)"
-          :y="O.y + para.p2.y + para.o2 - 6"
-          :text-anchor="O.x + para.p2.x < 70 ? 'start' : 'end'"
-          class="klein"
-        >
-          F2{{ zg("werte") ? " " + zahl(kraftB) + " N" : "" }}
-        </text>
+        <text :x="para.l1.x" :y="para.l1.y" :text-anchor="para.l1.anker" class="klein halo">F1</text>
+        <text :x="para.l2.x" :y="para.l2.y" :text-anchor="para.l2.anker" class="klein halo">F2</text>
         <circle :cx="O.x" :cy="O.y" r="3" class="punkt" />
       </g>
 
@@ -652,6 +695,11 @@ svg {
 .klein {
   font-size: 12px;
   fill: currentColor;
+}
+.halo {
+  paint-order: stroke;
+  stroke: var(--page-surface);
+  stroke-width: 3px;
 }
 .koerper {
   fill: var(--page-surface);

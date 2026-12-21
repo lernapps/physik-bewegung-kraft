@@ -1,3 +1,0 @@
-# Orte mit Ortsfaktor g in N/kg (gerundet); ohne Erde, damit „Erde statt Ort“ als Fehler gelten kann
-- { ort: "auf dem Mond", g: 1.6 }
-- { ort: "auf dem Mars", g: 3.7 }

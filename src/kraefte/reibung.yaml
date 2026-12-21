@@ -91,11 +91,11 @@ blocks:
         examples:
           accepted:
             - { answer: -2.5, seed: 1 }
-            - { answer: -1.5, seed: 2 }
+            - { answer: -1, seed: 2 }
           rejected:
             - { answer: 2.5, seed: 1 }
             - { answer: -5, seed: 1 }
-            - { answer: -3, seed: 2 }
+            - { answer: -5, seed: 2 }
       - type: single-choice
         id: flaeche-breit
         text: Mia hat zwei Klötze gleicher Masse aus demselben Holz, einen breiten und einen schmalen. Beide liegen auf demselben Boden. Mia sagt, der breite habe mehr Reibung, weil mehr Fläche den Boden berührt. Was stimmt?
