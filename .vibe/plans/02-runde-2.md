@@ -33,6 +33,7 @@ Die Übungen der App brauchen die Seite: Ablesen, Rechnen, Hebel, Flaschenzug un
 
 - Branch `runde-2` ab `origin/main` (Auftrag des Orchestrators), nicht `increment/02-runde-2`, wie die Vorlage des Plans sagt.
 - Keine neuen Bausteine, Seiten-IDs, URLs und Tutorregeln bleiben gleich (Auftrag).
+- Übungs-IDs bleiben, auch wenn die Art einer Übung wechselt; ein gespeicherter Stand der alten Art darf die Seite nicht brechen (Test oder Browser-Check mit altem localStorage) (Nachtrag des Orchestrators).
 
 ## Notes
 
