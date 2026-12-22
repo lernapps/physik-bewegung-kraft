@@ -6,6 +6,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import {
   beschreibe,
+  feinSchritt,
   ersterBewegter,
   gesamtDauer,
   gesamtWeg,
@@ -34,8 +35,9 @@ const props = defineProps<{
   zeigen?: ("werte" | "spur" | "raster" | "steigung")[];
   /** Der Abschnitt (ab 0), der markiert ist und dessen Steigungsdreieck „steigung“ zeigt. */
   abschnitt?: number;
-  /** Eine feste Zeit in s, die eine senkrechte Linie im Bild markiert. */
+  /** Eine feste Zeit in s, die eine senkrechte Linie im Bild markiert, und eine zweite. */
   marke?: number;
+  marke2?: number;
   /** Die Zeit in s, bei der „Los“ aufhört (ohne Angabe: das Ende der Bewegung). */
   bis?: number;
   /** Ein kleines Diagramm ohne Wagen, zum Auswählen. */
@@ -45,6 +47,8 @@ const props = defineProps<{
   /** Gemeinsame Skala mehrerer Diagramme: Mindestgröße der s- und der v-Achse. */
   smax?: number;
   vmax?: number;
+  /** Bildschirmleser hören nur den Namen, nicht die Abschnitte in Worten: die Aufgaben nennen ihre Angaben selbst. */
+  nurName?: boolean;
   /** „Los“ weglassen: die Aufgaben spielen selbst ab. */
   ohneKnopf?: boolean;
   /** Zählt hoch, wenn die Bewegung in Echtzeit ablaufen soll, zum Beispiel nach „Prüfen“. */
@@ -100,16 +104,19 @@ onMounted(() => {
 onBeforeUnmount(stoppen);
 
 // Achsen: Zeit gemeinsam, Weg und Geschwindigkeit je Diagramm
-const tS = computed(() => skala(dauer.value, 12));
-const sS = computed(() => skala(Math.max(gesamtWeg(ts.value), props.smax ?? 0), 8));
-const vS = computed(() => skala(Math.max(0, props.vmax ?? 0, ...ts.value.map((p) => Math.max(p.v0, tempoEnde(p)))), 8));
+const tS = computed(() => skala(dauer.value, props.klein ? 6 : 12));
+const sS = computed(() => skala(Math.max(gesamtWeg(ts.value), props.smax ?? 0), props.klein ? 4 : 8));
+const vS = computed(() =>
+  skala(Math.max(0, props.vmax ?? 0, ...ts.value.map((p) => Math.max(p.v0, tempoEnde(p)))), props.klein ? 4 : 8),
+);
 
 const W = 320;
-const H = computed(() => (props.klein ? 156 : 206));
+// kleine Diagramme (Auswahl) haben größere Schrift: mehr Rand oben und unten, weniger Zahlen an der Hochachse
+const H = computed(() => (props.klein ? 176 : 206));
 const X0 = 42;
 const X1 = 306;
-const YT = 22;
-const Y0 = computed(() => H.value - 34);
+const YT = props.klein ? 34 : 22;
+const Y0 = computed(() => H.value - (props.klein ? 42 : 34));
 const f = (x: number) => Math.round(x * 100) / 100;
 const px = (zeit: number) => f(X0 + (zeit / tS.value.max) * (X1 - X0));
 
@@ -138,11 +145,35 @@ function bauen(art: "st" | "vt") {
         links: px(q.t0 + q.dauer) > X1 - 60,
       };
   }
-  const marke = props.marke;
+  const markeVon = (m: number | undefined) =>
+    m !== undefined && m >= 0
+      ? { x: px(m), text: `t = ${zahl(m, 2)} s`, mitte: Math.min(Math.max(px(m), X0 + 30), X1 - 30) }
+      : undefined;
+  // feine Rasterlinien zwischen den Zahlen, in großen Diagrammen
+  const fein = (s: { schritt: number; max: number; marken: number[] }, hoehe: number) => {
+    const f = feinSchritt(s, hoehe);
+    if (f >= s.schritt) return [];
+    const n = Math.round(s.max / f);
+    return Array.from({ length: n + 1 }, (_, i) => i * f).filter(
+      (m) => Math.abs(m / s.schritt - Math.round(m / s.schritt)) > 1e-6,
+    );
+  };
+  const m1 = markeVon(props.marke);
+  const m2 = markeVon(props.marke2);
+  // stehen beide Marken nah beieinander, rücken ihre Beschriftungen auseinander
+  if (m1 && m2 && Math.abs(m1.mitte - m2.mitte) < 64) {
+    const mitte = (m1.mitte + m2.mitte) / 2;
+    const links = m1.x <= m2.x ? m1 : m2;
+    const rechts = links === m1 ? m2 : m1;
+    links.mitte = Math.max(X0 + 30, mitte - 32);
+    rechts.mitte = Math.min(X1 - 30, links.mitte + 64);
+  }
   return {
     art,
     titel: art === "st" ? "s in m" : "v in m/s",
-    label: `${props.name}. ${art === "st" ? "Weg-Zeit-Diagramm" : "Geschwindigkeit-Zeit-Diagramm"}: ${beschreibe(ts.value)}.`,
+    label: props.nurName
+      ? props.name
+      : `${props.name}. ${art === "st" ? "Weg-Zeit-Diagramm" : "Geschwindigkeit-Zeit-Diagramm"}: ${beschreibe(ts.value)}.`,
     x: tS.value.marken.map((m) => ({ m, x: px(m) })),
     y: y.marken.map((m) => ({ m, y: py(m) })),
     pfad: pfad(kurve(ts.value, art)),
@@ -150,10 +181,8 @@ function bauen(art: "st" | "vt") {
     band: p ? { x0: px(p.t0), x1: px(p.t0 + p.dauer) } : undefined,
     dreieck,
     punkt: { x: px(t.value), y: py(wert(t.value)) },
-    marke:
-      marke !== undefined && marke >= 0
-        ? { x: px(marke), text: `t = ${zahl(marke, 2)} s`, mitte: Math.min(Math.max(px(marke), X0 + 30), X1 - 30) }
-        : undefined,
+    marken: [m1, m2].filter((m) => m !== undefined),
+    feinY: props.klein ? [] : fein(y, Y0.value - YT).map((m) => py(m)),
   };
 }
 const diagramme = computed(() => (props.art === "beide" ? (["st", "vt"] as const) : ([props.art] as const)).map(bauen));
@@ -192,6 +221,7 @@ const bahnText = computed(
         </g>
         <g v-if="zg('raster')">
           <line v-for="m in d.x" :key="'gx' + m.m" :x1="m.x" :y1="YT" :x2="m.x" :y2="Y0" class="raster" />
+          <line v-for="(fy, i) in d.feinY" :key="'fy' + i" :x1="X0" :y1="fy" :x2="X1" :y2="fy" class="raster fein" />
           <line v-for="m in d.y" :key="'gy' + m.m" :x1="X0" :y1="m.y" :x2="X1" :y2="m.y" class="raster" />
         </g>
         <!-- Achsen und Zahlen -->
@@ -248,11 +278,11 @@ const bahnText = computed(
           </text>
         </g>
 
-        <!-- feste Zeitmarke -->
-        <g v-if="d.marke">
-          <line :x1="d.marke.x" :y1="YT - 6" :x2="d.marke.x" :y2="Y0" class="markelinie" />
-          <text :x="d.marke.mitte" :y="YT - 8" text-anchor="middle" class="klein-schrift fett halo">
-            {{ d.marke.text }}
+        <!-- feste Zeitmarken -->
+        <g v-for="(mk, i) in d.marken" :key="'m' + i">
+          <line :x1="mk.x" :y1="YT - 6" :x2="mk.x" :y2="Y0" class="markelinie" />
+          <text :x="mk.mitte" :y="YT - 8" text-anchor="middle" class="klein-schrift fett halo">
+            {{ mk.text }}
           </text>
         </g>
 
@@ -324,6 +354,9 @@ svg.bild {
 .raster {
   stroke: var(--page-border);
   stroke-width: 1;
+}
+.raster.fein {
+  stroke-dasharray: 2 2;
 }
 .achse {
   stroke: currentColor;

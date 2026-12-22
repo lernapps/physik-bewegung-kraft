@@ -46,13 +46,13 @@ blocks:
         caption: Wie die Kraft zur Bewegung steht und was sich ändert
         header: ["Die Kraft", "Die Geschwindigkeit"]
         rows:
-          - ["zeigt in Bewegungsrichtung", "Das Tempo wächst, die Richtung bleibt."]
-          - ["zeigt gegen die Bewegungsrichtung", "Das Tempo sinkt, die Richtung bleibt."]
-          - ["zeigt quer zur Bewegungsrichtung", "Die Richtung ändert sich, die Bahn wird krumm, das Tempo bleibt."]
-          - ["zeigt schräg zur Bewegungsrichtung", "Tempo und Richtung ändern sich beide."]
+          - ["zeigt mit der Bewegung", "Das Tempo wächst, die Richtung bleibt."]
+          - ["zeigt gegen die Bewegung", "Das Tempo sinkt, die Richtung bleibt."]
+          - ["zeigt quer zur Bewegung", "Die Richtung ändert sich, die Bahn wird krumm, das Tempo bleibt."]
+          - ["zeigt schräg zur Bewegung", "Tempo und Richtung ändern sich beide."]
           - [
-              "ist 0 N (keine Kraft, oder die Kräfte heben sich auf)",
-              "Tempo und Richtung ändern sich nicht, auch bei einem Auto, das gleichmäßig fährt: Motor und Reibung heben sich auf. Warum das so ist, erklärt die nächste Seite „Trägheitsprinzip“.",
+              "ist 0 N",
+              "Tempo und Richtung bleiben, auch beim Auto, bei dem sich Motor und Reibung aufheben (Seite „Trägheitsprinzip“).",
             ]
       - type: text
         text: |
@@ -121,11 +121,11 @@ blocks:
         text: Welche Gesamtkraft ändert die Bewegung in diesen Fällen? Ordne zu.
         pairs:
           - left: Eine Kugel an einer Schnur kreist auf glattem Tisch mit gleichem Tempo.
-            right: Kraft quer zur Bewegungsrichtung
+            right: Kraft quer zur Bewegung
           - left: Eine Kiste rutscht über den Boden und bleibt stehen.
-            right: Kraft gegen die Bewegungsrichtung
+            right: Kraft gegen die Bewegung
           - left: Ein Stein fällt und wird immer schneller.
-            right: Kraft in Bewegungsrichtung
+            right: Kraft mit der Bewegung
         distractors:
           - Es wirkt keine Kraft.
         explanation: Wird der Körper schneller, zeigt die Kraft mit der Bewegung. Wird er langsamer, zeigt sie dagegen. Ändert sich nur die Richtung, steht sie quer.

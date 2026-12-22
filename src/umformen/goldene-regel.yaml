@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, warum man an Kraft spart, aber an Weg zahlt. Du kennst schon Hebel und Flaschenzug: Beide verkleinern die Kraft, bei vier tragenden Seilen zum Beispiel auf ein Viertel der Last. Was kostet das?
 
-          Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Der Pfeil „Zug“ zeigt deine Zugkraft. Das rechte Lineal misst den Handweg, das linke die Hubhöhe der Kiste. Die Marken auf dem Seil liegen 0,5 m auseinander. Unter der Zeichnung steht „Kraft · Weg“ an der Hand und an der Kiste. Die Zahlen auf den Seilstücken zählen die tragenden Seile. Der Regler „Tragende Seile“ steht auf 2 Seilen. Ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab und vergleiche die beiden Zeilen „Kraft · Weg“. Stelle dann mit „Tragende Seile“ 3 und 4 Seile ein und wiederhole.
+          Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Wie auf der Seite „Rollen und Flaschenzug“ zeigt der Pfeil „Zug“ deine Zugkraft, das rechte Lineal den Handweg und das linke die Hubhöhe; die Nummern zählen die tragenden Seile. Neu stehen unter der Zeichnung zwei Zeilen „Kraft · Weg“: an der Hand und an der Kiste. Das Zeichen ≈ heißt: gerundet. Der Regler „Tragende Seile“ steht auf 2. Ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab und vergleiche die beiden Zeilen „Kraft · Weg“. Stelle dann mit „Tragende Seile“ 3 und 4 Seile ein und wiederhole.
       - type: vue-component
         id: weg-und-kraft
         component: Kraftwandler
@@ -23,7 +23,7 @@ blocks:
           zug: 0
           zugMax: 4
           stellbar: [seile, zug]
-          zeigen: [rechnung, lineale, marken, kraefte]
+          zeigen: [rechnung, arbeit, lineale, kraefte]
         nojs: |
           Ein Flaschenzug mit einer Last von 600 N. Bei 4 tragenden Seilen ist die Zugkraft 150 N. Zieht man 2 m Seil, steigt die Kiste 0,5 m.
           Kraft mal Weg ist an der Hand 150 N · 2 m = 300 N·m und an der Kiste 600 N · 0,5 m = 300 N·m. Bei 2 Seilen: 300 N, 2 m Seil, 1 m Hub, je 600 N·m.
@@ -38,7 +38,9 @@ blocks:
         formula: 's_\text{Seil} = n \cdot h'
       - type: text
         text: |
-          Bei 4 Seilen, 600 N Last und 0,5 m Hub ziehst du mit 150 N über 2 m. An der Hand ist $150\ \text{N} \cdot 2\ \text{m} = 300\ \text{N·m}$, an der Kiste $600\ \text{N} \cdot 0{,}5\ \text{m} = 300\ \text{N·m}$. Das ist immer so (Reibung weggelassen). Die Einheit N·m steht hier für Kraft mal Weg, nicht wie beim Hebelgesetz für Kraft mal Hebelarm.
+          Die tragenden Seile zählst du wie gelernt: alle Seilstücke am unteren Block, das freie Ende nur, wenn es von einer unteren Rolle nach oben zur Hand läuft. Eine Umlenkrolle zählt nicht mit. Bei 3 tragenden Seilen und 0,8 m Hubhöhe ziehst du $3 \cdot 0{,}8\ \text{m} = 2{,}4\ \text{m}$ Seil.
+
+          Bei 4 Seilen, 600 N Last und 0,5 m Hub ziehst du mit 150 N über 2 m. An der Hand ist $150\ \text{N} \cdot 2\ \text{m} = 300\ \text{N·m}$, an der Kiste $600\ \text{N} \cdot 0{,}5\ \text{m} = 300\ \text{N·m}$. Das ist immer so (Reibung weggelassen). Die Einheit N·m steht hier für Kraft mal Weg, nicht wie beim Hebelgesetz für Kraft mal Hebelarm. Rechne vorher um: die Masse in kg mal 10 N/kg ergibt die Last in N, Wege in cm teilst du durch 100 für m.
       - type: definition
         term: Goldene Regel der Mechanik
         explanation: Was man an Kraft spart, muss man an Weg zugeben. Kraft mal Weg, in N·m, ist an der Hand und an der Last gleich groß.
@@ -46,12 +48,12 @@ blocks:
         formula: 'F_1 \cdot s_1 = F_2 \cdot s_2'
       - type: text
         text: |
-          Auch der Hebel folgt der Regel. Die Hand am längeren Kraftarm bewegt sich weiter als die Last. Die Wege verhalten sich wie die Hebelarme: $s_1 : s_2 = a_1 : a_2$. Im Bild (es zeigt nur das Gleichgewicht, nichts bewegt sich) ist der Kraftarm 1,5-mal so lang wie der Lastarm. Dein Weg wäre 1,5-mal so lang wie der Weg der Last, deine Kraft aber nur zwei Drittel der Last.
+          Auch der Hebel folgt der Regel. Die Hand am längeren Kraftarm bewegt sich weiter als die Last. Die Wege verhalten sich wie die Hebelarme: $s_1 : s_2 = a_1 : a_2$. Der Kraftarm reicht dabei vom Drehpunkt bis zur Hand, nicht bis zum Ende des Hebels. Im Bild (es zeigt nur das Gleichgewicht, nichts bewegt sich) ist der Kraftarm 1,5-mal so lang wie der Lastarm. Dein Weg wäre 1,5-mal so lang wie der Weg der Last, deine Kraft aber nur zwei Drittel der Last.
       - type: vue-component
         id: hebel-wege
         component: Kraftwandler
         props:
-          name: Ein Hebel im Gleichgewicht. Der Kraftarm ist länger als der Lastarm, die Kraft ist kleiner als die Last.
+          name: Ein Hebel im Gleichgewicht mit einer Skala in m. Der Kraftarm ist länger als der Lastarm, die Kraft ist kleiner als die Last.
           art: hebel
           last: 60
           hebelarmLast: 0.4
@@ -75,14 +77,14 @@ blocks:
         component: KraftwandlerAufgabe
         props:
           art: seilweg
-          frage: Wie viel Seil musst du ziehen?
+          frage: Die Kiste soll bis zur gestrichelten Linie „Ziel“ steigen. Wie viele Meter Seil musst du ziehen? Zähle die tragenden Seile an der Zeichnung.
         examples:
           accepted:
-            - { answer: 1.6, seed: 1 }
-            - { answer: 3, seed: 2 }
+            - { answer: 2.4, seed: 1 }
+            - { answer: 1.2, seed: 2 }
           rejected:
-            - { answer: 0.5, seed: 1 }
-            - { answer: 1.5, seed: 2 }
+            - { answer: 0.4, seed: 1 }
+            - { answer: 0.6, seed: 2 }
       - type: single-choice
         id: vier-seile-vergleich
         text: Mit einem Flaschenzug mit fünf tragenden Seilen hebst du eine Kiste um 0,4 m. Was gilt im Vergleich zum Heben ohne Flaschenzug?
@@ -120,46 +122,54 @@ blocks:
       - type: generated
         id: seilweg-berechnen
         given:
-          L: { oneOf: [240, 360, 480, 600, 720, 900] }
+          m: { oneOf: [24, 36, 48, 60, 72, 90] }
           F: { oneOf: [40, 60, 80, 90, 100, 120, 150, 180, 200] }
-          h: { oneOf: [0.5, 0.8, 1.2, 1.5, 2] }
+          h: { oneOf: [40, 50, 60, 80, 120, 150] }
         where:
-          - "decimals(L / F) == 0"
-          - "L / F >= 2"
-          - "L / F <= 6"
+          - "decimals(m * 10 / F) == 0"
+          - "m * 10 / F >= 2"
+          - "m * 10 / F <= 6"
+          - "decimals(m * 10 * h / (F * 100)) <= 2"
         task:
-          text: "Eine Kiste mit {{L}} N Last wird mit einem Flaschenzug {{h}} m hochgezogen. Du ziehst mit {{F}} N. Wie viele Meter Seil ziehst du? Reibung und das Gewicht der Rollen lassen wir weg."
-        answer: { value: "L * h / F", compare: { number: { format: decimal, decimals: 1, unit: "m" } } }
+          text: "Eine Kiste mit {{m}} kg Masse wird mit einem Flaschenzug {{h}} cm hochgezogen. Du ziehst mit {{F}} N. Wie viele Meter Seil ziehst du? Rechne mit g = 10 N/kg. Reibung und das Gewicht der Rollen lassen wir weg."
+        answer: { value: "m * 10 * h / (F * 100)", compare: { number: { decimals: 2, unit: "m" } } }
         mistakes:
-          - value: h
+          - value: "h / 100"
             message: Du hast den Seilweg gleich der Hubhöhe gesetzt. Die Hand muss mehr Seil ziehen, weil du Kraft sparst.
-          - value: "h * F / L"
-            message: Du hast geteilt, wo du malnehmen musst. Weniger Kraft heißt mehr Weg, nicht weniger.
-          - value: "L / F"
+          - value: "m * h / (F * 100)"
+            message: Du hast mit der Masse in kg gerechnet. Kraft mal Weg braucht die Last in N.
+          - value: "m * 10 * h / F"
+            message: Die Hubhöhe steht in cm. Gefragt ist der Seilweg in m.
+          - value: "m * 10 / F"
             message: Das ist die Zahl der tragenden Seile. Der Seilweg ist diese Zahl mal die Hubhöhe.
-        hint: Kraft mal Weg ist an der Hand und an der Kiste gleich. Die Last und die Hubhöhe geben dir Kraft mal Weg an der Kiste.
+        hint: Rechne zuerst die Last in N und die Hubhöhe in m aus. Kraft mal Weg ist an der Hand und an der Kiste gleich.
         steps:
-          - "$F \\cdot s = {{L}}\\ \\text{N} \\cdot {{h}}\\ \\text{m}$, also $s = \\frac{{{L}}\\ \\text{N} \\cdot {{h}}\\ \\text{m}}{{{F}}\\ \\text{N}} = {{answer}}\\ \\text{m}$."
+          - "Last: ${{m}}\\ \\text{kg} \\cdot 10\\ \\text{N/kg}$. Hubhöhe: ${{h}}\\ \\text{cm} : 100$ in m."
+          - "Kraft mal Weg an der Kiste gleich an der Hand: $s = \\frac{{{m}} \\cdot 10\\ \\text{N} \\cdot {{h}} : 100\\ \\text{m}}{{{F}}\\ \\text{N}} = {{answer}}\\ \\text{m}$."
       - type: generated
         id: hebel-weg
         given:
-          s: { oneOf: [2, 3, 4, 5, 6, 8, 10] }
-          la: { oneOf: [10, 15, 20, 25, 30, 40] }
-          ka: { oneOf: [30, 40, 50, 60, 75, 80, 90, 100, 120] }
+          s: { oneOf: [2, 3, 4, 5, 6] }
+          g: { oneOf: [60, 80, 90, 100, 120, 150] }
+          la: { oneOf: [10, 15, 20, 25, 30] }
+          d: { oneOf: [5, 10, 15, 20] }
         where:
-          - "ka >= 2 * la"
-          - "s <= 0.3 * la"
-          - "decimals(s * ka / la) <= 1"
+          - "g - la - d >= 2 * la"
+          - "decimals(s * (g - la - d) / la) <= 1"
+          - "s * (g - la - d) / la <= 60"
         task:
-          text: "Mit einem Hebel hebst du eine Last um {{s}} cm. Der Lastarm ist {{la}} cm lang, der Kraftarm {{ka}} cm. Wie viele Zentimeter bewegt sich deine Hand am Ende des Kraftarms?"
-        answer: { value: "s * ka / la", compare: { number: { format: decimal, decimals: 1, unit: "cm" } } }
+          text: "Ein Hebel ist {{g}} cm lang. Der Drehpunkt liegt {{la}} cm vom Ende an der Last. Du drückst nicht am anderen Ende, sondern {{d}} cm davor. Die Last steigt um {{s}} cm. Wie viele Zentimeter bewegt sich deine Hand?"
+        answer: { value: "s * (g - la - d) / la", compare: { number: { format: decimal, decimals: 1, unit: "cm" } } }
         mistakes:
           - value: s
             message: Die Wege sind nur gleich, wenn die Hebelarme gleich lang sind. Ein Punkt weiter außen läuft einen längeren Weg.
-          - value: "s * la / ka"
+          - value: "s * (g - la) / la"
+            message: Du hast mit der Hand am Ende gerechnet. Der Kraftarm reicht vom Drehpunkt nur bis zu deiner Hand.
+          - value: "s * la / (g - la - d)"
             message: Du hast die Hebelarme vertauscht. Die Hand am längeren Arm geht weiter, nicht kürzer.
-          - value: "s * ka"
-            message: Du hast mit dem Kraftarm malgenommen, aber nicht durch den Lastarm geteilt. Die Wege verhalten sich wie die Hebelarme.
-        hint: Die Wege verhalten sich wie die Hebelarme. Wie oft passt der Lastarm in den Kraftarm?
+          - value: "s * (g - d) / la"
+            message: Du hast den Lastarm nicht abgezogen. Der Kraftarm beginnt am Drehpunkt.
+        hint: Bestimme zuerst den Kraftarm vom Drehpunkt bis zur Hand. Die Wege verhalten sich wie die Hebelarme.
         steps:
-          - "$\\frac{s_\\text{Kraft}}{{{s}}\\ \\text{cm}} = \\frac{{{ka}}\\ \\text{cm}}{{{la}}\\ \\text{cm}}$, also $s_\\text{Kraft} = {{answer}}\\ \\text{cm}$."
+          - "Kraftarm: $({{g}} - {{la}} - {{d}})\\ \\text{cm}$, Lastarm: ${{la}}\\ \\text{cm}$."
+          - "$s_\\text{Hand} = {{s}}\\ \\text{cm} \\cdot \\frac{({{g}} - {{la}} - {{d}})\\ \\text{cm}}{{{la}}\\ \\text{cm}} = {{answer}}\\ \\text{cm}$."

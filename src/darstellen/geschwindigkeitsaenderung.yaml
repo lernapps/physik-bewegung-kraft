@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du an einer Bewegungsspur beschreiben, wann ein Körper schneller oder langsamer wird oder seine Richtung ändert. Du weißt schon, was Geschwindigkeit ist, und kannst eine Spur lesen.
 
-          Ein Wagen fährt auf einem glatten Boden nach rechts. Die Kamera setzt alle 1 s einen Punkt. Der Regler „Tempo“ stellt das Anfangstempo ein. Der Regler „Antrieb“ schiebt den Wagen die ganze Zeit nach rechts. Die Einheit N steht für Newton, die Einheit der Kraft. Was das genau ist, lernst du später. Hier zählt nur, was sich an der Spur ändert. Sage vorher, wie die Punkte bei Antrieb 0 liegen. Stelle ihn dann auf 0 und danach höher. Vergleiche die Abstände der Punkte.
+          Ein Wagen fährt auf einem glatten Boden nach rechts. Die Kamera setzt alle 1 s einen Punkt. Der Regler „Tempo“ stellt das Anfangstempo ein. Der Regler „Antrieb“ schiebt den Wagen die ganze Zeit nach rechts. Die Einheit N steht für Newton, die Einheit der Kraft. Was das genau ist, lernst du später. Hier zählt nur, was sich an der Spur ändert. Sage vorher, wie die Punkte bei Antrieb 0 liegen. Stelle ihn dann auf 0 und danach höher. Vergleiche die Abstände der Punkte an der Meterskala. „Noch einmal ablaufen“ zeigt, wie die Punkte nacheinander entstehen.
       - type: vue-component
         id: anschieben-ausprobieren
         component: Bewegungsbuehne
@@ -63,7 +63,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Probiere zwei weitere Fälle. Ein Klotz rutscht mit Tempo 10 m/s nach rechts. Mit der Auswahl „Boden“ wählst du „ohne Reibung“, Eis, Holz oder Gummi. Reibung heißt: Der Boden hält den Klotz beim Rutschen zurück. Je rauer der Boden, desto stärker bremst er. Sage vorher, auf welchem Boden die Punkte am schnellsten zusammenrücken, und sieh nach. Die Kugel darunter wird waagerecht von einem Dach geworfen. Der Regler „Tempo“ stellt ihr Tempo ein. Achte auf die Form der Spur und auf die Abstände. Sage danach, ob sich bei ihr das Tempo, die Richtung oder beides ändert.
+          Probiere zwei weitere Fälle. Ein Klotz rutscht nach rechts, der Regler „Tempo“ stellt sein Anfangstempo ein. Mit der Auswahl „Boden“ wählst du „ohne Reibung“, Eis, Holz oder Gummi. Reibung heißt: Der Boden hält den Klotz beim Rutschen zurück. Je rauer der Boden, desto stärker bremst er. Sage vorher, auf welchem Boden die Punkte am schnellsten zusammenrücken, und sieh nach. Die Kugel darunter wird waagerecht von einem Dach geworfen. Der Regler „Tempo“ stellt ihr Tempo ein, „Los“ wirft sie. Neben den Punkten stehen die Zeiten, alle 0,5 s ein Punkt. Achte auf die Form der Spur und auf die Abstände. Sage danach, ob sich bei ihr das Tempo, die Richtung oder beides ändert.
       - type: vue-component
         id: bremsen-ausprobieren
         component: Bewegungsbuehne
@@ -95,8 +95,9 @@ blocks:
           takt: 0.5
           dauer: 5
           tempoMax: 10
+          weite: 15
           stellbar: [tempo]
-          zeigen: [zeiten, lineal, hoehenlineal]
+          zeigen: [zeiten, lineal]
         nojs: |
           Eine Kugel verlässt waagerecht ein Dach von 10 m Höhe. Ihre Bahn ist ein Bogen nach unten. Die Punkte liegen auf dem Bogen, ihre Abstände werden größer. Tempo und Richtung ändern sich ständig.
   - type: section

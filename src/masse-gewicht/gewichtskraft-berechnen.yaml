@@ -49,7 +49,11 @@ blocks:
       - type: text
         text: |
           Beispiel Mond: Der Kraftmesser zeigt 12 N. Dann ist $m = \frac{12\ \text{N}}{1{,}6\ \text{N/kg}} = 7{,}5\ \text{kg}$.
-          Ist die Masse in g angegeben, rechne sie zuerst in kg um: 1000 g sind 1 kg.
+          Ist die Masse in g angegeben, rechne sie zuerst in kg um: 1000 g sind 1 kg, 2500 g also 2,5 kg.
+
+          Oft brauchst du zwei Schritte. Kennst du die Gewichtskraft an einem Ort und fragst nach einem anderen Ort, bestimmst du zuerst die Masse, denn sie bleibt gleich. Beispiel: Auf der Erde zeigt ein Kraftmesser 40 N, also hat die Kiste $40 : 10 = 4$ kg. Auf dem Mars sind es $4 \cdot 3{,}7 = 14{,}8$ N.
+
+          Eine **Federwaage** ist ein Kraftmesser mit einer Skala in kg, gemacht für die Erde: Bei 10 N zeigt sie 1 kg. Auf dem Mond zeigt sie deshalb zu wenig. Zeigt sie dort 0,8 kg, wirken 8 N Gewichtskraft, und die Masse ist $8 : 1{,}6 = 5$ kg, nicht 0,8 kg.
       - type: note
         title: Merke
         blocks:
@@ -80,44 +84,43 @@ blocks:
       - type: generated
         id: gewichtskraft-ort
         given:
-          o: { pick: 1, from: { data: masse-gewicht-orte } }
-          m: { int: [2, 30], step: 1 }
+          e: { pick: 1, from: { data: masse-gewicht-kraefte } }
         task:
-          text: "Eine Kiste hat {{m}} kg Masse. Wie groß ist ihre Gewichtskraft {{o.ort}}? Rechne {{o.ort}} mit {{o.g}} N/kg."
+          text: "{{e.angabe}} Wie groß ist die Gewichtskraft der Kiste {{e.ort}}? Rechne {{e.ort}} mit {{e.g}} N/kg."
         answer:
-          value: "m * o.g"
-          compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "N" } }
+          value: "e.kraft"
+          compare: { number: { format: decimal, decimals: 2, tolerance: 0.05, unit: "N" } }
         mistakes:
-          - value: "m"
-            message: Du hast die Masse als Kraft genommen. Die Gewichtskraft ist die Masse mal der Ortsfaktor, in N.
-          - value: "round(m / o.g, 1)"
-            message: "Du hast durch den Ortsfaktor geteilt. Prüfe die Einheit: kg durch N/kg ergibt keine Kraft."
-          - value: "m * 10"
-            message: "Du hast mit dem Ortsfaktor der Erde gerechnet, 10 N/kg. Hier gilt der Wert aus der Aufgabe."
-          - value: "round(m * o.g * 10, 1)"
-            message: "Dein Ergebnis ist zehnmal so groß wie m mal g. Prüfe das Komma in deiner Rechnung."
-        hint: "Prüfe die Einheiten: Welche Rechnung macht aus kg und N/kg die Einheit N?"
+          - value: "e.ohne"
+            message: "{{e.f1}}"
+          - value: "e.erde"
+            message: Du hast mit dem Ortsfaktor der Erde gerechnet. Die Kiste ist aber {{e.ort}}.
+          - value: "e.masse"
+            message: Das ist eine Masse in kg, keine Kraft. Bestimme die Masse der Kiste (sie ist an jedem Ort gleich) und nimm sie mit dem Ortsfaktor des Ortes mal.
+        hint: "Bestimme zuerst die Masse der Kiste in kg. Sie ist an jedem Ort gleich."
         steps:
-          - '$F = m \cdot g = {{m}}\ \text{kg} \cdot {{o.g}}\ \text{N/kg} = {{answer}}\ \text{N}$'
+          - "{{e.schritt}}"
+          - '$F = m \cdot g$ mit $g = {{e.g}}\ \text{N/kg}$ gibt $F = {{answer}}\ \text{N}$.'
       - type: generated
         id: masse-aus-kraft
         given:
           e: { pick: 1, from: { data: masse-gewicht-faelle } }
         task:
-          text: "Ein Kraftmesser zeigt {{e.kraft}} N, wenn ein Körper {{e.ort}} an ihm hängt. Welche Masse hat der Körper? Rechne {{e.ort}} mit {{e.g}} N/kg."
+          text: "{{e.angabe}} Welche Masse hat der Körper? Rechne {{e.ort}} mit {{e.g}} N/kg und auf der Erde mit 10 N/kg."
         answer:
           value: "e.masse"
           compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "kg" } }
         mistakes:
-          - value: "e.kraft"
-            message: Du hast die Kraft als Masse genommen. N und kg sind verschiedene Größen. Stelle die Formel nach m um.
-          - value: "round(e.kraft / 10, 1)"
-            message: Du hast mit dem Ortsfaktor der Erde gerechnet. Hier gilt der Wert aus der Aufgabe.
-          - value: "round(e.kraft * e.g, 1)"
-            message: "Du hast die Kraft mit dem Ortsfaktor malgenommen. Prüfe die Einheit deines Ergebnisses: N mal N/kg ergibt keine Masse in kg."
-        hint: "Stelle $F = m \\cdot g$ nach $m$ um."
+          - value: "e.anzeige"
+            message: "{{e.f1}}"
+          - value: "e.erde"
+            message: Du hast mit dem Ortsfaktor der Erde gerechnet. Der Körper hängt aber {{e.ort}}.
+          - value: "e.mal"
+            message: "Prüfe die Einheit deines Ergebnisses: Eine Masse in kg bekommst du, wenn du die Gewichtskraft durch den Ortsfaktor teilst."
+        hint: "Bestimme zuerst die Gewichtskraft in N. Stelle dann $F = m \\cdot g$ nach $m$ um."
         steps:
-          - '$m = \frac{F}{g} = \frac{{{e.kraft}}\ \text{N}}{{{e.g}}\ \text{N/kg}} = {{answer}}\ \text{kg}$'
+          - "{{e.schritt}}"
+          - '$m = \frac{F}{g} = \frac{{{e.kraft}}\ \text{N}}{{{e.g}}\ \text{N/kg}} = {{answer}}\ \text{kg}$.'
       - type: generated
         id: ortsfaktor-bestimmen
         given:

@@ -60,7 +60,7 @@ test("der Flaschenzug: Zugkraft Last durch Seile, Handweg und Hubhöhe, Kraft ma
     last: 600,
     seile: 4,
     zug: 2,
-    zeigen: ["rechnung", "lineale", "marken"],
+    zeigen: ["rechnung", "arbeit", "lineale", "marken"],
     stellbar: ["seile", "zug"],
   });
   expect(html).toContain("600 N : 4 = 150 N");
@@ -85,4 +85,65 @@ test("das Kind, das zu schwach ist, wird gemeldet", async () => {
   expect(html).toContain("Das Kind schafft die Last nicht");
   const gut = await render({ name: "Flaschenzug", art: "flaschenzug", last: 420, seile: 5, maxZug: 100 });
   expect(gut).not.toContain("Das Kind schafft die Last nicht");
+});
+
+test("zwei Kinder links: die Produkte zählen zusammen", async () => {
+  const html = await render({
+    name: "Wippe",
+    art: "wippe",
+    massLinks: 30,
+    platzLinks: 2,
+    massLinks2: 20,
+    platzLinks2: 5,
+    nameLinks2: "Tim",
+    massRechts: 40,
+    platzRechts: 4,
+    zeigen: ["rechnung"],
+  });
+  expect(html).toContain("Tim: 20 kg · Platz 5 = 100");
+  expect(html).toContain("Links zusammen: 160");
+  expect(html).toContain("Gleichgewicht");
+});
+
+test("Hebel mit zwei Lasten: ohne Angabe der Arme im Bild, Summe der Produkte", async () => {
+  const html = await render({
+    name: "Hebel",
+    art: "hebel",
+    last: 60,
+    hebelarmLast: 0.4,
+    last2: 30,
+    hebelarmLast2: 0.8,
+    hebelarmKraft: 0.6,
+    kraft: 80,
+    zeigen: ["rechnung"],
+  });
+  expect(html).not.toContain("Arm ");
+  expect(html).toContain("Links zusammen: 48 N·m");
+  expect(html).toContain("Gleichgewicht");
+});
+
+test("Flaschenzug mit freiem Ende nach oben, Umlenkrolle und Kiste in kg", async () => {
+  const auf = await render({
+    name: "F",
+    art: "flaschenzug",
+    aufbau: "oben",
+    seile: 3,
+    masse: 30,
+    zeigen: ["rechnung"],
+  });
+  expect(auf).toContain("300 N : 3 = 100 N");
+  expect(auf).toContain("30 kg");
+  expect(auf).toContain("Rollen: 1 oben, 1 unten.");
+  const um = await render({
+    name: "F",
+    art: "flaschenzug",
+    aufbau: "umlenk",
+    seile: 3,
+    last: 600,
+    zeigen: ["rechnung"],
+  });
+  expect(um).toContain("dazu eine Umlenkrolle");
+  const leer = await render({ name: "F", art: "flaschenzug", ohneSeil: true, masse: 20, maxZug: 100 });
+  expect(leer).not.toContain('class="seil');
+  expect(leer).toContain("Kind: höchstens");
 });

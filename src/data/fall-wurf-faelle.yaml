@@ -1,11 +1,22 @@
-# Orte mit Fallbeschleunigung g in m/s², Fallzeit t in s und Fallhöhe h in m (h = ½ · g · t², die Wurzel geht auf)
-- { ort: "auf der Erde", g: 10, t: 1, h: 5 }
+# Orte mit Fallbeschleunigung g in m/s², Fallzeit t in s und Fallhöhe h in m (h = ½ · g · t², die Wurzel geht auf).
+# Für den waagerechten Wurf: Flugzeit = Fallzeit. t = 1 s fehlt, weil dort „Weite = Tempo“ zufällig stimmt.
+- { ort: "auf der Erde", g: 10, t: 1.2, h: 7.2 }
+- { ort: "auf der Erde", g: 10, t: 1.4, h: 9.8 }
+- { ort: "auf der Erde", g: 10, t: 1.5, h: 11.25 }
+- { ort: "auf der Erde", g: 10, t: 1.6, h: 12.8 }
+- { ort: "auf der Erde", g: 10, t: 1.8, h: 16.2 }
 - { ort: "auf der Erde", g: 10, t: 2, h: 20 }
+- { ort: "auf der Erde", g: 10, t: 2.2, h: 24.2 }
+- { ort: "auf der Erde", g: 10, t: 2.4, h: 28.8 }
+- { ort: "auf der Erde", g: 10, t: 2.5, h: 31.25 }
 - { ort: "auf der Erde", g: 10, t: 3, h: 45 }
+- { ort: "auf dem Mond", g: 1.6, t: 1.5, h: 1.8 }
 - { ort: "auf dem Mond", g: 1.6, t: 2, h: 3.2 }
+- { ort: "auf dem Mond", g: 1.6, t: 2.5, h: 5 }
 - { ort: "auf dem Mond", g: 1.6, t: 3, h: 7.2 }
+- { ort: "auf dem Mond", g: 1.6, t: 3.5, h: 9.8 }
 - { ort: "auf dem Mond", g: 1.6, t: 4, h: 12.8 }
-- { ort: "auf dem Mars", g: 3.7, t: 2, h: 7.4 }
-- { ort: "auf dem Mars", g: 3.7, t: 4, h: 29.6 }
-- { ort: "auf der Erde", g: 10, t: 4, h: 80 }
 - { ort: "auf dem Mond", g: 1.6, t: 5, h: 20 }
+- { ort: "auf dem Mars", g: 3.7, t: 2, h: 7.4 }
+- { ort: "auf dem Mars", g: 3.7, t: 3, h: 16.65 }
+- { ort: "auf dem Mars", g: 3.7, t: 4, h: 29.6 }

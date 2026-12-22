@@ -3,7 +3,7 @@
 // eine Anzeige: was Lernende stellen, bestimmt `stellbar`. Stoppuhr und Lichtschranke laufen in echter Zeit (die Uhr
 // zählt, nicht die Bilder). Die Aufgaben stehen in MessgeraetAufgabe.ts; dort steht, welche Zahlen ein Gerät zeigt.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { fest, lichtLaenge, marken, rund, skala, stuecke, zeitText, zifferblatt } from "./Messen.ts";
+import { fest, lichtLaenge, marken, rund, skala, stuecke, zifferblatt } from "./Messen.ts";
 import { zahl } from "./Mechanik.ts";
 
 const props = defineProps<{
@@ -21,10 +21,12 @@ const props = defineProps<{
   bereich?: number;
   /** Maßband: Wert, an dem der Gegenstand beginnt (nicht 0; das Band zeigt dann nur einen Ausschnitt). Lichtschranke: Ort der ersten Schranke in m. */
   anfang?: number;
-  /** Der Wert steht auch als Zahl da: Stoppuhr mit Digitalanzeige, sonst eine Zeile unter dem Gerät. */
+  /** Der Wert steht als Zeile unter dem Gerät (nicht bei der Stoppuhr: sie hat keine Ziffern). */
   zeigeWert?: boolean;
   /** Lichtschranke: Abstand der zwei Schranken in m. */
   abstand?: number;
+  /** Lichtschranke: so viele Sekunden laufen die Uhren schon, bevor der Körper losfährt. */
+  verzug?: number;
   /** Waage: Zeigerwaage oder Balkenwaage mit Gewichtsstücken. */
   variante?: "zeiger" | "balken";
   /** Abstand der kleinen Striche in der Einheit der Skala. */
@@ -35,6 +37,12 @@ const props = defineProps<{
   abspielen?: number;
   /** Blendet „Start“, „Stopp“ und „Los“ aus; die Aufgaben tun das und spielen selbst ab. */
   ohneKnopf?: boolean;
+  /** Stoppuhr: der Minutenzähler ist verdeckt, nur das Zifferblatt ist zu sehen. */
+  ohneMinuten?: boolean;
+  /** Balkenwaage: Gewichtsstücke in g, die links neben dem Körper liegen. Der Körper hat dann `wert` minus diese Masse. */
+  links?: number;
+  /** Balkenwaage: der Name auf dem Körper links (Standard: Körper), zum Beispiel „Knete“. */
+  koerper?: string;
 }>();
 
 const W = 320;
@@ -128,15 +136,17 @@ const zeigerEnde = (winkel: number, laenge: number, cy = 112) => {
     y: Math.round((cy - laenge * Math.cos(a)) * 100) / 100,
   };
 };
-const waageZeiger = computed(() => zeigerEnde(zeigerWinkel(stand.value), 76));
+const waageZeiger = computed(() => zeigerEnde(zeigerWinkel(stand.value), 84));
 
 // ---------------------------------------------------------------------------------------------------------------
 // Balkenwaage: Gewichtsstücke rechts, der Körper links; der Balken ist im Gleichgewicht
 
 const gramm = computed(() => (eh.value === "kg" ? stand.value * 1000 : stand.value));
 const stuckListe = computed(() =>
-  stuecke(gramm.value).map((g, i) => ({ g, x: 229 + (i % 3) * 31, y: 89 - Math.floor(i / 3) * 17 })),
+  stuecke(gramm.value).map((g, i) => ({ g, x: 227 + (i % 3) * 33, y: 89 - Math.floor(i / 3) * 17 })),
 );
+// links neben dem Körper: Gewichtsstücke übereinander
+const linksListe = computed(() => stuecke(props.links ?? 0).map((g, i) => ({ g, x: 82, y: 89 - i * 17 })));
 
 // ---------------------------------------------------------------------------------------------------------------
 // Kraftmesser: liegende Feder, der Zeiger wandert nach rechts
@@ -163,18 +173,17 @@ const feder = computed(() => {
 });
 
 // ---------------------------------------------------------------------------------------------------------------
-// Stoppuhr: 60 Sekunden rund, die Minuten stehen in der Digitalanzeige
+// Stoppuhr ohne Ziffern: 60 Sekunden rund, die vollen Minuten zeigt der Minutenzähler
 
 const zeitJetzt = computed(() => lauf.value ?? stand.value);
 const uhrStriche = zifferblatt(160, 100, 84, 0, 59.999, 1, 5, (s) => (s / 60) * 360);
 const uhrWinkel = computed(() => ((zeitJetzt.value % 60) / 60) * 360);
-const uhrZeiger = computed(() => zeigerEnde(uhrWinkel.value, 70, 100));
+const uhrZeiger = computed(() => zeigerEnde(uhrWinkel.value, 80, 100));
 const uhrZeigerHub = computed(() => zeigerEnde(uhrWinkel.value + 180, 14, 100));
-const uhrText = computed(() => zeitText(zeitJetzt.value));
-// Minutenzähler: springt jede volle Minute weiter, höchstens bis 30
-const minutenStand = computed(() => Math.min(30, Math.floor(zeitJetzt.value / 60)));
+// Minutenzähler: springt jede volle Minute weiter, höchstens bis 10
+const minutenStand = computed(() => Math.min(10, Math.floor(zeitJetzt.value / 60)));
 function start(): void {
-  ablaufen(zeitJetzt.value, 3599.9, true);
+  ablaufen(zeitJetzt.value, Math.max(props.bereich ?? 300, 10), true);
 }
 function stopp(): void {
   const jetzt = zeitJetzt.value;
@@ -197,14 +206,26 @@ const licht = computed(() => {
   const x2 = x1 + abst.value;
   const L = lichtLaenge(x1, abst.value);
   const k = (W - 22 - 14) / L;
-  return { v, x1, x2, L, k, t1: x1 / v, t2: x2 / v, dauer: L / v };
+  const t0 = props.verzug ?? 0;
+  return { v, x1, x2, L, k, t0, t1: t0 + x1 / v, t2: t0 + x2 / v, dauer: t0 + L / v };
 });
 const lpx = (x: number) => 22 + x * licht.value.k;
-const ort = computed(() => (lauf.value === undefined ? 0 : Math.min(licht.value.v * lauf.value, licht.value.L)));
+const ort = computed(() =>
+  lauf.value === undefined ? 0 : Math.min(licht.value.v * Math.max(0, lauf.value - licht.value.t0), licht.value.L),
+);
 const gesehen1 = computed(() => lauf.value === undefined || lauf.value >= licht.value.t1);
 const gesehen2 = computed(() => lauf.value === undefined || lauf.value >= licht.value.t2);
 const lichtMarken = computed(() => marken(0, licht.value.L, 1, licht.value.k >= 22 ? 1 : 2));
-const uhrBox = (x: number) => Math.min(Math.max(lpx(x) - 42, 2), W - 86);
+// Die Uhren der Schranken: je eine Zeitskala mit Zeiger, Striche alle 0,1 s, Zahlen jede Sekunde
+const uhrEnde = computed(() => Math.max(2, Math.ceil(licht.value.dauer)));
+const tpx = (t: number) => 22 + (Math.min(Math.max(t, 0), uhrEnde.value) / uhrEnde.value) * (W - 44);
+const uhrMarken = computed(() =>
+  marken(0, uhrEnde.value, 0.1, 1).map((m) => ({ ...m, halb: Math.abs(m.wert * 2 - Math.round(m.wert * 2)) < 1e-6 })),
+);
+const uhren = computed(() => [
+  { t: licht.value.t1, da: gesehen1.value },
+  { t: licht.value.t2, da: gesehen2.value },
+]);
 function los(): void {
   ablaufen(0, licht.value.dauer);
 }
@@ -233,10 +254,10 @@ const regler = computed(() => {
     case "waage":
       return props.variante === "balken"
         ? {
-            min: 0,
+            min: (props.links ?? 0) + (eh.value === "kg" ? 0.01 : 10),
             max: props.bereich ?? (eh.value === "kg" ? 2 : 2000),
             step: eh.value === "kg" ? 0.01 : 10,
-            text: "Masse",
+            text: "Masse rechts",
           }
         : { min: 0, max: waageBereich.value, step: waageSkala.value.teilung, text: "Masse" };
     case "kraftmesser":
@@ -252,7 +273,7 @@ const wertZeile = computed(() => {
       return `Der Gegenstand reicht von ${zahl(bandVon.value, 3)} ${eh.value} bis ${zahl(stand.value, 3)} ${eh.value}.`;
     case "waage":
       return props.variante === "balken"
-        ? `Gewichtsstücke: ${stuckListe.value.map((s) => s.g).join(" g + ")} g = ${zahl(gramm.value, 3)} g.`
+        ? `Gewichtsstücke rechts: ${stuckListe.value.length > 0 ? stuckListe.value.map((s) => s.g).join(" g + ") : "0"} g = ${zahl(gramm.value, 3)} g.`
         : `Die Waage zeigt ${zahl(stand.value, 3)} ${eh.value}.`;
     case "kraftmesser":
       return `Der Kraftmesser zeigt ${zahl(stand.value, 3)} N.`;
@@ -299,12 +320,13 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
     <!-- Zeigerwaage -->
     <svg v-else-if="art === 'waage' && variante !== 'balken'" :viewBox="`0 0 ${W} 222`" role="img" :aria-label="name">
       <circle cx="160" cy="112" r="96" class="platte" />
+      <!-- der Zeiger liegt unter den Zahlen, damit er keine Zahl verdeckt -->
+      <line x1="160" y1="112" :x2="waageZeiger.x" :y2="waageZeiger.y" class="zeiger" />
       <g v-for="s in waageStriche" :key="s.wert">
         <line :x1="s.x1" :y1="s.y1" :x2="s.x2" :y2="s.y2" class="strich" />
         <text v-if="s.grob" :x="s.tx" :y="s.ty" text-anchor="middle" class="klein">{{ s.text }}</text>
       </g>
       <text x="160" y="160" text-anchor="middle" class="klein">{{ eh }}</text>
-      <line x1="160" y1="112" :x2="waageZeiger.x" :y2="waageZeiger.y" class="zeiger" />
       <circle cx="160" cy="112" r="5" class="nabe" />
       <rect x="90" y="208" width="140" height="10" rx="3" class="platte" />
     </svg>
@@ -320,15 +342,21 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
         <polyline :points="`${s - 46},106 ${s - 46},46 ${s},28 ${s + 46},46 ${s + 46},106`" class="strich" />
         <rect :x="s - 50" y="106" width="100" height="6" class="platte" />
       </g>
-      <!-- links der Körper -->
-      <rect x="38" y="68" width="44" height="38" class="gegenstand" />
-      <text x="60" y="92" text-anchor="middle" class="klein">Körper</text>
-      <!-- rechts die Gewichtsstücke -->
-      <g v-for="(s, i) in stuckListe" :key="i">
-        <rect :x="s.x - 14" :y="s.y" width="28" height="16" class="stueck" />
+      <!-- links der Körper, daneben vielleicht Gewichtsstücke -->
+      <rect :x="linksListe.length > 0 ? 16 : 38" y="68" width="44" height="38" class="gegenstand" />
+      <text :x="linksListe.length > 0 ? 38 : 60" y="92" text-anchor="middle" class="klein">
+        {{ koerper ?? "Körper" }}
+      </text>
+      <g v-for="(s, i) in linksListe" :key="'l' + i">
+        <rect :x="s.x - (s.g >= 1000 ? 16 : 14)" :y="s.y" :width="s.g >= 1000 ? 32 : 28" height="16" class="stueck" />
         <text :x="s.x" :y="s.y + 12" text-anchor="middle" class="klein">{{ s.g }}</text>
       </g>
-      <text x="160" y="188" text-anchor="middle" class="klein">Gewichtsstücke in g</text>
+      <!-- rechts die Gewichtsstücke -->
+      <g v-for="(s, i) in stuckListe" :key="i">
+        <rect :x="s.x - (s.g >= 1000 ? 16 : 14)" :y="s.y" :width="s.g >= 1000 ? 32 : 28" height="16" class="stueck" />
+        <text :x="s.x" :y="s.y + 12" text-anchor="middle" class="klein">{{ s.g }}</text>
+      </g>
+      <text x="260" y="128" text-anchor="middle" class="klein">Gewichtsstücke in g</text>
     </svg>
 
     <!-- Kraftmesser -->
@@ -352,72 +380,66 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
     <svg v-else-if="art === 'stoppuhr'" :viewBox="`0 0 ${W} 256`" role="img" :aria-label="name">
       <rect x="148" y="0" width="24" height="9" class="platte" />
       <circle cx="160" cy="100" r="96" class="platte" />
+      <line :x1="uhrZeigerHub.x" :y1="uhrZeigerHub.y" :x2="uhrZeiger.x" :y2="uhrZeiger.y" class="zeiger" />
       <g v-for="s in uhrStriche" :key="s.wert">
         <line :x1="s.x1" :y1="s.y1" :x2="s.x2" :y2="s.y2" class="strich" />
         <text v-if="s.grob" :x="s.tx" :y="s.ty" text-anchor="middle" class="klein">{{ s.text }}</text>
       </g>
       <text x="160" y="140" text-anchor="middle" class="klein">s</text>
-      <!-- Minutenzähler: springt jede volle Minute ein Strich weiter (0 bis 30 min) -->
-      <g v-if="!zeigeWert">
+      <!-- Minutenzähler: springt jede volle Minute einen Strich weiter (0 bis 10 min) -->
+      <g v-if="!ohneMinuten">
         <line x1="40" y1="226" x2="280" y2="226" class="strich" />
-        <g v-for="m in 31" :key="m">
-          <line
-            :x1="40 + (m - 1) * 8"
-            :y1="226"
-            :x2="40 + (m - 1) * 8"
-            :y2="(m - 1) % 5 === 0 ? 234 : 231"
-            class="strich"
-          />
-          <text v-if="(m - 1) % 5 === 0" :x="40 + (m - 1) * 8" y="250" text-anchor="middle" class="klein">
+        <g v-for="m in 11" :key="m">
+          <line :x1="40 + (m - 1) * 24" :y1="226" :x2="40 + (m - 1) * 24" :y2="234" class="strich" />
+          <text :x="40 + (m - 1) * 24" y="250" text-anchor="middle" class="klein">
             {{ m - 1 }}
           </text>
         </g>
-        <path :d="`M${40 + minutenStand * 8} 227 l-6 -11 h12 z`" class="zeiger" />
+        <path :d="`M${40 + minutenStand * 24} 227 l-6 -11 h12 z`" class="zeiger" />
         <text x="160" y="214" text-anchor="middle" class="klein">Minutenzähler in min</text>
       </g>
-      <line :x1="uhrZeigerHub.x" :y1="uhrZeigerHub.y" :x2="uhrZeiger.x" :y2="uhrZeiger.y" class="zeiger" />
       <circle cx="160" cy="100" r="5" class="nabe" />
-      <g v-if="zeigeWert">
-        <rect x="95" y="200" width="130" height="30" rx="3" class="anzeige" />
-        <text x="160" y="222" text-anchor="middle" class="gross">{{ uhrText }}</text>
-      </g>
     </svg>
 
-    <!-- Lichtschranke -->
-    <svg v-else :viewBox="`0 0 ${W} 154`" role="img" :aria-label="name">
-      <line x1="10" y1="118" :x2="W - 10" y2="118" class="boden" />
-      <g v-for="m in lichtMarken" :key="m.wert">
-        <line :x1="lpx(m.wert)" y1="118" :x2="lpx(m.wert)" :y2="m.grob ? 126 : 122" class="strich" />
-        <text v-if="m.grob" :x="lpx(m.wert)" y="139" text-anchor="middle" class="klein">{{ m.wert }}</text>
+    <!-- Lichtschranke: oben die Uhren der beiden Schranken als Zeitskalen, unten die Bahn -->
+    <svg v-else :viewBox="`0 0 ${W} 268`" role="img" :aria-label="name">
+      <g v-for="(u, i) in uhren" :key="'u' + i" :transform="`translate(0 ${i * 54})`">
+        <text x="10" y="11" class="klein">Uhr {{ i + 1 }} (Schranke {{ i + 1 }}), Zeit in s</text>
+        <line x1="22" y1="26" :x2="W - 22" y2="26" class="strich" />
+        <g v-for="m in uhrMarken" :key="m.wert">
+          <line :x1="tpx(m.wert)" y1="26" :x2="tpx(m.wert)" :y2="m.grob ? 36 : m.halb ? 33 : 30" class="strich" />
+          <text v-if="m.grob" :x="tpx(m.wert)" y="47" text-anchor="middle" class="klein">{{ m.wert }}</text>
+        </g>
+        <path v-if="u.da" :d="`M${tpx(u.t)} 26 l-5 -9 h10 z`" class="zeiger" />
       </g>
-      <text :x="W - 12" y="152" text-anchor="end" class="klein">m</text>
-      <!-- Schranke 1 und 2: Mast, Strahl auf den Betrachter zu und Uhr -->
-      <g v-for="(x, i) in [licht.x1, licht.x2]" :key="i">
-        <line :x1="lpx(x)" :y1="i === 0 ? 26 : 50" :x2="lpx(x)" y2="118" class="strich dick" />
-        <circle :cx="lpx(x)" cy="104" r="5" class="ring" />
-        <circle :cx="lpx(x)" cy="104" r="1.5" class="nabe" />
-      </g>
-      <rect :x="uhrBox(licht.x1)" y="6" width="84" height="20" rx="3" class="anzeige" />
-      <text :x="uhrBox(licht.x1) + 42" y="20" text-anchor="middle" class="klein">
-        Uhr 1: {{ gesehen1 ? fest(licht.t1, 2) : "–" }} s
-      </text>
-      <rect :x="uhrBox(licht.x2)" y="30" width="84" height="20" rx="3" class="anzeige" />
-      <text :x="uhrBox(licht.x2) + 42" y="44" text-anchor="middle" class="klein">
-        Uhr 2: {{ gesehen2 ? fest(licht.t2, 2) : "–" }} s
-      </text>
-      <!-- der Körper -->
-      <g>
-        <rect :x="lpx(ort) - 14" y="100" width="28" height="9" rx="2" class="koerper" />
-        <circle :cx="lpx(ort) - 8" cy="113" r="4" class="koerper" />
-        <circle :cx="lpx(ort) + 8" cy="113" r="4" class="koerper" />
+      <g transform="translate(0 108)">
+        <line x1="10" y1="118" :x2="W - 10" y2="118" class="boden" />
+        <g v-for="m in lichtMarken" :key="m.wert">
+          <line :x1="lpx(m.wert)" y1="118" :x2="lpx(m.wert)" :y2="m.grob ? 126 : 122" class="strich" />
+          <text v-if="m.grob" :x="lpx(m.wert)" y="139" text-anchor="middle" class="klein">{{ m.wert }}</text>
+        </g>
+        <text :x="W - 12" y="157" text-anchor="end" class="klein">m</text>
+        <!-- Schranke 1 und 2: Mast mit Nummer und Strahl auf den Betrachter zu -->
+        <g v-for="(x, i) in [licht.x1, licht.x2]" :key="i">
+          <line :x1="lpx(x)" y1="70" :x2="lpx(x)" y2="118" class="strich dick" />
+          <text :x="lpx(x)" y="64" text-anchor="middle" class="klein">{{ i + 1 }}</text>
+          <circle :cx="lpx(x)" cy="104" r="5" class="ring" />
+          <circle :cx="lpx(x)" cy="104" r="1.5" class="nabe" />
+        </g>
+        <!-- der Körper -->
+        <g>
+          <rect :x="lpx(ort) - 14" y="100" width="28" height="9" rx="2" class="koerper" />
+          <circle :cx="lpx(ort) - 8" cy="113" r="4" class="koerper" />
+          <circle :cx="lpx(ort) + 8" cy="113" r="4" class="koerper" />
+        </g>
       </g>
     </svg>
 
     <div v-if="stellt || (mitKnopf && (art === 'stoppuhr' || art === 'lichtschranke'))" class="regler">
       <label v-if="stellt">
         <span
-          >{{ regler.text }}: <b>{{ art === "stoppuhr" ? zeitText(zeitJetzt) : zahl(stand, 3) }}</b>
-          {{ art === "stoppuhr" ? "min:s" : einheitText }}</span
+          >{{ regler.text }}: <b>{{ art === "stoppuhr" ? zahl(zeitJetzt, 1) : zahl(stand, 3) }}</b>
+          {{ einheitText }}</span
         >
         <input
           v-model.number="stand"
@@ -442,7 +464,7 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
         <button type="button" class="zweit" :disabled="laeuft" @click="nullen">Auf 0 stellen</button>
       </template>
       <button v-else type="button" @click="los">
-        {{ laeuft ? "Neu starten" : lauf === undefined ? "Los" : "Noch einmal" }}
+        {{ laeuft ? "Neu starten" : lauf === undefined ? "Los" : "Noch einmal ablaufen" }}
       </button>
     </div>
     <p v-if="zeigeZeile" class="wert" aria-live="polite">{{ wertZeile }}</p>
@@ -484,12 +506,6 @@ svg {
   font-size: 12px;
   fill: currentColor;
 }
-.gross {
-  font-size: 22px;
-  font-weight: bold;
-  fill: currentColor;
-  font-variant-numeric: tabular-nums;
-}
 .platte {
   fill: var(--page-background);
   stroke: currentColor;
@@ -512,11 +528,6 @@ svg {
   stroke-dasharray: 8 3;
 }
 .stueck {
-  fill: var(--page-background);
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
-.anzeige {
   fill: var(--page-background);
   stroke: currentColor;
   stroke-width: 1.5;

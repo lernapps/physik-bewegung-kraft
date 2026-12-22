@@ -98,16 +98,19 @@ blocks:
           frage: "Eine Kugel fällt aus der Ruhe. Wie lange fällt sie? Höhe und Ort stehen in der Bühne. g in m/s²: Erde 10, Mond 1,6, Mars 3,7."
         examples:
           accepted:
-            - { answer: 2.5, seed: 1 }
-            - { answer: 1, seed: 7 }
+            - { answer: 2.83, seed: 1 }
+            - { answer: 1.26, seed: 7 }
           rejected:
-            - { answer: 0.5, seed: 1 }
-            - { answer: 0.5, seed: 7 }
+            - { answer: 4, seed: 1 }
+            - { answer: 0.8, seed: 7 }
       - type: generated
         id: fallstrecke-berechnen
         given:
-          e: { pick: 1, from: { data: fall-wurf-faelle } }
-          t: { int: [3, 5] }
+          e: { pick: 1, from: { data: fall-orte } }
+          t: { decimal: [1.2, 8], step: 0.1 }
+        where:
+          - "decimals(e.g * t * t / 2) <= 2"
+          - "t != 2"
         task:
           text: "Ein Stein fällt {{e.ort}} {{t}} s lang frei. Wie weit ist er gefallen? Die Luft lassen wir weg."
         answer:
@@ -127,21 +130,23 @@ blocks:
       - type: generated
         id: aufprall-tempo
         given:
-          e: { pick: 1, from: { data: fall-wurf-faelle } }
+          e: { pick: 1, from: { data: aufprall-faelle } }
         task:
-          text: "Ein Stein fällt {{e.ort}} aus {{e.h}} m Höhe frei. Wie schnell ist er beim Aufprall in m/s?"
+          text: "Ein Stein fällt {{e.ort}} aus {{e.h}} m Höhe frei. Wie schnell ist er beim Aufprall in m/s? Runde auf eine Stelle nach dem Komma."
         answer:
-          value: "e.g * e.t"
-          compare: { number: { format: decimal, decimals: 2, tolerance: 0.05, unit: "m/s" } }
+          value: "e.v"
+          compare: { number: { format: decimal, decimals: 1, tolerance: 0.15, unit: "m/s" } }
         mistakes:
           - value: "e.g * e.h"
             message: 'Du hast g mit der Höhe malgenommen. In $v = g \cdot t$ steht die Zeit. Suche zuerst die Fallzeit.'
-          - value: "e.h / e.t"
+          - value: "round(e.h / e.t, 1)"
             message: "Das ist das mittlere Tempo, Höhe durch Zeit. Gefragt ist das Tempo am Ende des Falls."
+          - value: "round(2 * e.h / e.g * e.g, 1)"
+            message: "Du hast $t^2$ statt $t$ genommen. Ziehe die Wurzel, bevor du mit g malnimmst."
         hint: 'Für $v = g \cdot t$ brauchst du die Fallzeit. Wie kommst du von der Höhe zur Zeit?'
         steps:
-          - '$t^2 = \frac{2 \cdot {{e.h}}}{{{e.g}}}$ gibt die Fallzeit $t = {{e.t}}$ s.'
-          - '$v = {{e.g}} \cdot {{e.t}} = {{answer}}\ \text{m/s}$.'
+          - '$t^2 = \frac{2 \cdot {{e.h}}}{{{e.g}}}$ gibt die Fallzeit $t \approx {{e.t}}$ s.'
+          - '$v = {{e.g}} \cdot {{e.t}} \approx {{answer}}\ \text{m/s}$.'
       - type: single-choice
         id: vierfache-hoehe
         text: Ein Stein fällt aus 5 m Höhe und trifft mit dem Tempo v auf. Nun fällt er am selben Ort aus 20 m, ohne Luft. Wie groß ist sein Tempo beim Aufprall?

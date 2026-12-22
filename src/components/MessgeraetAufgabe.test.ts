@@ -7,6 +7,7 @@ import {
   generate,
   mistakes,
   naiv,
+  naiveLoeser,
   params,
   reason,
   show,
@@ -37,6 +38,15 @@ for (const art of ARTEN) {
   test(`${art}: der naive Löser liegt auf den meisten Aufgaben falsch`, () => {
     const falsch = seeds.filter((seed) => !check(gen(art, seed), naiv(gen(art, seed)))).length;
     expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
+  });
+
+  test(`${art}: jeder naive Löser liegt einzeln auf mindestens 70 % der Aufgaben falsch`, () => {
+    const loeser = naiveLoeser(art);
+    expect(loeser.length).toBeGreaterThan(0);
+    for (const l of loeser) {
+      const falsch = seeds.filter((seed) => !check(gen(art, seed), l(gen(art, seed)))).length;
+      expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
+    }
   });
 
   test(`${art}: Rückmeldung nennt die Lösung nicht, Tutor-Tabelle passt zur Prüfung`, () => {
@@ -77,7 +87,7 @@ for (const art of ARTEN) {
   });
 }
 
-test("massband: beide Richtungen kommen vor, der Gegenstand beginnt nie bei null", () => {
+test("massband: beide Richtungen kommen vor, der Gegenstand beginnt nie bei null und nie auf einer Zahl", () => {
   const formen = new Set(seeds.map((s) => gen("massband", s).form));
   expect(formen).toEqual(new Set(["cm", "m"]));
   for (const seed of seeds) {
@@ -85,6 +95,13 @@ test("massband: beide Richtungen kommen vor, der Gegenstand beginnt nie bei null
     expect(t.geraet.anfang).toBeGreaterThan(0);
     expect(t.geraet.wert).toBeGreaterThan(t.geraet.anfang);
     expect(t.geraet.bereich).toBeGreaterThan(t.geraet.wert);
+    // Anfang und Ende stehen auf Strichen, nicht auf Zahlen
+    for (const x of [t.geraet.anfang, t.geraet.wert]) {
+      const q = x / t.geraet.zahlen;
+      expect(Math.abs(q - Math.round(q))).toBeGreaterThan(1e-6);
+      const k = x / t.geraet.teilung;
+      expect(Math.abs(k - Math.round(k))).toBeLessThan(1e-6);
+    }
     // die Antwort ist die Länge in der anderen Einheit
     expect(t.einheit).toBe(t.form === "cm" ? "m" : "cm");
     const laenge = t.geraet.wert - t.geraet.anfang;
@@ -93,31 +110,37 @@ test("massband: beide Richtungen kommen vor, der Gegenstand beginnt nie bei null
   const t = gen("massband", 1);
   expect(reason(t, naiv(t))).toContain("Anfang");
   expect(reason(t, (t.geraet.wert - t.geraet.anfang) as number)).toContain("Einheit");
+  expect(reason(t, naiveLoeser("massband")[2]!(t))).toContain("Strich");
 });
 
-test("stoppuhr: 1:35,4 ist 95,4 s, und die Fehler 1,35 und 135 fallen durch", () => {
-  const minuten = new Set<number>();
+test("stoppuhr: zwei Stände ohne Ziffern, die Dauer ist länger als eine Minute, meist mit Übertrag", () => {
+  let ueber = 0;
   for (const seed of seeds) {
     const t = gen("stoppuhr", seed);
-    const [min, rest] = zeitText(t.richtig).split(":") as [string, string];
-    minuten.add(Number(min));
-    expect(Number(min) * 60 + Number(rest.replace(",", "."))).toBeCloseTo(t.richtig, 6);
-    const [a, b] = mistakes(t).filter((x) => x !== undefined) as [number, number];
-    expect(a).toBeLessThan(10);
-    expect(b).toBeGreaterThan(t.richtig);
-    expect(check(t, a)).toBe(false);
-    expect(check(t, b)).toBe(false);
+    expect(t.geraet.zeigeWert).toBe(false);
+    expect(t.geraet.start).toBeGreaterThan(0);
+    expect(t.richtig).toBe(t.geraet.wert - t.geraet.start);
+    expect(t.richtig).toBeGreaterThan(60);
+    if (t.form === "ueber-die-minute") {
+      ueber++;
+      expect(Number(t.daten["s2"])).toBeLessThan(Number(t.daten["s1"]));
+    }
   }
-  expect(minuten).toEqual(new Set([1, 2, 3]));
+  expect(ueber / seeds.length).toBeGreaterThan(0.6);
+  expect(ueber).toBeLessThan(seeds.length);
   expect(zeitText(95.4)).toBe("1:35,4");
   expect(zeitText(59.99)).toBe("0:59,9");
 });
 
 test("waage: Zeiger in kg und in g und die Balkenwaage kommen vor, gefragt ist immer die andere Einheit", () => {
   const formen = new Set(seeds.map((s) => gen("waage", s).form));
-  expect(formen).toEqual(new Set(["balken", "zeiger-kg", "zeiger-g"]));
+  expect(formen).toEqual(new Set(["balken", "balken-beidseitig", "zeiger-kg", "zeiger-g"]));
   for (const seed of seeds) {
     const t = gen("waage", seed);
+    if (t.form.startsWith("balken")) {
+      expect(t.richtig).toBeCloseTo((t.geraet.wert - t.geraet.links) / 1000, 6);
+      continue;
+    }
     if (t.form === "zeiger-kg") {
       expect(t.einheit).toBe("g");
       expect(t.richtig).toBeCloseTo(t.geraet.wert * 1000, 6);
@@ -143,7 +166,11 @@ test("kraftmesser: jede Teilung kommt vor, der Zeiger steht nie auf einer Zahl, 
     expect(Math.abs(q - Math.round(q))).toBeGreaterThan(1e-6);
     expect(t.geraet.teilung).not.toBe(1);
     expect(t.richtig).toBeLessThan(t.geraet.bereich);
+    expect(t.geraet.wert).toBeLessThan(t.geraet.bereich);
+    expect(t.richtig).toBeCloseTo(t.geraet.wert - t.geraet.start, 6);
   }
+  const verschoben = seeds.filter((s) => gen("kraftmesser", s).geraet.start > 0).length;
+  expect(verschoben / seeds.length).toBeGreaterThan(0.7);
 });
 
 test("lichtschranke: Tempo 1 bis 8 m/s, Abstand 2 bis 12 m, Zeiten gehen auf, der Lauf dauert höchstens 8 s", () => {

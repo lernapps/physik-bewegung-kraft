@@ -3,7 +3,18 @@
 // Zeitabständen Punkte. Sie ist nur eine Anzeige: was Lernende stellen, steht in `stellbar`. Die Rechnung steht in
 // Mechanik.ts, dieselbe, mit der die Aufgabenkomponenten prüfen.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { BODENNAME, ORTSFAKTOR, ORTSNAME, REIBUNGSZAHL, ablauf, simuliere, szene, zahl, zeigeBei } from "./Mechanik.ts";
+import {
+  BODENNAME,
+  ORTSFAKTOR,
+  ORTSNAME,
+  REIBUNGSZAHL,
+  ablauf,
+  lesen,
+  simuliere,
+  szene,
+  zahl,
+  zeigeBei,
+} from "./Mechanik.ts";
 import type { Boden, Ort } from "./Mechanik.ts";
 
 type Stell = "tempo" | "winkel" | "ort" | "takt" | "zug" | "boden" | "masse" | "hoehe";
@@ -36,6 +47,9 @@ const props = defineProps<{
   hoehe?: number;
   /** Anfangstempo in m/s. */
   tempo?: number;
+  /** Ort des Körpers beim ersten Punkt in m (Standard 0) und die Zeit, die die Uhr beim ersten Punkt zeigt, in s. */
+  start?: number;
+  startZeit?: number;
   /** Abwurfwinkel in Grad über der Waagerechten. */
   winkel?: number;
   /** Zugkraft in N nach rechts, und bis wann sie wirkt in s (0: die ganze Zeit). */
@@ -91,6 +105,7 @@ const dieSzene = computed(() => {
   const w = (winkel.value * Math.PI) / 180;
   return szene({
     masse: masse.value,
+    x0: props.start ?? 0,
     y0: props.art === "wurf" ? hoehe.value : 0,
     vx: tempo.value * Math.cos(w),
     vy: props.art === "wurf" ? tempo.value * Math.sin(w) : 0,
@@ -110,7 +125,7 @@ const punkte = computed(() => ab.value.punkte);
 const ms = ref(props.fertig ? Infinity : 0);
 const laeuft = ref(false);
 let uhr: ReturnType<typeof setInterval> | undefined;
-let ruhig = false;
+const ruhig = ref(false);
 const stoppen = () => {
   if (uhr !== undefined) clearInterval(uhr);
   uhr = undefined;
@@ -123,7 +138,7 @@ function neuStart(): void {
 watch([ort, boden, masse, hoehe, tempo, winkel, zug, takt], neuStart);
 function los(): void {
   stoppen();
-  if (ruhig) {
+  if (ruhig.value) {
     ms.value = Infinity;
     return;
   }
@@ -141,8 +156,8 @@ watch(
   () => los(),
 );
 onMounted(() => {
-  ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (ruhig) ms.value = Infinity;
+  ruhig.value = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (ruhig.value) ms.value = Infinity;
 });
 onBeforeUnmount(stoppen);
 
@@ -150,20 +165,25 @@ const zeigt = computed(() => zeigeBei(ab.value, ms.value));
 const sichtbar = computed(() => punkte.value.slice(0, zeigt.value.sichtbar));
 const fertigLauf = computed(() => ms.value >= ab.value.ende * 1000);
 // das Standbild einer fertigen Spur zeigt den Körper am Start; ein Ablauf lässt ihn am Ende stehen
-const aktuell = computed(() => (props.fertig && ms.value === Infinity && !ruhig ? punkte.value[0]! : zeigt.value.lage));
+const aktuell = computed(() =>
+  props.fertig && ms.value === Infinity && !ruhig.value ? punkte.value[0]! : zeigt.value.lage,
+);
+// steht die Spur fertig da, ist der Körper nur blass gezeichnet: kein Punkt verschwindet unter ihm
+const blass = computed(() => !laeuft.value && sichtbar.value.length > 1 && fertigLauf.value);
+const uhrzeit = (t: number) => t + (props.startZeit ?? 0);
 
 // Maßstab: ein Wert für beide Achsen
 const W = 320;
-const H = computed(() => (props.art === "wurf" ? 230 : 150));
 const X0 = 34;
 const X1 = W - 14;
-const Y0 = computed(() => H.value - 36);
+// beim Wurf steht der Boden fest bei 194; auf dem Boden richtet sich die Höhe nach den Beschriftungen (unten)
+const YW = 194;
 const xmax = computed(() => Math.max(1, ...punkte.value.map((p) => p.x)));
 const ymax = computed(() => Math.max(0.5, ...punkte.value.map((p) => p.y), hoehe.value));
 const breite = computed(() => {
   const noetig = props.weite && props.weite > 0 ? props.weite : xmax.value * 1.08;
   const m = Math.max(noetig, 1);
-  return props.art === "wurf" ? Math.max(m, (ymax.value * 1.15 * (X1 - X0)) / (Y0.value - 16)) : m;
+  return props.art === "wurf" ? Math.max(m, (ymax.value * 1.15 * (X1 - X0)) / (YW - 16)) : m;
 });
 const k = computed(() => (X1 - X0) / breite.value);
 const schritt = computed(() => {
@@ -171,38 +191,72 @@ const schritt = computed(() => {
   return liste.find((s) => breite.value / s <= 8) ?? 1000;
 });
 const marken = computed(() => {
-  const n = Math.floor(breite.value / schritt.value);
+  const n = Math.floor(breite.value / schritt.value + 1e-9);
   return Array.from({ length: n + 1 }, (_, i) => i * schritt.value);
 });
+// kleine Striche zwischen den Zahlen der Meterskala: ein Fünftel oder die Hälfte des Schritts, mindestens 5 px auseinander
+const feinMarken = computed(() => {
+  const fein = [schritt.value / 5, schritt.value / 2].find((f) => f * k.value >= 5);
+  if (fein === undefined) return [];
+  const n = Math.floor(breite.value / fein + 1e-9);
+  return Array.from({ length: n + 1 }, (_, i) => i * fein).filter(
+    (m) => Math.abs(m / schritt.value - Math.round(m / schritt.value)) > 1e-6,
+  );
+});
 const px = (x: number) => X0 + x * k.value;
+
+// Beschriftungen auf dem Boden: jede steht genau über (Zeit, Tempo) oder unter (Ort) ihrem Punkt. Passen sie waagerecht
+// nicht nebeneinander, stehen sie hochkant; liegen Punkte so dicht, dass auch das nicht reicht, entfällt die Marke eines
+// Punkts, der zu nah am vorigen liegt. Die Wahl gilt für die ganze Spur, damit sich beim Ablauf nichts verschiebt.
+const textBreite = (t: string) => t.length * 6.8 + 6;
+interface Reihe {
+  quer: boolean;
+  laenge: number;
+  marken: { i: number; x: number; text: string }[];
+}
+function reihe(texte: string[]): Reihe {
+  const xs = punkte.value.map((p) => px(p.x));
+  const laenge = Math.max(0, ...texte.map(textBreite));
+  const quer = xs.every((x, i) => i === 0 || x - xs[i - 1]! >= laenge);
+  const marken: Reihe["marken"] = [];
+  let letzte = -1e9;
+  xs.forEach((x, i) => {
+    if (x - letzte < (quer ? laenge : 13)) return;
+    letzte = x;
+    marken.push({ i, x, text: texte[i]! });
+  });
+  return { quer, laenge, marken };
+}
+const zeitReihe = computed(() => reihe(punkte.value.map((p) => `${zahl(uhrzeit(p.t), 2)} s`)));
+const tempoReihe = computed(() => reihe(punkte.value.map((p) => `${zahl(Math.hypot(p.vx, p.vy), 1)} m/s`)));
+const ortReihe = computed(() => reihe(punkte.value.map((p) => `${zahl(p.x, 1)} m`)));
+const hoch = (r: Reihe) => (r.quer ? 14 : r.laenge);
+// Abstand der Zeiten und der Tempowerte über dem Boden (Grundlinie der Schrift beziehungsweise Anfang der hochkant stehenden)
+// Zeiten stehen über dem Zugpfeil (er liegt 22 Pixel über dem Boden), wenn die Bühne ihn zeigt
+const zeitAb = computed(() => (zg("zug") && zug.value > 0 ? 44 : 22));
+const tempoAb = computed(() => (zg("zeiten") ? zeitAb.value + hoch(zeitReihe.value) + 4 : zeitAb.value));
+const oben = computed(() =>
+  zg("tempoWerte") ? tempoAb.value + hoch(tempoReihe.value) : zg("zeiten") ? zeitAb.value + hoch(zeitReihe.value) : 30,
+);
+const unten = computed(() => (zg("orte") && !ortReihe.value.quer ? Math.max(36, 10 + ortReihe.value.laenge) : 36));
+const H = computed(() => (props.art === "wurf" ? YW + 36 : Math.max(110, oben.value + 30 + unten.value)));
+const Y0 = computed(() => (props.art === "wurf" ? YW : H.value - unten.value));
 const py = (y: number) => Y0.value - y * k.value;
+const sichtbarAb = (r: Reihe) => r.marken.filter((m) => m.i < sichtbar.value.length);
 
 const gewichtsKraft = computed(() => masse.value * ORTSFAKTOR[ort.value]);
 const reibKraft = computed(() => (props.art === "boden" ? REIBUNGSZAHL[boden.value] * gewichtsKraft.value : 0));
 const pfeilLaenge = (f: number) => Math.min(70, Math.max(10, f * 1.6));
-// Beschriftungen in zwei Reihen: liegt ein Punkt zu nah am vorigen, kommt seine Marke in die andere Reihe; passt keine, entfällt sie
-const gestaffelt = computed(() => {
-  const liste: { p: (typeof sichtbar.value)[number]; reihe: number }[] = [];
-  if (props.art === "wurf") {
-    // beim Wurf liegen die Punkte auch übereinander (freier Fall): die Marken stehen neben dem Punkt, mit Abstand in der Fläche
-    let vorher: { x: number; y: number } | undefined;
-    for (const p of sichtbar.value) {
-      const x = px(p.x);
-      const y = py(p.y);
-      if (vorher !== undefined && Math.hypot(x - vorher.x, y - vorher.y) < 26) continue;
-      vorher = { x, y };
-      liste.push({ p, reihe: 0 });
-    }
-    return liste;
-  }
-  const letzte = [-1e9, -1e9];
+// beim Wurf liegen die Punkte auch übereinander (freier Fall): die Zeiten stehen neben dem Punkt, mit Abstand in der Fläche
+const wurfMarken = computed(() => {
+  const liste: (typeof sichtbar.value)[number][] = [];
+  let vorher: { x: number; y: number } | undefined;
   for (const p of sichtbar.value) {
     const x = px(p.x);
-    const bevorzugt = letzte[0]! <= letzte[1]! ? 0 : 1;
-    const reihe = x - letzte[bevorzugt]! >= 32 ? bevorzugt : x - letzte[1 - bevorzugt]! >= 32 ? 1 - bevorzugt : -1;
-    if (reihe < 0) continue;
-    letzte[reihe] = x;
-    liste.push({ p, reihe });
+    const y = py(p.y);
+    if (vorher !== undefined && Math.hypot(x - vorher.x, y - vorher.y) < 26) continue;
+    vorher = { x, y };
+    liste.push(p);
   }
   return liste;
 });
@@ -232,7 +286,7 @@ function setzeTipp(x: number): void {
 function tippEingabe(e: Event): void {
   const v = (e.target as HTMLInputElement).value;
   if (v === "") return;
-  setzeTipp(Number(v.replace(",", ".")));
+  setzeTipp(lesen(v));
 }
 
 const ergebnis = computed(() => {
@@ -258,22 +312,24 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
       <!-- Boden und Lineal -->
       <line :x1="0" :y1="Y0" :x2="W" :y2="Y0" class="boden" />
       <g v-if="zg('lineal') || tippen">
+        <line v-for="m in feinMarken" :key="'f' + m" :x1="px(m)" :y1="Y0" :x2="px(m)" :y2="Y0 + 3" class="strich" />
         <g v-for="m in marken" :key="m">
-          <line :x1="px(m)" :y1="Y0" :x2="px(m)" :y2="Y0 + 5" class="strich" />
+          <line :x1="px(m)" :y1="Y0" :x2="px(m)" :y2="Y0 + 6" class="strich" />
           <text v-if="!zg('orte')" :x="px(m)" :y="Y0 + 17" text-anchor="middle" class="klein">{{ zahl(m, 1) }}</text>
         </g>
         <text :x="W - 14" :y="Y0 + 31" text-anchor="end" class="klein">m</text>
       </g>
-      <g v-if="zg('orte')">
+      <g v-if="zg('orte') && art === 'boden'">
         <text
-          v-for="(m, i) in gestaffelt"
-          :key="'o' + i"
-          :x="px(m.p.x)"
-          :y="Y0 + 17 + m.reihe * 12"
-          text-anchor="middle"
+          v-for="m in sichtbarAb(ortReihe)"
+          :key="'o' + m.i"
+          :x="ortReihe.quer ? m.x : m.x + 4"
+          :y="ortReihe.quer ? Y0 + 17 : Y0 + 8"
+          :text-anchor="ortReihe.quer ? 'middle' : 'end'"
+          :transform="ortReihe.quer ? undefined : `rotate(-90 ${m.x + 4} ${Y0 + 8})`"
           class="klein"
         >
-          {{ zahl(m.p.x, 1) }} m
+          {{ m.text }}
         </text>
       </g>
       <g v-if="zg('hoehenlineal') && art === 'wurf'">
@@ -289,11 +345,11 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
           <text :x="X0 - 10" :y="py(h) + 4" text-anchor="end" class="klein">{{ zahl(h, 1) }}</text>
         </g>
       </g>
-      <text v-if="zg('angaben')" x="6" y="13" class="klein">{{ angaben }}</text>
+      <text v-if="zg('angaben')" :x="W - 6" y="13" text-anchor="end" class="klein">{{ angaben }}</text>
       <line v-if="zg('schatten')" :x1="12" :y1="14" :x2="12" :y2="Y0" class="strich punktiert" />
 
       <!-- Körper -->
-      <g>
+      <g :class="{ blass }">
         <circle
           v-if="(form ?? 'kugel') === 'kugel'"
           :cx="px(aktuell.x)"
@@ -337,28 +393,35 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
           />
         </g>
       </g>
-      <g v-if="zg('zeiten')">
-        <text
-          v-for="(m, i) in gestaffelt"
-          :key="'t' + i"
-          :x="art === 'wurf' ? px(m.p.x) + 9 : px(m.p.x)"
-          :y="art === 'wurf' ? py(m.p.y) + 4 : py(m.p.y) - 22 - m.reihe * 24"
-          :text-anchor="art === 'wurf' ? 'start' : 'middle'"
-          class="klein"
-        >
-          {{ zahl(m.p.t, 1) }} s
+      <g v-if="zg('zeiten') && art === 'wurf'">
+        <text v-for="(p, i) in wurfMarken" :key="'t' + i" :x="px(p.x) + 9" :y="py(p.y) + 4" class="klein">
+          {{ zahl(uhrzeit(p.t), 2) }} s
         </text>
       </g>
-      <g v-if="zg('tempoWerte')">
+      <g v-if="zg('zeiten') && art === 'boden'">
         <text
-          v-for="(m, i) in gestaffelt"
-          :key="'v' + i"
-          :x="px(m.p.x)"
-          :y="py(m.p.y) - (art === 'boden' ? 34 : 22) - m.reihe * 24"
-          text-anchor="middle"
+          v-for="m in sichtbarAb(zeitReihe)"
+          :key="'t' + m.i"
+          :x="zeitReihe.quer ? m.x : m.x + 4"
+          :y="Y0 - zeitAb"
+          :text-anchor="zeitReihe.quer ? 'middle' : 'start'"
+          :transform="zeitReihe.quer ? undefined : `rotate(-90 ${m.x + 4} ${Y0 - zeitAb})`"
           class="klein"
         >
-          {{ zahl(Math.hypot(m.p.vx, m.p.vy), 1) }} m/s
+          {{ m.text }}
+        </text>
+      </g>
+      <g v-if="zg('tempoWerte') && art === 'boden'">
+        <text
+          v-for="m in sichtbarAb(tempoReihe)"
+          :key="'v' + m.i"
+          :x="tempoReihe.quer ? m.x : m.x + 4"
+          :y="Y0 - tempoAb"
+          :text-anchor="tempoReihe.quer ? 'middle' : 'start'"
+          :transform="tempoReihe.quer ? undefined : `rotate(-90 ${m.x + 4} ${Y0 - tempoAb})`"
+          class="klein"
+        >
+          {{ m.text }}
         </text>
       </g>
 
@@ -403,7 +466,7 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
           class="pfeil punktiert"
         />
         <path :d="pfeilKopf(px(aktuell.x) - pfeilLaenge(reibKraft), Y0 - 3, -1, 0)" class="pfeil kopf" />
-        <text :x="px(aktuell.x) - pfeilLaenge(reibKraft)" :y="zg('orte') ? Y0 - 7 : Y0 + 14" class="klein">
+        <text :x="px(aktuell.x) - pfeilLaenge(reibKraft)" :y="Y0 - 7" class="klein">
           Reibung {{ zahl(reibKraft) }} N
         </text>
       </g>
@@ -525,6 +588,9 @@ svg.tippbar {
   fill: var(--page-surface);
   stroke: currentColor;
   stroke-width: 2;
+}
+.blass {
+  opacity: 0.3;
 }
 .pfeil {
   stroke: var(--page-accent);

@@ -36,7 +36,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          **Reibung** ist eine Kraft zwischen zwei Flächen, die sich berühren. Gleitet ein Körper, zeigt sie gegen seine Bewegung und bremst ihn. Wie groß sie ist, hängt von zwei Dingen ab: vom Boden und davon, wie stark der Körper auf den Boden drückt. Ein rauer Boden bremst stärker als ein glatter. Ein schwerer Körper drückt stärker auf den Boden und wird darum stärker gebremst.
+          **Reibung** ist eine Kraft zwischen zwei Flächen, die sich berühren. Gleitet ein Körper, zeigt sie gegen seine Bewegung und bremst ihn. Wie groß sie ist, hängt von zwei Dingen ab: vom Boden und davon, wie stark der Körper auf den Boden drückt. Ein rauer Boden bremst stärker als ein glatter. Ein schwerer Körper drückt stärker auf den Boden, darum ist die Reibungskraft auf ihn größer. Er muss aber auch mehr Masse abbremsen: Sein Bremsweg ist darum nicht kürzer.
       - type: table
         caption: Der Klotz von 4 kg mit 4 m/s auf drei Böden
         header: ["Boden", "Reibung", "Er hält an nach"]
@@ -46,6 +46,8 @@ blocks:
           - ["Gummi", "24 N", "1,3 m"]
       - type: text
         text: |
+          Die Reibung wächst im gleichen Verhältnis wie die Masse: Doppelte Masse, doppelte Reibung. Ein Klotz von 8 kg hat auf Holz also 20 N Reibung, einer von 2 kg nur 5 N. Die Tabelle gilt nur für 4 kg; für eine andere Masse rechnest du ihre Werte um.
+
           Wie groß die Fläche ist, mit der ein Körper den Boden berührt, spielt keine Rolle. Ein Ziegel hat flach oder hochkant gleich viel Reibung.
   - type: section
     id: ausprobieren
@@ -53,7 +55,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Jetzt ziehst du den Klotz selbst. Die Pfeile: G ist die Kraft, mit der die Erde den Klotz nach unten zieht, N die Kraft, mit der der Boden ihn nach oben drückt (hier ist N keine Einheit), Z dein Zug nach rechts und R die Reibung nach links. Die Regler „Zugkraft“, „Boden“ und „Masse“ stellen sie ein. Wähle Holz und 4 kg. Sage vorher, bei welchem Zug der Klotz losrutscht. Erhöhe dann den Zug in 5-N-Schritten und drücke jedes Mal „Los“.
+          Jetzt ziehst du den Klotz selbst. Die Pfeile: G ist die Kraft, mit der die Erde den Klotz nach unten zieht, N die Kraft, mit der der Boden ihn nach oben drückt (hier ist N keine Einheit), Z dein Zug nach rechts und R die Reibung nach links. Die Längen der Pfeile folgen dem Maßstab oben links. Die Regler „Zugkraft“ und „Masse“ und die Auswahl „Boden“ stellen die Kräfte ein. Wähle Holz und 4 kg. Sage vorher, bei welchem Zug der Klotz losrutscht. Erhöhe dann den Zug in 5-N-Schritten und drücke jedes Mal „Los“.
       - type: vue-component
         id: reibung-ziehen
         component: Kraefteplan
@@ -63,9 +65,9 @@ blocks:
           boden: holz
           masse: 4
           zug: 5
-          massstab: 10
+          massstab: 20
           stellbar: [zug, boden, masse]
-          zeigen: [werte, ergebnis, bewegung]
+          zeigen: [werte, ergebnis, bewegung, massstab]
         nojs: |
           Ein Klotz von 4 kg liegt auf Holz. G ist 40 N nach unten, N ist 40 N nach oben. Bei einem Zug Z von 5 N oder 10 N ist die Reibung R genauso groß wie Z, und der Klotz bleibt stehen. Ab 15 N ist R nur noch 10 N, und der Klotz setzt sich in Bewegung.
       - type: note
@@ -85,14 +87,15 @@ blocks:
         component: KraefteAufgabe
         props:
           art: reibung
-          frage: Ein Klotz gleitet nach rechts. Welcher Pfeil ist die Reibungskraft? Boden, Masse und Maßstab stehen in der Zeichnung.
+          frage: Ein Klotz gleitet nach rechts. Wie lang ist der Pfeil der Reibungskraft auf den Klotz, und wohin zeigt er? Boden, Masse und Maßstab stehen in der Zeichnung.
         examples:
           accepted:
-            - { answer: B, seed: 1 }
-            - { answer: D, seed: 2 }
+            - { answer: -2.5, seed: 1 }
+            - { answer: -1, seed: 2 }
           rejected:
-            - { answer: A, seed: 1 }
-            - { answer: A, seed: 2 }
+            - { answer: 2.5, seed: 1 }
+            - { answer: -5, seed: 1 }
+            - { answer: -5, seed: 2 }
       - type: single-choice
         id: flaeche-breit
         text: Mia hat zwei Klötze gleicher Masse aus demselben Holz, einen breiten und einen schmalen. Beide liegen auf demselben Boden. Mia sagt, der breite habe mehr Reibung, weil mehr Fläche den Boden berührt. Was stimmt?

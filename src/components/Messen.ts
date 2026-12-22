@@ -91,10 +91,10 @@ export function zifferblatt(
   });
 }
 
-/** Die Wägestücke eines Satzes in g, vom größten zum kleinsten. */
+/** Die Gewichtsstücke eines Satzes in g, vom größten zum kleinsten. */
 export const STUECKE = [1000, 500, 200, 100, 50, 20, 10, 5];
 
-/** Die Wägestücke für eine Masse in g: so wenige wie möglich; ein Rest unter 5 g bleibt liegen. */
+/** Die Gewichtsstücke für eine Masse in g: so wenige wie möglich; ein Rest unter 5 g bleibt liegen. */
 export function stuecke(gramm: number): number[] {
   const liste: number[] = [];
   let rest = Math.round(gramm);

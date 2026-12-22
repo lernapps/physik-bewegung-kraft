@@ -44,23 +44,47 @@ export const hubhoehe = (zug: number, seile: number): number => zug / seile;
 export const seileFuer = (last: number, maxZug: number): number => Math.max(1, Math.ceil(last / maxZug - 1e-9));
 
 /**
- * Wie das Seil läuft, wenn die Rollen oben (am Haken an der Decke) und unten (an der Last) sitzen. Das Seil läuft von
- * Strang 0 bis Strang n−1 zwischen den Blöcken; Verbindung j verbindet Strang j mit Strang j+1 über eine Rolle. Die
- * letzte Verbindung (j = n−1) ist die Rolle, über die das Zugseil nach unten zur Hand läuft. Das Seil ist bei gerader
- * Zahl oben, bei ungerader unten fest. Rollen insgesamt = n, tragende Seile = n.
+ * Wie ein Flaschenzug aufgebaut ist: Wohin läuft das freie Seilende zur Hand?
+ * - `unten`: von einer oberen (festen) Rolle nach unten. Dieses Stück trägt nicht.
+ * - `oben`: von einer unteren (losen) Rolle nach oben. Dieses Stück trägt mit.
+ * - `umlenk`: von einer oberen Rolle über eine eigene Umlenkrolle an der Decke nach unten. Trägt nicht.
+ */
+export type Aufbau = "unten" | "oben" | "umlenk";
+
+/**
+ * Wie das Seil läuft. Zwischen den Blöcken hängen die Seilstücke 0 bis m−1; Rolle j verbindet Stück j mit Stück j+1,
+ * Stück m ist das freie Ende zur Hand. Die letzte Rolle (j = m−1) sitzt oben (Aufbau unten, umlenk) oder unten (Aufbau
+ * oben). Das feste Seilende hängt am anderen Block als die erste Rolle. Tragende Seile: alle Stücke am unteren Block.
  */
 export interface Plan {
   n: number;
-  /** Je Verbindung j: ob die Rolle im oberen Block sitzt. */
+  m: number;
+  aufbau: Aufbau;
+  /** Je Rolle j: ob sie im oberen Block sitzt. */
   oben: boolean[];
   /** Wo das feste Seilende hängt. */
   haken: "oben" | "unten";
   rollenOben: number;
   rollenUnten: number;
+  /** Alle Rollen, die man sieht, mit der Umlenkrolle. */
+  rollen: number;
+  /** Alle senkrechten Seilstücke, die man sieht, auch das freie Ende. */
+  seilstuecke: number;
 }
 
-export function plan(n: number): Plan {
-  const oben = Array.from({ length: n }, (_, j) => (j + n) % 2 === 1);
+export function plan(n: number, aufbau: Aufbau = "unten"): Plan {
+  const m = aufbau === "oben" ? Math.max(1, n - 1) : n;
+  const oben = Array.from({ length: m }, (_, j) => ((j + m) % 2 === 1) === (aufbau !== "oben"));
   const rollenOben = oben.filter(Boolean).length;
-  return { n, oben, haken: n % 2 === 0 ? "oben" : "unten", rollenOben, rollenUnten: n - rollenOben };
+  return {
+    n,
+    m,
+    aufbau,
+    oben,
+    haken: oben[0] ? "unten" : "oben",
+    rollenOben,
+    rollenUnten: m - rollenOben,
+    rollen: m + (aufbau === "umlenk" ? 1 : 0),
+    seilstuecke: m + 1,
+  };
 }

@@ -10,9 +10,14 @@ blocks:
       - type: text
         text: |
           Nach dieser Seite kannst du Geschwindigkeit, Strecke oder Zeit aus den beiden anderen Größen berechnen und zwischen m/s und km/h
-          umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke pro Zeit. Zuerst misst du sie mit zwei Lichtschranken.
-          Sie stehen an einer Bahn. Fährt ein Körper durch eine Schranke, hält ihre Uhr die Zeit seit dem Start fest. An der Skala steht
-          der Ort jeder Schranke. Die Aufgabe zeigt dir beides in der Zeichnung.
+          umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke pro Zeit.
+
+          Stell dir vor, beim Sportfest soll niemand mehr mit der Hand stoppen. Quer über die Bahn laufen zwei unsichtbare Lichtstrahlen,
+          die **Lichtschranken**. Wer hindurchfährt, unterbricht den Strahl, und die Uhr dieser Schranke bleibt stehen. Beide Uhren starten zusammen, ein wenig bevor der Körper losfährt.
+
+          In der Zeichnung steht unten die Bahn mit einer Meterskala, die Masten 1 und 2 sind die Schranken. Oben hat jede Schranke ihre
+          Uhr: eine Zeitskala in Sekunden mit einem Zeiger. Echte Lichtschranken zeigen die Zeit oft mit Ziffern an; hier liest du sie wie
+          an jedem Messgerät an Zeiger und Skala ab.
       - type: vue-component
         id: lichtschranke-lesen
         component: MessgeraetAufgabe
@@ -24,7 +29,7 @@ blocks:
             - { answer: 4, seed: 1 }
             - { answer: 5, seed: 2 }
           rejected:
-            - { answer: 3.08, seed: 1 }
+            - { answer: 3.33, seed: 1 }
             - { answer: 4.5, seed: 2 }
   - type: section
     id: erklaerung
@@ -32,7 +37,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Die Spur hat dir gezeigt: Die Geschwindigkeit $v$ ist die Strecke $s$ geteilt durch die Zeit $t$. Aus der Formel folgen die beiden
+          Auf der Seite „Geschwindigkeit“ hat dir die Bewegungsspur gezeigt: Die Geschwindigkeit $v$ ist die Strecke $s$ geteilt durch die Zeit $t$. Aus der Formel folgen die beiden
           anderen Größen. Die Strecke erhältst du, wenn du die Geschwindigkeit mit der Zeit multiplizierst. Die Zeit erhältst du, wenn du die
           Strecke durch die Geschwindigkeit teilst. Fährt ein Körper nicht gleichmäßig, ergibt $s : t$ seine Durchschnittsgeschwindigkeit.
       - type: formula
@@ -41,7 +46,8 @@ blocks:
         text: |
           Achte auf die Einheiten. Rechnest du mit Metern und Sekunden, kommt m/s heraus. Bei Kilometern und Stunden kommt km/h heraus.
           Passen die Einheiten nicht zusammen (Kilometer und Minuten), rechne zuerst um. Für m/s und km/h gilt: 1 m/s sind 3,6 km/h, denn
-          in einer Stunde (3600 s) legt man 3600 m, also 3,6 km zurück.
+          in einer Stunde (3600 s) legt man 3600 m, also 3,6 km zurück. Für eine Strecke in Metern brauchst du m/s und Sekunden:
+          Minuten rechnest du mal 60 in Sekunden um.
       - type: table
         caption: Umrechnen zwischen m/s und km/h
         header: ["m/s", "km/h"]
@@ -50,11 +56,29 @@ blocks:
           - ["5", "18"]
           - ["10", "36"]
           - ["20", "72"]
+      - type: text
+        text: |
+          **Zwei Abschnitte.** Ein Radfahrer fährt 6 km in 20 min bergauf und 6 km in 10 min bergab. Seine
+          Durchschnittsgeschwindigkeit ist der ganze Weg durch die ganze Zeit: 12 km in 30 min, also 12 km in 0,5 h, das sind
+          24 km/h. Bergauf fuhr er 18 km/h, bergab 36 km/h. Das Mittel dieser beiden wäre 27 km/h, und das ist falsch: Bergauf ist
+          er doppelt so lange unterwegs, das langsame Stück zählt darum mehr.
+
+          **Lange Körper.** Ein Zug ist 200 m lang und fährt mit 20 m/s auf einen 1000 m langen Tunnel zu. Seine Spitze fährt in
+          den Tunnel. Ganz hindurch ist er erst, wenn auch sein Ende den Tunnel verlässt: Bis dahin fährt die Spitze den Tunnel und
+          noch einmal die Zuglänge, $1000 + 200 = 1200$ m, das dauert 60 s. Ganz im Tunnel, sodass von außen nichts zu sehen ist,
+          ist der Zug nur, solange sein Ende schon drin und seine Spitze noch drin ist: Die Spitze fährt dabei $1000 - 200 = 800$ m,
+          das dauert 40 s.
+      - type: table
+        caption: Welche Strecke fährt die Spitze eines Zuges?
+        header: ["Gefragt", "Strecke"]
+        rows:
+          - ["Zug fährt ganz durch den Tunnel", "Tunnel + Zuglänge"]
+          - ["Zug ist ganz im Tunnel", "Tunnel − Zuglänge"]
       - type: note
         title: Merke
         blocks:
           - type: text
-            text: Von m/s nach km/h multiplizierst du mit 3,6. Von km/h nach m/s teilst du durch 3,6. Eine größere Zahl vor der Einheit heißt nicht größere Geschwindigkeit, wenn die Einheiten verschieden sind.
+            text: "Von m/s nach km/h multiplizierst du mit 3,6. Von km/h nach m/s teilst du durch 3,6. Eine größere Zahl vor der Einheit heißt nicht größere Geschwindigkeit, wenn die Einheiten verschieden sind. Durchschnitt: ganzer Weg durch ganze Zeit."
   - type: section
     id: uebung
     title: Übung
@@ -64,61 +88,81 @@ blocks:
         given:
           e: { pick: 1, from: { data: geschwindigkeit-laeufer } }
         task:
-          text: "{{e.text}} Wer ist schneller? Wähle „gleich“, wenn beide gleich schnell sind."
-        answer: { value: "e.loesung", compare: { choice: ["A", "B", "gleich"] } }
-        hint: Die Einheiten sind verschieden, die Zahlen allein sagen nichts. Rechne eine der beiden Geschwindigkeiten in die Einheit der anderen um.
+          text: "{{e.text}} Wer schneller ist, steht nicht in den Zahlen allein. Um wie viele km/h ist der schnellere Läufer schneller als der andere?"
+        answer:
+          { value: "e.diff", compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "km/h" } } }
+        mistakes:
+          - value: "e.kmh - e.vm"
+            message: Du hast die Zahlen abgezogen, ohne auf die Einheiten zu achten. m/s und km/h kannst du erst vergleichen, wenn beide in derselben Einheit stehen.
+          - value: "e.diff / 3.6"
+            message: Dein Unterschied ist in m/s. Gefragt ist er in km/h.
+        hint: Rechne die Geschwindigkeit in m/s in km/h um. Dann ziehst du die kleinere von der größeren ab.
         steps:
-          - "{{e.vm}} m/s sind {{e.vm}} · 3,6 = {{e.umgerechnet}} km/h. Vergleiche das mit {{e.kmh}} km/h."
+          - "{{e.vm}} m/s sind {{e.vm}} · 3,6 = {{e.umgerechnet}} km/h."
+          - "Der Unterschied zu {{e.kmh}} km/h ist {{answer}} km/h. {{e.schneller}} ist schneller."
       - type: generated
         id: zeit-im-tunnel
         given:
-          v: { oneOf: [54, 72, 90, 108, 144] }
-          s: { oneOf: [1, 1.5, 2, 3, 4.5] }
-        where: ["decimals(s * 3600 / v) <= 1"]
+          e: { pick: 1, from: { data: tunnel-faelle } }
         task:
-          text: "Ein Zug fährt mit {{v}} km/h durch einen Tunnel von {{s}} km Länge. Die Länge des Zuges zählt nicht. Wie viele Sekunden braucht er?"
-        answer: { value: "s * 3600 / v", compare: { number: { format: decimal, decimals: 1, unit: "s" } } }
+          text: "{{e.text}}"
+        answer: { value: "e.t", compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "s" } } }
         mistakes:
-          - value: "s / v"
-            message: "km geteilt durch km/h ergibt Stunden. Gefragt sind Sekunden."
-          - value: "s * 1000 / v"
-            message: "Du hast m durch km/h geteilt. Rechne die Geschwindigkeit zuerst in m/s um."
-        hint: Die Zeit ist die Strecke geteilt durch die Geschwindigkeit. Die Einheiten müssen dazu passen.
+          - value: "e.ohne"
+            message: "Du hast nur den Tunnel genommen. Der Zug ist lang: Überlege, welche Strecke seine Spitze fährt."
+          - value: "e.anders"
+            message: "Du hast die Zuglänge auf der falschen Seite verrechnet. Zeichne Tunnel und Zug am Anfang und am Ende auf."
+          - value: "e.s / e.v"
+            message: "m geteilt durch km/h ergibt keine Sekunden. Rechne die Geschwindigkeit zuerst in m/s um."
+        hint: Welche Strecke fährt die Spitze des Zuges vom ersten bis zum letzten Moment? Rechne dann die Geschwindigkeit in m/s um.
         steps:
-          - "{{v}} km/h sind {{v}} : 3,6 m/s. Der Tunnel hat {{s}} · 1000 m. Die Zeit ist die Strecke durch die Geschwindigkeit: {{answer}} s."
+          - "Die Spitze fährt {{e.s}} m. {{e.v}} km/h sind {{e.v}} : 3,6 = {{e.ms}} m/s."
+          - "$t = \\frac{s}{v} = \\frac{{{e.s}}\\ \\text{m}}{{{e.ms}}\\ \\text{m/s}} = {{answer}}$ s."
       - type: generated
         id: v-aus-km-und-min
         given:
-          s: { int: [3, 15], step: 1 }
-          t: { oneOf: [10, 12, 15, 20, 30, 40, 45] }
-        where: ["decimals(s * 60 / t) <= 1", "s * 60 / t >= 12", "s * 60 / t <= 36"]
+          s1: { int: [2, 9] }
+          t1: { oneOf: [10, 12, 15, 20, 24, 30, 40] }
+          s2: { int: [3, 12] }
+          t2: { oneOf: [5, 6, 10, 12, 15, 20] }
+        where:
+          - "t1 != t2"
+          - "s1 * t2 != s2 * t1"
+          - "decimals((s1 + s2) * 60 / (t1 + t2)) <= 1"
+          - "(s1 + s2) * 60 / (t1 + t2) >= 10"
+          - "(s1 + s2) * 60 / (t1 + t2) <= 40"
+          - "decimals((s1 * 60 / t1 + s2 * 60 / t2) / 2) <= 2"
         task:
-          text: "Ein Radfahrer legt {{s}} km in {{t}} min zurück. Wie schnell fährt er im Durchschnitt, in km/h?"
-        answer: { value: "s * 60 / t", compare: { number: { format: decimal, decimals: 1, unit: "km/h" } } }
+          text: "Ein Radfahrer fährt {{s1}} km bergauf und braucht dafür {{t1}} min. Danach fährt er {{s2}} km bergab in {{t2}} min. Wie schnell fährt er im Durchschnitt auf der ganzen Strecke, in km/h?"
+        answer:
+          {
+            value: "(s1 + s2) * 60 / (t1 + t2)",
+            compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "km/h" } },
+          }
         mistakes:
-          - value: "s / t"
-            message: "Das sind km pro Minute. Eine Stunde hat 60 Minuten, also passen 60 : {{t}} solche Zeitstücke hinein."
-          - value: "s * t"
-            message: Du hast mit der Zeit multipliziert. Die Geschwindigkeit ist die Strecke geteilt durch die Zeit.
-        hint: Wie viele Strecken von {{s}} km passen in 60 Minuten?
+          - value: "(s1 * 60 / t1 + s2 * 60 / t2) / 2"
+            message: "Du hast das Mittel der beiden Geschwindigkeiten genommen. Er fährt aber nicht gleich lange bergauf und bergab. Nimm den ganzen Weg und die ganze Zeit."
+          - value: "(s1 + s2) / (t1 + t2)"
+            message: "Das sind km pro Minute. Gefragt ist km pro Stunde: Eine Stunde hat 60 Minuten."
+        hint: Addiere zuerst die beiden Strecken und die beiden Zeiten. Rechne die Zeit dann in Stunden um.
         steps:
-          - "$t = {{t}}$ min sind $\\frac{{{t}}}{60}$ h. Dann ist $v = \\frac{{{s}}\\ \\text{km}}{\\frac{{{t}}}{60}\\ \\text{h}} = {{answer}}$ km/h."
+          - "Ganzer Weg: {{s1}} km + {{s2}} km. Ganze Zeit: {{t1}} min + {{t2}} min."
+          - "Der ganze Weg geteilt durch die ganze Zeit in Stunden ergibt {{answer}} km/h."
       - type: generated
         id: weg-aus-v-und-t
         given:
-          v: { oneOf: [54, 72, 90, 108, 126, 144] }
-          t: { oneOf: [10, 20, 30, 40, 50] }
+          e: { pick: 1, from: { data: weg-faelle } }
         task:
-          text: "Ein Zug fährt {{t}} s lang mit {{v}} km/h. Wie viele Meter legt er zurück?"
-        answer: { value: "v * t / 3.6", compare: { number: { format: integer, unit: "m" } } }
+          text: "{{e.text}} Wie viele Meter legt er zurück?"
+        answer: { value: "e.v * e.t * e.fz / e.fn", compare: { number: { format: integer, unit: "m" } } }
         mistakes:
-          - value: "v * t"
-            message: Du hast die km/h nicht in m/s umgerechnet. Die Zeit ist in Sekunden angegeben, also brauchst du m/s.
-          - value: "v / 3.6"
-            message: Das ist die Strecke in 1 s. Der Zug fährt {{t}} s lang.
-        hint: Rechne erst {{v}} km/h in m/s um, dann multiplizierst du mit der Zeit.
+          - value: "e.v * e.t"
+            message: Du hast die Zahlen malgenommen, wie sie dastehen. Für Meter brauchst du die Geschwindigkeit in m/s und die Zeit in s.
+          - value: "e.fehler"
+            message: Prüfe beide Einheiten. Die Geschwindigkeit muss in m/s stehen (km/h geteilt durch 3,6) und die Zeit in s (Minuten mal 60).
+        hint: Prüfe beide Einheiten. Steht die Geschwindigkeit in km/h, teile durch 3,6; steht die Zeit in Minuten, nimm mal 60. Dann multiplizierst du.
         steps:
-          - "{{v}} km/h : 3,6 sind {{v}} / 3,6 m/s. Mal {{t}} s ergibt die Strecke: {{answer}} m."
+          - "Geschwindigkeit in m/s und Zeit in s, wo nötig umgerechnet, dann $s = v \\cdot t = {{answer}}$ m."
       - type: single-choice
         id: umrechnen-fehler
         text: "Jonas sagt: 15 m/s sind 15 km/h, denn man ersetzt nur Meter durch Kilometer und Sekunde durch Stunde. Was ist daran falsch?"

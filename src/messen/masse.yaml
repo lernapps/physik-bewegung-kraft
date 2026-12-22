@@ -9,9 +9,11 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du erklären, was die Masse eines Körpers ist, und sie mit einer Waage messen. Eine Küchenwaage und eine Tüte Mehl kennst du aus dem Alltag.
+          Nach dieser Seite kannst du erklären, was die Masse eines Körpers ist, und sie mit einer Waage messen.
 
-          Hier siehst du eine Zeigerwaage. Ihre Skala geht bis 5 Kilogramm (kg). Der Regler „Masse“ legt etwas Schwereres oder Leichteres auf die Waage. Der Zeiger zeigt die Masse. Unter der Waage steht, was sie anzeigt. Schiebe den Regler. Wie viele Striche liegen zwischen zwei Zahlen? Wie viel ist ein Strich wert?
+          Stell dir vor, du backst einen Kuchen und brauchst 300 g Mehl. Du schüttest Mehl in eine Schüssel auf der Küchenwaage, bis der Zeiger an der richtigen Stelle steht. Was die Waage misst, heißt **Masse**.
+
+          Hier siehst du eine Zeigerwaage. Ihre Skala geht bis 5 Kilogramm (kg). Der Regler „Masse“ spielt die Dinge, die du nacheinander auflegst: Er macht das Aufgelegte schwerer oder leichter, und der Zeiger wandert. Lies zuerst am Zeiger ab, dann vergleiche mit dem Wert am Regler. Wie viele Striche liegen zwischen zwei Zahlen? Wie viel ist ein Strich wert?
       - type: vue-component
         id: zeigerwaage-ausprobieren
         component: Messgeraet
@@ -22,7 +24,6 @@ blocks:
           bereich: 5
           einheit: kg
           stellbar: true
-          zeigeWert: true
         nojs: |
           Eine Zeigerwaage mit einer Skala bis 5 kg. Der Zeiger steht bei 3,4 kg. Zwischen zwei Zahlen liegen 4 Striche, ein Strich ist 0,1 kg. 0,5 kg sind 500 g.
   - type: section
@@ -31,7 +32,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Die **Masse** sagt, wie viel Stoff in einem Körper steckt. Sie gehört zum Körper selbst. Sie hängt nicht davon ab, wie viel Platz der Körper braucht, und nicht davon, wie er aussieht. Man misst sie in Kilogramm (kg) oder Gramm (g).
+          In der Physik heißt jeder Gegenstand **Körper**: ein Apfel, ein Stein, eine Tüte Mehl. Die **Masse** sagt, wie viel Stoff, also wie viel Material, in einem Körper steckt. Sie gehört zum Körper selbst. Sie hängt nicht davon ab, wie viel Platz der Körper braucht, und nicht davon, wie er aussieht. Man misst sie in Kilogramm (kg) oder Gramm (g).
       - type: table
         caption: Masse umrechnen
         header: ["kg", "g"]
@@ -42,37 +43,38 @@ blocks:
           - ["0,05", "50"]
       - type: text
         text: |
-          Von g nach kg teilst du durch 1000, von kg nach g multiplizierst du mit 1000. Wie viel ein Strich auf der Zeigerwaage wert ist, rechnest du aus: Nimm zwei Zahlen nebeneinander und zähle die Striche dazwischen. Es gibt immer ein Stück mehr als Striche. Auf der Waage oben stehen die Zahlen 0,5 kg auseinander, dazwischen liegen 4 Striche. Das sind 5 Stücke, ein Strich ist also $0{,}5\ \text{kg} : 5 = 0{,}1\ \text{kg}$ wert.
-      - type: text
-        text: |
-          Bei der **Balkenwaage** liegen links der Körper und rechts Gewichtsstücke. Die Masse des Körpers ist so groß wie die Summe der Stücke, wenn der Balken waagerecht steht. Sinkt die Seite mit dem Körper, hat er mehr Masse als die Stücke. Sinkt die Seite mit den Stücken, hat er weniger.
+          Von g nach kg teilst du durch 1000, von kg nach g multiplizierst du mit 1000.
+
+          Wie viel ein Strich auf der Zeigerwaage wert ist, rechnest du aus. Nimm zwei Zahlen nebeneinander und zähle die Striche dazwischen. **Es gibt immer ein Stück mehr als Striche.** Auf der Zeigerwaage im Abschnitt „Ausprobieren“ stehen die Zahlen 0,5 kg auseinander, dazwischen liegen 4 Striche. Das sind 5 Stücke, ein Strich ist also $0{,}5\ \text{kg} : 5 = 0{,}1\ \text{kg}$ wert. Steht der Zeiger am 3. Strich nach der Zahl 3, zeigt die Waage $3 + 3 \cdot 0{,}1 = 3{,}3$ kg.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
-              1 kg Federn und 1 kg Eisen haben dieselbe Masse. Die Federn brauchen nur viel mehr Platz. Auch der Anzeigewert braucht die Einheit: Steht „750“ da, sind es 750 g oder 750 kg?
+              1 kg Federn und 1 kg Eisen haben dieselbe Masse. Die Federn brauchen nur viel mehr Platz. Schreibe zu jeder Masse die Einheit: „750“ allein kann 750 g oder 750 kg heißen, 750 g sind 0,75 kg.
   - type: section
     id: ausprobieren
     title: Balkenwaage
     blocks:
       - type: text
         text: |
-          Hier siehst du eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke in Gramm. Jedes Stück trägt seine Masse als Zahl. Der Regler „Masse“ ändert den Körper, die Stücke passen sich an. Unter der Waage steht die Summe der Stücke. Zähle selbst nach: Passt deine Summe zur Anzeige? Stelle auch größere Massen ein.
+          Eine **Balkenwaage** vergleicht zwei Seiten. Links liegt der Körper, rechts liegen Gewichtsstücke, auf jedem steht seine Masse in Gramm. Steht der Balken waagerecht, ist links so viel Masse wie rechts. Sinkt die Seite mit dem Körper, hat er mehr Masse als die Stücke. Sinkt die Seite mit den Stücken, hat er weniger.
+
+          Manchmal liegt links neben dem Körper noch ein Gewichtsstück, wie hier: 50 g. Dann gehört nicht alles rechts zum Körper. Der Regler „Masse rechts“ ändert den Körper, und die Stücke rechts passen sich an, sodass der Balken waagerecht bleibt. Zähle die Stücke rechts zusammen und ziehe die 50 g ab. Wie viel Masse hat der Körper?
       - type: vue-component
         id: balkenwaage-ausprobieren
         component: Messgeraet
         props:
-          name: Eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke in Gramm.
+          name: Eine Balkenwaage im Gleichgewicht. Links liegen ein Körper und ein Gewichtsstück mit 50 g, rechts liegen Gewichtsstücke in Gramm.
           art: waage
           variante: balken
-          wert: 870
+          links: 50
+          wert: 920
           einheit: g
           bereich: 2000
           stellbar: true
-          zeigeWert: true
         nojs: |
-          Eine Balkenwaage im Gleichgewicht. Links liegt ein Körper, rechts liegen Gewichtsstücke. Zusammen haben sie eine Masse von 870 g. Der Körper hat eine Masse von 870 g, das sind 0,87 kg.
+          Eine Balkenwaage im Gleichgewicht. Links liegen ein Körper und ein Gewichtsstück mit 50 g, rechts liegen Gewichtsstücke mit 500 g, 200 g, 200 g und 20 g, zusammen 920 g. Der Körper hat eine Masse von 920 g − 50 g = 870 g, das sind 0,87 kg.
   - type: section
     id: uebung
     title: Übung
@@ -86,34 +88,39 @@ blocks:
         examples:
           accepted:
             - { answer: 3300, seed: 1 }
-            - { answer: 1.415, seed: 2 }
+            - { answer: 1.045, seed: 2 }
           rejected:
             - { answer: 3.3, seed: 1 }
-            - { answer: 1415, seed: 2 }
+            - { answer: 1.095, seed: 2 }
       - type: generated
         id: waage-strich
         given:
-          d: { oneOf: [0.5, 1, 2] }
-          n: { oneOf: [4, 9] }
+          p: { pick: 1, from: { data: waage-teilungen } }
+          k: { int: [1, 9] }
+          Z: { decimal: [0, 8], step: 0.1 }
+        where:
+          - "k <= p.n"
+          - "Z / p.d == round(Z / p.d, 0)"
         task:
-          text: "Auf einer Zeigerwaage stehen die Zahlen alle {{d}} kg. Zwischen zwei Zahlen liegen {{n}} Striche. Wie viele Gramm ist ein Strich wert?"
-        answer: { value: "d * 1000 / (n + 1)", compare: { number: { format: integer, unit: "g" } } }
+          text: "Auf einer Zeigerwaage stehen die Zahlen alle {{p.d}} kg. Zwischen zwei Zahlen liegen {{p.n}} Striche ohne Zahl. Der Zeiger steht genau am {{k}}. Strich nach der Zahl {{Z}} kg. Wie viele Gramm zeigt die Waage?"
+        answer: { value: "(Z + k * p.d / (p.n + 1)) * 1000", compare: { number: { format: integer, unit: "g" } } }
         mistakes:
-          - value: "d * 1000 / n"
-            message: Du hast durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich große Stücke entstehen zwischen den beiden Zahlen?
-          - value: "d / (n + 1)"
-            message: Das ist der Wert in kg. Gefragt sind Gramm.
-        hint: Zwei Zahlen sind {{d}} kg voneinander entfernt. Wie viele Stücke liegen dazwischen, wenn {{n}} Striche sie teilen?
+          - value: "(Z + k * p.d / p.n) * 1000"
+            message: Du hast den Abstand der Zahlen durch die Zahl der Striche geteilt. Es gibt immer ein Stück mehr als Striche.
+          - value: "Z + k * p.d / (p.n + 1)"
+            message: Das ist die Masse in kg. Gefragt sind Gramm.
+        hint: "Bestimme zuerst, was ein Strich wert ist: {{p.n}} Striche teilen {{p.d}} kg in Stücke."
         steps:
-          - "{{n}} Striche teilen die {{d}} kg in {{n}} + 1 gleiche Stücke. {{d}} kg sind {{d}} · 1000 g. Ein Stück ist {{answer}} g."
+          - "{{p.n}} Striche teilen die {{p.d}} kg in {{p.n}} + 1 gleiche Stücke. Ein Strich ist {{p.d}} kg : ({{p.n}} + 1) wert."
+          - "Von {{Z}} kg aus zählst du {{k}}-mal diesen Wert dazu und rechnest in Gramm um: {{answer}} g."
       - type: generated
         id: kaese-aepfel
         given:
-          a: { oneOf: [250, 400, 600, 750] }
-          b: { oneOf: [1.5, 2, 2.5, 3] }
+          a: { int: [105, 950], step: 5 }
+          b: { oneOf: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3] }
         task:
           text: "Du kaufst {{a}} g Käse und {{b}} kg Äpfel. Wie viele Kilogramm sind das zusammen?"
-        answer: { value: "a / 1000 + b", compare: { number: { format: decimal, decimals: 2, unit: "kg" } } }
+        answer: { value: "a / 1000 + b", compare: { number: { format: decimal, decimals: 3, unit: "kg" } } }
         mistakes:
           - value: "a + b"
             message: Du hast g und kg einfach addiert. Rechne den Käse zuerst in kg um.
@@ -146,6 +153,7 @@ blocks:
           name: Eine Balkenwaage im Gleichgewicht. Links liegt eine Kugel aus Knete, rechts liegen Gewichtsstücke in Gramm.
           art: waage
           variante: balken
+          koerper: Knete
           wert: 350
           einheit: g
           bereich: 2000

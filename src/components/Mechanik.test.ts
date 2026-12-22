@@ -79,6 +79,14 @@ test("Hilfen: Gewichtskraft, Zahl, Lesen, Toleranz", () => {
   expect(zahl(3, 2)).toBe("3");
   expect(lesen("12,5")).toBe(12.5);
   expect(lesen("abc")).toBeNaN();
+  expect(lesen("6 e")).toBe(6);
+  expect(lesen("+6")).toBe(6);
+  expect(lesen("\u22122")).toBe(-2);
+  expect(lesen("-2,5")).toBe(-2.5);
+  expect(lesen(" 0,5 m/s ")).toBe(0.5);
+  expect(lesen("3 N")).toBe(3);
+  expect(lesen(",5")).toBe(0.5);
+  expect(lesen("")).toBeNaN();
   expect(nahe(19, 20)).toBe(true);
   expect(nahe(15, 20)).toBe(false);
 });

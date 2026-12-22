@@ -91,9 +91,26 @@ test("gewicht: die Masse bleibt, die Gewichtskraft hängt vom Ort ab", async () 
 });
 
 test("feder: Dehnung proportional zur Kraft", async () => {
-  const html = await render({ name: "Feder", art: "feder", kraftA: 8, zeigen: ["werte"], stellbar: ["kraftA"] });
+  const html = await render({
+    name: "Feder",
+    art: "feder",
+    kraftA: 8,
+    zeigen: ["werte", "dehnung"],
+    stellbar: ["kraftA"],
+  });
   expect(html).toContain("8 N dehnen die Feder um 4 cm");
-  expect(html).toContain("Verformung");
+  expect(html).toContain("Dehnung 4 cm");
+  expect(html).not.toContain(">Maßstab<");
+  // ohne „dehnung“ keine Skala, mit „massstab“ der Maßstab
+  const pfeil = await render({
+    name: "Feder",
+    art: "feder",
+    kraftA: 8,
+    massstab: 2,
+    zeigen: ["werte", "massstab", "raster"],
+  });
+  expect(pfeil).not.toContain("Dehnung");
+  expect(pfeil).toContain(">Maßstab<");
 });
 
 test("parallelogramm: bei 180° die Differenz, bei 0° die Summe", async () => {
