@@ -142,7 +142,7 @@ export const ersterBewegter = (ts: readonly Teil[]): number => {
 /** Ein Teil in Worten, für Bildschirmleser und die Beschreibung ohne JavaScript. */
 export function beschreibeTeil(p: Teil): string {
   if (p.a !== 0)
-    return `${zahl(p.dauer, 2)} s gleichmäßig beschleunigt von ${zahl(p.v0, 2)} m/s mit ${zahl(p.a, 2)} m/s²`;
+    return `${zahl(p.dauer, 2)} s, das Tempo ändert sich gleichmäßig von ${zahl(p.v0, 2)} m/s auf ${zahl(p.v0 + p.a * p.dauer, 2)} m/s`;
   if (p.v0 === 0) return `${zahl(p.dauer, 2)} s Stillstand`;
   return `${zahl(p.dauer, 2)} s mit ${zahl(p.v0, 2)} m/s`;
 }

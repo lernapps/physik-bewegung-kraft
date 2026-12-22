@@ -96,7 +96,7 @@ blocks:
           - value: "e.erde"
             message: Du hast mit dem Ortsfaktor der Erde gerechnet. Die Kiste ist aber {{e.ort}}.
           - value: "e.masse"
-            message: Das ist die Masse der Kiste in kg, keine Kraft. Nimm sie noch mit dem Ortsfaktor des Ortes mal.
+            message: Das ist eine Masse in kg, keine Kraft. Bestimme die Masse der Kiste (sie ist an jedem Ort gleich) und nimm sie mit dem Ortsfaktor des Ortes mal.
         hint: "Bestimme zuerst die Masse der Kiste in kg. Sie ist an jedem Ort gleich."
         steps:
           - "{{e.schritt}}"

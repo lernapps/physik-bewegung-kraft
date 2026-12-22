@@ -36,7 +36,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Ein Punkt im s-t-Diagramm sagt: Zu dieser Zeit ist das Fahrrad so weit vom Start entfernt. Das Tempo siehst du am Anstieg der Linie. Die gestrichelten Linien $\Delta t$ (Zeit) und $\Delta s$ (Weg) zeigen, wie viele Meter das Fahrrad in wie vielen Sekunden schafft. Wird die Linie steiler, wird das Fahrrad schneller. Wird sie flacher, wird es langsamer. Das Bild zeigt die Linie des ersten Abschnitts, in dem das Fahrrad 3 s lang mit gleichem Tempo fährt.
+          Ein Punkt im s-t-Diagramm sagt: Zu dieser Zeit ist das Fahrrad so weit vom Start entfernt. Das Tempo siehst du am Anstieg der Linie. Das Zeichen $\Delta$ (Delta) heißt „Unterschied“: Die gestrichelten Linien $\Delta t$ (Unterschied der Zeit) und $\Delta s$ (Unterschied des Orts) zeigen, wie viele Meter das Fahrrad in wie vielen Sekunden schafft. Wird die Linie steiler, wird das Fahrrad schneller. Wird sie flacher, wird es langsamer. Das Bild zeigt die Linie des ersten Abschnitts, in dem das Fahrrad 3 s lang mit gleichem Tempo fährt.
       - type: vue-component
         id: steigung-zeigen
         component: Diagramm
@@ -61,7 +61,7 @@ blocks:
           - ["Schneller", "s-t steiler, v-t höher"]
       - type: text
         text: |
-          Die **Strecke zwischen zwei Zeiten** ist Ort später minus Ort früher. Das Fahrrad oben ist bei 5 s 12 m vom Start entfernt und bei 8 s 18 m. Zwischen 5 s und 8 s fährt es also $18 - 12 = 6$ m. Das Tempo in diesem Abschnitt ist $6\ \text{m} : 3\ \text{s} = 2$ m/s. Wer 18 m durch 8 s teilt, rechnet so, als wäre das Fahrrad die ganze Zeit gleich schnell vom Start an gefahren.
+          Die Höhe der Linie im s-t-Diagramm sagt, wie weit das Fahrzeug zu dieser Zeit vom Start entfernt ist; das nennen wir seinen **Ort** s. Die **Strecke zwischen zwei Zeiten** ist Ort später minus Ort früher. Das Fahrrad oben ist bei 5 s 12 m vom Start entfernt und bei 8 s 18 m. Zwischen 5 s und 8 s fährt es also $18 - 12 = 6$ m. Das Tempo in diesem Abschnitt ist $6\ \text{m} : 3\ \text{s} = 2$ m/s. Wer 18 m durch 8 s teilt, rechnet so, als wäre das Fahrrad die ganze Zeit gleich schnell vom Start an gefahren.
       - type: note
         title: Merke
         blocks:
@@ -104,7 +104,7 @@ blocks:
         options:
           - text: Lena hat recht, denn waagerecht heißt, dass sich nichts ändert.
             correct: false
-            info: Prüfe, was auf der senkrechten Achse des v-t steht. Lies damit ab, was die Höhe der Linie bedeutet.
+            info: Prüfe, was auf der senkrechten Achse des v-t-Diagramms steht. Lies damit ab, was die Höhe der Linie bedeutet.
           - text: "Lena irrt: Das Fahrrad fährt in dieser Zeit mit 3 m/s weiter."
             correct: true
             info: Im s-t wäre waagerecht Stehen. Im v-t liegt Stehen auf der Linie bei 0 m/s.

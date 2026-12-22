@@ -13,7 +13,7 @@ blocks:
           umrechnen. Du weißt schon: Die Geschwindigkeit ist die Strecke pro Zeit.
 
           Stell dir vor, beim Sportfest soll niemand mehr mit der Hand stoppen. Quer über die Bahn laufen zwei unsichtbare Lichtstrahlen,
-          die **Lichtschranken**. Wer hindurchfährt, unterbricht den Strahl, und eine Uhr hält die Zeit seit dem Start fest.
+          die **Lichtschranken**. Wer hindurchfährt, unterbricht den Strahl, und die Uhr dieser Schranke bleibt stehen. Beide Uhren starten zusammen, ein wenig bevor der Körper losfährt.
 
           In der Zeichnung steht unten die Bahn mit einer Meterskala, die Masten 1 und 2 sind die Schranken. Oben hat jede Schranke ihre
           Uhr: eine Zeitskala in Sekunden mit einem Zeiger. Echte Lichtschranken zeigen die Zeit oft mit Ziffern an; hier liest du sie wie
@@ -37,7 +37,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Die Spur hat dir gezeigt: Die Geschwindigkeit $v$ ist die Strecke $s$ geteilt durch die Zeit $t$. Aus der Formel folgen die beiden
+          Auf der Seite „Geschwindigkeit“ hat dir die Bewegungsspur gezeigt: Die Geschwindigkeit $v$ ist die Strecke $s$ geteilt durch die Zeit $t$. Aus der Formel folgen die beiden
           anderen Größen. Die Strecke erhältst du, wenn du die Geschwindigkeit mit der Zeit multiplizierst. Die Zeit erhältst du, wenn du die
           Strecke durch die Geschwindigkeit teilst. Fährt ein Körper nicht gleichmäßig, ergibt $s : t$ seine Durchschnittsgeschwindigkeit.
       - type: formula
@@ -160,9 +160,9 @@ blocks:
             message: Du hast die Zahlen malgenommen, wie sie dastehen. Für Meter brauchst du die Geschwindigkeit in m/s und die Zeit in s.
           - value: "e.fehler"
             message: Prüfe beide Einheiten. Die Geschwindigkeit muss in m/s stehen (km/h geteilt durch 3,6) und die Zeit in s (Minuten mal 60).
-        hint: Bringe zuerst die Geschwindigkeit in m/s und die Zeit in s. Dann multiplizierst du.
+        hint: Prüfe beide Einheiten. Steht die Geschwindigkeit in km/h, teile durch 3,6; steht die Zeit in Minuten, nimm mal 60. Dann multiplizierst du.
         steps:
-          - "Geschwindigkeit in m/s und Zeit in s umrechnen, dann $s = v \\cdot t = {{answer}}$ m."
+          - "Geschwindigkeit in m/s und Zeit in s, wo nötig umgerechnet, dann $s = v \\cdot t = {{answer}}$ m."
       - type: single-choice
         id: umrechnen-fehler
         text: "Jonas sagt: 15 m/s sind 15 km/h, denn man ersetzt nur Meter durch Kilometer und Sekunde durch Stunde. Was ist daran falsch?"

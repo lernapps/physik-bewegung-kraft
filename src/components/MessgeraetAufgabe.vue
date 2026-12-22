@@ -80,6 +80,7 @@ function eingabe(e: Event): void {
       :teilung="task.geraet.teilung"
       :zahlen="task.geraet.zahlen"
       :links="task.geraet.links"
+      :verzug="task.geraet.verzug"
       :abspielen="abspielen"
       ohne-knopf
     />

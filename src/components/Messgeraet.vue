@@ -25,6 +25,8 @@ const props = defineProps<{
   zeigeWert?: boolean;
   /** Lichtschranke: Abstand der zwei Schranken in m. */
   abstand?: number;
+  /** Lichtschranke: so viele Sekunden laufen die Uhren schon, bevor der Körper losfährt. */
+  verzug?: number;
   /** Waage: Zeigerwaage oder Balkenwaage mit Gewichtsstücken. */
   variante?: "zeiger" | "balken";
   /** Abstand der kleinen Striche in der Einheit der Skala. */
@@ -204,10 +206,13 @@ const licht = computed(() => {
   const x2 = x1 + abst.value;
   const L = lichtLaenge(x1, abst.value);
   const k = (W - 22 - 14) / L;
-  return { v, x1, x2, L, k, t1: x1 / v, t2: x2 / v, dauer: L / v };
+  const t0 = props.verzug ?? 0;
+  return { v, x1, x2, L, k, t0, t1: t0 + x1 / v, t2: t0 + x2 / v, dauer: t0 + L / v };
 });
 const lpx = (x: number) => 22 + x * licht.value.k;
-const ort = computed(() => (lauf.value === undefined ? 0 : Math.min(licht.value.v * lauf.value, licht.value.L)));
+const ort = computed(() =>
+  lauf.value === undefined ? 0 : Math.min(licht.value.v * Math.max(0, lauf.value - licht.value.t0), licht.value.L),
+);
 const gesehen1 = computed(() => lauf.value === undefined || lauf.value >= licht.value.t1);
 const gesehen2 = computed(() => lauf.value === undefined || lauf.value >= licht.value.t2);
 const lichtMarken = computed(() => marken(0, licht.value.L, 1, licht.value.k >= 22 ? 1 : 2));

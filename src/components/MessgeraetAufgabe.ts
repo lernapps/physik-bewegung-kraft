@@ -28,6 +28,8 @@ export interface Anzeige {
   variante: "zeiger" | "balken";
   teilung: number;
   zahlen: number;
+  /** Lichtschranke: Sekunden, die die Uhren schon laufen, bevor der Körper losfährt. */
+  verzug: number;
   /** Stoppuhr: der Stand beim Start in s; Kraftmesser: der Zeigerstand ohne Last in N. Die Aufgabe zeigt dann zwei
    * Bilder desselben Geräts (vorher und nachher). -1: nur ein Bild. */
   start: number;
@@ -62,6 +64,7 @@ const standard: Anzeige = {
   zahlen: 5,
   start: -1,
   links: 0,
+  verzug: 0,
 };
 const geraet = (teil: Partial<Anzeige>): Anzeige => ({ ...standard, ...teil });
 
@@ -326,8 +329,10 @@ const LICHT: readonly Licht[] = (() => {
 function lichtschranke(seed: number): Task {
   const next = zufall(seed);
   const { v, x1, d } = wahl(next, LICHT);
-  const t1 = lichtZeit(x1, v);
-  const t2 = lichtZeit(x1 + d, v);
+  // Die Uhren laufen schon, bevor der Körper losfährt: Ort durch Uhrzeit ist nicht das Tempo.
+  const t0 = rund(ganz(next, 2, 10) / 10, 1);
+  const t1 = rund(t0 + lichtZeit(x1, v), 4);
+  const t2 = rund(t0 + lichtZeit(x1 + d, v), 4);
   return {
     art: "lichtschranke",
     form: "tempo",
@@ -338,11 +343,12 @@ function lichtschranke(seed: number): Task {
       einheit: "m",
       anfang: x1,
       abstand: d,
+      verzug: t0,
     }),
     richtig: v,
     einheit: "m/s",
     toleranz: 0.05,
-    daten: { x1, x2: x1 + d, d, t1, t2 },
+    daten: { x1, x2: x1 + d, d, t1, t2, t0 },
   };
 }
 
@@ -446,6 +452,11 @@ const FEHLER: { art: Art; text: string; antwort: (t: Task) => number }[] = [
     text: "Den Abstand der Schranken durch die zweite Uhrzeit geteilt, obwohl die Uhr schon vor der ersten Schranke lief.",
     antwort: (t) => rund(num(t, "d") / num(t, "t2"), 4),
   },
+  {
+    art: "lichtschranke",
+    text: "Den Ort der zweiten Schranke durch ihre Uhrzeit geteilt, obwohl die Uhren schon vor dem Losfahren liefen.",
+    antwort: (t) => rund(num(t, "x2") / num(t, "t2"), 4),
+  },
 ];
 
 /**
@@ -501,6 +512,8 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     default:
       if (treffer === 0)
         return "Du hast durch die zweite Uhrzeit geteilt. Die Uhr lief schon, bevor der Körper die erste Schranke erreichte. Zähle nur die Zeit zwischen den Schranken.";
+      if (treffer === 1)
+        return "Die Uhren liefen schon, bevor der Körper losfuhr. Ort durch Uhrzeit ist darum nicht sein Tempo. Nimm die Strecke und die Zeit zwischen den beiden Schranken.";
       return "Das Tempo ist die Strecke zwischen den Schranken geteilt durch die Zeit dafür. Die Zeit ist der Unterschied der beiden Uhrzeiten. Die Strecke liest du an der Skala ab.";
   }
 }
@@ -520,7 +533,7 @@ export const angaben = (task: Task): string => {
     case "kraftmesser":
       return `Die Skala geht bis ${zahl(num(task, "bereich"))} N, die Zahlen stehen alle ${zahl(num(task, "zahlen"))} N, ein Strich ist ${zahl(num(task, "teilung"), 3)} N. Ohne Last steht der Zeiger bei ${zahl(num(task, "null0"), 3)} N, mit dem Körper bei ${zahl(num(task, "mit"), 3)} N.`;
     default:
-      return `Der Körper passiert die erste Schranke bei ${zahl(num(task, "x1"))} m; ihre Uhr zeigt ${fest(num(task, "t1"), 1)} s. Die zweite steht bei ${zahl(num(task, "x2"))} m; ihre Uhr zeigt ${fest(num(task, "t2"), 1)} s.`;
+      return `Die Uhren laufen schon, bevor der Körper losfährt. Der Körper passiert die erste Schranke bei ${zahl(num(task, "x1"))} m; ihre Uhr zeigt ${fest(num(task, "t1"), 1)} s. Die zweite steht bei ${zahl(num(task, "x2"))} m; ihre Uhr zeigt ${fest(num(task, "t2"), 1)} s.`;
   }
 };
 

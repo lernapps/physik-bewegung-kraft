@@ -197,3 +197,43 @@ die Seite:** `waage-lesen` 2 und 3 (Gewichtsstück neben dem Körper addiert sta
 **Offen, nicht behoben (für eine spätere Runde gemeldet):** Hebel-Skala bei 360 px klein (Striche alle 0,1 m); feste Rolle im
 Modus „schräg nach unten“: „Zugseil“ nah an der 3-m-Marke; die Erklärung „Tragende Seile zählen“ nimmt die lose Rolle und den
 Flaschenzug vorweg, bevor man sie ausprobiert; `goldene-regel` wiederholt den Flaschenzug-Versuch der Seite davor.
+
+### Kapitel von Sub-Agent B und D (fremder Laientest, je eine Seite, Klassen 7 und 9)
+
+| Seite | Ohne die Seite falsch | Ohne die Seite gelöst |
+|---|---|---|
+| `geschwindigkeit/geschwindigkeit-berechnen` | `laeufer-vergleichen` 1–3, `zeit-im-tunnel` 1–3 (Zuglänge, Einheit), `weg-aus-v-und-t` 2–3 (km/h) | `weg-aus-v-und-t` 1 (schon m/s), `v-aus-km-und-min` 1–3, `umrechnen-fehler`, `lichtschranke-lesen` 1–3 |
+| `darstellen/bewegungsdiagramme` | keine | alle |
+| `fall-wurf/beschleunigung` | `beschleunigung-lesen` 1–3, `beschleunigung-berechnen` 1 und 3 (Vorzeichen), `beschleunigung-kmh` 1–3, `bremsen-beschleunigung` | `tempo-oder-aenderung` |
+| `kraefte/kraft-darstellen` | keine | alle |
+| `bewegung-kraft/kraefte-zusammensetzen` | keine | alle |
+| `masse-gewicht/gewichtskraft-berechnen` | `gewichtskraft-ort` 2–3 (Federwaage mit kg-Skala), `masse-aus-kraft` 2–3, `lena-rechnet` geraten | `gewichtskraft-ort` 1, `masse-aus-kraft` 1, `ortsfaktor-bestimmen` 1–3 |
+
+**Behoben:**
+- `lichtschranke-lesen`: Ort der zweiten Schranke durch ihre Uhrzeit war immer richtig, weil der Körper bei 0 s am Ort 0
+  losfuhr. Jetzt starten die Uhren 0,2 bis 1 s vor dem Losfahren (Text sagt es), ein dritter naiver Löser (Ort durch
+  Uhrzeit) liegt ≥ 70 % falsch und hat eine eigene Rückmeldung.
+- `geschwindigkeit-berechnen`: „Die Spur hat dir gezeigt“ ohne Spur auf der Seite → Verweis auf die Seite „Geschwindigkeit“;
+  Tipp von `weg-aus-v-und-t` sagt nicht mehr „bringe in m/s“, wenn die Geschwindigkeit schon in m/s steht.
+- `bewegungsdiagramme`: „Ort“ und „Δ“ erklärt; Rückmeldung mit fehlendem Wort („des v-t-Diagramms“); Text für
+  Bildschirmleser nennt nicht mehr „m/s²“ (Begriff einer späteren Seite).
+- `kraft-darstellen`: „wieder die Feder“ nennt die Seite; „Kästchen“ als Abstand der Striche erklärt (die Zeichnung hat
+  Striche, kein Raster); Kraftmesser zum Ausprobieren: erst ablesen, dann mit dem Regler vergleichen.
+- `gewichtskraft-berechnen`: Die Rückmeldung „Das ist die Masse der Kiste“ widersprach der Seite bei der Federwaage;
+  jetzt neutral.
+- 360 px (Skript über alle Seiten, 379 Funde): kleine Auswahl-Diagramme (`diagramm-zuordnen`, 294) mit mehr Rand und
+  weniger Zahlen an den Achsen; Einheit „m“ an der Lichtschranken-Bahn (60); Angaben der Wurfbühne rechts oben statt
+  über der Höhenskala (`fallzeit-bestimmen`, `landepunkt-vorhersagen`, 18).
+
+**Rest mit Begründung (Kapitel von B und D):**
+
+| Aufgaben | Warum sie bleiben |
+|---|---|
+| `bewegungsdiagramme` (`weg-ablesen`, `tempo-ablesen`, `diagramm-zuordnen`, `diagramm-geschichte`, `schnittpunkt`, `lena-waagerecht`) | Der Baustein ist „Bewegungsdiagramme darstellen und ablesen“. Wer Graphen aus der Mathematik lesen kann, hat ihn. Die Aufgaben verlangen jetzt die Strecke zwischen zwei Zeiten (nicht bis zur späteren) und das Tempo eines Abschnitts mitten in der Fahrt; die naiven Löser (Ort statt Strecke, s : t vom Ursprung) liegen je ≥ 70 % falsch. |
+| `kraft-darstellen` (`pfeil-zeichnen`, `kraft-aus-pfeil`, `kraftmesser-ablesen`, `nullpunkt`, `angriffspunkt`) | Maßstab ist Dreisatz, Ablesen ist der Baustein. Die Fallen (Kästchen = Newton, Nullpunkt, Angriffspunkt an der Hand) fangen Kinder der Stufe, nicht einen Erwachsenen. |
+| `kraefte-zusammensetzen` (`gesamtkraft-ablesen`, `fehlende-kraft`, `vierte-kraft`, `gesamtkraft-im-winkel`, `moegliche-gesamtkraft`) | Pfeile tragen keine Zahl mehr, Beträge nur über Länge und Maßstab, mehrere Kräfte je Seite; ein Laie mit Tauziehen-Logik und Pythagoras löst sie dennoch. Härter ginge es nur mit schrägen Kräften ohne rechten Winkel (Parallelogramm zeichnen statt rechnen); das braucht einen Umbau von `Kraefteplan` und ist für eine spätere Runde vorgemerkt. |
+| `v-aus-km-und-min`, `weg-aus-v-und-t` 1, `ortsfaktor-bestimmen`, `tempo-oder-aenderung` | Je ein Teil der Fälle ist ohne Umrechnung; sie bleiben als Einstieg in der Mischung, sonst hieße die Faustregel „immer umrechnen“. |
+
+**Offen (für eine spätere Runde):** Bühnen-Beschriftung „Zug 8 N“ nahe an Zeitmarken (`klotz-ausprobieren`,
+`zug-ausprobieren`, 6 Funde); bei „Antrieb“ 1, 2, 4 N liegen die Punkte der Beschleunigungs-Bühne gleich (nur die Zahlen
+ändern sich); Kraftmesser auf `gewichtskraft-berechnen` ohne Skala.

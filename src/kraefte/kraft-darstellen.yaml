@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du eine Kraft als Pfeil nach Maßstab zeichnen und mit einem Kraftmesser messen. Du weißt schon: Eine Kraft kann eine Feder dehnen, und die Dehnung wächst mit der Kraft.
 
-          Die Zeichnung zeigt wieder die Feder mit dem Kraftpfeil F. Neu sind die Kästchen hinter dem Pfeil und oben links der **Maßstab**: Sein Balken ist ein Kästchen lang und gilt für 2 N. Der Regler „Kraft“ stellt die Kraft ein. Stelle verschiedene Kräfte ein. Wie oft passt der Balken in den Pfeil? Vergleiche das mit der Zahl der Newton.
+          Die Zeichnung zeigt die Feder von der Seite „Wirkungen von Kräften“, jetzt mit dem Kraftpfeil F. Neu sind die Striche entlang des Pfeils, sie stehen ein **Kästchen** weit auseinander wie auf Kästchenpapier, und oben links der **Maßstab**: Sein Balken ist ein Kästchen lang und gilt für 2 N. Der Regler „Kraft“ stellt die Kraft ein. Stelle verschiedene Kräfte ein. Wie oft passt der Balken in den Pfeil? Vergleiche das mit der Zahl der Newton.
       - type: vue-component
         id: pfeil-ausprobieren
         component: Kraefteplan
@@ -26,7 +26,7 @@ blocks:
           Eine Feder ist links an einer Wand befestigt. Die Kraft F zieht sie nach rechts. Ein Kästchen im Maßstab sind 2 N. Eine Kraft von 6 N ist ein Pfeil von 3 Kästchen, 4 N sind 2 Kästchen, 10 N sind 5 Kästchen.
       - type: text
         text: |
-          Die zweite Zeichnung zeigt einen **Kraftmesser**. Das ist eine Feder mit einer Skala in N. Je größer die Kraft, desto weiter dehnt sich die Feder und desto weiter wandert der Zeiger. Der Regler „Kraft“ stellt die Kraft ein. Schau, wie viel N ein Strich zwischen zwei Zahlen ist.
+          Die zweite Zeichnung zeigt einen **Kraftmesser**. Das ist eine Feder mit einer Skala in N. Je größer die Kraft, desto weiter dehnt sich die Feder und desto weiter wandert der Zeiger. Der Regler „Kraft“ stellt die Kraft ein. Lies zuerst am Zeiger ab und vergleiche dann mit dem Wert am Regler. Schau, wie viel N ein Strich zwischen zwei Zahlen ist.
       - type: vue-component
         id: kraftmesser-ausprobieren
         component: Messgeraet
