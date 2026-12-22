@@ -82,7 +82,7 @@ blocks:
           Bei mehr als 10 N Zug wird der Klotz schneller.
       - type: text
         text: |
-          Auch am Seil der Seite „Kräfte zusammensetzen“ siehst du es. Stelle zwei gleiche Kräfte ein: Die Gesamtkraft an der Seilmitte ist 0 N, die Kräfte heben sich auf. Mache dann eine Kraft größer: Die Gesamtkraft ist nicht mehr 0 N, und die Geschwindigkeit der Seilmitte würde sich ändern.
+          Auch am Seil der Seite „Kräfte zusammensetzen“ siehst du es. Die Regler „Kraft von A“ und „Kraft von B“ stellen die Kräfte der Mannschaften ein. Stelle zwei gleiche Kräfte ein: Die Gesamtkraft an der Seilmitte ist 0 N, die Kräfte heben sich auf. Mache dann eine Kraft größer: Die Gesamtkraft ist nicht mehr 0 N, und die Geschwindigkeit der Seilmitte würde sich ändern.
       - type: vue-component
         id: tauziehen-gleichgewicht
         component: Kraefteplan
@@ -169,11 +169,11 @@ blocks:
         text: Die Geschwindigkeit bleibt in diesen Fällen gleich. Ordne den Grund zu.
         pairs:
           - left: Ein Fallschirmspringer sinkt mit gleichbleibendem Tempo.
-            right: Gewichtskraft und Luftwiderstand heben sich auf.
+            right: Luftwiderstand gleicht aus.
           - left: Ein Puck gleitet auf sehr glattem Eis.
-            right: In Bewegungsrichtung wirkt (fast) keine Kraft.
+            right: Es wirkt fast keine Kraft.
           - left: Ein Wagen ruht, zwei Kinder ziehen gleich stark von beiden Seiten.
-            right: Die beiden Zugkräfte ergeben die Gesamtkraft 0 N.
+            right: Zugkräfte heben sich auf.
         distractors:
-          - Eine Kraft in Bewegungsrichtung hält die Bewegung am Laufen.
+          - Eine Kraft hält es in Gang.
         explanation: Bleibt die Geschwindigkeit gleich, ist die Gesamtkraft 0 N. Dazu braucht es keine Kraft in Bewegungsrichtung.

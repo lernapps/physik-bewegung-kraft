@@ -5,12 +5,12 @@
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { REIBUNGSZAHL, ablauf, lesen, szene as rechenSzene, zahl, zeigeBei } from "./Mechanik.ts";
 import { TAUZIEH_DAUER, laenge, pfeilPfad, startUhr, weg } from "./Kraefte.ts";
-import { check, describe, generate, reibungskraft } from "./KraefteAufgabe.ts";
+import { angaben, check, generate, reibungskraft } from "./KraefteAufgabe.ts";
 import type { Answer } from "./KraefteAufgabe.ts";
 
 const props = defineProps<{
   /** Die Art der Aufgabe. */
-  art: "pfeil" | "ergebnis" | "gleichgewicht" | "gegenkraft" | "angriff" | "reibung" | "parallelogramm";
+  art: "pfeil" | "ergebnis" | "gleichgewicht" | "gegenkraft" | "reibung" | "parallelogramm";
   /** Die Frage über der Zeichnung. */
   frage: string;
   /** Die Nummer der Aufgabe, die der Explainer gibt. */
@@ -23,7 +23,7 @@ const emit = defineEmits<{ answer: [Answer | undefined] }>();
 const uid = useId();
 const task = computed(() => generate(props.seed, props));
 const s = computed(() => task.value.szene);
-const beschreibung = computed(() => describe(task.value, props, "de").task);
+const beschreibung = computed(() => angaben(task.value));
 const L = (kraft: number) => laenge(kraft, s.value.massstab, s.value.einheit);
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -31,7 +31,6 @@ const L = (kraft: number) => laenge(kraft, s.value.massstab, s.value.einheit);
 
 const text = ref("");
 const richtung = ref<"rechts" | "links" | undefined>(undefined);
-const wahl = ref<string | undefined>(undefined);
 
 const zahlWert = computed(() => {
   if (text.value.trim() === "") return undefined;
@@ -46,8 +45,7 @@ function senden(): void {
   const art = task.value.eingabe;
   let a: Answer | undefined;
   const n = zahlWert.value;
-  if (art === "wahl") a = wahl.value;
-  else if (n === undefined) a = undefined;
+  if (n === undefined) a = undefined;
   else if (art === "betrag") {
     const betrag = Math.abs(n);
     a = betrag === 0 ? 0 : richtung.value === undefined ? undefined : richtung.value === "rechts" ? betrag : -betrag;
@@ -63,10 +61,6 @@ function schritt(d: number): void {
   const n = zahlWert.value;
   if (n === undefined && d < 0) return;
   text.value = zahl(Math.max(0, (n ?? 0) + d), 1);
-  senden();
-}
-function waehle(w: string): void {
-  wahl.value = w;
   senden();
 }
 function richte(r: "rechts" | "links"): void {
@@ -117,7 +111,6 @@ watch(
     zuruecksetzen();
     text.value = "";
     richtung.value = undefined;
-    wahl.value = undefined;
     letzte.value = undefined;
     emit("answer", undefined);
   },
@@ -131,13 +124,26 @@ onBeforeUnmount(stoppen);
 // Zeichnung
 
 const W = 320;
-const KIND = { pfeil: 150, ergebnis: 150, gleichgewicht: 150, gegenkraft: 156, angriff: 156, reibung: 204 };
+const KIND = { pfeil: 150, ergebnis: 150, gleichgewicht: 118, gegenkraft: 180, reibung: 128 };
+
+// Maßstab: ein Balken über `balken` Kästchen, daneben sein Wert in N
+const massstabBalken = computed(() => {
+  const u = s.value.einheit;
+  const b = s.value.balken;
+  const x = 70;
+  const teile = Array.from({ length: b - 1 }, (_, i) => `M${x + (i + 1) * u} 7 v6`).join(" ");
+  return {
+    d: `M${x} 4 v12 M${x} 10 h${b * u} M${x + b * u} 4 v12 ${teile}`,
+    tx: x + b * u + 6,
+    wert: s.value.massstab * b,
+  };
+});
 
 // pfeil: die eingestellte Länge in Kästchen, höchstens 9
 const eingestellt = computed(() => Math.min(Math.max(zahlWert.value ?? 0, 0), 9));
 const kaestchen = Array.from({ length: 10 }, (_, i) => i);
 
-// ergebnis, gleichgewicht: Körper mit Pfeilen links und rechts
+// ergebnis, gleichgewicht: Körper mit Pfeilen links und rechts, Raster aus Kästchen, keine Zahlen an den Pfeilen
 const netto = computed(() => (props.art === "ergebnis" ? (task.value.richtig as number) : 0));
 const verschiebung = computed(() => {
   if (props.art !== "ergebnis") return 0;
@@ -156,29 +162,38 @@ const pfeile = computed(() => {
     const zeigt = p.bekannt || loest.value;
     return {
       rechts: nachRechts,
-      y: 52 + 16 * reihe,
+      y: 40 + 18 * reihe,
       px: zeigt ? L(Math.abs(p.w)) : 26,
-      gestrichelt: !zeigt,
-      text: zeigt ? `${zahl(Math.abs(p.w))} N` : "?",
+      gestrichelt: !p.bekannt,
+      frage: !zeigt,
     };
   });
 });
+const rasterLinie = Array.from({ length: 7 }, (_, i) => i);
 
-// gegenkraft, angriff: zwei Körper, die sich bei x = 160 berühren
+// gegenkraft: A und B berühren sich bei x = 160; A ist eine ganze Zahl Kästchen breit, damit das Raster an seiner Kante beginnt
 const groesse = (m: number) => ({ w: 28 + 14 * Math.sqrt(m), h: 20 + 6 * Math.sqrt(m) });
+const CX = 176;
 const paar = computed(() => {
+  const u = s.value.einheit;
   const a = groesse(s.value.masseA);
   const b = groesse(s.value.masseB);
-  return { a, b, y: 114 - Math.min(a.h, b.h) / 2, nachRechts: s.value.drueckt === "A" };
+  const aw = Math.ceil(a.w / u) * u;
+  return { a: { w: aw, h: a.h }, b, links: CX - aw };
+});
+const paarRaster = computed(() => {
+  const u = s.value.einheit;
+  return Array.from({ length: Math.floor(320 / u) + 1 }, (_, i) => CX - Math.floor(CX / u) * u + i * u).filter(
+    (x) => x >= 6 && x <= 314,
+  );
 });
 
-// reibung: der Klotz gleitet, 24 Pixel je m; darunter die vier Pfeile zur Wahl
+// reibung: der Klotz gleitet, 16 Pixel je m
 const klotz = computed(() => {
   const x = loest.value ? zeigeBei(reib.value.ab, ms.value).lage.x : 0;
-  return { x: 70 + x * 24 };
+  return { x: 150 + x * 16 };
 });
 const eigene = computed(() => reibungskraft(s.value.masse, s.value.boden));
-const gitterX = Array.from({ length: 17 }, (_, i) => i - 8);
 const bodenMarken = Array.from({ length: 30 }, (_, i) => 8 + i * 10);
 
 // parallelogramm: ein Rechteck aus Kästchen, die Kräfte an der Ecke (ox, oy)
@@ -215,12 +230,11 @@ const eingabeName = computed(
   () =>
     ({
       gleichgewicht: "Betrag der fehlenden Kraft in N",
-      gegenkraft: "Betrag der Gegenkraft in N",
+      gegenkraft: "Betrag der Kraft von B auf A in N",
       parallelogramm: "Betrag der Gesamtkraft in N",
       ergebnis: "Betrag der Gesamtkraft in N",
       pfeil: "Länge des Pfeils in Kästchen",
-      angriff: "",
-      reibung: "",
+      reibung: "Länge des Reibungspfeils in Kästchen",
     })[props.art],
 );
 </script>
@@ -228,19 +242,19 @@ const eingabeName = computed(
 <template>
   <div class="kraefte-aufgabe">
     <p>{{ frage }}</p>
-    <svg :viewBox="`0 0 ${W} ${hoehe}`" role="img" :aria-label="beschreibung">
-      <!-- Maßstab -->
+    <svg :viewBox="`0 0 ${W} ${hoehe}`" aria-hidden="true">
+      <!-- Maßstab: ein Balken über ein oder mehr Kästchen -->
       <g>
-        <text x="8" y="11" class="klein">Ein Kästchen</text>
-        <path :d="`M82 4 v12 M82 10 h${s.einheit} M${82 + s.einheit} 4 v12`" class="linie" />
-        <text :x="82 + s.einheit + 6" y="11" class="klein">= {{ zahl(s.massstab) }} N</text>
+        <text x="8" y="14" class="klein">Maßstab</text>
+        <path :d="massstabBalken.d" class="linie" />
+        <text :x="massstabBalken.tx" y="14" class="klein">= {{ zahl(massstabBalken.wert, 2) }} N</text>
       </g>
 
       <!-- pfeil: Kraft und Maßstab, der Pfeil wird eingestellt -->
       <g v-if="art === 'pfeil'">
         <rect x="8" y="50" width="46" height="36" class="koerper" />
         <text x="31" y="72" text-anchor="middle" class="klein">Körper</text>
-        <text x="8" y="42" class="klein">Kraft F = {{ zahl(s.kraft) }} N</text>
+        <text x="8" y="40" class="klein">Kraft F = {{ zahl(s.kraft, 2) }} N</text>
         <g v-for="i in kaestchen" :key="i">
           <line :x1="54 + i * s.einheit" y1="56" :x2="54 + i * s.einheit" y2="106" class="raster" />
           <text :x="54 + i * s.einheit" y="120" text-anchor="middle" class="klein">{{ i }}</text>
@@ -255,124 +269,106 @@ const eingabeName = computed(
         </g>
       </g>
 
-      <!-- ergebnis, gleichgewicht: ein Körper mit Kräften in einer Linie -->
+      <!-- ergebnis, gleichgewicht: ein Körper mit Kräften in einer Linie, ohne Zahlen an den Pfeilen -->
       <g v-else-if="art === 'ergebnis' || art === 'gleichgewicht'">
+        <g>
+          <line
+            v-for="k in rasterLinie"
+            :key="'r' + k"
+            :x1="mitte + 20 + k * s.einheit"
+            y1="28"
+            :x2="mitte + 20 + k * s.einheit"
+            y2="96"
+            class="raster"
+          />
+          <line
+            v-for="k in rasterLinie"
+            :key="'l' + k"
+            :x1="mitte - 20 - k * s.einheit"
+            y1="28"
+            :x2="mitte - 20 - k * s.einheit"
+            y2="96"
+            class="raster"
+          />
+        </g>
         <line x1="8" y1="96" x2="312" y2="96" class="boden" />
         <g v-if="art === 'ergebnis'">
           <path d="M160 98 l-5 8 h10 z" class="koerper" />
           <text x="160" y="118" text-anchor="middle" class="klein">Start</text>
         </g>
-        <rect :x="mitte - 20" y="40" width="40" height="56" class="koerper" />
-        <text :x="mitte" y="72" text-anchor="middle" class="klein">
-          {{ art === "ergebnis" ? zahl(s.masse, 0) + " kg" : "ruht" }}
-        </text>
+        <rect :x="mitte - 20" y="28" width="40" height="68" class="koerper" />
+        <text v-if="art === 'gleichgewicht'" :x="mitte" y="104" text-anchor="middle" class="klein">ruht</text>
         <g v-for="(p, i) in pfeile" :key="i">
           <path
             :d="pfeilPfad(mitte + (p.rechts ? 20 : -20), p.y, (p.rechts ? 1 : -1) * p.px, 0)"
             class="pfeil"
             :class="{ gestrichelt: p.gestrichelt }"
           />
-          <text :x="mitte + (p.rechts ? 22 : -22)" :y="p.y - 3" :text-anchor="p.rechts ? 'start' : 'end'" class="klein">
-            {{ p.text }}
+          <text
+            v-if="p.frage"
+            :x="mitte + (p.rechts ? 20 + p.px + 6 : -20 - p.px - 6)"
+            :y="p.y + 4"
+            :text-anchor="p.rechts ? 'start' : 'end'"
+            class="beschriftung"
+          >
+            ?
           </text>
         </g>
         <g v-if="loest && art === 'ergebnis' && netto !== 0">
           <path :d="pfeilPfad(mitte, 128, L(netto), 0)" class="pfeil gestrichelt" />
-          <text :x="mitte" y="145" text-anchor="middle" class="klein">
-            Gesamtkraft {{ zahl(Math.abs(netto)) }} N {{ netto > 0 ? "→" : "←" }}
+          <text :x="mitte" y="145" text-anchor="middle" class="klein halo">
+            Gesamtkraft {{ zahl(Math.abs(netto), 2) }} N {{ netto > 0 ? "→" : "←" }}
           </text>
         </g>
-        <text v-else-if="loest && art === 'ergebnis'" :x="mitte" y="134" text-anchor="middle" class="klein">
+        <text v-else-if="loest && art === 'ergebnis'" :x="mitte" y="138" text-anchor="middle" class="klein">
           Gesamtkraft 0 N
         </text>
       </g>
 
-      <!-- gegenkraft, angriff: zwei Körper berühren sich -->
-      <g v-else-if="art === 'gegenkraft' || art === 'angriff'">
-        <line x1="8" y1="118" x2="312" y2="118" class="linie" />
-        <rect :x="160 - paar.a.w" :y="114 - paar.a.h" :width="paar.a.w" :height="paar.a.h" class="koerper" />
-        <rect :x="160" :y="114 - paar.b.h" :width="paar.b.w" :height="paar.b.h" class="koerper muster" />
-        <circle :cx="160 - paar.a.w + 8" cy="114" r="4" class="koerper" />
-        <circle cx="152" cy="114" r="4" class="koerper" />
-        <circle cx="168" cy="114" r="4" class="koerper" />
-        <circle :cx="160 + paar.b.w - 8" cy="114" r="4" class="koerper" />
-        <text x="158" y="134" text-anchor="end" class="klein">A: {{ zahl(s.masseA) }} kg</text>
-        <text x="162" y="134" text-anchor="start" class="klein">B: {{ zahl(s.masseB) }} kg</text>
-        <!-- die gegebene Kraft: sie greift an dem gedrückten Körper an -->
-        <path :d="pfeilPfad(160, paar.y, (paar.nachRechts ? 1 : -1) * L(s.kraft), 0)" class="pfeil" />
-        <circle cx="160" :cy="paar.y" r="3" class="punkt" />
-        <text :x="paar.nachRechts ? 164 : 156" y="38" :text-anchor="paar.nachRechts ? 'start' : 'end'" class="klein">
-          Kraft auf {{ paar.nachRechts ? "B" : "A" }}
-        </text>
-        <text :x="paar.nachRechts ? 164 : 156" y="51" :text-anchor="paar.nachRechts ? 'start' : 'end'" class="klein">
-          von {{ paar.nachRechts ? "A" : "B" }}: {{ zahl(s.kraft) }} N
-        </text>
-        <!-- die Gegenkraft: erst nach „Prüfen“ ganz gezeichnet -->
-        <g v-if="art === 'gegenkraft'">
-          <path
-            :d="pfeilPfad(160, paar.y, (paar.nachRechts ? -1 : 1) * (loest ? L(s.kraft) : 24), 0)"
-            class="pfeil gestrichelt"
-          />
-          <text :x="paar.nachRechts ? 156 : 164" y="38" :text-anchor="paar.nachRechts ? 'end' : 'start'" class="klein">
-            Gegenkraft auf {{ paar.nachRechts ? "A" : "B" }}
-          </text>
-          <text :x="paar.nachRechts ? 156 : 164" y="51" :text-anchor="paar.nachRechts ? 'end' : 'start'" class="klein">
-            von {{ paar.nachRechts ? "B" : "A" }}: {{ loest ? zahl(s.kraft) + " N" : "? N" }}
-          </text>
-        </g>
-        <g v-else-if="loest">
-          <path :d="pfeilPfad(160, paar.y, (paar.nachRechts ? -1 : 1) * L(s.kraft), 0)" class="pfeil gestrichelt" />
-          <text :x="paar.nachRechts ? 156 : 164" y="38" :text-anchor="paar.nachRechts ? 'end' : 'start'" class="klein">
-            Gegenkraft auf {{ paar.nachRechts ? "A" : "B" }}
-          </text>
-        </g>
-        <text v-else x="160" y="150" text-anchor="middle" class="klein muted">
-          Die Gegenkraft ist nicht eingezeichnet.
-        </text>
+      <!-- gegenkraft: eine Hand schiebt A, A schiebt B; die Pfeile liegen über den Körpern auf einem Raster -->
+      <g v-else-if="art === 'gegenkraft'">
+        <line v-for="x in paarRaster" :key="'g' + x" :x1="x" y1="40" :x2="x" y2="84" class="raster" />
+        <line x1="8" y1="154" x2="312" y2="154" class="linie" />
+        <rect :x="paar.links" :y="150 - paar.a.h" :width="paar.a.w" :height="paar.a.h" class="koerper" />
+        <rect :x="CX" :y="150 - paar.b.h" :width="paar.b.w" :height="paar.b.h" class="koerper muster" />
+        <circle :cx="paar.links + 8" cy="150" r="4" class="koerper" />
+        <circle :cx="CX - 8" cy="150" r="4" class="koerper" />
+        <circle :cx="CX + 8" cy="150" r="4" class="koerper" />
+        <circle :cx="CX + paar.b.w - 8" cy="150" r="4" class="koerper" />
+        <text :x="CX - 4" y="172" text-anchor="end" class="klein">A: {{ zahl(s.masseA) }} kg</text>
+        <text :x="CX + 4" y="172" text-anchor="start" class="klein">B: {{ zahl(s.masseB) }} kg</text>
+        <!-- Angriffspunkte: linke Kante von A, Berührstelle von A und B -->
+        <line :x1="paar.links" y1="50" :x2="paar.links" :y2="150 - paar.a.h" class="linie duenn punktiert" />
+        <line :x1="CX" y1="74" :x2="CX" :y2="150 - Math.min(paar.a.h, paar.b.h)" class="linie duenn punktiert" />
+        <path :d="pfeilPfad(paar.links, 50, L(s.hand), 0)" class="pfeil" />
+        <text :x="paar.links" y="34" class="klein">Hand auf A</text>
+        <path :d="pfeilPfad(CX, 74, L(s.kraft), 0)" class="pfeil" />
+        <text :x="CX + 4" y="102" class="klein">A auf B</text>
+        <path :d="pfeilPfad(CX, 74, -(loest ? L(s.kraft) : 24), 0)" class="pfeil gestrichelt" />
+        <text :x="CX - 4" y="102" text-anchor="end" class="klein">B auf A{{ loest ? "" : ": ?" }}</text>
       </g>
 
-      <!-- reibung: ein gleitender Klotz und vier Pfeile zur Wahl -->
+      <!-- reibung: ein gleitender Klotz; der Reibungspfeil erscheint nach der richtigen Antwort -->
       <g v-else-if="art === 'reibung'">
-        <text x="312" y="11" text-anchor="end" class="klein">Boden: {{ task.daten["boden"] }}</text>
-        <text x="312" y="24" text-anchor="end" class="klein">Klotz: {{ zahl(s.masse) }} kg</text>
-        <line x1="8" y1="60" x2="312" y2="60" class="boden" />
+        <text x="8" y="34" class="klein">Boden: {{ task.daten["boden"] }}. Klotz: {{ zahl(s.masse) }} kg.</text>
+        <line x1="8" y1="90" x2="312" y2="90" class="boden" />
         <g v-if="s.boden === 'holz'">
-          <path v-for="x in bodenMarken" :key="x" :d="`M${x} 61 l4 6`" class="linie duenn" />
+          <path v-for="x in bodenMarken" :key="x" :d="`M${x} 91 l4 6`" class="linie duenn" />
         </g>
         <g v-else-if="s.boden === 'gummi'">
-          <circle v-for="x in bodenMarken" :key="x" :cx="x" cy="65" r="2" class="punkt" />
+          <circle v-for="x in bodenMarken" :key="x" :cx="x" cy="95" r="2" class="punkt" />
         </g>
-        <line v-else x1="8" y1="65" x2="312" y2="65" class="linie duenn punktiert" />
-        <rect :x="klotz.x - 14" y="38" width="28" height="22" class="koerper" />
-        <path :d="pfeilPfad(klotz.x + 18, 49, 34, 0, 5)" class="bewegung" />
-        <text :x="klotz.x + 20" y="35" class="klein muted">gleitet</text>
+        <line v-else x1="8" y1="95" x2="312" y2="95" class="linie duenn punktiert" />
+        <rect :x="klotz.x - 14" y="68" width="28" height="22" class="koerper" />
+        <path :d="pfeilPfad(klotz.x + 18, 79, 34, 0, 5)" class="bewegung" />
+        <text :x="klotz.x + 20" y="64" class="klein muted">gleitet</text>
         <g v-if="loest">
-          <path :d="pfeilPfad(klotz.x, 63, -L(eigene), 0)" class="pfeil gestrichelt" />
-        </g>
-        <!-- die Wahl: eine Zeile je Pfeil, mit Kästchen-Raster -->
-        <g>
-          <line
-            v-for="k in gitterX"
-            :key="'g' + k"
-            :x1="160 + k * s.einheit"
-            y1="80"
-            :x2="160 + k * s.einheit"
-            y2="194"
-            class="raster"
-          />
-          <g v-for="(k, i) in s.kandidaten" :key="k.id">
-            <text x="12" :y="98 + i * 28 + 4" class="beschriftung">{{ k.id }}</text>
-            <rect x="148" :y="98 + i * 28 - 7" width="24" height="14" class="koerper" />
-            <path :d="pfeilPfad(160, 98 + i * 28, k.richtung * L(k.kraft), 0)" class="pfeil" />
-            <circle cx="160" :cy="98 + i * 28" r="2.5" class="punkt" />
-            <text v-if="loest && k.art === 'richtig'" x="312" :y="98 + i * 28 + 4" text-anchor="end" class="klein halo">
-              Reibung
-            </text>
-          </g>
+          <path :d="pfeilPfad(klotz.x, 112, -L(eigene), 0)" class="pfeil gestrichelt" />
+          <text :x="klotz.x + 6" y="116" class="klein halo">Reibung</text>
         </g>
       </g>
 
-      <!-- parallelogramm: zwei Kräfte auf einem Raster -->
+      <!-- parallelogramm: zwei Kräfte auf einem Raster, ohne Zahlen an den Pfeilen -->
       <g v-else>
         <line
           v-for="x in para.vx"
@@ -411,11 +407,11 @@ const eingabeName = computed(
         <circle :cx="para.ox" :cy="para.oy" r="3" class="punkt" />
         <text
           :x="para.ox + para.dx / 2"
-          :y="s.hoch > 0 ? para.oy + 14 : para.oy - 6"
+          :y="s.hoch > 0 ? para.oy + 16 : para.oy - 6"
           text-anchor="middle"
           class="klein"
         >
-          {{ zahl(Math.abs(s.rechts)) }} N
+          F1
         </text>
         <text
           :x="para.ox + (s.rechts > 0 ? -6 : 6)"
@@ -423,25 +419,13 @@ const eingabeName = computed(
           :text-anchor="s.rechts > 0 ? 'end' : 'start'"
           class="klein"
         >
-          {{ zahl(Math.abs(s.hoch)) }} N
+          F2
         </text>
       </g>
     </svg>
+    <p class="nur-vorlesen">{{ beschreibung }}</p>
 
-    <fieldset v-if="task.eingabe === 'wahl'" class="wahl">
-      <legend>
-        {{
-          art === "reibung"
-            ? "Welcher Pfeil ist die Reibungskraft auf den Klotz?"
-            : "An welchem Körper greift die Gegenkraft an?"
-        }}
-      </legend>
-      <label v-for="o in task.optionen" :key="o.wert">
-        <input type="radio" :name="'wahl' + uid" :checked="wahl === o.wert" @change="waehle(o.wert)" />
-        <span>{{ o.text }}</span>
-      </label>
-    </fieldset>
-    <div v-else-if="task.eingabe === 'laenge'" class="zeile schritte">
+    <div v-if="task.eingabe === 'laenge'" class="zeile schritte">
       <button type="button" aria-label="Pfeil kürzer" @click="schritt(-0.5)">−</button>
       <label>
         <span>{{ eingabeName }}</span>
@@ -599,6 +583,16 @@ svg {
   background: var(--page-accent);
   color: var(--page-on-accent);
   font-size: 1.25rem;
+}
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .richtung {
   padding-block: 0.25rem;

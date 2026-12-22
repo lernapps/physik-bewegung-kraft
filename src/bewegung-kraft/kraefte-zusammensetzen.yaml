@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du Kräfte auf einen Körper zu einer Gesamtkraft zusammensetzen und erkennen, wann Kräftegleichgewicht herrscht.
           Du weißt schon: Ein Kraftpfeil zeigt mit der Länge den Betrag in N und mit der Spitze die Richtung.
 
-          Das Seil ist ein Modell für zwei Kräfte an einem Körper: Wir betrachten nur die Seilmitte, an der zwei Mannschaften ziehen. Die Pfeile dort zeigen die Kraft von A nach links und die von B nach rechts. Die Regler „Kraft von A“ und „Kraft von B“ stellen beide ein, der Maßstab unten zeigt die Länge von 100 N. Unter dem Bild steht die Gesamtkraft. Das Lineal unter dem Seil misst den Weg der Seilmitte ab „Start“ (erst in der Übung nötig).
+          Das Seil ist ein Modell für zwei Kräfte an einem Körper: Wir betrachten nur die Seilmitte, an der zwei Mannschaften ziehen. Die Pfeile dort zeigen die Kraft von A nach links und die von B nach rechts. Die Regler „Kraft von A“ und „Kraft von B“ stellen beide ein. Oben links steht der Maßstab: Sein Balken ist so lang wie ein Pfeil von 100 N. Der gestrichelte Pfeil darüber und die Zeile unter dem Bild zeigen die Gesamtkraft.
           Stelle erst verschiedene, dann gleiche Kräfte ein.
       - type: vue-component
         id: tauziehen-ausprobieren
@@ -23,7 +23,7 @@ blocks:
           kraftA: 200
           kraftB: 350
           stellbar: [kraftA, kraftB]
-          zeigen: [werte, ergebnis]
+          zeigen: [werte, ergebnis, massstab]
         nojs: |
           Mannschaft A zieht mit 200 N nach links, Mannschaft B mit 350 N nach rechts. Die Gesamtkraft an der Seilmitte ist 150 N nach rechts.
           Bei zwei gleichen Kräften ist die Gesamtkraft 0 N, es gibt keine Richtung.
@@ -46,12 +46,18 @@ blocks:
         text: |
           Beispiel: A zieht mit 250 N nach links, B mit 300 N nach rechts. Auf die Seilmitte wirkt insgesamt eine Kraft von 300 N − 250 N = 50 N nach rechts, nicht von 300 N.
           Ist die Gesamtkraft 0 N, herrscht **Kräftegleichgewicht**: Die Kräfte heben ihre Wirkung auf, auch wenn jede groß ist.
+
+          Ziehen **mehrere Kräfte auf jeder Seite**, zählst du jede Seite für sich zusammen. Oft stehen an den Pfeilen keine Zahlen. Dann misst du jeden Pfeil in Kästchen und rechnest erst am Ende mit dem Maßstab in Newton um. Lies den Maßstab genau: Reicht sein Balken über 2 Kästchen und steht daneben 20 N, ist ein Kästchen nur 10 N.
+
+          Beispiel: Ein Kästchen sind 10 N. Nach links zeigen zwei Pfeile mit 2 und 1,5 Kästchen, nach rechts einer mit 5 Kästchen. Links sind es zusammen 3,5 Kästchen, rechts 5 Kästchen. Die Gesamtkraft ist 1,5 Kästchen nach rechts, also 15 N nach rechts. Es gewinnt also die Seite mit den einzelnen 5 Kästchen, obwohl links mehr Pfeile ziehen, und nicht mit ihren ganzen 50 N. Wer nur Kästchen zählt und „1,5 N“ schreibt, hat den Maßstab vergessen.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
-              Die Gesamtkraft ist bei Gegenkräften kleiner als die größere Einzelkraft. Beträge addierst du nur, wenn die Kräfte in dieselbe Richtung zeigen.
+              Die Gesamtkraft ist bei Gegenkräften kleiner als die größere Seite. Beträge addierst du nur, wenn die Kräfte in dieselbe Richtung zeigen.
+
+              Ruht ein Körper und fehlt eine Kraft, gleicht sie aus, was die übrigen Kräfte zusammen übrig lassen. Zeigt schon eine bekannte Kraft in ihre Richtung, muss sie nur noch den Rest ausgleichen.
   - type: section
     id: ausprobieren
     title: Kräfte im Winkel
@@ -59,7 +65,7 @@ blocks:
       - type: text
         text: |
           Oft zeigen zwei Kräfte nicht in eine Linie, etwa wenn zwei Kinder einen Schlitten schräg ziehen. Dann zeichnest du ein **Kräfteparallelogramm**: Beide Pfeile starten am Angriffspunkt, gestrichelte Linien ergänzen sie zum Parallelogramm. Seine Diagonale ab dem Angriffspunkt ist die Gesamtkraft.
-          Im Bild liegt ein Raster, ein Kästchen sind 10 N. Die Regler „Winkel“, „Kraft F1“ und „Kraft F2“ stellen den Winkel zwischen den Kräften und ihre Beträge ein. Unter dem Bild steht die Gesamtkraft F.
+          Im Bild liegt ein Raster, der Maßstab oben links zeigt: ein Kästchen sind 10 N. Die Regler „Winkel“, „Kraft F1“ und „Kraft F2“ stellen den Winkel zwischen den Kräften und ihre Beträge ein. Unter dem Bild steht die Gesamtkraft F.
           Stelle 0°, 90° und 180° ein und vergleiche F mit F1 und F2. Bei 90° ist das Parallelogramm ein Rechteck. Seine Diagonale misst du am Raster oder rechnest sie mit dem Satz des Pythagoras.
       - type: vue-component
         id: parallelogramm-ausprobieren
@@ -71,7 +77,7 @@ blocks:
           kraftB: 30
           winkel: 90
           stellbar: [winkel, kraftA, kraftB]
-          zeigen: [werte, ergebnis, raster]
+          zeigen: [werte, ergebnis, raster, massstab]
         nojs: |
           Zwei Kräfte, F1 = 20 N und F2 = 30 N, bilden einen Winkel von 90°. Das Parallelogramm ist ein Rechteck, seine Diagonale ist die Gesamtkraft: F = 36,1 N.
           Bei 0° ist F = 50 N (die Summe), bei 180° ist F = 10 N (die Differenz).
@@ -84,14 +90,15 @@ blocks:
         component: KraefteAufgabe
         props:
           art: ergebnis
-          frage: Mehrere Kräfte ziehen in einer Linie an einem Körper. Gib die Gesamtkraft nach Betrag und Richtung an. Nach „Prüfen“ läuft der Körper los.
+          frage: Mehrere Kräfte ziehen in einer Linie an einem Körper. Die Pfeile tragen keine Zahl. Gib die Gesamtkraft nach Betrag und Richtung an. Nach „Prüfen“ läuft der Körper los.
         examples:
           accepted:
-            - { answer: 20, seed: 1 }
-            - { answer: 40, seed: 2 }
+            - { answer: 2.5, seed: 1 }
+            - { answer: 10, seed: 2 }
           rejected:
-            - { answer: -20, seed: 1 }
-            - { answer: -40, seed: 2 }
+            - { answer: 0.5, seed: 1 }
+            - { answer: 60, seed: 2 }
+            - { answer: -10, seed: 2 }
       - type: single-choice
         id: moegliche-gesamtkraft
         text: Zwei Kräfte mit 30 N und 40 N greifen an einem Körper an. Der Winkel zwischen ihnen kann beliebig sein. Welche Aussage über die Gesamtkraft stimmt?
@@ -117,41 +124,50 @@ blocks:
           frage: Der Körper ruht. Eine Kraft ist nur gestrichelt gezeichnet, ihre Richtung ist bekannt. Wie groß ist sie?
         examples:
           accepted:
-            - { answer: 20, seed: 1 }
-            - { answer: 40, seed: 2 }
+            - { answer: 12.5, seed: 1 }
+            - { answer: 10, seed: 2 }
           rejected:
             - { answer: 0, seed: 1 }
             - { answer: 30, seed: 1 }
+            - { answer: 40, seed: 2 }
       - type: vue-component
         id: gesamtkraft-im-winkel
         component: KraefteAufgabe
         props:
           art: parallelogramm
-          frage: Zwei Kräfte greifen im rechten Winkel an einem Körper an. Wie groß ist die Gesamtkraft?
+          frage: Zwei Kräfte greifen im rechten Winkel an einem Körper an. Die Pfeile tragen keine Zahl. Wie groß ist die Gesamtkraft?
         examples:
           accepted:
             - { answer: 25, seed: 1 }
             - { answer: 130, seed: 2 }
           rejected:
             - { answer: 35, seed: 1 }
-            - { answer: 140, seed: 2 }
+            - { answer: 13, seed: 2 }
       - type: generated
         id: vierte-kraft
         given:
-          a: { int: [30, 80], step: 10 }
-          b: { int: [20, 70], step: 10 }
-          c: { int: [10, 60], step: 10 }
+          p: { pick: 1, from: { data: kraefte-seiten } }
+          a: { decimal: [1, 6], step: 0.5 }
+          b: { decimal: [1, 6], step: 0.5 }
+          c: { decimal: [1, 10], step: 0.5 }
+          M: { oneOf: [5, 10, 20, 25, 50] }
+          q: { oneOf: [1, -1] }
         where:
-          - "a + b - c >= 20"
-          - "a + b - c <= 120"
+          - "q * (a + b - c) >= 1.5"
+          - "q * (a + b - c) <= 5"
+          - "a != b"
+          - "c != 2 * (a + b)"
         task:
-          text: "Ein Wagen ruht auf ebenem Boden, Reibung lassen wir weg. Zwei Kinder ziehen ihn nach rechts, mit {{a}} N und mit {{b}} N. Ein drittes Kind zieht mit {{c}} N nach links. Mit welcher Kraft muss ein viertes Kind nach links ziehen, damit der Wagen weiter ruht?"
-        answer: { value: "a + b - c", compare: { number: { format: integer, unit: "N" } } }
+          text: "Ein Wagen ruht auf ebenem Boden, Reibung lassen wir weg. Im Kräfteplan sind ein Kästchen {{M}} N. Nach {{p.zwei}} ziehen zwei Kinder, ihre Pfeile sind {{a}} und {{b}} Kästchen lang. Nach {{p.eins}} zieht ein drittes Kind, sein Pfeil ist {{c}} Kästchen lang. Ein viertes Kind zieht so, dass der Wagen weiter ruht. Mit wie viel Newton zieht es?"
+        answer: { value: "q * (a + b - c) * M", compare: { number: { format: decimal, decimals: 1, unit: "N" } } }
         mistakes:
-          - value: "a + b + c"
-            message: Du hast alle Beträge addiert. Kräfte, die nach links zeigen, wirken gegen die Kräfte nach rechts.
-          - value: "a + b"
-            message: Du hast das dritte Kind vergessen. Es zieht schon nach links und gleicht einen Teil aus.
-        hint: Im Gleichgewicht ist die Summe der Kräfte nach links so groß wie die Summe der Kräfte nach rechts.
+          - value: "(a + b + c) * M"
+            message: Du hast alle Pfeile zusammengezählt. Kräfte in entgegengesetzte Richtungen ziehen sich voneinander ab.
+          - value: "q * (a + b - c)"
+            message: Das sind Kästchen, keine Newton. Rechne mit dem Maßstab um.
+          - value: "(a + b) * M"
+            message: Du hast nur die zwei Kinder auf einer Seite ausgeglichen. Das dritte Kind zieht dagegen und gleicht schon einen Teil aus.
+        hint: Zähle die Kästchen auf jeder Seite zusammen. Das vierte Kind gleicht den Unterschied aus.
         steps:
-          - '$F_4 = {{a}}\ \text{N} + {{b}}\ \text{N} - {{c}}\ \text{N} = {{answer}}\ \text{N}$'
+          - "Nach {{p.zwei}} zeigen {{a}} + {{b}} Kästchen, nach {{p.eins}} {{c}} Kästchen. Das vierte Kind zieht zur kürzeren Seite und gleicht den Unterschied aus."
+          - "Jedes Kästchen sind {{M}} N. Das vierte Kind zieht mit {{answer}} N."

@@ -35,6 +35,8 @@ blocks:
       - type: text
         text: |
           Du drückst mit der Hand gegen eine Wand. Die Kraft deiner Hand greift an der Wand an. Die Gegenkraft der Wand greift an deiner Hand an. Zwei Kinder A und B stehen sich auf Rollschuhen gegenüber. A schiebt B weg. B rollt weg, und A rollt in die andere Richtung. Die Gegenkraft von B hat A bewegt.
+
+          Oft wirken an einem Körper mehrere Kräfte. Eine Hand schiebt einen Wagen A, und A schiebt einen Wagen B vor sich her. An A greifen dann zwei Kräfte an: die Kraft der Hand und die Gegenkraft von B. Die Kraft der Hand ist größer, denn sie muss beide Wagen schneller machen. Zur Kraft von A auf B gehört nur die Kraft von B auf A. Die Kraft der Hand gehört zu einem anderen Paar: Ihre Gegenkraft wirkt von A auf die Hand.
       - type: note
         title: Merke
         blocks:
@@ -69,14 +71,15 @@ blocks:
         component: KraefteAufgabe
         props:
           art: gegenkraft
-          frage: Ein Körper drückt auf einen anderen. Wie groß ist die Gegenkraft? Alles Nötige steht in der Zeichnung.
+          frage: Eine Hand schiebt Wagen A, A schiebt Wagen B. Wie groß ist die Kraft von B auf A? Die Pfeile tragen keine Zahl, lies sie am Raster und am Maßstab ab.
         examples:
           accepted:
-            - { answer: 30, seed: 1 }
-            - { answer: 20, seed: 2 }
+            - { answer: 5, seed: 1 }
+            - { answer: 10, seed: 2 }
           rejected:
-            - { answer: 40, seed: 1 }
-            - { answer: 30, seed: 2 }
+            - { answer: 7.5, seed: 1 }
+            - { answer: 40, seed: 2 }
+            - { answer: 1, seed: 2 }
       - type: single-choice
         id: rollschuh-wand
         text: Du stehst auf Rollschuhen vor einer festen Wand und drückst mit den Händen gegen sie. Was passiert, und warum?
