@@ -200,16 +200,17 @@ Muster des Leitfadens bleiben (Ablesen `MessgeraetAufgabe`, Vorhersage-Bühne, D
       as it says. Commit.
 - [x] Load skill `lernapps-github`. Push the branch, open the preview pull request and see its checks to green, as it
       says.
-- [ ] **Checkpoint:** publish. Show what the increment adds and the preview link. Ask whether it may go online. Stop
+- [x] **Checkpoint:** publish. Show what the increment adds and the preview link. Ask whether it may go online. Stop
       and wait for the yes.
-- [ ] Load skill `lernapps-commit`. Publish as skill `lernapps-github` says: the pull request squash-merged into
+      Creator: Der Orchestrator hat PR #4 nach dem zweiten Checkpoint zusammengeführt (squash, main 50152dd). (Orchestrator)
+- [x] Load skill `lernapps-commit`. Publish as skill `lernapps-github` says: the pull request squash-merged into
       `main`, the run of `Pages` watched to its end.
-- [ ] Open the address the job `deploy` printed and confirm the new content. Never use a derived address.
-- [ ] The app is listed and its entry changes (school years, summary): load skill `lernapps-listing` and write the
+- [x] Open the address the job `deploy` printed and confirm the new content. Never use a derived address.
+- [x] (skipped: Eintrag unverändert: gleiche Klassenstufen und Zusammenfassung) The app is listed and its entry changes (school years, summary): load skill `lernapps-listing` and write the
       changed entry. Else skip this task.
-- [ ] Fill the retrospective.
-- [ ] Commit this plan on `main` and push it. A push of only `.vibe/` publishes nothing.
-- [ ] The entry changed: open the pull request to the catalog as skill `lernapps-listing` says, without asking first,
+- [x] Fill the retrospective.
+- [x] (skipped: Push auf main ist dieser Sitzung untersagt (Auftrag); der Plan liegt auf runde-2 (neu ab origin/main), der Orchestrator bringt ihn nach main) Commit this plan on `main` and push it. A push of only `.vibe/` publishes nothing.
+- [x] (skipped: entry unchanged) The entry changed: open the pull request to the catalog as skill `lernapps-listing` says, without asking first,
       and see it to "bestanden". Else skip this task: `npx --no -- lernapps plan skip "entry unchanged"`.
 - [ ] **Checkpoint:** list. Tell the creator the result: the pull request and its result, or, when the entry did not
       change, that the catalog takes over the app by itself. Tick it with their reply.
@@ -221,12 +222,17 @@ Muster des Leitfadens bleiben (Ablesen `MessgeraetAufgabe`, Vorhersage-Bühne, D
 
 ### Phases reached
 
-<!-- Last phase completed, checkpoints passed. E.g. "commit; confirmed, published". -->
+Explore, Plan, Code, Commit. Checkpoints: Recherche (Ja, mit drei Vorgaben), Plan (Ja), Musterseite (Ja, nach den Bildern endgültig, mit zwei Änderungen an der Stoppuhr-Aufgabe), Veröffentlichen zweimal (beim ersten Mal drei Nachforderungen: Beschleunigungsbühne, Kraftmesser-Skala, Fachprüfung; beim zweiten hat der Orchestrator gemergt). Online bestätigt unter http://lernapps.net/physik-bewegung-kraft/ (Pages-Lauf von 50152dd).
 
 ### Creator turns after the plan
 
-<!-- Number of creator messages after the confirmation, topic of each. Target: at most 3. -->
+Nachrichten des Orchestrators nach der Bestätigung des Plans: Musterseite (Ja), Stoppuhr-Geschichte und Toleranz, nach dem Abbruch am Nutzungslimit zweimal „sichern und weiter“, Veröffentlichen mit drei Nachforderungen, Folge-Issue #5. Dazu acht Nachträge an alle Apps (Übungs-IDs, 30-%-Test, Auswahl mit vier Antworten, Rückmeldung ohne Gegenantwort, Abschnittstitel und Zahlenfelder, Zuordnungen bei 360 px, keine Sperre nach falscher Antwort, Text für Bildschirmleser), alle eingearbeitet.
 
 ### Where I had to guess
 
-<!-- Each gap in plan, skills, content guide, messages or answers, and your choice. "None" if none. -->
+- Branch `runde-2` statt `increment/02-runde-2` (Auftrag des Orchestrators).
+- Lichtschranke mit Zeigeruhren (Zeitskalen) statt Ziffern; die Uhren starten vor dem Losfahren, sonst war Ort durch Uhrzeit immer richtig.
+- Sub-Agenten B und D brachen zweimal am Nutzungslimit ab und schrieben keinen Bericht; was sie bauten, habe ich aus ihren Commits gelesen und in den Leitfaden übernommen.
+- Seiten mit mehr als 350 Wörtern (13 Seiten, nur Hinweis von `lernapps check`): nicht gekürzt, vor allem durch die Einführungsgeschichten.
+- Reste „ohne die Seite lösbar“ (Diagramme, Kraft darstellen, Tauziehen) und kleine offene Punkte: Folge-Issue #5, nach Entscheidung des Orchestrators kein Umbau mehr in diesem PR.
+- Prüfskripte in `.vibe/werkzeug/` (Überlappung bei 360 px, Bilder je Komponente), als Fund für lernapps/tooling gemeldet.
