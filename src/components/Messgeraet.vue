@@ -397,7 +397,7 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
     </svg>
 
     <!-- Lichtschranke: oben die Uhren der beiden Schranken als Zeitskalen, unten die Bahn -->
-    <svg v-else :viewBox="`0 0 ${W} 262`" role="img" :aria-label="name">
+    <svg v-else :viewBox="`0 0 ${W} 268`" role="img" :aria-label="name">
       <g v-for="(u, i) in uhren" :key="'u' + i" :transform="`translate(0 ${i * 54})`">
         <text x="10" y="11" class="klein">Uhr {{ i + 1 }} (Schranke {{ i + 1 }}), Zeit in s</text>
         <line x1="22" y1="26" :x2="W - 22" y2="26" class="strich" />
@@ -413,7 +413,7 @@ const zeigeZeile = computed(() => props.zeigeWert === true && props.art !== "sto
           <line :x1="lpx(m.wert)" y1="118" :x2="lpx(m.wert)" :y2="m.grob ? 126 : 122" class="strich" />
           <text v-if="m.grob" :x="lpx(m.wert)" y="139" text-anchor="middle" class="klein">{{ m.wert }}</text>
         </g>
-        <text :x="W - 12" y="152" text-anchor="end" class="klein">m</text>
+        <text :x="W - 12" y="157" text-anchor="end" class="klein">m</text>
         <!-- Schranke 1 und 2: Mast mit Nummer und Strahl auf den Betrachter zu -->
         <g v-for="(x, i) in [licht.x1, licht.x2]" :key="i">
           <line :x1="lpx(x)" y1="70" :x2="lpx(x)" y2="118" class="strich dick" />

@@ -344,7 +344,7 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
           <text :x="X0 - 10" :y="py(h) + 4" text-anchor="end" class="klein">{{ zahl(h, 1) }}</text>
         </g>
       </g>
-      <text v-if="zg('angaben')" x="6" y="13" class="klein">{{ angaben }}</text>
+      <text v-if="zg('angaben')" :x="W - 6" y="13" text-anchor="end" class="klein">{{ angaben }}</text>
       <line v-if="zg('schatten')" :x1="12" :y1="14" :x2="12" :y2="Y0" class="strich punktiert" />
 
       <!-- Körper -->

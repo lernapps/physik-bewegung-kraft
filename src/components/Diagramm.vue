@@ -104,16 +104,19 @@ onMounted(() => {
 onBeforeUnmount(stoppen);
 
 // Achsen: Zeit gemeinsam, Weg und Geschwindigkeit je Diagramm
-const tS = computed(() => skala(dauer.value, 12));
-const sS = computed(() => skala(Math.max(gesamtWeg(ts.value), props.smax ?? 0), 8));
-const vS = computed(() => skala(Math.max(0, props.vmax ?? 0, ...ts.value.map((p) => Math.max(p.v0, tempoEnde(p)))), 8));
+const tS = computed(() => skala(dauer.value, props.klein ? 6 : 12));
+const sS = computed(() => skala(Math.max(gesamtWeg(ts.value), props.smax ?? 0), props.klein ? 4 : 8));
+const vS = computed(() =>
+  skala(Math.max(0, props.vmax ?? 0, ...ts.value.map((p) => Math.max(p.v0, tempoEnde(p)))), props.klein ? 4 : 8),
+);
 
 const W = 320;
-const H = computed(() => (props.klein ? 156 : 206));
+// kleine Diagramme (Auswahl) haben größere Schrift: mehr Rand oben und unten, weniger Zahlen an der Hochachse
+const H = computed(() => (props.klein ? 176 : 206));
 const X0 = 42;
 const X1 = 306;
-const YT = 22;
-const Y0 = computed(() => H.value - 34);
+const YT = props.klein ? 34 : 22;
+const Y0 = computed(() => H.value - (props.klein ? 42 : 34));
 const f = (x: number) => Math.round(x * 100) / 100;
 const px = (zeit: number) => f(X0 + (zeit / tS.value.max) * (X1 - X0));
 
