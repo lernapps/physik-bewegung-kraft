@@ -6,12 +6,12 @@
 import { lesen } from "./Mechanik.ts";
 import { computed, ref, useId, watch } from "vue";
 import Kraftwandler from "./Kraftwandler.vue";
-import { generate } from "./KraftwandlerAufgabe.ts";
+import { angaben, generate } from "./KraftwandlerAufgabe.ts";
 import type { Answer, Bild } from "./KraftwandlerAufgabe.ts";
 
 const props = defineProps<{
   /** Die Art der Aufgabe. */
-  art: "wippe" | "hebel" | "seile" | "seilweg" | "rolle";
+  art: "wippe" | "hebel" | "seile" | "seilweg" | "rolle" | "zugkraft";
   /** Die Frage über der Zeichnung. */
   frage: string;
   /** Die Nummer der Aufgabe, die der Explainer gibt. */
@@ -33,7 +33,7 @@ watch(
     if (ja) abspielen.value += 1;
   },
 );
-const zahlAntwort = computed(() => (typeof wahl.value === "number" ? wahl.value : undefined));
+const zahlAntwort = computed(() => wahl.value);
 
 /** Die Zeichnung: vor „Prüfen“ offen, danach mit der Antwort der Lernenden. */
 const bild = computed<Bild>(() => {
@@ -46,13 +46,10 @@ const bild = computed<Bild>(() => {
       return { ...b, rechtsDa: ja, platzRechts: a ?? 3, wahlPlatz: a };
     case "hebel":
       return { ...b, kraft: ja ? a : undefined };
-    case "seile":
-      return {
-        ...b,
-        seile: ja ? Math.min(6, Math.max(1, Math.round(a))) : 6,
-        bis: 1.5,
-        zeigen: ja ? ["lineale", "marken"] : [],
-      };
+    case "seile": {
+      const n = ja ? Math.min(6, Math.max(1, Math.round(a))) : 1;
+      return { ...b, seile: n, ohneSeil: !ja, bis: 1.5, zeigen: [] };
+    }
     case "seilweg":
       return { ...b, bis: ja ? Math.min(zugMax, Math.max(0, a)) : zugMax };
     default:
@@ -60,7 +57,7 @@ const bild = computed<Bild>(() => {
   }
 });
 
-const auswahl = (a: string | number) => {
+const auswahl = (a: number) => {
   wahl.value = a;
   emit("answer", a);
 };
@@ -84,6 +81,13 @@ const beschriftung = computed(() => {
       :name="bild.name"
       :art="bild.art"
       :mass-links="bild.massLinks as never"
+      :mass-links2="bild.massLinks2 as never"
+      :platz-links2="bild.platzLinks2 as never"
+      :last2="bild.last2 as never"
+      :hebelarm-last2="bild.hebelarmLast2 as never"
+      :aufbau="bild.aufbau as never"
+      :masse="bild.masse as never"
+      :ohne-seil="bild.ohneSeil === true"
       :platz-links="bild.platzLinks as never"
       :mass-rechts="bild.massRechts as never"
       :platz-rechts="bild.platzRechts as never"
@@ -103,18 +107,13 @@ const beschriftung = computed(() => {
       :ohne-knopf="true"
       :zeigen="bild.zeigen as never"
     />
+    <!-- für Bildschirmleser: dieselben Angaben wie im Bild (Massen, Plätze, Lasten, Abstände, Lage der Seile) -->
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <fieldset v-if="task.eingabe === 'platz'" class="wahl reihe">
       <legend>Auf welchen Platz setzt sich Ben?</legend>
       <label v-for="p in 5" :key="p">
         <input type="radio" :name="gruppe" :checked="wahl === p" @change="auswahl(p)" />
         <span>Platz {{ p }}</span>
-      </label>
-    </fieldset>
-    <fieldset v-else-if="task.eingabe === 'wahl'" class="wahl">
-      <legend>Deine Antwort</legend>
-      <label v-for="o in task.optionen" :key="o.wert">
-        <input type="radio" :name="gruppe" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
-        <span>{{ o.text }}</span>
       </label>
     </fieldset>
     <label v-else class="zahl">
@@ -145,6 +144,17 @@ const beschriftung = computed(() => {
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
+}
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 .zahl {
   display: grid;
