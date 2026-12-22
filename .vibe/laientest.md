@@ -164,3 +164,36 @@ die Seite:** `waage-lesen` 2 und 3 (Gewichtsstück neben dem Körper addiert sta
 | `balken-kippt`, `knete-wurst` | Prüfen Fehlvorstellungen der Stufe („Form ändert die Masse“, „sinken = genau gleich“); ein Erwachsener löst sie aus dem Alltag. |
 | `waage-lesen` (Zeiger) | Ablesen ist der Baustein; die Balkenwaage mit Gewichtsstück links fängt den Alltagsweg. |
 | Balkenwaage kippt nie | Die Komponente zeigt nur das Gleichgewicht; Kippen beschreibt der Text. Offen für eine spätere Runde. |
+
+### Kapitel `umformen` (Sub-Agent C hat gebaut; fremder Laientest danach, Klasse 9)
+
+**Ohne die Seite falsch (Übung hält):** `hebel-kraft` 1–5, `brecheisen-kraft` 1–5, `wippe-platz` 1, 2 (3 und 5 nur geraten),
+`rolle-kraft` 1, 2, 4, 5, `zugkraft-aus-seilen` 1–5, `seile-noetig` 2–5, `seilweg-lesen` 1–5, `seilweg-berechnen` 1–5,
+`hebel-weg` 1–5, `wippe-vorhersage`, `umhaengen`, `vier-rollen`, `vier-seile-vergleich`, `messung-unmoeglich`.
+**Ohne die Seite gelöst:** `wippe-platz` 4 („doppelt so schwer, halb so weit“), `rolle-kraft` 3 (feste Rolle), `seile-noetig` 1,
+`toms-rechnung`.
+
+**Behoben:**
+- `hebel`: „Hebelarm“ mit Formelzeichen a, „Kraftarm“ und „Lastarm“ werden definiert, bevor sie gebraucht werden; F₁, a₁ erklärt;
+  „Platz 1,5“ mit Rechnung; „beide ganz nach außen“ → „gleich weit nach außen“ (beide starten auf Platz 4); Einheit von
+  „Masse · Platz“ genannt; Satz, dass bei manchen Massen kein Platz passt.
+- Rückmeldung `rolle-kraft`: Die Antwort „freies Ende vergessen“ bekam „Nicht jede Rolle halbiert“, die Antwort „kg statt N“
+  den Hinweis zum freien Ende. Jetzt nennt die erste Rückmeldung beides, und eine viel zu kleine Antwort bekommt den
+  kg-Hinweis.
+- „Kraft · Weg“ stand schon auf `rollen-flaschenzug`, ohne dass die Seite es nutzt: Die Zeilen zeigt der Kraftwandler nur noch
+  mit `zeigen: [arbeit]`, also auf `goldene-regel`. Gerundete Werte stehen mit „≈“ (vorher „600 N · 0,67 m = 400 N·m“).
+- `seilweg-lesen`: Ziel-Beschriftung „0,6 m höher“ statt „0,6 m“ (man las sie als Höhe über dem Boden).
+- Text für Bildschirmleser: „1 Seilstück“ statt „1 Seilstücke“.
+
+**Rest mit Begründung:**
+
+| Aufgabe | Warum sie bleibt |
+|---|---|
+| `wippe-platz` (Fälle mit einem Kind) | Ein Viertel der Fälle hat nur ein Kind links; „doppelt so schwer, halb so weit“ ist dort das Hebelgesetz selbst. Drei Viertel haben zwei Kinder links, dort scheiterte der Laie. |
+| `rolle-kraft` (feste Rolle) | Die feste Rolle ändert die Kraft nicht; dass ein Laie das weiß, ist erwünscht. Die Fälle sind so gemischt, dass keine Faustregel öfter als 30 % passt. |
+| `seile-noetig` 1 | Bei kleiner Last reicht ein Seil; der Fall gehört zur Mischung (sonst hieße die Faustregel „nie 1“). |
+| `toms-rechnung` | Fehler finden mit Begründung; die richtige Option nennt die Hebelarme. Offen für eine spätere Runde. |
+
+**Offen, nicht behoben (für eine spätere Runde gemeldet):** Hebel-Skala bei 360 px klein (Striche alle 0,1 m); feste Rolle im
+Modus „schräg nach unten“: „Zugseil“ nah an der 3-m-Marke; die Erklärung „Tragende Seile zählen“ nimmt die lose Rolle und den
+Flaschenzug vorweg, bevor man sie ausprobiert; `goldene-regel` wiederholt den Flaschenzug-Versuch der Seite davor.

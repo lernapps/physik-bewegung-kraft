@@ -11,11 +11,11 @@ blocks:
         text: |
           Nach dieser Seite kannst du das Hebelgesetz nennen und anwenden. Du kennst schon Kräfte in Newton (N) und ihre Pfeile.
 
-          Stell dir vor, Lisa und Ben wollen auf dem Spielplatz wippen. Ben ist schwerer. Setzen sich beide ganz nach außen, bleibt Lisa oben in der Luft hängen. Wo muss Ben sitzen, damit es klappt?
+          Stell dir vor, Lisa und Ben wollen auf dem Spielplatz wippen. Ben ist schwerer. Setzen sich beide gleich weit nach außen, bleibt Lisa oben in der Luft hängen. Wo muss Ben sitzen, damit es klappt?
 
-          Unten siehst du die Wippe von der Seite. Sie dreht sich um den **Drehpunkt** in der Mitte. Die Plätze sind auf jeder Seite von 1 bis 5 nummeriert, Platz 1 liegt am nächsten am Drehpunkt. Über jedem Kind steht seine Masse. Der Pfeil unter jedem Kind zeigt seine Gewichtskraft in N: Jedes Kilogramm zieht auf der Erde mit etwa 10 N nach unten (g = 10 N/kg). Unter der Wippe steht „Masse · Platz“ für beide Kinder.
+          Unten siehst du die Wippe von der Seite. Sie dreht sich um den **Drehpunkt** in der Mitte. Die Plätze sind auf jeder Seite von 1 bis 5 nummeriert, Platz 1 liegt am nächsten am Drehpunkt. Über jedem Kind steht seine Masse. Der Pfeil unter jedem Kind zeigt seine Gewichtskraft in N: Jedes Kilogramm zieht auf der Erde mit etwa 10 N nach unten (g = 10 N/kg). Unter der Wippe steht für beide Kinder „Masse · Platz“, also Kilogramm mal Platznummer.
 
-          Lisa sitzt auf Platz 4, Ben zuerst auch. Der Regler „Platz von Ben“ setzt Ben um, der Regler „Ben: kg“ ändert seine Masse. Die Wippe schwingt danach in ihre neue Lage. Suche den Platz, auf dem sie waagerecht bleibt. Stelle dann 60 kg ein und suche wieder.
+          Lisa sitzt auf Platz 4, Ben zuerst auch. Der Regler „Platz von Ben“ setzt Ben um, der Regler „Ben: kg“ ändert seine Masse. Die Wippe schwingt danach in ihre neue Lage. Suche den Platz, auf dem sie waagerecht bleibt. Stelle dann 60 kg ein und suche wieder. Bei manchen Massen passt kein Platz genau: Dann bleibt die Wippe immer schief.
       - type: vue-component
         id: wippe-ausprobieren
         component: Kraftwandler
@@ -37,7 +37,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Die Wippe ist ein **Hebel**: ein Balken, der sich um einen Drehpunkt dreht. Der **Hebelarm** ist der Abstand zwischen dem Drehpunkt und der Stelle, an der die Kraft angreift. Die Plätze liegen gleich weit auseinander, darum zählt der Platz wie der Abstand. Die Seite sinkt, auf der „Kraft mal Hebelarm“ größer ist.
+          Die Wippe ist ein **Hebel**: ein Balken, der sich um einen Drehpunkt dreht. Der **Hebelarm** $a$ ist der Abstand zwischen dem Drehpunkt und der Stelle, an der die Kraft angreift. Am Hebel mit einer Last heißt der Hebelarm der Last **Lastarm**, der Hebelarm deiner Kraft **Kraftarm**. Die Plätze liegen gleich weit auseinander, darum zählt der Platz wie der Abstand. Die Seite sinkt, auf der „Kraft mal Hebelarm“ größer ist.
           Weil die Gewichtskraft zur Masse gehört, darfst du bei der Wippe „Masse mal Platz“ vergleichen.
       - type: definition
         term: Hebelgesetz
@@ -46,11 +46,11 @@ blocks:
         formula: 'F_1 \cdot a_1 = F_2 \cdot a_2'
       - type: text
         text: |
-          $F_1$ und $a_1$ gehören zu einer Seite, $F_2$ und $a_2$ zur anderen. Das Produkt schreibst du in N·m. Beispiel: Eine Last von 60 N hängt 0,4 m vom Drehpunkt. Du drückst 0,6 m vom Drehpunkt auf der anderen Seite. Links ist das Produkt $60\ \text{N} \cdot 0{,}4\ \text{m} = 24\ \text{N·m}$. Rechts muss es auch 24 N·m sein: $F = \frac{24\ \text{N·m}}{0{,}6\ \text{m}} = 40\ \text{N}$.
+          $F_1$ ist die Kraft auf der einen Seite und $a_1$ ihr Hebelarm, $F_2$ und $a_2$ gehören zur anderen Seite. Das Produkt schreibst du in N·m. Beispiel: Eine Last von 60 N hängt 0,4 m vom Drehpunkt. Du drückst 0,6 m vom Drehpunkt auf der anderen Seite. Links ist das Produkt $60\ \text{N} \cdot 0{,}4\ \text{m} = 24\ \text{N·m}$. Rechts muss es auch 24 N·m sein: $F = \frac{24\ \text{N·m}}{0{,}6\ \text{m}} = 40\ \text{N}$.
 
           Der Kraftarm reicht vom Drehpunkt bis zu deiner Hand, nicht bis zum Ende des Balkens. Greifst du 0,1 m vor dem Ende eines Balkens, der rechts 0,7 m lang ist, ist dein Kraftarm nur 0,6 m.
 
-          **Zwei auf einer Seite.** Sitzen zwei Kinder auf derselben Seite, rechnest du für jedes Kind Masse mal Platz und zählst die beiden Produkte zusammen. Unten sitzen links Lisa (30 kg) auf Platz 2 und ihr Bruder Tim (20 kg) auf Platz 5: $30 \cdot 2 + 20 \cdot 5 = 60 + 100 = 160$. Ben (40 kg) braucht rechts auch 160, also Platz 4. Falsch wäre, nur Lisa zu nehmen (Platz 1,5) oder beide Massen auf Lisas Platz zu setzen ($50 \cdot 2 = 100$, Platz 2,5): Tim sitzt weiter außen und wirkt stärker.
+          **Zwei auf einer Seite.** Sitzen zwei Kinder auf derselben Seite, rechnest du für jedes Kind Masse mal Platz und zählst die beiden Produkte zusammen. Unten sitzen links Lisa (30 kg) auf Platz 2 und ihr Bruder Tim (20 kg) auf Platz 5: $30 \cdot 2 + 20 \cdot 5 = 60 + 100 = 160$. Ben (40 kg) braucht rechts auch 160, also Platz 4. Falsch wäre, nur Lisa zu nehmen ($30 \cdot 2 = 60$, Platz 1,5) oder beide Massen auf Lisas Platz zu setzen ($50 \cdot 2 = 100$, Platz 2,5): Tim sitzt weiter außen und wirkt stärker.
       - type: vue-component
         id: wippe-zwei
         component: Kraftwandler

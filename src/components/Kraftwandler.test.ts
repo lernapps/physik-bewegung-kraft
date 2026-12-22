@@ -60,7 +60,7 @@ test("der Flaschenzug: Zugkraft Last durch Seile, Handweg und Hubhöhe, Kraft ma
     last: 600,
     seile: 4,
     zug: 2,
-    zeigen: ["rechnung", "lineale", "marken"],
+    zeigen: ["rechnung", "arbeit", "lineale", "marken"],
     stellbar: ["seile", "zug"],
   });
   expect(html).toContain("600 N : 4 = 150 N");

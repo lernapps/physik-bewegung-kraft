@@ -169,7 +169,8 @@ function stoppuhr(seed: number): Task {
     }),
     richtig: stopp - start,
     einheit: "s",
-    toleranz: 0.5,
+    // eine Sekunde daneben zählt noch: bei 360 px liegen die Sekundenstriche eng
+    toleranz: 1,
     daten: { m1, s1, m2, s2 },
   };
 }

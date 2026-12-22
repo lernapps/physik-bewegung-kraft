@@ -142,7 +142,7 @@ blocks:
         component: MessgeraetAufgabe
         props:
           art: stoppuhr
-          frage: Mia läuft eine Runde um den Sportplatz, Ben stoppt die Zeit. Die Bilder zeigen die Stoppuhr beim Start und beim Stopp. Wie viele Sekunden dauerte Mias Runde?
+          frage: Mia läuft eine Runde um den Sportplatz. Bens Stoppuhr läuft schon seit dem Training, er stellt sie nicht auf 0. Er liest sie ab, als Mia losläuft, und noch einmal, als sie ankommt. Wie viele Sekunden dauerte Mias Runde? Eine Sekunde daneben zählt noch als richtig.
         examples:
           accepted:
             - { answer: 175, seed: 1 }

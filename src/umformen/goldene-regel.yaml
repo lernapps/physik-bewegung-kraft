@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, warum man an Kraft spart, aber an Weg zahlt. Du kennst schon Hebel und Flaschenzug: Beide verkleinern die Kraft, bei vier tragenden Seilen zum Beispiel auf ein Viertel der Last. Was kostet das?
 
-          Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Wie auf der Seite „Rollen und Flaschenzug“ zeigt der Pfeil „Zug“ deine Zugkraft, das rechte Lineal den Handweg und das linke die Hubhöhe; die Nummern zählen die tragenden Seile. Neu steht unter der Zeichnung „Kraft · Weg“ an der Hand und an der Kiste. Der Regler „Tragende Seile“ steht auf 2. Ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab und vergleiche die beiden Zeilen „Kraft · Weg“. Stelle dann mit „Tragende Seile“ 3 und 4 Seile ein und wiederhole.
+          Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Wie auf der Seite „Rollen und Flaschenzug“ zeigt der Pfeil „Zug“ deine Zugkraft, das rechte Lineal den Handweg und das linke die Hubhöhe; die Nummern zählen die tragenden Seile. Neu stehen unter der Zeichnung zwei Zeilen „Kraft · Weg“: an der Hand und an der Kiste. Das Zeichen ≈ heißt: gerundet. Der Regler „Tragende Seile“ steht auf 2. Ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab und vergleiche die beiden Zeilen „Kraft · Weg“. Stelle dann mit „Tragende Seile“ 3 und 4 Seile ein und wiederhole.
       - type: vue-component
         id: weg-und-kraft
         component: Kraftwandler
@@ -23,7 +23,7 @@ blocks:
           zug: 0
           zugMax: 4
           stellbar: [seile, zug]
-          zeigen: [rechnung, lineale, kraefte]
+          zeigen: [rechnung, arbeit, lineale, kraefte]
         nojs: |
           Ein Flaschenzug mit einer Last von 600 N. Bei 4 tragenden Seilen ist die Zugkraft 150 N. Zieht man 2 m Seil, steigt die Kiste 0,5 m.
           Kraft mal Weg ist an der Hand 150 N · 2 m = 300 N·m und an der Kiste 600 N · 0,5 m = 300 N·m. Bei 2 Seilen: 300 N, 2 m Seil, 1 m Hub, je 600 N·m.

@@ -30,7 +30,7 @@ type Stell =
   | "seile"
   | "zug"
   | "richtung";
-type Zeige = "rechnung" | "lineale" | "marken" | "kraefte";
+type Zeige = "rechnung" | "arbeit" | "lineale" | "marken" | "kraefte";
 
 const props = defineProps<{
   /** Was die Zeichnung zeigt, für Bildschirmleser: zum Beispiel „Eine Wippe mit zwei Kindern“. */
@@ -409,6 +409,9 @@ const hoehe = computed(() => (seilArt.value ? 262 : props.art === "hebel" ? 236 
 const beschreibung = computed(() => props.name);
 const kisteText = computed(() => (props.masse !== undefined ? `${zahl(props.masse)} kg` : `${zahl(lastW.value)} N`));
 
+/** „=“ bei einem Wert, der auf zwei Stellen genau ist, sonst „≈“ (gerundet). */
+const gl = (x: number): string => (Math.abs(Math.round(x * 100) - x * 100) < 1e-6 ? "=" : "≈");
+
 const rechnung = computed<string[]>(() => {
   if (props.art === "wippe") {
     const z = [
@@ -434,11 +437,16 @@ const rechnung = computed<string[]>(() => {
   }
   const n = nS.value;
   const p = pl.value;
+  const arbeit = zg("arbeit")
+    ? [
+        `Kraft · Weg an der Hand: ${zahl(zugKraft.value, 1)} N · ${zahl(zugW.value, 2)} m = ${zahl(zugKraft.value * zugW.value, 1)} N·m`,
+        `Kraft · Weg an der Kiste: ${zahl(lastW.value)} N · ${zahl(hub.value, 2)} m ${gl(hub.value)} ${zahl(lastW.value * hub.value, 1)} N·m`,
+      ]
+    : [];
   return [
     `Zugkraft = Last : Seile = ${zahl(lastW.value)} N : ${n} = ${zahl(zugKraft.value, 1)} N`,
-    `Handweg = ${zahl(zugW.value, 2)} m, Hubhöhe = Handweg : Seile = ${zahl(zugW.value, 2)} m : ${n} = ${zahl(hub.value, 2)} m`,
-    `Kraft · Weg an der Hand: ${zahl(zugKraft.value, 1)} N · ${zahl(zugW.value, 2)} m = ${zahl(zugKraft.value * zugW.value, 1)} N·m`,
-    `Kraft · Weg an der Kiste: ${zahl(lastW.value)} N · ${zahl(hub.value, 2)} m = ${zahl(lastW.value * hub.value, 1)} N·m`,
+    `Handweg = ${zahl(zugW.value, 2)} m, Hubhöhe = Handweg : Seile = ${zahl(zugW.value, 2)} m : ${n} ${gl(hub.value)} ${zahl(hub.value, 2)} m`,
+    ...arbeit,
     `Seile, die die Kiste tragen: ${n}. Rollen: ${p.rollenOben} oben, ${p.rollenUnten} unten${p.aufbau === "umlenk" ? ", dazu eine Umlenkrolle" : ""}.`,
   ];
 });
@@ -770,7 +778,7 @@ const status = computed(() => {
               class="strich punktiert"
             />
             <text x="4" :y="GROUND - KH - ziel * ps - 20" class="klein">Ziel</text>
-            <text x="4" :y="GROUND - KH - ziel * ps - 5" class="klein">{{ zahl(ziel, 2) }} m</text>
+            <text x="4" :y="GROUND - KH - ziel * ps - 5" class="klein">{{ zahl(ziel, 2) }} m höher</text>
           </g>
         </template>
         <rect :x="unterBlock.mitte - KW / 2" :y="kisteTop" :width="KW" :height="KH" class="kiste" />

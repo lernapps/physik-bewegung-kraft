@@ -295,7 +295,7 @@ const aufbauText = (p: Plan): string => {
       : p.aufbau === "umlenk"
         ? "über die Umlenkrolle nach unten"
         : "von einer oberen Rolle nach unten";
-  return `Rollen: ${p.rollenOben} oben, ${p.rollenUnten} unten${umlenk}. ${p.m} Seilstücke zwischen den Blöcken, festes Ende ${p.haken}. Das freie Ende läuft ${frei} zur Hand.`;
+  return `Rollen: ${p.rollenOben} oben, ${p.rollenUnten} unten${umlenk}. ${p.m} ${p.m === 1 ? "Seilstück" : "Seilstücke"} zwischen den Blöcken, festes Ende ${p.haken}. Das freie Ende läuft ${frei} zur Hand.`;
 };
 
 // Seilweg: die Kiste soll bis zur Linie „Ziel“ steigen. Seilweg = tragende Seile mal Hubhöhe.
@@ -689,7 +689,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     default: {
       const f = FEHLER.filter((x) => x.art === task.art)[i];
       if (f?.text.startsWith("„Eine Rolle halbiert"))
-        return "Nicht jede Rolle halbiert die Kraft. Zähle die Seilstücke, die die Kiste oder den unteren Block halten.";
+        return "Nicht jede Rolle halbiert die Kraft. Zähle die Seilstücke, die die Kiste oder den unteren Block halten, auch ein freies Ende, das nach oben zur Hand läuft.";
       if (f?.text.startsWith("Die Rollen gezählt"))
         return "Du hast die Rollen gezählt. Eine feste Rolle oder Umlenkrolle lenkt nur um. Es zählen die tragenden Seile.";
       if (f?.text.startsWith("Jedes senkrechte"))
@@ -700,6 +700,8 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
         return "Hier trägt mehr als ein Seilstück die Kiste. Zähle die Seilstücke, die die Kiste oder die lose Rolle halten.";
       if (f?.text.startsWith("„Jede Rolle halbiert"))
         return "Die Kraft wird nicht je Rolle halbiert. Teile die Last durch die Zahl der tragenden Seile.";
+      if (typeof task.richtig === "number" && a > 0 && a < task.richtig / 4)
+        return "Auf der Kiste steht die Masse in kg. Die Last in N ist die Masse mal zehn Newton je Kilogramm.";
       if (task.daten["aufbau"] === "oben")
         return "Läuft das freie Seilende von einer unteren Rolle nach oben zur Hand, trägt es mit. Zähle es zu den tragenden Seilen.";
       return "Rechne zuerst die Last in N aus. Teile sie dann durch die Zahl der Seilstücke, die die Kiste oder den unteren Block tragen.";
