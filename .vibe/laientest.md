@@ -234,6 +234,9 @@ Flaschenzug vorweg, bevor man sie ausprobiert; `goldene-regel` wiederholt den Fl
 | `kraefte-zusammensetzen` (`gesamtkraft-ablesen`, `fehlende-kraft`, `vierte-kraft`, `gesamtkraft-im-winkel`, `moegliche-gesamtkraft`) | Pfeile tragen keine Zahl mehr, Beträge nur über Länge und Maßstab, mehrere Kräfte je Seite; ein Laie mit Tauziehen-Logik und Pythagoras löst sie dennoch. Härter ginge es nur mit schrägen Kräften ohne rechten Winkel (Parallelogramm zeichnen statt rechnen); das braucht einen Umbau von `Kraefteplan` und ist für eine spätere Runde vorgemerkt. |
 | `v-aus-km-und-min`, `weg-aus-v-und-t` 1, `ortsfaktor-bestimmen`, `tempo-oder-aenderung` | Je ein Teil der Fälle ist ohne Umrechnung; sie bleiben als Einstieg in der Mischung, sonst hieße die Faustregel „immer umrechnen“. |
 
-**Offen (für eine spätere Runde):** Bühnen-Beschriftung „Zug 8 N“ nahe an Zeitmarken (`klotz-ausprobieren`,
+**Folge-Issue:** Die Reste „ohne die Seite lösbar“ (Tauziehen mit schrägen Kräften, Diagramme, Kraft darstellen) und die
+übrigen offenen Punkte stehen in https://github.com/lernapps/physik-bewegung-kraft/issues/5.
+
+**Offen (für eine spätere Runde, behoben nach dem Checkpoint: Zug-Beschriftung, Beschleunigungsbühne, Kraftmesser-Skala):** Bühnen-Beschriftung „Zug 8 N“ nahe an Zeitmarken (`klotz-ausprobieren`,
 `zug-ausprobieren`, 6 Funde); bei „Antrieb“ 1, 2, 4 N liegen die Punkte der Beschleunigungs-Bühne gleich (nur die Zahlen
 ändern sich); Kraftmesser auf `gewichtskraft-berechnen` ohne Skala.
