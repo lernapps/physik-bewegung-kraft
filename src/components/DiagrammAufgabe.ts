@@ -1,7 +1,18 @@
 // Die Logik von DiagrammAufgabe.vue: Aufgaben zu Weg-Zeit- und Geschwindigkeit-Zeit-Diagrammen. Rein und deterministisch:
 // gleicher Seed, gleiche Aufgabe. Die Prüfung rechnet mit Diagramm.ts, wie die Anzeige. Die Zahlen einer Aufgabe stehen im
 // Diagramm (Skala, Linie, markierte Zeit), nicht im Aufgabentext.
-import { beschreibe, gesamtDauer, gesamtWeg, kurve, ortBei, tempoBei, teile, wegDes } from "./Diagramm.ts";
+import {
+  aufRaster,
+  beschreibe,
+  gesamtDauer,
+  gesamtWeg,
+  kurve,
+  ortBei,
+  skala,
+  tempoBei,
+  teile,
+  wegDes,
+} from "./Diagramm.ts";
 import type { Abschnitt, Beschl, Teil } from "./Diagramm.ts";
 import { wahl, zahl, zufall } from "./Mechanik.ts";
 
@@ -24,6 +35,7 @@ export interface Bild {
   beschleunigung?: Beschl;
   abschnitt?: number;
   marke?: number;
+  marke2?: number;
   bis?: number;
   klein?: boolean;
   beschriftung?: string;
@@ -90,7 +102,10 @@ const ST = "Weg-Zeit-Diagramm eines Fahrzeugs";
 const TEMPI = [0, 1, 2, 3, 4, 5, 6];
 
 // ---------------------------------------------------------------------------------------------------------------
-// Weg ablesen: der Ort zu einer markierten Zeit
+// Weg ablesen: die Strecke zwischen zwei markierten Zeiten (Ort später minus Ort früher)
+
+/** Die Skala der Weg-Achse eines Bildes, wie Diagramm.vue sie zeichnet. */
+const wegSkala = (ts: readonly Teil[]) => skala(gesamtWeg(ts), 8);
 
 function wegAblesen(seed: number): Task {
   const next = zufall(seed);
@@ -98,43 +113,52 @@ function wegAblesen(seed: number): Task {
     const ab = folge(next, wahl(next, [2, 3]), [2, 3, 4], TEMPI, 11);
     if (!ab) return undefined;
     const ts = teile(ab);
-    const tm = 2 + Math.floor(next() * (gesamtDauer(ts) - 2));
-    // zwischen zwei Knickpunkten, damit man ablesen muss, und mit einem Ort, der nicht wie die Zeit aussieht
-    if (tm >= gesamtDauer(ts) || ts.some((p) => p.t0 === tm)) return undefined;
-    const s = ortBei(ts, tm);
-    if (s < 3 || Math.abs(s - tm) < 2) return undefined;
-    return { ab, tm, s };
+    const dauer = gesamtDauer(ts);
+    const t1 = 1 + Math.floor(next() * (dauer - 2));
+    const t2 = t1 + 2 + Math.floor(next() * (dauer - t1 - 1));
+    if (t2 > dauer) return undefined;
+    const s1 = ortBei(ts, t1);
+    const s2 = ortBei(ts, t2);
+    const sk = wegSkala(ts);
+    // beide Orte liegen auf einer Rasterlinie; der frühere ist nicht 0, die Strecke nicht gleich dem späteren Ort oder der Zeit
+    if (s1 < 2 || !aufRaster(s1, sk) || !aufRaster(s2, sk)) return undefined;
+    if (s2 - s1 < 2 || Math.abs(s2 - s1 - (t2 - t1)) < 1) return undefined;
+    return { ab, t1, t2, s1, s2 };
   });
   return {
     art: "weg-ablesen",
-    haupt: { name: ST, art: "st", abschnitte: z.ab, marke: z.tm, bis: z.tm },
+    haupt: { name: ST, art: "st", abschnitte: z.ab, marke: z.t1, marke2: z.t2, bis: z.t2 },
     zeigen: ["raster"],
     nach: ["spur", "werte"],
     optionen: [],
-    richtig: z.s,
+    richtig: z.s2 - z.s1,
     eingabe: "zahl",
     einheit: "m",
-    daten: { t: z.tm, s: z.s },
+    daten: { t1: z.t1, t2: z.t2, s1: z.s1, s2: z.s2 },
     fall: "weg",
   };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Tempo ablesen: die Steigung im markierten Abschnitt
+// Tempo ablesen: die Steigung in einem markierten Abschnitt, der nicht bei 0 s und 0 m beginnt
 
 function tempoAblesen(seed: number): Task {
   const next = zufall(seed);
   const z = ziehe(() => {
     const ab = folge(next, wahl(next, [2, 3, 3]), [2, 3, 4], TEMPI, 11);
     if (!ab) return undefined;
-    const i = Math.floor(next() * ab.length);
+    const i = 1 + Math.floor(next() * (ab.length - 1));
     const v = (ab[i] as Abschnitt).v;
     const ts = teile(ab);
     const p = ts[i] as Teil;
     const sEnde = p.s0 + wegDes(p);
-    // „höher ist schneller“ darf nicht zufällig stimmen; ein Stillstand ganz am Anfang liegt bei 0 m
-    if ((i === 0 && v === 0) || Math.abs(sEnde - v) < 2) return undefined;
-    return { ab, i, v, sEnde };
+    const tEnde = p.t0 + p.dauer;
+    const sk = wegSkala(ts);
+    // Anfang und Ende des Abschnitts liegen auf Rasterlinien, der Abschnitt beginnt nicht bei 0 m
+    if (p.s0 < 2 || !aufRaster(p.s0, sk) || !aufRaster(sEnde, sk)) return undefined;
+    // „höher ist schneller“ und „Ort durch Zeit vom Ursprung“ dürfen nicht zufällig stimmen
+    if (Math.abs(sEnde - v) < 2 || Math.abs(sEnde / tEnde - v) < 0.3) return undefined;
+    return { ab, i, v, sEnde, tEnde };
   });
   return {
     art: "tempo-ablesen",
@@ -145,7 +169,7 @@ function tempoAblesen(seed: number): Task {
     richtig: z.v,
     eingabe: "zahl",
     einheit: "m/s",
-    daten: { abschnitt: z.i + 1, sEnde: z.sEnde },
+    daten: { abschnitt: z.i + 1, sEnde: z.sEnde, tEnde: z.tEnde },
     fall: z.v === 0 ? "stillstand" : "fahrt",
   };
 }
@@ -157,7 +181,8 @@ function zuordnen(seed: number): Task {
   const next = zufall(seed);
   const ab = ziehe(() => {
     const x = folge(next, 3, [2, 3, 4], TEMPI, 11);
-    return x && (x[0] as Abschnitt).v !== (x[2] as Abschnitt).v ? x : undefined;
+    // drei verschiedene Tempi: dann sind „umgekehrt“ und „vertauscht“ verschieden von der Lösung und voneinander
+    return x && new Set(x.map((a) => a.v)).size === 3 ? x : undefined;
   });
   const ts = teile(ab);
   const vTop = Math.max(...ab.map((x) => x.v));
@@ -165,14 +190,21 @@ function zuordnen(seed: number): Task {
   const k = Math.max(1, Math.ceil(gesamtWeg(ts) / vTop));
   const form: Abschnitt[] = ts.map((p) => ({ dauer: p.dauer, v: p.s0 / k, a: p.v0 / k }));
   const umgekehrt: Abschnitt[] = ab.map((x, i) => ({ dauer: x.dauer, v: (ab[ab.length - 1 - i] as Abschnitt).v }));
-  const reihe = mischen(next, [
-    { fall: "richtig", ab },
+  // die Tempi der ersten beiden Abschnitte vertauscht: die Dauern stimmen, die Reihenfolge nicht
+  const vertauscht: Abschnitt[] = ab.map((x, i) => ({
+    dauer: x.dauer,
+    v: (ab[i === 0 ? 1 : i === 1 ? 0 : i] as Abschnitt).v,
+  }));
+  const reihe: { fall: string; ab: Abschnitt[] }[] = mischen(next, [
     { fall: "umgekehrt", ab: umgekehrt },
     { fall: "form", ab: form },
+    { fall: "vertauscht", ab: vertauscht },
   ]);
+  // die richtige Wahl steht reihum an jeder Stelle: A, B, C und D sind gleich oft richtig
+  reihe.splice((seed - 1) % 4, 0, { fall: "richtig", ab });
   const vmax = vTop;
   const optionen = reihe.map((r, i) => {
-    const wert = "ABC"[i] as string;
+    const wert = "ABCD"[i] as string;
     return {
       wert,
       text: `Diagramm ${wert}`,
@@ -195,7 +227,7 @@ function zuordnen(seed: number): Task {
     richtig: optionen[reihe.findIndex((r) => r.fall === "richtig")]?.wert ?? "A",
     eingabe: "wahl",
     einheit: "",
-    daten: { k },
+    daten: { k, umgekehrt: optionen[reihe.findIndex((r) => r.fall === "umgekehrt")]?.wert ?? "A" },
     fall: "zuordnen",
   };
 }
@@ -342,7 +374,9 @@ function geschichte(seed: number): Task {
     next,
     AUSSAGEN.filter((a) => a.bild),
   );
-  const reihe = mischen(next, [richtig, bild, falsch[0] as Aussage, falsch[1] as Aussage]);
+  const reihe = mischen(next, [bild, falsch[0] as Aussage, falsch[1] as Aussage]);
+  // die richtige Aussage steht reihum an jeder Stelle (A bis D gleich oft); die Fälle wechseln im Takt 8, die Stelle im Takt 4
+  reihe.splice(Math.floor((seed - 1) / FAELLE.length) % 4, 0, richtig);
   const optionen = reihe.map((a, i) => ({ wert: "ABCD"[i] as string, text: a.text }));
   return {
     art: "geschichte",
@@ -441,24 +475,38 @@ function formAbstand(a: readonly Teil[], artA: "st" | "vt", b: readonly Teil[], 
   return proben.reduce((s, t) => s + (wert(a, artA, t) / ha - wert(b, artB, t) / hb) ** 2, 0);
 }
 
+const num = (task: Task, k: string): number => Number(task.daten[k]);
+
+/** Die Option, die eine Regel wählt: die Aussage oder das Bild mit der gegebenen Eigenschaft. */
+const optionMitFall = (task: Task, fall: string): Answer =>
+  task.optionen.find((o) => (o.bild?.name ?? "") === fall || AUSSAGEN.find((a) => a.text === o.text)?.id === fall)
+    ?.wert ?? "A";
+
 /**
- * Die Antwort, die ein Mensch nach einer Alltagsregel gibt, ohne die Seite: die Linie ist ein Bild der Strecke (die Aussage
- * mit „Berg“ oder „Hügel“) und das Geschwindigkeit-Zeit-Diagramm sieht aus wie das Weg-Zeit-Diagramm; „höher heißt
- * schneller“ nimmt den Weg statt der Steigung, wer den Weg liest, liest die Zeitachse, und Endwert durch Endzeit ist die
- * Beschleunigung.
+ * Die naiven Löser je Art: Antworten nach einer Alltagsregel, ohne die Seite. Der erste ist der typische Fehler (`naiv`).
+ * Die Linie ist ein Bild der Strecke, das v-t-Diagramm sieht aus wie das s-t-Diagramm, „höher heißt schneller“, Ort
+ * statt Strecke, Ort durch Zeit vom Ursprung, Endwert durch Endzeit.
  */
-export function naiv(task: Task): Answer {
-  const d = task.daten;
-  switch (task.art) {
-    case "weg-ablesen":
-      return Number(d["t"]);
-    case "tempo-ablesen":
-      return Number(d["sEnde"]);
-    case "zuordnen": {
-      const haupt = teileVon(task.haupt);
-      let best = task.optionen[0];
+const LOESER: Record<Art, ((task: Task) => Answer)[]> = {
+  "weg-ablesen": [
+    // „Der Ort zur späteren Zeit ist die Strecke“
+    (t) => num(t, "s2"),
+    // „Die Zeitachse ablesen“: der Abstand der beiden Zeiten
+    (t) => num(t, "t2") - num(t, "t1"),
+  ],
+  "tempo-ablesen": [
+    // „Höher heißt schneller“: der Weg am Ende des Abschnitts
+    (t) => num(t, "sEnde"),
+    // „Ort durch Zeit“ vom Ursprung aus, als begänne der Abschnitt bei 0 s und 0 m
+    (t) => num(t, "sEnde") / num(t, "tEnde"),
+  ],
+  zuordnen: [
+    // „Das v-t-Diagramm sieht aus wie das s-t-Diagramm“
+    (t) => {
+      const haupt = teileVon(t.haupt);
+      let best = t.optionen[0];
       let bestAbstand = Infinity;
-      for (const o of task.optionen) {
+      for (const o of t.optionen) {
         if (!o.bild) continue;
         const x = formAbstand(haupt, "st", teileVon(o.bild), "vt");
         if (x < bestAbstand) {
@@ -467,29 +515,46 @@ export function naiv(task: Task): Answer {
         }
       }
       return best?.wert ?? "A";
-    }
-    case "geschichte": {
-      const id = String(d["bild"]);
-      const o = task.optionen.find((x) => AUSSAGEN.find((a) => a.text === x.text)?.id === id);
-      return o?.wert ?? "A";
-    }
-    default:
-      return Number(d["vEnde"]) / Number(d["dauer"]);
-  }
-}
+    },
+    // „Die Stufen in umgekehrter Reihenfolge“: das Bild, das von rechts nach links gelesen ist
+    (t) => String(t.daten["umgekehrt"] ?? "A"),
+  ],
+  geschichte: [
+    // „Die Linie ist ein Bild der Strecke“: die Aussage mit Berg, Hügel oder Kurve
+    (t) => optionMitFall(t, String(t.daten["bild"])),
+    // „Immer die erste Aussage“
+    () => "A",
+  ],
+  "beschleunigung-ablesen": [
+    // „Endwert durch Endzeit“
+    (t) => num(t, "vEnde") / num(t, "dauer"),
+    // „Zunahme der Geschwindigkeit“, ohne durch die Zeit zu teilen
+    (t) => num(t, "vEnde") - num(t, "v0"),
+  ],
+};
+
+/** Alle naiven Löser einer Art. */
+export const naiveLoeser = (art: Art): ((task: Task) => Answer)[] => LOESER[art];
+
+/** Die Antwort des typischen Fehlers: der erste naive Löser der Art. */
+export const naiv = (task: Task): Answer => (LOESER[task.art][0] as (t: Task) => Answer)(task);
 
 export function reason(task: Task, answer: Answer, _props?: Props, _lang?: string): string | undefined {
   if (check(task, answer)) return undefined;
   const falsch = answer === naiv(task);
   switch (task.art) {
     case "weg-ablesen":
-      return falsch
-        ? "Das ist die Zeit der markierten Linie, also ein Wert von der waagerechten Achse. Gefragt ist der Weg. Gehe von der Linie senkrecht nach oben bis zur Kurve und von dort waagerecht zur s-Achse."
-        : "Gehe von der markierten Zeit senkrecht nach oben bis zur Kurve und von dort waagerecht zur s-Achse. Dort liest du den Weg ab.";
+      if (falsch)
+        return "Das ist der Ort zur späteren Zeit, also wie weit das Fahrzeug dann vom Start entfernt ist. Gefragt ist die Strecke zwischen den beiden Zeiten: Ort später minus Ort früher.";
+      if (answer === naiveLoeser("weg-ablesen")[1]!(task))
+        return "Das ist der Abstand der beiden Zeiten auf der waagerechten Achse. Gefragt ist der Weg: Lies an beiden Linien den Ort an der s-Achse ab.";
+      return "Gehe von jeder markierten Zeit senkrecht nach oben bis zur Kurve und von dort waagerecht zur s-Achse. Ziehe den früheren Ort vom späteren ab.";
     case "tempo-ablesen":
-      return falsch
-        ? "Das ist ein Wert von der s-Achse, also ein Ort. Die Geschwindigkeit steckt in der Steigung: Weg in diesem Abschnitt geteilt durch seine Dauer. Ein Abschnitt, der höher liegt, ist nicht schneller."
-        : "Lies für den markierten Abschnitt ab, wie viel Weg dazukommt und wie lange er dauert. Teile den Weg durch die Zeit.";
+      if (falsch)
+        return "Das ist ein Wert von der s-Achse, also ein Ort. Die Geschwindigkeit steckt in der Steigung: Weg in diesem Abschnitt geteilt durch seine Dauer. Ein Abschnitt, der höher liegt, ist nicht schneller.";
+      if (answer === naiveLoeser("tempo-ablesen")[1]!(task))
+        return "Du hast den Ort am Ende durch die Zeit am Ende geteilt, als finge der Abschnitt bei null an. Nimm nur den Weg, der im Abschnitt dazukommt, und nur seine Dauer.";
+      return "Lies für den markierten Abschnitt ab, wie viel Weg dazukommt und wie lange er dauert. Teile den Weg durch die Zeit.";
     case "zuordnen":
       return falsch
         ? "Dieses Diagramm sieht nur so aus wie das Weg-Zeit-Diagramm. Die Form des einen Diagramms ist aber nicht die Form des anderen. Die Steigung im Weg-Zeit-Diagramm ist die Geschwindigkeit: ein steiler Abschnitt gehört zu einem hohen Wert, ein waagerechter zu null."
@@ -525,11 +590,14 @@ const stText = (b: Bild): string => {
   return `Weg-Zeit-Diagramm mit den Punkten (t | s): ${tabelle(ts, "st")}${ts.some((p) => p.a !== 0) ? "; dazwischen gekrümmt" : "; dazwischen gerade Linien"}.`;
 };
 
+/** Was das Diagramm zeigt, für Bildschirmleser: dieselben Zahlen wie in der Zeichnung, keine Lösung. */
+export const angaben = (task: Task): string => lang(task);
+
 const lang = (task: Task): string => {
   const ts = teileVon(task.haupt);
   switch (task.art) {
     case "weg-ablesen":
-      return `${stText(task.haupt)} Markiert ist die Zeit ${zahl(Number(task.daten["t"]), 2)} s.`;
+      return `${stText(task.haupt)} Markiert sind die Zeiten ${zahl(num(task, "t1"), 2)} s und ${zahl(num(task, "t2"), 2)} s.`;
     case "tempo-ablesen":
       return `${stText(task.haupt)} Markiert ist Abschnitt ${String(task.daten["abschnitt"])} (von links gezählt).`;
     case "zuordnen":
@@ -574,15 +642,15 @@ export function mistakes(task: Task, _props?: Props): (Answer | undefined)[] {
 
 const ABOUT: Record<Art, { task: string; mistake: string }> = {
   "weg-ablesen": {
-    task: "Ein Weg-Zeit-Diagramm mit einer markierten Zeit. Das Kind liest ab, wo das Fahrzeug zu dieser Zeit ist, und gibt den Weg in m an; danach läuft das Fahrzeug in Echtzeit bis zu dieser Zeit.",
-    mistake: "Die falsche Achse abgelesen: die markierte Zeit als Weg angegeben.",
+    task: "Ein Weg-Zeit-Diagramm mit zwei markierten Zeiten. Das Kind liest an beiden den Ort ab und gibt die Strecke dazwischen in m an; nach richtiger Antwort läuft das Fahrzeug in Echtzeit.",
+    mistake: "Den Ort zur späteren Zeit statt der Strecke angegeben.",
   },
   "tempo-ablesen": {
     task: "Ein Weg-Zeit-Diagramm mit einem markierten Abschnitt. Das Kind gibt die Geschwindigkeit in diesem Abschnitt in m/s an (die Steigung).",
     mistake: "„Höher heißt schneller“: den Weg am Ende des Abschnitts statt der Steigung genommen.",
   },
   zuordnen: {
-    task: "Ein Weg-Zeit-Diagramm und drei Geschwindigkeit-Zeit-Diagramme A, B und C. Das Kind wählt das Diagramm, das zur selben Bewegung gehört.",
+    task: "Ein Weg-Zeit-Diagramm und vier Geschwindigkeit-Zeit-Diagramme A bis D. Das Kind wählt das Diagramm, das zur selben Bewegung gehört.",
     mistake: "Das Diagramm gewählt, das so aussieht wie das Weg-Zeit-Diagramm (gleiche Form).",
   },
   geschichte: {

@@ -125,7 +125,7 @@ blocks:
           frage: Eine Kugel verlässt eine Kante waagerecht. Wo landet sie? Tippe auf den Boden oder gib die Weite in m ein, dann läuft der Wurf ab.
         examples:
           accepted:
-            - { answer: 9, seed: 1 }
+            - { answer: 12, seed: 1 }
             - { answer: 1.5, seed: 7 }
           rejected:
             - { answer: 3, seed: 1 }
@@ -134,9 +134,7 @@ blocks:
         id: wurfweite-berechnen
         given:
           e: { pick: 1, from: { data: fall-wurf-faelle } }
-          v: { oneOf: [3, 4, 5, 6, 8] }
-        where:
-          - "e.t >= 3"
+          v: { oneOf: [3, 4, 5, 6, 7, 8] }
         task:
           text: "Ein Ball wird {{e.ort}} an einer Kante in {{e.h}} m Höhe waagerecht mit {{v}} m/s abgeworfen. Wie weit von der Kante landet er? Die Luft lassen wir weg."
         answer:
@@ -145,7 +143,7 @@ blocks:
         mistakes:
           - value: "v * e.h"
             message: "Tempo mal Höhe ergibt keine Weite: Die Einheit passt nicht. Welche Größe fehlt?"
-          - value: "round(v * e.h / e.g, 2)"
+          - value: "round(v * 2 * e.h / e.g, 2)"
             message: "Prüfe die Formel der Flugzeit: Sie ist eine Wurzel."
           - value: "round(v * sqrt(e.h), 2)"
             message: "Prüfe, was in der Wurzel der Flugzeit steht: Die Höhe allein reicht nicht."

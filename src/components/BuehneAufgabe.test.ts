@@ -6,6 +6,7 @@ import {
   generate,
   mistakes,
   naiv,
+  naiveLoeser,
   params,
   reason,
   show,
@@ -36,6 +37,24 @@ for (const art of ARTEN) {
     expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
   });
 
+  test(`${art}: jeder naive Löser liegt einzeln auf mindestens 70 % der Aufgaben falsch`, () => {
+    const loeser = naiveLoeser(art);
+    expect(loeser.length).toBeGreaterThanOrEqual(2);
+    loeser.forEach((l) => {
+      const falsch = seeds.filter((seed) => !check(generate(seed, props(art)), l(generate(seed, props(art))))).length;
+      expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
+    });
+  });
+
+  test(`${art}: keine Antwort ist bei mehr als 30 % der Aufgaben richtig`, () => {
+    const zaehl = new Map<string, number>();
+    for (const seed of seeds) {
+      const key = JSON.stringify(solution(generate(seed, props(art))));
+      zaehl.set(key, (zaehl.get(key) ?? 0) + 1);
+    }
+    expect(Math.max(...zaehl.values()) / seeds.length).toBeLessThanOrEqual(0.3);
+  });
+
   test(`${art}: Rückmeldung nennt die Lösung nicht, Tutor-Tabelle passt zur Prüfung`, () => {
     for (const seed of seeds) {
       const task = generate(seed, props(art));
@@ -58,17 +77,28 @@ for (const art of ARTEN) {
   });
 }
 
-test("spuren: alle Abstände sind ganze Meter, damit man sie an der Skala ablesen kann", () => {
+test("spuren: drei Spuren mit ganzen Abständen, alle sechs Reihenfolgen kommen vor", () => {
+  const lösungen = new Set<string>();
   for (const seed of seeds) {
-    const d = generate(seed, props("spuren")).daten;
-    expect(Number.isInteger(d["dA"])).toBe(true);
-    expect(Number.isInteger(d["dB"])).toBe(true);
+    const t = generate(seed, props("spuren"));
+    expect(t.buehnen).toHaveLength(3);
+    for (const x of ["A", "B", "C"]) expect(Number.isInteger(t.daten[`d${x}`])).toBe(true);
+    lösungen.add(String(solution(t)));
+    expect(t.optionen).toHaveLength(6);
   }
+  expect(lösungen.size).toBe(6);
 });
 
-test("spuren: alle drei Antworten kommen als Lösung vor", () => {
-  const lösungen = new Set(seeds.map((seed) => solution(generate(seed, props("spuren")))));
-  expect(lösungen).toEqual(new Set(["A", "B", "gleich"]));
+test("tempo: die Spur beginnt nicht bei 0 m und nicht bei 0 s, der Takt ist nicht 1 s", () => {
+  for (const seed of seeds) {
+    const t = generate(seed, props("tempo"));
+    const b = t.buehnen[0]!;
+    expect(b.start).toBeGreaterThan(0);
+    expect(b.startZeit).toBeGreaterThan(0);
+    expect(b.takt).not.toBe(1);
+    expect(b.zeigen).not.toContain("orte");
+  }
+  expect(reason(generate(1, props("tempo")), naiveLoeser("tempo")[1]!(generate(1, props("tempo"))))).toContain("0 m");
 });
 
 test("kraft: jeder der vier Fälle kommt vor", () => {

@@ -12,8 +12,8 @@ blocks:
           Nach dieser Seite kannst du erklären, was Geschwindigkeit ist, und zwei Bewegungen an ihren Spuren vergleichen. Du sagst dazu vorher, was passiert, und siehst nach.
           Du weißt schon, wie man Strecke und Zeit misst.
 
-          Ein Auto fährt an einer Kamera vorbei, die in gleichen Zeitabständen blitzt. Jeder Punkt zeigt, wo das Auto bei einem Blitz
-          war. Das ist die **Bewegungsspur**, die du schon kennst. Die Zeit zwischen zwei Blitzen heißt **Takt**. Der Regler „Tempo“ stellt ein,
+          Unten siehst du wieder die **Bewegungsspur** eines Autos: einen Punkt je Blitz der Kamera, über den Punkten die Zeiten, darunter
+          die Meterskala. Der Regler „Takt“ stellt die Zeit zwischen zwei Punkten ein. Der Regler „Tempo“ stellt ein,
           wie viele Meter das Auto in einer Sekunde fährt (Meter pro Sekunde, m/s). Ändere Tempo und Takt, die Spur ändert sich sofort.
           Sage erst vorher, wie sich die Abstände der Punkte ändern, wenn du den Takt von 1 s auf 2 s stellst, und sieh dann nach.
           „Noch einmal ablaufen“ zeigt, wie die Punkte nacheinander entstehen.
@@ -56,13 +56,20 @@ blocks:
           Bei einem Takt von 2 s und 8 m Abstand ist das $v = \frac{8\ \text{m}}{2\ \text{s}} = 4\ \text{m/s}$. Es ist dieselbe Geschwindigkeit wie bei
           4 m in 1 s: Der Abstand der Punkte wird größer, die Geschwindigkeit bleibt gleich. Die Formel gilt so, wenn das Auto gleichförmig
           fährt. Sonst ergibt sie eine mittlere Geschwindigkeit.
+      - type: text
+        text: |
+          Nicht jede Spur beginnt bei 0 m und 0 s. Hat die Kamera das Auto erst unterwegs erfasst, steht über dem ersten Punkt zum
+          Beispiel 2 s, und der Punkt liegt bei 3 m. Dann rechnest du mit Unterschieden: Strecke = Ort am Ende minus Ort am Anfang,
+          Zeit = Zeit am Ende minus Zeit am Anfang. Liegt der fünfte Punkt bei 19 m und 6 s, fährt das Auto $19 - 3 = 16$ m in
+          $6 - 2 = 4$ s, also 4 m/s. Wer 19 m durch 6 s teilt, rechnet so, als wäre das Auto bei 0 m und 0 s gestartet.
+          Vom ersten bis zum fünften Punkt sind es 4 Abstände, nicht 5.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
               Du kannst die Abstände zweier Spuren nur vergleichen, wenn der Takt gleich ist. Auf beiden Spuren muss außerdem derselbe Meter gleich lang gezeichnet sein. Ist der Takt verschieden, rechne die
-              Strecke für eine Sekunde aus. Erst dann zeigt die Zahl, wer schneller ist.
+              Strecke für eine Sekunde aus. Erst dann zeigt die Zahl, wer schneller ist. Das gilt auch für drei oder mehr Spuren: erst jede in m/s, dann ordnen.
   - type: section
     id: uebung
     title: Übung
@@ -89,28 +96,27 @@ blocks:
         component: BuehneAufgabe
         props:
           art: spuren
-          frage: Zwei Autos fahren gleichförmig. Beide Spuren sind mit derselben Meterskala gezeichnet. Welches Auto ist schneller?
+          frage: Drei Autos fahren gleichförmig. Alle drei Spuren sind mit derselben Meterskala gezeichnet, aber jede Kamera blitzt in ihrem eigenen Takt. Ordne die Autos vom schnellsten zum langsamsten.
         examples:
           accepted:
-            - { answer: gleich, seed: 1 }
-            - { answer: A, seed: 2 }
+            - { answer: ABC, seed: 1 }
+            - { answer: ACB, seed: 2 }
           rejected:
-            - { answer: A, seed: 1 }
-            - { answer: B, seed: 2 }
-            - { answer: gleich, seed: 2 }
+            - { answer: ACB, seed: 1 }
+            - { answer: ABC, seed: 2 }
       - type: vue-component
         id: tempo-lesen
         component: BuehneAufgabe
         props:
           art: tempo
-          frage: Lies an der Spur ab, wie schnell das Auto fährt. Die Punkte, ihre Zeiten und ihre Orte stehen in der Zeichnung.
+          frage: Die Kamera hat das Auto erst unterwegs erfasst. Über den Punkten stehen die Zeiten, die Orte liest du an der Meterskala ab. Wie schnell fährt das Auto?
         examples:
           accepted:
-            - { answer: 7, seed: 1 }
-            - { answer: 6, seed: 2 }
+            - { answer: 2, seed: 1 }
+            - { answer: 4, seed: 2 }
           rejected:
-            - { answer: 3.5, seed: 1 }
-            - { answer: 12, seed: 2 }
+            - { answer: 4, seed: 1 }
+            - { answer: 8, seed: 2 }
       - type: single-choice
         id: fehler-finden
         text: "Mia sagt: Spur B (10 m alle 2 s) gehört zu einem Auto, das doppelt so schnell fährt wie das von Spur A (5 m alle 1 s), weil die Abstände doppelt so groß sind. Was stimmt?"

@@ -11,7 +11,11 @@ blocks:
         text: |
           Nach dieser Seite kannst du eine Bewegung in einem Weg-Zeit-Diagramm und in einem Geschwindigkeit-Zeit-Diagramm ablesen. Du weißt schon, wie du aus Strecke und Zeit das Tempo berechnest.
 
-          Ein Fahrrad fährt 3 s mit 4 m/s, steht dann 2 s still und fährt danach 4 s mit 2 m/s weiter. Das Tempo springt bei jedem Wechsel sofort auf den neuen Wert, ein Übergang wird nicht gezeichnet. Oben steht das **Weg-Zeit-Diagramm** (s-t): waagerecht die Zeit $t$ in s, senkrecht der Weg $s$ in m, also wie weit das Fahrrad vom Start entfernt ist. Darunter steht das **Geschwindigkeit-Zeit-Diagramm** (v-t): senkrecht das Tempo $v$ in m/s. Unter beiden liegt die Bahn als gerade Linie mit dem Wagen. Der Regler „Zeit t“ schiebt die Zeit. Schiebe ihn langsam und achte auf beide Linien.
+          Stell dir vor, du fährst mit dem Fahrrad auf einem geraden Weg. Deine Freundin steht am Start, schaut auf die Stoppuhr und schreibt jede Sekunde auf, wie weit du schon bist und wie schnell du fährst. Aus ihren Zahlen zeichnet sie zwei Bilder. Du fährst 3 s mit 4 m/s, hältst 2 s an und fährst dann 4 s mit 2 m/s weiter. Das Tempo springt bei jedem Wechsel sofort auf den neuen Wert, ein Übergang wird nicht gezeichnet.
+
+          Oben steht das **Weg-Zeit-Diagramm** (s-t): waagerecht die Zeit $t$ in s, senkrecht der Weg $s$ in m, also wie weit das Fahrrad vom Start entfernt ist. Darunter steht das **Geschwindigkeit-Zeit-Diagramm** (v-t): senkrecht das Tempo $v$ in m/s. Zwischen den Zahlen liegen feine gestrichelte Rasterlinien, sie helfen beim Ablesen. Unter beiden Diagrammen liegt die Bahn als gerade Linie mit dem Fahrrad als Wagen, darunter stehen $t$, $s$ und $v$ zur eingestellten Zeit.
+
+          Der Regler „Zeit t“ schiebt die Zeit. Schiebe ihn langsam und achte auf beide Linien. „Los“ lässt die Fahrt in Echtzeit ablaufen.
       - type: vue-component
         id: diagramme-ausprobieren
         component: Diagramm
@@ -50,11 +54,14 @@ blocks:
           Das Weg-Zeit-Diagramm des Fahrrads. Im ersten Abschnitt steigt die Linie in 3 s um 12 m. Die Linien zeigen 12 m in 3 s, das sind 4 m/s.
       - type: table
         caption: Linien in den beiden Diagrammen
-        header: ["Bewegung", "Linie im s-t", "Linie im v-t"]
+        header: ["Bewegung", "Linien"]
         rows:
-          - ["Stehen", "waagerecht", "auf 0"]
-          - ["Gleichförmig fahren (gleiches Tempo)", "gerade, ansteigend", "waagerecht über 0"]
-          - ["Schneller fahren", "steiler", "höher"]
+          - ["Stehen", "s-t waagerecht, v-t auf 0"]
+          - ["Gleiches Tempo", "s-t steigt gerade, v-t waagerecht über 0"]
+          - ["Schneller", "s-t steiler, v-t höher"]
+      - type: text
+        text: |
+          Die **Strecke zwischen zwei Zeiten** ist Ort später minus Ort früher. Das Fahrrad oben ist bei 5 s 12 m vom Start entfernt und bei 8 s 18 m. Zwischen 5 s und 8 s fährt es also $18 - 12 = 6$ m. Das Tempo in diesem Abschnitt ist $6\ \text{m} : 3\ \text{s} = 2$ m/s. Wer 18 m durch 8 s teilt, rechnet so, als wäre das Fahrrad die ganze Zeit gleich schnell vom Start an gefahren.
       - type: note
         title: Merke
         blocks:
@@ -70,14 +77,14 @@ blocks:
         component: DiagrammAufgabe
         props:
           art: weg-ablesen
-          frage: Wo ist das Fahrzeug zur markierten Zeit? Lies den Weg in m ab.
+          frage: Wie viele Meter fährt das Fahrzeug zwischen den beiden markierten Zeiten?
         examples:
           accepted:
-            - { answer: 8, seed: 1 }
-            - { answer: 14, seed: 2 }
+            - { answer: 4, seed: 1 }
+            - { answer: 6, seed: 2 }
           rejected:
-            - { answer: 15, seed: 1 }
-            - { answer: 21, seed: 2 }
+            - { answer: 13, seed: 1 }
+            - { answer: 2, seed: 2 }
       - type: vue-component
         id: tempo-ablesen
         component: DiagrammAufgabe
@@ -86,11 +93,11 @@ blocks:
           frage: Wie schnell fährt das Fahrzeug im markierten Abschnitt?
         examples:
           accepted:
-            - { answer: 4, seed: 1 }
-            - { answer: 6, seed: 2 }
+            - { answer: 0, seed: 1 }
+            - { answer: 4, seed: 2 }
           rejected:
-            - { answer: 11, seed: 1 }
-            - { answer: 13, seed: 2 }
+            - { answer: 12, seed: 1 }
+            - { answer: 24, seed: 2 }
       - type: single-choice
         id: lena-waagerecht
         text: "Lena sieht das Geschwindigkeit-Zeit-Diagramm eines Fahrrads. Die Linie liegt zwischen 2 s und 6 s waagerecht bei 3 m/s. Lena sagt: „Da steht das Fahrrad, die Linie bleibt ja waagerecht.“ Was stimmt?"
@@ -129,10 +136,10 @@ blocks:
           frage: Welche Aussage kannst du aus dem Diagramm sicher ablesen?
         examples:
           accepted:
-            - { answer: B, seed: 1 }
-            - { answer: C, seed: 2 }
-          rejected:
             - { answer: A, seed: 1 }
+            - { answer: A, seed: 2 }
+          rejected:
+            - { answer: B, seed: 1 }
             - { answer: B, seed: 2 }
       - type: single-choice
         id: schnittpunkt

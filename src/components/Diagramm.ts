@@ -115,6 +115,24 @@ export function skala(max: number, maxMarken = 8): Skala {
   return { schritt, max: n * schritt, marken: Array.from({ length: n + 1 }, (_, i) => i * schritt) };
 }
 
+/** Die Höhe der Wert-Achse eines großen Diagramms in px (viewBox), für die feinen Rasterlinien. */
+export const ACHSE_PX = 150;
+
+/**
+ * Der Abstand der feinen Rasterlinien zwischen zwei Zahlen einer Achse: ein Fünftel oder die Hälfte des Schritts, wenn sie
+ * mindestens 6 px auseinander liegen; sonst keiner (dann gilt der Schritt selbst).
+ */
+export function feinSchritt(s: Skala, px = ACHSE_PX): number {
+  const proEinheit = px / s.max;
+  return [s.schritt / 5, s.schritt / 2].find((f) => f * proEinheit >= 6) ?? s.schritt;
+}
+
+/** Ob ein Wert genau auf einer Rasterlinie (fein oder grob) liegt: dann kann man ihn ablesen. */
+export const aufRaster = (wert: number, s: Skala, px = ACHSE_PX): boolean => {
+  const f = feinSchritt(s, px);
+  return Math.abs(wert / f - Math.round(wert / f)) < 1e-9;
+};
+
 /** Der Teil mit der Steigung, die „Steigung“ markiert, wenn nichts gewählt ist: der erste, der sich bewegt. */
 export const ersterBewegter = (ts: readonly Teil[]): number => {
   const i = ts.findIndex((p) => p.v0 > 0 || p.a !== 0);

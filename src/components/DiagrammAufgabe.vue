@@ -5,7 +5,7 @@
 import { lesen } from "./Mechanik.ts";
 import { computed, ref, watch } from "vue";
 import Diagramm from "./Diagramm.vue";
-import { generate } from "./DiagrammAufgabe.ts";
+import { angaben, check, generate } from "./DiagrammAufgabe.ts";
 import type { Answer } from "./DiagrammAufgabe.ts";
 
 const props = defineProps<{
@@ -24,22 +24,39 @@ const task = computed(() => generate(props.seed, props));
 const wahl = ref<Answer | undefined>(undefined);
 const text = ref("");
 const abspielen = ref(0);
+// die zuletzt gesendete Antwort: Nur eine richtige Antwort sperrt den Tipp und zeigt die Lösung in der Zeichnung.
+// Nach einer falschen Antwort bleibt alles offen für einen zweiten Versuch.
+const antwort = ref<Answer | undefined>(undefined);
+const richtig = computed(() => props.checked && antwort.value !== undefined && check(task.value, antwort.value));
+const senden = (a: Answer | undefined) => {
+  antwort.value = a;
+  emit("answer", a);
+};
+// eine neue Aufgabe beginnt leer
+watch(
+  () => props.seed,
+  () => {
+    wahl.value = undefined;
+    text.value = "";
+    antwort.value = undefined;
+  },
+);
 // nach „Prüfen“ fährt der Wagen die Bewegung in Echtzeit ab
 watch(
   () => props.checked,
   (ja) => {
-    if (ja) abspielen.value += 1;
+    if (ja && richtig.value) abspielen.value += 1;
   },
 );
-const zeigen = computed(() => (props.checked ? [...task.value.zeigen, ...task.value.nach] : task.value.zeigen));
+const zeigen = computed(() => (richtig.value ? [...task.value.zeigen, ...task.value.nach] : task.value.zeigen));
 const auswahl = (a: string) => {
   wahl.value = a;
-  emit("answer", a);
+  senden(a);
 };
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
   const n = lesen(text.value);
-  emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
+  senden(text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
 }
 </script>
 
@@ -53,15 +70,18 @@ function eingabe(e: Event): void {
       :beschleunigung="task.haupt.beschleunigung as never"
       :abschnitt="task.haupt.abschnitt as never"
       :marke="task.haupt.marke as never"
+      :marke2="task.haupt.marke2 as never"
+      nur-name
       :bis="task.haupt.bis as never"
       :zeigen="zeigen"
       ohne-knopf
       :abspielen="abspielen"
     />
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <fieldset v-if="task.eingabe === 'wahl'" class="wahl">
       <legend>Deine Antwort</legend>
       <label v-for="o in task.optionen" :key="o.wert" :class="{ mitbild: o.bild }">
-        <input type="radio" name="diagramm-wahl" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
+        <input type="radio" :name="`diagramm-wahl-${art}`" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
         <span v-if="!o.bild">{{ o.wert }}) {{ o.text }}</span>
         <span v-else>{{ o.text }}</span>
         <Diagramm
@@ -72,6 +92,7 @@ function eingabe(e: Event): void {
           :klein="true as never"
           :beschriftung="o.bild.beschriftung as never"
           :vmax="o.bild.vmax as never"
+          nur-name
           :zeigen="['raster']"
           ohne-knopf
         />
@@ -85,6 +106,16 @@ function eingabe(e: Event): void {
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .diagramm-aufgabe {
   display: grid;
   gap: 0.75rem;

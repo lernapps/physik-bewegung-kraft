@@ -5,7 +5,7 @@
 import { lesen } from "./Mechanik.ts";
 import { computed, ref, watch } from "vue";
 import Bewegungsbuehne from "./Bewegungsbuehne.vue";
-import { generate } from "./BuehneAufgabe.ts";
+import { angaben, check, generate } from "./BuehneAufgabe.ts";
 import type { Answer } from "./BuehneAufgabe.ts";
 
 const props = defineProps<{
@@ -24,27 +24,44 @@ const task = computed(() => generate(props.seed, props));
 const wahl = ref<Answer | undefined>(undefined);
 const text = ref("");
 const abspielen = ref(0);
+// die zuletzt gesendete Antwort: Nur eine richtige Antwort sperrt den Tipp und zeigt die Lösung in der Zeichnung.
+// Nach einer falschen Antwort bleibt alles offen für einen zweiten Versuch.
+const antwort = ref<Answer | undefined>(undefined);
+const richtig = computed(() => props.checked && antwort.value !== undefined && check(task.value, antwort.value));
+const senden = (a: Answer | undefined) => {
+  antwort.value = a;
+  emit("answer", a);
+};
+// eine neue Aufgabe beginnt leer
+watch(
+  () => props.seed,
+  () => {
+    wahl.value = undefined;
+    text.value = "";
+    antwort.value = undefined;
+  },
+);
 // nach „Prüfen“ läuft der Vorgang in Echtzeit ab
 watch(
   () => props.checked,
   (ja) => {
-    if (ja) abspielen.value += 1;
+    if (ja && richtig.value) abspielen.value += 1;
   },
 );
 // „ergebnis“ zeigt die Lösung erst nach „Prüfen“
-const zeigenVon = (liste: string[]) => liste.filter((z) => z !== "ergebnis" || props.checked) as never;
+const zeigenVon = (liste: string[]) => liste.filter((z) => z !== "ergebnis" || richtig.value) as never;
 const auswahl = (a: string) => {
   wahl.value = a;
-  emit("answer", a);
+  senden(a);
 };
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
   const n = lesen(text.value);
-  emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
+  senden(text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
 }
 const tipp = (x: number) => {
   text.value = String(x);
-  emit("answer", x);
+  senden(x);
 };
 </script>
 
@@ -52,7 +69,7 @@ const tipp = (x: number) => {
   <div class="buehne-aufgabe">
     <p>{{ frage }}</p>
     <div v-for="(b, i) in task.buehnen" :key="i" class="zeile">
-      <p v-if="task.buehnen.length > 1" class="titel">Spur {{ i === 0 ? "A" : "B" }}</p>
+      <p v-if="task.buehnen.length > 1" class="titel">Spur {{ "ABC"[i] }}</p>
       <Bewegungsbuehne
         :name="b.name"
         :art="b.art"
@@ -62,22 +79,25 @@ const tipp = (x: number) => {
         :masse="b.masse"
         :hoehe="b.hoehe"
         :tempo="b.tempo"
+        :start="b.start"
+        :start-zeit="b.startZeit"
         :zug="b.zug"
         :takt="b.takt"
         :dauer="b.dauer"
         :weite="b.weite"
         :zeigen="zeigenVon(b.zeigen)"
         :fertig="b.fertig"
-        :tippen="b.tippen && !checked"
+        :tippen="b.tippen && !richtig"
         :ohne-knopf="true"
         :abspielen="abspielen"
         @tipp="tipp"
       />
     </div>
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <fieldset v-if="task.eingabe === 'wahl'" class="wahl">
-      <legend>Deine Antwort</legend>
+      <legend>{{ task.art === "spuren" ? "Deine Reihenfolge, das schnellste Auto zuerst" : "Deine Antwort" }}</legend>
       <label v-for="o in task.optionen" :key="o.wert">
-        <input type="radio" name="buehne-wahl" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
+        <input type="radio" :name="`buehne-wahl-${art}`" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
         <span>{{ o.text }}</span>
       </label>
     </fieldset>
@@ -89,6 +109,16 @@ const tipp = (x: number) => {
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .buehne-aufgabe {
   display: grid;
   gap: 0.75rem;
