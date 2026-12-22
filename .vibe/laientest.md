@@ -240,3 +240,25 @@ Flaschenzug vorweg, bevor man sie ausprobiert; `goldene-regel` wiederholt den Fl
 **Offen (für eine spätere Runde, behoben nach dem Checkpoint: Zug-Beschriftung, Beschleunigungsbühne, Kraftmesser-Skala):** Bühnen-Beschriftung „Zug 8 N“ nahe an Zeitmarken (`klotz-ausprobieren`,
 `zug-ausprobieren`, 6 Funde); bei „Antrieb“ 1, 2, 4 N liegen die Punkte der Beschleunigungs-Bühne gleich (nur die Zahlen
 ändern sich); Kraftmesser auf `gewichtskraft-berechnen` ohne Skala.
+
+### Fachcheck der umgebauten Kapitel (fremder Sub-Agent, nach dem Checkpoint „Veröffentlichen“)
+
+Geprüft: alle 15 Seiten von `geschwindigkeit`, `darstellen`, `fall-wurf`, `kraefte`, `umformen`; je Übung mindestens 5 Aufgaben
+nachgerechnet (Flaschenzug: freies Ende nach unten trägt nicht, nach oben von der losen Rolle trägt mit, Umlenkrolle zählt
+nicht – alle Aufbauten richtig; `rolle-kraft`, `zugkraft-aus-seilen`, `seilweg-lesen` je 12 Aufgaben, Hebel und Wippe 12).
+
+**Behoben:**
+- `diagramm-geschichte`: Bei einer s-t-Kurve, die aus dem Stand schneller wird, galt „am Schluss schneller als am Anfang“
+  als falsch, obwohl wahr. Die Aussagen „schneller/langsamer am Schluss“ vergleichen jetzt das Tempo am Ende des letzten
+  Abschnitts mit dem am Anfang, auch bei beschleunigten Abschnitten.
+- `landepunkt-vorhersagen`: Fallzeiten von genau 1 s (Erde 5 m, Mars 1,85 m) ließen „Weite = Tempo“ zufällig gelten; ersetzt
+  durch 7,2 m (Erde) und 7,4 m (Mars).
+- Flaschenzug-Rückmeldungen: Der Hinweis „freies Ende nach oben trägt mit“ kommt nur noch, wenn zu wenige Seile gezählt
+  wurden (Kraft zu groß, Seilweg zu kurz); „Rollen gezählt“ nennt keine feste Rolle mehr, wo keine ist.
+- `reibung`: „Ein schwerer Körper … wird darum stärker gebremst“ → größere Reibungskraft, aber kein kürzerer Bremsweg.
+- `kraftmesser-ablesen`: „die Kraft des Körpers“ → „Mit welcher Kraft zieht der Körper am Kraftmesser?“ (eine Kraft steckt
+  nicht im Körper).
+- `weg-aus-v-und-t`: „Radfahrer mit 12 oder 15 m/s über Minuten“ → Motorroller.
+
+**Offen (Folge-Issue #5):** `aenderung-erkennen` 25 und 33: Beim Bremsen steht der letzte Punkt beim Stillstand (3,67 s),
+nicht bei einem Blitz.

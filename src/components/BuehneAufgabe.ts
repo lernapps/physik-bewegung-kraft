@@ -212,9 +212,10 @@ function tempo(seed: number): Task {
 // Landepunkt eines waagerechten Wurfs vorhersagen
 
 // Höhen, aus denen die Fallzeit ganz oder halb aufgeht; h = 2g fehlt, weil dort „Fallzeit = h : g“ zufällig stimmt
+// keine Fallzeit von genau 1 s: dort wäre „Weite = Tempo“ (die Fehlvorstellung) zufällig richtig
 const WUERFE: readonly (readonly [Ort, number])[] = [
   ["erde", 1.25],
-  ["erde", 5],
+  ["erde", 7.2],
   ["erde", 11.25],
   ["erde", 31.25],
   ["erde", 45],
@@ -222,7 +223,7 @@ const WUERFE: readonly (readonly [Ort, number])[] = [
   ["mond", 7.2],
   ["mond", 12.8],
   ["mond", 20],
-  ["mars", 1.85],
+  ["mars", 7.4],
   ["mars", 16.65],
   ["mars", 29.6],
 ];

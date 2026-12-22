@@ -73,7 +73,7 @@ blocks:
         component: MessgeraetAufgabe
         props:
           art: kraftmesser
-          frage: Ein Körper hängt am Kraftmesser. Die Bilder zeigen den Kraftmesser ohne Last und mit dem Körper. Wie groß ist die Kraft des Körpers?
+          frage: Ein Körper zieht am Kraftmesser. Die Bilder zeigen den Kraftmesser ohne Last und mit dem Körper. Mit welcher Kraft zieht der Körper am Kraftmesser?
         examples:
           accepted:
             - { answer: 6.5, seed: 1 }

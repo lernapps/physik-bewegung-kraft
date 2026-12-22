@@ -11,6 +11,7 @@ import {
   skala,
   tempoBei,
   teile,
+  tempoEnde,
   wegDes,
 } from "./Diagramm.ts";
 import type { Abschnitt, Beschl, Teil } from "./Diagramm.ts";
@@ -273,13 +274,14 @@ const AUSSAGEN: Aussage[] = [
     id: "schneller-spaeter",
     text: "Das Fahrzeug fährt am Schluss schneller als am Anfang.",
     bild: false,
-    gilt: (ts) => ts.every((p) => p.a === 0) && (ts[ts.length - 1]?.v0 ?? 0) > (ts[0]?.v0 ?? 0),
+    // Tempo am Schluss (Ende des letzten Abschnitts) gegen Tempo am Anfang, auch bei gleichmäßig schneller werdenden Abschnitten
+    gilt: (ts) => ts.length > 0 && tempoEnde(ts[ts.length - 1] as Teil) > (ts[0] as Teil).v0 + 1e-9,
   },
   {
     id: "langsamer-spaeter",
     text: "Das Fahrzeug fährt am Schluss langsamer als am Anfang.",
     bild: false,
-    gilt: (ts) => ts.every((p) => p.a === 0) && (ts[ts.length - 1]?.v0 ?? 0) < (ts[0]?.v0 ?? 0),
+    gilt: (ts) => ts.length > 0 && tempoEnde(ts[ts.length - 1] as Teil) < (ts[0] as Teil).v0 - 1e-9,
   },
   {
     id: "wird-schneller",

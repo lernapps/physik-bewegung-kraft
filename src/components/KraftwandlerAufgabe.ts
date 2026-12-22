@@ -676,7 +676,8 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     case "seilweg":
       if (i === 0)
         return "So weit steigt die Kiste, aber gezogen wird mehr Seil. Jedes tragende Seil wird um die Hubhöhe kürzer, und das ganze Seil muss die Hand nachliefern.";
-      if (task.daten["aufbau"] === "oben" && (i === 1 || i === -1))
+      // nur bei zu kurzem Seilweg: dann wurden zu wenige Seile gezählt
+      if (task.daten["aufbau"] === "oben" && (i === 1 || i === -1) && a < Number(task.richtig))
         return "Läuft das freie Seilende von einer unteren Rolle nach oben zur Hand, trägt es mit. Zähle es zu den tragenden Seilen.";
       if (i === 1) return "Du hast die Rollen gezählt. Es zählen die tragenden Seile am unteren Block.";
       if (i === 2)
@@ -691,7 +692,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       if (f?.text.startsWith("„Eine Rolle halbiert"))
         return "Nicht jede Rolle halbiert die Kraft. Zähle die Seilstücke, die die Kiste oder den unteren Block halten, auch ein freies Ende, das nach oben zur Hand läuft.";
       if (f?.text.startsWith("Die Rollen gezählt"))
-        return "Du hast die Rollen gezählt. Eine feste Rolle oder Umlenkrolle lenkt nur um. Es zählen die tragenden Seile.";
+        return "Du hast die Rollen gezählt. Es zählen nicht die Rollen, sondern die Seilstücke, die die Kiste oder den unteren Block tragen.";
       if (f?.text.startsWith("Jedes senkrechte"))
         return "Du hast das freie Seilende mitgezählt. Es trägt nicht, wenn es von einer oberen Rolle nach unten zur Hand läuft.";
       if (f?.text.startsWith("Die Masse in kg"))
@@ -702,7 +703,8 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
         return "Die Kraft wird nicht je Rolle halbiert. Teile die Last durch die Zahl der tragenden Seile.";
       if (typeof task.richtig === "number" && a > 0 && a < task.richtig / 4)
         return "Auf der Kiste steht die Masse in kg. Die Last in N ist die Masse mal zehn Newton je Kilogramm.";
-      if (task.daten["aufbau"] === "oben")
+      // nur bei zu großer Kraft: dann wurden zu wenige Seile gezählt
+      if (task.daten["aufbau"] === "oben" && a > Number(task.richtig))
         return "Läuft das freie Seilende von einer unteren Rolle nach oben zur Hand, trägt es mit. Zähle es zu den tragenden Seilen.";
       return "Rechne zuerst die Last in N aus. Teile sie dann durch die Zahl der Seilstücke, die die Kiste oder den unteren Block tragen.";
     }
