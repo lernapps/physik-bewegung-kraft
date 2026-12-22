@@ -153,7 +153,8 @@ const paar = computed(() => {
 
 const gewicht = computed(() => {
   const g = masse.value * ORTSFAKTOR[ort.value];
-  const feder = 36 + Math.min(L(g) * 0.3, 30);
+  // Kraftmesser mit Skala: die Feder wird je Newton 0,8 Pixel länger (bis 100 N), unbelastet ist sie 36 Pixel lang
+  const feder = 36 + Math.min(g, 100) * 0.8;
   const koerperY = 26 + feder + 8;
   return { g, feder, koerperY, mitteY: koerperY + 17, pfeil: L(g) };
 });
@@ -444,6 +445,16 @@ const hatLos = computed(() => zg("bewegung") && (props.art === "tauziehen" || pr
         <text x="118" :y="gewicht.mitteY + Math.max(gewicht.pfeil / 2, 28) + 4" class="klein">
           G{{ zg("werte") ? " = " + newton(gewicht.g) : "" }}
         </text>
+        <!-- Skala des Kraftmessers links der Feder: 0 N am Ende der unbelasteten Feder, Striche alle 10 N, Zahlen alle 20 N -->
+        <line x1="80" y1="62" x2="80" y2="142" class="linie" />
+        <g v-for="i in 11" :key="'s' + i">
+          <line :x1="(i - 1) % 2 === 0 ? 72 : 75" :y1="62 + (i - 1) * 8" x2="80" :y2="62 + (i - 1) * 8" class="linie" />
+          <text v-if="(i - 1) % 2 === 0" x="69" :y="66 + (i - 1) * 8" text-anchor="end" class="klein">
+            {{ (i - 1) * 10 }}
+          </text>
+        </g>
+        <text x="69" y="50" text-anchor="end" class="klein">N</text>
+        <line x1="80" :y1="26 + gewicht.feder" x2="107" :y2="26 + gewicht.feder" class="linie dick" />
         <text x="156" y="44" class="klein">Kraftmesser</text>
         <text x="156" y="62" class="klein">Ort: {{ ORTSNAME[ort] }}</text>
         <text x="156" y="76" class="klein">{{ zahl(ORTSFAKTOR[ort]) }} N je kg</text>

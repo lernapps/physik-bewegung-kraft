@@ -232,10 +232,11 @@ const tempoReihe = computed(() => reihe(punkte.value.map((p) => `${zahl(Math.hyp
 const ortReihe = computed(() => reihe(punkte.value.map((p) => `${zahl(p.x, 1)} m`)));
 const hoch = (r: Reihe) => (r.quer ? 14 : r.laenge);
 // Abstand der Zeiten und der Tempowerte über dem Boden (Grundlinie der Schrift beziehungsweise Anfang der hochkant stehenden)
-const zeitAb = 22;
-const tempoAb = computed(() => (zg("zeiten") ? zeitAb + hoch(zeitReihe.value) + 4 : zeitAb));
+// Zeiten stehen über dem Zugpfeil (er liegt 22 Pixel über dem Boden), wenn die Bühne ihn zeigt
+const zeitAb = computed(() => (zg("zug") && zug.value > 0 ? 44 : 22));
+const tempoAb = computed(() => (zg("zeiten") ? zeitAb.value + hoch(zeitReihe.value) + 4 : zeitAb.value));
 const oben = computed(() =>
-  zg("tempoWerte") ? tempoAb.value + hoch(tempoReihe.value) : zg("zeiten") ? zeitAb + hoch(zeitReihe.value) : 30,
+  zg("tempoWerte") ? tempoAb.value + hoch(tempoReihe.value) : zg("zeiten") ? zeitAb.value + hoch(zeitReihe.value) : 30,
 );
 const unten = computed(() => (zg("orte") && !ortReihe.value.quer ? Math.max(36, 10 + ortReihe.value.laenge) : 36));
 const H = computed(() => (props.art === "wurf" ? YW + 36 : Math.max(110, oben.value + 30 + unten.value)));
@@ -465,7 +466,7 @@ const pfeilKopf = (x: number, y: number, dx: number, dy: number) => {
           class="pfeil punktiert"
         />
         <path :d="pfeilKopf(px(aktuell.x) - pfeilLaenge(reibKraft), Y0 - 3, -1, 0)" class="pfeil kopf" />
-        <text :x="px(aktuell.x) - pfeilLaenge(reibKraft)" :y="zg('orte') ? Y0 - 7 : Y0 + 14" class="klein">
+        <text :x="px(aktuell.x) - pfeilLaenge(reibKraft)" :y="Y0 - 7" class="klein">
           Reibung {{ zahl(reibKraft) }} N
         </text>
       </g>

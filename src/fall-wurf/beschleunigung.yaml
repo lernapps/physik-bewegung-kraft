@@ -30,9 +30,10 @@ blocks:
           takt: 1
           dauer: 5
           zugMax: 4
+          weite: 52
           fertig: true
           stellbar: [zug]
-          zeigen: [zeiten, tempoWerte]
+          zeigen: [zeiten, tempoWerte, lineal]
         nojs: |
           Ein Modellauto mit 1 kg Masse startet mit Tempo 0. Die Kamera setzt jede Sekunde einen Punkt. Bei Antrieb 2 N zeigen die Punkte das Tempo 0, 2, 4, 6, 8 und 10 m/s
           nach 0, 1, 2, 3, 4 und 5 s. Das Tempo wächst jede Sekunde um 2 m/s. Bei Antrieb 4 N wächst es jede Sekunde um 4 m/s, bei Antrieb 1 N um 1 m/s.

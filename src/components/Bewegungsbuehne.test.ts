@@ -96,3 +96,41 @@ test("Start und Startzeit verschieben Orte und Zeiten der Spur", async () => {
   expect(html).toContain("5 s");
   expect(html).not.toContain(">0 s");
 });
+
+test("mit fester Weite liegen die Punkte bei größerem Antrieb weiter auseinander (Abstand wächst mit F : m)", async () => {
+  const lage = async (zug: number): Promise<number[]> => {
+    const html = await render({
+      name: "Ein Auto fährt an",
+      art: "boden",
+      form: "auto",
+      boden: "ohne",
+      masse: 1,
+      tempo: 0,
+      zug,
+      takt: 1,
+      dauer: 5,
+      weite: 52,
+      fertig: true,
+      zeigen: ["zeiten"],
+    });
+    return [...html.matchAll(/class="punkt[^"]*"[^>]*cx="([\d.]+)"|cx="([\d.]+)"[^>]*class="punkt/g)].map((m) =>
+      Number(m[1] ?? m[2]),
+    );
+  };
+  const eins = await lage(1);
+  const zwei = await lage(2);
+  const vier = await lage(4);
+  expect(eins.length).toBeGreaterThan(2);
+  const abstand = (xs: number[]) => (xs[2] as number) - (xs[0] as number);
+  expect(abstand(zwei)).toBeCloseTo(2 * abstand(eins), 0);
+  expect(abstand(vier)).toBeCloseTo(4 * abstand(eins), 0);
+  // die Rechnung selbst: Weg nach 2 s ist ½ · (F : m) · t²
+  for (const [zug, masse] of [
+    [2, 1],
+    [4, 2],
+    [3, 1.5],
+  ] as const) {
+    const l = simuliere(szene({ masse, zug, takt: 1, dauer: 2 }));
+    expect(l.punkte[2]?.x).toBeCloseTo(0.5 * (zug / masse) * 4, 2);
+  }
+});

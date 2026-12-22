@@ -95,6 +95,7 @@ blocks:
           takt: 0.5
           dauer: 5
           tempoMax: 10
+          weite: 15
           stellbar: [tempo]
           zeigen: [zeiten, lineal]
         nojs: |
