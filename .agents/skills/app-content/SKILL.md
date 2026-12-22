@@ -62,9 +62,17 @@ Siehe Tabelle unten. Harte Bedingung des Owners (Regel `exercise-needs-the-page`
   `mistakes` sind echte Fehlvorstellungen der Stufe („schwer fällt schneller", „ohne Kraft bleibt es stehen",
   „größer gewinnt", „Rolle spart immer Kraft").
 - Werte liegen nah beieinander, sodass Schätzen nicht entscheidet (6 m/s gegen 20 km/h, nicht 100 km/h gegen 15 km/h).
-- Zu jedem `generated`-Block gehört ein naiver Löser in `test/naiv/<kapitel>.ts` (Standardexport: Block-ID → Löser,
-  Alltagsregel als Kommentar); `test/naiv.test.ts` verlangt mindestens 70 % falsche Antworten auf den Seeds 1 bis 67 und
-  schlägt fehl, wenn ein Block keinen Löser hat. Aufgabenkomponenten testen ihre `naiv`-Funktion selbst.
+- Zu jedem `generated`-Block gehören naive Löser in `test/naiv/<kapitel>.ts` (Standardexport: Block-ID → Löser oder
+  Liste von Lösern, Alltagsregel als Kommentar: Alltag, Dreisatz, erste oder größte Zahl); `test/naiv.test.ts` verlangt
+  je Löser mindestens 70 % falsche Antworten auf den Seeds 1 bis 67, schlägt fehl, wenn ein Block keinen Löser hat, und
+  prüft, dass keine feste Antwort und nicht die größte Zahl der Aufgabe bei mehr als 30 % der Seeds stimmt.
+  Aufgabenkomponenten testen ihre Löser selbst.
+- Jede Falle, die eine Aufgabe stellt (Minute als 100 s, Zaunpfahl, Nullpunkt, Gewichtsstück links, Abstände statt
+  Punkte, Zuglänge im Tunnel, Anfangstempo, freies Seilende, zwei Lasten auf einer Seite, Kästchen statt Newton), lehrt
+  die Seite vorher in Text, Beispiel oder Merke.
+- Mindestens 67 verschiedene Aufgaben je Generator, wo er mehr hergibt; eine Auswahl hat mindestens vier etwa gleich oft
+  richtige Antworten, sonst wird sie eine Zahl.
+- Rückmeldungen nennen den Fehler und den Gedanken der Seite, nie das Ergebnis, auch nicht als „nicht X“.
 - Laientest: frischer Prüfer, kennt nur die Karten-Voraussetzungen, Bericht `.vibe/laientest.md`.
 
 | Muster | Form | Fest | Variabel |
@@ -88,18 +96,22 @@ Siehe Tabelle unten. Harte Bedingung des Owners (Regel `exercise-needs-the-page`
   `Bewegungsbuehne` (Körper fliegt oder gleitet, Bewegungsspur, Lineal, Pfeile), `Kraefteplan` (tauziehen, pfeilpaar,
   gewicht, feder, parallelogramm, reibung), `Diagramm` (s-t und v-t mit Zeitregler), `Messgeraet` (massband, stoppuhr,
   waage, kraftmesser, lichtschranke), `Kraftwandler` (wippe, hebel, feste-rolle, lose-rolle, flaschenzug).
-- Aufgabenkomponenten (senden `answer`, Prüfen macht der Explainer); jede `art` hat einen naiven Löser (`naiv` in der
-  `.ts`), der im Test auf mindestens 70 % der Seeds 1 bis 67 falsch liegt:
+- Aufgabenkomponenten (senden `answer`, Prüfen macht der Explainer); jede `art` hat mehrere naive Löser (`naiv` und
+  `naiveLoeser(art)` in der `.ts`), von denen jeder im Test auf mindestens 70 % der Seeds 1 bis 67 falsch liegt; keine
+  richtige Antwort kommt bei mehr als 30 % der Seeds vor:
   - `BuehneAufgabe`: spuren, tempo, landepunkt, kraft, aenderung, beschleunigung, fall
-  - `KraefteAufgabe`: pfeil, ergebnis, gleichgewicht, gegenkraft, angriff, reibung, parallelogramm
+  - `KraefteAufgabe`: pfeil, ergebnis, gleichgewicht, gegenkraft, reibung, parallelogramm
   - `DiagrammAufgabe`: weg-ablesen, tempo-ablesen, zuordnen, geschichte, beschleunigung-ablesen
   - `MessgeraetAufgabe`: massband, stoppuhr, waage, kraftmesser, lichtschranke
-  - `KraftwandlerAufgabe`: wippe, hebel, seile, seilweg, rolle
+  - `KraftwandlerAufgabe`: wippe, hebel, seile, seilweg, rolle, zugkraft
 - Echtzeit: Animationen laufen mit der Uhr (`performance.now()`), nie schneller als die Wirklichkeit (ein Punkt nach
   einem Takt, der Körper legt in 1 s sein Tempo zurück). Nach „Prüfen“ führen Aufgaben den Vorgang vor, die Lösung bleibt
   stehen. Bei `prefers-reduced-motion` steht das Standbild aller Punkte. Test: `Mechanik.test.ts` (Echtzeit).
 - Die Zahlen einer Aufgabe mit Zeichnung stehen in der Zeichnung (Skala, Zeit- und Ortsmarken), nicht im Aufgabentext.
 - Jede Komponente bleibt unter 20 kB gzip.
+- Prüfen bei 360 px: nach `npx vp build` lädt `.vibe/werkzeug/ueberlappung.mjs` jede Seite mit jeder Aufgabennummer und
+  meldet Beschriftungen, die sich überlappen oder über den Rand ragen (`CHROMIUM=<Pfad> node .vibe/werkzeug/ueberlappung.mjs
+  dist [seite]`); `.vibe/werkzeug/teile.mjs` macht Bilder jeder Komponente einer Seite. Pfeile gegen Text prüft nur das Auge.
 
 ## Komponenten: Einführung, Bedienung, Begriffe
 
@@ -115,14 +127,16 @@ Aufgaben haben keinen eigenen Knopf: nach „Prüfen“ läuft der Vorgang von s
 
 | Komponente | Einführung (Seite, Geschichte) | Bedienung | Begriffe | Beschriftung im Bild |
 |---|---|---|---|---|
-| `Messgeraet` | `messen/strecke-zeit`: Spielzeugautos auf dem Schulflur, gemessen mit Maßband und Stoppuhr | Regler „Ende des Gegenstands“, „Zeit“, „Masse“, „Kraft“, „Tempo“, „Abstand“; Stoppuhr: „Start“, „Stopp“, „Auf 0 stellen“; Lichtschranke: „Los“ | Maßband, Strich, Wert eines Strichs, Länge = Ende minus Anfang; Stoppuhr, Sekundenzeiger, Minutenzähler, Dauer = Stopp minus Start; Zeigerwaage, Balkenwaage, Gewichtsstück; Kraftmesser, Nullpunkt; Lichtschranke, Uhr 1, Uhr 2 | Skala mit Einheit am Ende („cm“, „m“, „s“, „g“, „kg“, „N“); „Gegenstand“; „Minutenzähler in min“; „Körper“; „Gewichtsstücke in g“ |
-| `Bewegungsbuehne` | `messen/strecke-zeit`: ein Auto fährt nachts an einer Kamera vorbei, die in gleichen Zeitabständen blitzt | Regler „Takt“, „Tempo“, „Winkel“, „Höhe“, „Masse“, „Zugkraft“; Auswahl „Ort“, „Boden“; Knopf „Los“ / „Noch einmal ablaufen“; Aufgaben: „Dein Tipp in m“ | Bewegungsspur, Punkt, Takt (Zeit zwischen zwei Punkten), Abstand, Meterskala | Zeiten über den Punkten („0,5 s“), Meterskala mit „m“, Pfeile mit Namen der Kraft |
-| `Kraefteplan` | `kraefte/kraft-wirkungen` | Regler „Kraft“, „Kraft von A“, „Kraft von B“, „Kraft F1“, „Kraft F2“, „Masse“, „Winkel“, „Zugkraft“; Auswahl „Ort“, „Boden“; Knopf „Los“ | Kraftpfeil, Betrag, Richtung, Angriffspunkt, Maßstab, Gesamtkraft | Maßstab, Namen der Kräfte |
-| `Diagramm` | `darstellen/bewegungsdiagramme` | Regler „Zeit t“; Knopf „Los“ | Weg-Zeit-Diagramm (s-t), Geschwindigkeit-Zeit-Diagramm (v-t), Steigung | Achsen „t in s“, „s in m“, „v in m/s“ |
-| `Kraftwandler` | `umformen/hebel` | Regler „<Name>: kg“, „Platz von <Name>“, „Kraft“, „Last“, „Tragende Seile“, „Zug“; Auswahl „Zugrichtung“; Knopf „Seil ziehen“ | Wippe, Hebel, Drehpunkt, Hebelarm (Kraftarm, Lastarm), feste Rolle, lose Rolle, Flaschenzug, tragende Seile, Seilweg, Hubhöhe | Plätze 1 bis 5, Last in N, Lineale „Handweg“ und „Hubhöhe“ |
+| `Messgeraet` | `messen/strecke-zeit`: Spielzeugautos auf dem Schulflur, gemessen mit Maßband und Stoppuhr. Neue Geräte mit eigener Szene: Zeigerwaage (`messen/masse`, Mehl für einen Kuchen abwiegen), Lichtschranke (`geschwindigkeit/geschwindigkeit-berechnen`, Sportfest ohne Handstoppen) | Regler „Ende des Gegenstands“, „Zeit: **Wert** s“, „Masse“, „Masse rechts“ (Balkenwaage), „Kraft“, „Tempo“, „Abstand“; Stoppuhr: „Start“, „Stopp“, „Auf 0 stellen“; Lichtschranke: „Los“ / „Neu starten“ / „Noch einmal ablaufen“ | Maßband, Strich, Wert eines Strichs („ein Stück mehr als Striche“), Länge = Ende minus Anfang; Stoppuhr mit Sekundenzeiger und Minutenzähler (keine Ziffernanzeige), Dauer = Stopp minus Start; Zeigerwaage, Balkenwaage, Gewichtsstück, Körper; Kraftmesser, Nullpunkt; Lichtschranke, Uhr 1 und Uhr 2 | Skala mit Einheit („cm“, „m“, „s“, „kg“, „N“); „Gegenstand“; „Minutenzähler in min“ (0 bis 10); „Körper“ oder der Name des Körpers; „Gewichtsstücke in g“; „Uhr 1 (Schranke 1), Zeit in s“; Aufgaben mit zwei Bildern: „Beim Start“ / „Beim Stopp“, „Ohne Last“ / „Mit dem Körper“ |
+| `Bewegungsbuehne` | `messen/strecke-zeit`: ein Auto fährt nachts an einer Kamera vorbei, die in gleichen Zeitabständen blitzt | Regler „Takt“, „Tempo“, „Winkel“, „Höhe“, „Masse“, „Zugkraft“ (oder `zugText`, z. B. „Antrieb“); Auswahl „Ort“, „Boden“; Knopf „Los“ / „Neu starten“ / „Noch einmal ablaufen“; Aufgaben: „Dein Tipp in m“ | Bewegungsspur, Punkt, Takt (Zeit zwischen zwei Punkten), Abstand (Abstände zählen, nicht Punkte), Meterskala | Zeiten über ihrem Punkt („0,5 s“), Meterskala mit kleinen Strichen und „m“, Pfeile mit Namen der Kraft |
+| `Kraefteplan` | `kraefte/kraft-wirkungen`: ein Expander mit Stahlfedern im Sportunterricht | Regler „Kraft“, „Kraft von A“, „Kraft von B“, „Kraft F1“, „Kraft F2“, „Masse“, „Masse von B“, „Winkel“, „Zugkraft“; Auswahl „Ort“, „Boden“; Knopf „Los“ / „Neu starten“ | Kraftpfeil, Betrag, Richtung, Angriffspunkt, Maßstab (ein Kästchen steht für … N), Gesamtkraft, Gegenkraft | Maßstabsbalken oben links („1 Kästchen = … N“), Raster, Namen der Kräfte; Zahlen an Pfeilen nur, wo die Seite sie zeigt (`zeigen`) |
+| `Diagramm` | `darstellen/bewegungsdiagramme`: eine Fahrradfahrt, die Freundin am Start schreibt jede Sekunde Weg und Tempo auf | Regler „Zeit t: **Wert** s“; Knopf „Los“ / „Neu starten“ | Weg-Zeit-Diagramm (s-t), Geschwindigkeit-Zeit-Diagramm (v-t), Steigung, Abschnitt | Achsen „t in s“, „s in m“, „v in m/s“ |
+| `Kraftwandler` | `umformen/hebel`: Lisa und Ben wollen wippen, Ben ist schwerer; Rollen und Flaschenzug (`umformen/rollen-flaschenzug`): eine Kiste mit Werkzeug soll auf der Baustelle über eine Rolle an der Decke nach oben | Regler „<Name>: **Wert** kg“, „Platz von <Name>“, „Kraft“, „Last“, „Tragende Seile“, „Seil ziehen: **Wert** m“; Auswahl „Zugrichtung“; Knopf „Seil ziehen“ / „Neu starten“; Aufgaben: „Deine Antwort in N / m“ | Wippe, Hebel, Drehpunkt, Hebelarm (Kraftarm bis zur Hand, Lastarm), zwei auf einer Seite (Produkte zusammenzählen), feste Rolle, lose Rolle, Umlenkrolle, Flaschenzug (oberer und unterer Block), tragende Seile, freies Seilende (trägt nur, wenn es von einer unteren Rolle nach oben läuft), Seilweg, Hubhöhe, Kraft mal Weg | Plätze 1 bis 5, Masse über jedem Kind; Skala „Abstand vom Drehpunkt in m“ (Striche alle 0,1 m, Zahlen bei 0,5 m); Lasten in N, „Kraft ?“; Kiste in N oder kg; Nummern der tragenden Seile, „Zugseil“; Lineale „Handweg“ und „Hubhöhe“; „Ziel“; Schild „Kind: höchstens“ |
 
-Die Spalten der Zeilen `Kraefteplan`, `Diagramm` und `Kraftwandler` prüfen die Sub-Agenten ihrer Kapitel in Runde 2 und
-ergänzen die Geschichte.
+Aufgaben mit Zeichnung nennen ihre Zahlen nur im Bild. Für Bildschirmleser steht derselbe Inhalt als unsichtbarer Text
+(`<p class="nur-vorlesen">{{ angaben(task) }}</p>`, Muster `MessgeraetAufgabe.vue`); bei statischen Figuren über einer
+Frage steht er im `name`. Zahlenfelder lesen mit `lesen` aus `Mechanik.ts` (Komma, „+“, „−“, eine Einheit dahinter).
+Eine Aufgabenkomponente sperrt ihre Eingabe nie nach einer falschen Antwort.
 
 ## Sources
 
@@ -143,3 +157,7 @@ des Ortsfaktors sind gerundet (Erde 9,81, Mond 1,62, Mars 3,71).
 - Rechenaufgaben aus Alltagsformeln (v = s : t, km/h) löst ein Laie ohne die Seite. Darum prüfen Aufgaben auf diesen Seiten die Darstellung (Spur, Takt, Einheiten) und Fehlvorstellungen; reine Divisionen sind kein Beleg.
 - Ein Boolean-Prop ohne Wert ist in Vue `false`: Schalter, die standardmäßig an sein sollen, heißen negativ (`ohneKnopf`, nicht `knopf`).
 - Ein Aufgabentext darf die Zahlen nicht nennen, wenn sie in der Zeichnung stehen; sonst lösen Lernende ohne die Darstellung.
+- Ein LLM-Laie liest Zeiger auf die Sekunde und kennt Hebelgesetz und Dreisatz. Eine Aufgabe hält nur, wenn ihr Weg
+  einen Gedanken der Seite braucht, den der Alltag falsch macht; Ablesen allein ist nur dort genug, wo es der Baustein
+  selbst ist (`messen`).
+- Messgeräte haben keine Ziffernanzeige; die Stoppuhr zählt Minuten mit einem Minutenzähler.
