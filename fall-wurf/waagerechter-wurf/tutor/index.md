@@ -125,7 +125,7 @@ Wer schneller wirft, fliegt weiter, aber nicht länger.
 
 ### Aufgabe landepunkt-vorhersagen
 
-- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
+- Was zu tun ist: Drei Autos fahren gleichförmig, jedes mit einer Bewegungsspur mit eigenem Takt (Zeiten und Orte an den Punkten). Das Kind wählt die Reihenfolge vom schnellsten zum langsamsten. Oder: Eine Bewegungsspur über einer Meterskala, die nicht bei 0 m und 0 s beginnt; die Zeiten stehen über den Punkten. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. Über den Punkten stehen Uhrzeit und Tempo; die Uhr zeigt beim ersten Punkt nicht 0 s, der Takt ist nicht 1 s. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
 - Aufgabe: „Eine Kugel verlässt eine Kante waagerecht. Wo landet sie? Tippe auf den Boden oder gib die Weite in m ein, dann läuft der Wurf ab. {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
@@ -135,55 +135,80 @@ Wer schneller wirft, fliegt weiter, aber nicht länger.
   - F3: Das Tempo in m/s als Weite genommen: als flöge die Kugel genau 1 s.
   - F4: „Jede Bewegung hat eine Kraft in Bewegungsrichtung“: ohne Kraft müsste der Körper anhalten.
   - F5: Jede Bewegung bleibt in der Spur gleich: Tempo und Richtung ändern sich nicht von selbst.
-  - F6: Das Endtempo durch die Zeit geteilt, obwohl das Auto nicht aus dem Stand startet.
+  - F6: Die Änderung des Tempos durch die Uhrzeit am Ende geteilt statt durch die Zeit zwischen den Punkten.
   - F7: Die Fallzeit gleichmäßig mit der Höhe wachsen lassen.
 - Link zu Nummer n: `../?landepunkt-vorhersagen=n&via=tutor#landepunkt-vorhersagen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F3
-1 | Ort Mond, Höhe 7,2 m, Tempo 3 m/s. | 9 m | 3 m
-2 | Ort Mars, Höhe 7,4 m, Tempo 4 m/s. | 8 m | 4 m
-3 | Ort Mars, Höhe 7,4 m, Tempo 3 m/s. | 6 m | 3 m
-4 | Ort Mars, Höhe 18,5 m, Tempo 4 m/s. | 12,65 m | 4 m
-5 | Ort Mond, Höhe 7,2 m, Tempo 8 m/s. | 24 m | 8 m
-6 | Ort Mond, Höhe 3,2 m, Tempo 3 m/s. | 6 m | 3 m
-7 | Ort Erde, Höhe 1,3 m, Tempo 3 m/s. | 1,5 m | 3 m
-8 | Ort Erde, Höhe 11,3 m, Tempo 6 m/s. | 9 m | 6 m
-9 | Ort Erde, Höhe 11,3 m, Tempo 10 m/s. | 15 m | 10 m
-10 | Ort Mond, Höhe 3,2 m, Tempo 10 m/s. | 20 m | 10 m
-11 | Ort Mond, Höhe 3,2 m, Tempo 6 m/s. | 12 m | 6 m
-12 | Ort Erde, Höhe 20 m, Tempo 3 m/s. | 6 m | 3 m
-13 | Ort Mond, Höhe 3,2 m, Tempo 5 m/s. | 10 m | 5 m
-14 | Ort Erde, Höhe 11,3 m, Tempo 5 m/s. | 7,5 m | 5 m
-15 | Ort Mond, Höhe 7,2 m, Tempo 4 m/s. | 12 m | 4 m
-16 | Ort Erde, Höhe 20 m, Tempo 6 m/s. | 12 m | 6 m
-17 | Ort Erde, Höhe 1,3 m, Tempo 4 m/s. | 2 m | 4 m
-18 | Ort Mars, Höhe 7,4 m, Tempo 5 m/s. | 10 m | 5 m
-19 | Ort Erde, Höhe 20 m, Tempo 10 m/s. | 20 m | 10 m
-20 | Ort Mond, Höhe 3,2 m, Tempo 8 m/s. | 16 m | 8 m
-21 | Ort Erde, Höhe 20 m, Tempo 8 m/s. | 16 m | 8 m
-22 | Ort Erde, Höhe 11,3 m, Tempo 3 m/s. | 4,5 m | 3 m
-23 | Ort Mars, Höhe 18,5 m, Tempo 10 m/s. | 31,62 m | 10 m
-24 | Ort Mond, Höhe 7,2 m, Tempo 10 m/s. | 30 m | 10 m
-25 | Ort Erde, Höhe 1,3 m, Tempo 6 m/s. | 3 m | 6 m
-26 | Ort Mars, Höhe 7,4 m, Tempo 10 m/s. | 20 m | 10 m
-27 | Ort Erde, Höhe 1,3 m, Tempo 8 m/s. | 4 m | 8 m
-28 | Ort Mars, Höhe 7,4 m, Tempo 6 m/s. | 12 m | 6 m
-29 | Ort Mond, Höhe 7,2 m, Tempo 5 m/s. | 15 m | 5 m
-30 | Ort Erde, Höhe 1,3 m, Tempo 10 m/s. | 5 m | 10 m
-31 | Ort Erde, Höhe 20 m, Tempo 4 m/s. | 8 m | 4 m
-32 | Ort Erde, Höhe 1,3 m, Tempo 5 m/s. | 2,5 m | 5 m
-33 | Ort Mars, Höhe 18,5 m, Tempo 5 m/s. | 15,81 m | 5 m
-34 | Ort Erde, Höhe 11,3 m, Tempo 8 m/s. | 12 m | 8 m
-35 | Ort Mond, Höhe 3,2 m, Tempo 4 m/s. | 8 m | 4 m
-36 | Ort Mars, Höhe 7,4 m, Tempo 8 m/s. | 16 m | 8 m
-37 | Ort Erde, Höhe 11,3 m, Tempo 4 m/s. | 6 m | 4 m
-38 | Ort Mond, Höhe 7,2 m, Tempo 6 m/s. | 18 m | 6 m
-39 | Ort Erde, Höhe 20 m, Tempo 5 m/s. | 10 m | 5 m
-40 | Ort Mars, Höhe 18,5 m, Tempo 8 m/s. | 25,3 m | 8 m
-41 | Ort Mars, Höhe 18,5 m, Tempo 3 m/s. | 9,49 m | 3 m
-42 | Ort Mars, Höhe 18,5 m, Tempo 6 m/s. | 18,97 m | 6 m
+1 | Ort Mond, Höhe 12,8 m, Tempo 3 m/s. | 12 m | 3 m
+2 | Ort Mond, Höhe 20 m, Tempo 5 m/s. | 25 m | 5 m
+3 | Ort Mond, Höhe 20 m, Tempo 3 m/s. | 15 m | 3 m
+4 | Ort Mars, Höhe 29,6 m, Tempo 5 m/s. | 20 m | 5 m
+5 | Ort Mond, Höhe 20 m, Tempo 9 m/s. | 45 m | 9 m
+6 | Ort Mond, Höhe 7,2 m, Tempo 3 m/s. | 9 m | 3 m
+7 | Ort Erde, Höhe 1,25 m, Tempo 3 m/s. | 1,5 m | 3 m
+8 | Ort Erde, Höhe 7,2 m, Tempo 8 m/s. | 9,6 m | 8 m
+9 | Ort Erde, Höhe 11,25 m, Tempo 9 m/s. | 13,5 m | 9 m
+10 | Ort Mond, Höhe 7,2 m, Tempo 10 m/s. | 30 m | 10 m
+11 | Ort Mond, Höhe 7,2 m, Tempo 7 m/s. | 21 m | 7 m
+12 | Ort Erde, Höhe 31,25 m, Tempo 3 m/s. | 7,5 m | 3 m
+13 | Ort Mond, Höhe 7,2 m, Tempo 5 m/s. | 15 m | 5 m
+14 | Ort Mond, Höhe 5 m, Tempo 6 m/s. | 15 m | 6 m
+15 | Ort Erde, Höhe 11,25 m, Tempo 6 m/s. | 9 m | 6 m
+16 | Ort Mond, Höhe 12,8 m, Tempo 4 m/s. | 16 m | 4 m
+17 | Ort Mond, Höhe 20 m, Tempo 4 m/s. | 20 m | 4 m
+18 | Ort Erde, Höhe 45 m, Tempo 7 m/s. | 21 m | 7 m
+19 | Ort Erde, Höhe 1,25 m, Tempo 5 m/s. | 2,5 m | 5 m
+20 | Ort Mars, Höhe 7,4 m, Tempo 6 m/s. | 12 m | 6 m
+21 | Ort Erde, Höhe 7,2 m, Tempo 3 m/s. | 3,6 m | 3 m
+22 | Ort Erde, Höhe 31,25 m, Tempo 10 m/s. | 25 m | 10 m
+23 | Ort Mond, Höhe 12,8 m, Tempo 9 m/s. | 36 m | 9 m
+24 | Ort Mond, Höhe 7,2 m, Tempo 8 m/s. | 24 m | 8 m
+25 | Ort Erde, Höhe 45 m, Tempo 3 m/s. | 9 m | 3 m
+26 | Ort Mond, Höhe 5 m, Tempo 8 m/s. | 20 m | 8 m
+27 | Ort Erde, Höhe 11,25 m, Tempo 4 m/s. | 6 m | 4 m
+28 | Ort Mars, Höhe 16,65 m, Tempo 9 m/s. | 27 m | 9 m
+29 | Ort Erde, Höhe 45 m, Tempo 9 m/s. | 27 m | 9 m
+30 | Ort Erde, Höhe 1,25 m, Tempo 7 m/s. | 3,5 m | 7 m
+31 | Ort Mars, Höhe 29,6 m, Tempo 10 m/s. | 40 m | 10 m
+32 | Ort Erde, Höhe 1,25 m, Tempo 9 m/s. | 4,5 m | 9 m
+33 | Ort Mars, Höhe 16,65 m, Tempo 7 m/s. | 21 m | 7 m
+34 | Ort Mond, Höhe 12,8 m, Tempo 6 m/s. | 24 m | 6 m
+35 | Ort Mars, Höhe 16,65 m, Tempo 4 m/s. | 12 m | 4 m
+36 | Ort Erde, Höhe 1,25 m, Tempo 10 m/s. | 5 m | 10 m
+37 | Ort Erde, Höhe 11,25 m, Tempo 3 m/s. | 4,5 m | 3 m
+38 | Ort Erde, Höhe 31,25 m, Tempo 8 m/s. | 20 m | 8 m
+39 | Ort Mond, Höhe 5 m, Tempo 9 m/s. | 22,5 m | 9 m
+40 | Ort Erde, Höhe 7,2 m, Tempo 6 m/s. | 7,2 m | 6 m
+41 | Ort Erde, Höhe 31,25 m, Tempo 4 m/s. | 10 m | 4 m
+42 | Ort Mars, Höhe 16,65 m, Tempo 6 m/s. | 18 m | 6 m
+43 | Ort Mars, Höhe 29,6 m, Tempo 6 m/s. | 24 m | 6 m
+44 | Ort Erde, Höhe 45 m, Tempo 5 m/s. | 15 m | 5 m
+45 | Ort Mars, Höhe 7,4 m, Tempo 5 m/s. | 10 m | 5 m
+46 | Ort Mars, Höhe 7,4 m, Tempo 4 m/s. | 8 m | 4 m
+47 | Ort Mond, Höhe 20 m, Tempo 10 m/s. | 50 m | 10 m
+48 | Ort Mond, Höhe 5 m, Tempo 3 m/s. | 7,5 m | 3 m
+49 | Ort Mars, Höhe 7,4 m, Tempo 8 m/s. | 16 m | 8 m
+50 | Ort Mars, Höhe 16,65 m, Tempo 5 m/s. | 15 m | 5 m
+51 | Ort Mars, Höhe 7,4 m, Tempo 9 m/s. | 18 m | 9 m
+52 | Ort Mond, Höhe 5 m, Tempo 7 m/s. | 17,5 m | 7 m
+53 | Ort Erde, Höhe 1,25 m, Tempo 6 m/s. | 3 m | 6 m
+54 | Ort Mars, Höhe 16,65 m, Tempo 8 m/s. | 24 m | 8 m
+55 | Ort Mars, Höhe 29,6 m, Tempo 4 m/s. | 16 m | 4 m
+56 | Ort Erde, Höhe 1,25 m, Tempo 4 m/s. | 2 m | 4 m
+57 | Ort Erde, Höhe 31,25 m, Tempo 6 m/s. | 15 m | 6 m
+58 | Ort Mond, Höhe 12,8 m, Tempo 8 m/s. | 32 m | 8 m
+59 | Ort Mond, Höhe 7,2 m, Tempo 4 m/s. | 12 m | 4 m
+60 | Ort Erde, Höhe 31,25 m, Tempo 9 m/s. | 22,5 m | 9 m
+61 | Ort Erde, Höhe 11,25 m, Tempo 5 m/s. | 7,5 m | 5 m
+62 | Ort Erde, Höhe 7,2 m, Tempo 9 m/s. | 10,8 m | 9 m
+63 | Ort Mond, Höhe 20 m, Tempo 7 m/s. | 35 m | 7 m
+64 | Ort Erde, Höhe 7,2 m, Tempo 5 m/s. | 6 m | 5 m
+65 | Ort Erde, Höhe 11,25 m, Tempo 8 m/s. | 12 m | 8 m
+66 | Ort Mond, Höhe 5 m, Tempo 5 m/s. | 12,5 m | 5 m
+67 | Ort Mars, Höhe 29,6 m, Tempo 9 m/s. | 36 m | 9 m
 ```
 
 ### Aufgabe wurfweite-berechnen
@@ -203,34 +228,71 @@ Nr. | angaben | Lösung | F3
 
 ```
 Nr. | e.ort | e.h | v | e.g | e.t | Lösung | F1 | F2 | F3
-1 | auf der Erde | 45 | 3 | 10 | 3 | 9 m (erlaubte Abweichung: 0,05 m) | 135 | 13,5 | 20,12
-2 | auf dem Mars | 29,6 | 3 | 3,7 | 4 | 12 m (erlaubte Abweichung: 0,05 m) | 88,8 | 24 | 16,32
-3 | auf der Erde | 80 | 8 | 10 | 4 | 32 m (erlaubte Abweichung: 0,05 m) | 640 | 64 | 71,55
-4 | auf dem Mars | 29,6 | 6 | 3,7 | 4 | 24 m (erlaubte Abweichung: 0,05 m) | 177,6 | 48 | 32,64
-5 | auf dem Mond | 20 | 5 | 1,6 | 5 | 25 m (erlaubte Abweichung: 0,05 m) | 100 | 62,5 | 22,36
-6 | auf dem Mars | 29,6 | 8 | 3,7 | 4 | 32 m (erlaubte Abweichung: 0,05 m) | 236,8 | 64 | 43,52
-7 | auf der Erde | 80 | 4 | 10 | 4 | 16 m (erlaubte Abweichung: 0,05 m) | 320 | 32 | 35,78
-8 | auf der Erde | 80 | 5 | 10 | 4 | 20 m (erlaubte Abweichung: 0,05 m) | 400 | 40 | 44,72
-9 | auf dem Mond | 12,8 | 8 | 1,6 | 4 | 32 m (erlaubte Abweichung: 0,05 m) | 102,4 | 64 | 28,62
-10 | auf dem Mond | 7,2 | 3 | 1,6 | 3 | 9 m (erlaubte Abweichung: 0,05 m) | 21,6 | 13,5 | 8,05
-11 | auf dem Mond | 7,2 | 4 | 1,6 | 3 | 12 m (erlaubte Abweichung: 0,05 m) | 28,8 | 18 | 10,73
-12 | auf dem Mond | 20 | 6 | 1,6 | 5 | 30 m (erlaubte Abweichung: 0,05 m) | 120 | 75 | 26,83
-13 | auf der Erde | 45 | 6 | 10 | 3 | 18 m (erlaubte Abweichung: 0,05 m) | 270 | 27 | 40,25
-14 | auf dem Mond | 7,2 | 5 | 1,6 | 3 | 15 m (erlaubte Abweichung: 0,05 m) | 36 | 22,5 | 13,42
-15 | auf der Erde | 80 | 6 | 10 | 4 | 24 m (erlaubte Abweichung: 0,05 m) | 480 | 48 | 53,67
-16 | auf der Erde | 45 | 5 | 10 | 3 | 15 m (erlaubte Abweichung: 0,05 m) | 225 | 22,5 | 33,54
-17 | auf dem Mond | 12,8 | 4 | 1,6 | 4 | 16 m (erlaubte Abweichung: 0,05 m) | 51,2 | 32 | 14,31
-18 | auf dem Mond | 12,8 | 5 | 1,6 | 4 | 20 m (erlaubte Abweichung: 0,05 m) | 64 | 40 | 17,89
-19 | auf dem Mond | 20 | 4 | 1,6 | 5 | 20 m (erlaubte Abweichung: 0,05 m) | 80 | 50 | 17,89
-20 | auf dem Mond | 7,2 | 8 | 1,6 | 3 | 24 m (erlaubte Abweichung: 0,05 m) | 57,6 | 36 | 21,47
-21 | auf dem Mars | 29,6 | 5 | 3,7 | 4 | 20 m (erlaubte Abweichung: 0,05 m) | 148 | 40 | 27,2
-22 | auf dem Mond | 20 | 8 | 1,6 | 5 | 40 m (erlaubte Abweichung: 0,05 m) | 160 | 100 | 35,78
-23 | auf der Erde | 80 | 3 | 10 | 4 | 12 m (erlaubte Abweichung: 0,05 m) | 240 | 24 | 26,83
-24 | auf dem Mond | 12,8 | 6 | 1,6 | 4 | 24 m (erlaubte Abweichung: 0,05 m) | 76,8 | 48 | 21,47
-25 | auf dem Mars | 29,6 | 4 | 3,7 | 4 | 16 m (erlaubte Abweichung: 0,05 m) | 118,4 | 32 | 21,76
-26 | auf dem Mond | 7,2 | 6 | 1,6 | 3 | 18 m (erlaubte Abweichung: 0,05 m) | 43,2 | 27 | 16,1
-27 | auf der Erde | 45 | 8 | 10 | 3 | 24 m (erlaubte Abweichung: 0,05 m) | 360 | 36 | 53,67
-28 | auf der Erde | 45 | 4 | 10 | 3 | 12 m (erlaubte Abweichung: 0,05 m) | 180 | 18 | 26,83
-29 | auf dem Mond | 12,8 | 3 | 1,6 | 4 | 12 m (erlaubte Abweichung: 0,05 m) | 38,4 | 24 | 10,73
-30 | auf dem Mond | 20 | 3 | 1,6 | 5 | 15 m (erlaubte Abweichung: 0,05 m) | 60 | 37,5 | 13,42
+1 | auf der Erde | 16,2 | 3 | 10 | 1,8 | 5,4 m (erlaubte Abweichung: 0,05 m) | 48,6 | 9,72 | 12,07
+2 | auf dem Mond | 12,8 | 4 | 1,6 | 4 | 16 m (erlaubte Abweichung: 0,05 m) | 51,2 | 64 | 14,31
+3 | auf dem Mond | 20 | 8 | 1,6 | 5 | 40 m (erlaubte Abweichung: 0,05 m) | 160 | 200 | 35,78
+4 | auf dem Mond | 7,2 | 3 | 1,6 | 3 | 9 m (erlaubte Abweichung: 0,05 m) | 21,6 | 27 | 8,05
+5 | auf dem Mars | 16,65 | 6 | 3,7 | 3 | 18 m (erlaubte Abweichung: 0,05 m) | 99,9 | 54 | 24,48
+6 | auf dem Mond | 9,8 | 8 | 1,6 | 3,5 | 28 m (erlaubte Abweichung: 0,05 m) | 78,4 | 98 | 25,04
+7 | auf der Erde | 7,2 | 7 | 10 | 1,2 | 8,4 m (erlaubte Abweichung: 0,05 m) | 50,4 | 10,08 | 18,78
+8 | auf dem Mond | 20 | 6 | 1,6 | 5 | 30 m (erlaubte Abweichung: 0,05 m) | 120 | 150 | 26,83
+9 | auf dem Mond | 5 | 3 | 1,6 | 2,5 | 7,5 m (erlaubte Abweichung: 0,05 m) | 15 | 18,75 | 6,71
+10 | auf der Erde | 45 | 3 | 10 | 3 | 9 m (erlaubte Abweichung: 0,05 m) | 135 | 27 | 20,12
+11 | auf dem Mond | 7,2 | 8 | 1,6 | 3 | 24 m (erlaubte Abweichung: 0,05 m) | 57,6 | 72 | 21,47
+12 | auf der Erde | 31,25 | 5 | 10 | 2,5 | 12,5 m (erlaubte Abweichung: 0,05 m) | 156,25 | 31,25 | 27,95
+13 | auf dem Mars | 29,6 | 7 | 3,7 | 4 | 28 m (erlaubte Abweichung: 0,05 m) | 207,2 | 112 | 38,08
+14 | auf der Erde | 20 | 7 | 10 | 2 | 14 m (erlaubte Abweichung: 0,05 m) | 140 | 28 | 31,3
+15 | auf dem Mond | 5 | 7 | 1,6 | 2,5 | 17,5 m (erlaubte Abweichung: 0,05 m) | 35 | 43,75 | 15,65
+16 | auf dem Mond | 7,2 | 5 | 1,6 | 3 | 15 m (erlaubte Abweichung: 0,05 m) | 36 | 45 | 13,42
+17 | auf der Erde | 45 | 5 | 10 | 3 | 15 m (erlaubte Abweichung: 0,05 m) | 225 | 45 | 33,54
+18 | auf der Erde | 16,2 | 6 | 10 | 1,8 | 10,8 m (erlaubte Abweichung: 0,05 m) | 97,2 | 19,44 | 24,15
+19 | auf dem Mond | 1,8 | 4 | 1,6 | 1,5 | 6 m (erlaubte Abweichung: 0,05 m) | 7,2 | 9 | 5,37
+20 | auf der Erde | 9,8 | 8 | 10 | 1,4 | 11,2 m (erlaubte Abweichung: 0,05 m) | 78,4 | 15,68 | 25,04
+21 | auf der Erde | 11,25 | 4 | 10 | 1,5 | 6 m (erlaubte Abweichung: 0,05 m) | 45 | 9 | 13,42
+22 | auf dem Mond | 1,8 | 6 | 1,6 | 1,5 | 9 m (erlaubte Abweichung: 0,05 m) | 10,8 | 13,5 | 8,05
+23 | auf dem Mars | 16,65 | 4 | 3,7 | 3 | 12 m (erlaubte Abweichung: 0,05 m) | 66,6 | 36 | 16,32
+24 | auf der Erde | 9,8 | 3 | 10 | 1,4 | 4,2 m (erlaubte Abweichung: 0,05 m) | 29,4 | 5,88 | 9,39
+25 | auf der Erde | 45 | 8 | 10 | 3 | 24 m (erlaubte Abweichung: 0,05 m) | 360 | 72 | 53,67
+26 | auf dem Mond | 12,8 | 5 | 1,6 | 4 | 20 m (erlaubte Abweichung: 0,05 m) | 64 | 80 | 17,89
+27 | auf der Erde | 20 | 6 | 10 | 2 | 12 m (erlaubte Abweichung: 0,05 m) | 120 | 24 | 26,83
+28 | auf dem Mond | 3,2 | 4 | 1,6 | 2 | 8 m (erlaubte Abweichung: 0,05 m) | 12,8 | 16 | 7,16
+29 | auf der Erde | 12,8 | 5 | 10 | 1,6 | 8 m (erlaubte Abweichung: 0,05 m) | 64 | 12,8 | 17,89
+30 | auf dem Mond | 20 | 5 | 1,6 | 5 | 25 m (erlaubte Abweichung: 0,05 m) | 100 | 125 | 22,36
+31 | auf der Erde | 20 | 3 | 10 | 2 | 6 m (erlaubte Abweichung: 0,05 m) | 60 | 12 | 13,42
+32 | auf dem Mars | 29,6 | 8 | 3,7 | 4 | 32 m (erlaubte Abweichung: 0,05 m) | 236,8 | 128 | 43,52
+33 | auf der Erde | 45 | 6 | 10 | 3 | 18 m (erlaubte Abweichung: 0,05 m) | 270 | 54 | 40,25
+34 | auf dem Mars | 16,65 | 7 | 3,7 | 3 | 21 m (erlaubte Abweichung: 0,05 m) | 116,55 | 63 | 28,56
+35 | auf der Erde | 28,8 | 4 | 10 | 2,4 | 9,6 m (erlaubte Abweichung: 0,05 m) | 115,2 | 23,04 | 21,47
+36 | auf dem Mars | 29,6 | 6 | 3,7 | 4 | 24 m (erlaubte Abweichung: 0,05 m) | 177,6 | 96 | 32,64
+37 | auf der Erde | 12,8 | 7 | 10 | 1,6 | 11,2 m (erlaubte Abweichung: 0,05 m) | 89,6 | 17,92 | 25,04
+38 | auf dem Mond | 9,8 | 7 | 1,6 | 3,5 | 24,5 m (erlaubte Abweichung: 0,05 m) | 68,6 | 85,75 | 21,91
+39 | auf dem Mars | 7,4 | 3 | 3,7 | 2 | 6 m (erlaubte Abweichung: 0,05 m) | 22,2 | 12 | 8,16
+40 | auf dem Mars | 7,4 | 5 | 3,7 | 2 | 10 m (erlaubte Abweichung: 0,05 m) | 37 | 20 | 13,6
+41 | auf dem Mond | 3,2 | 7 | 1,6 | 2 | 14 m (erlaubte Abweichung: 0,05 m) | 22,4 | 28 | 12,52
+42 | auf dem Mond | 5 | 5 | 1,6 | 2,5 | 12,5 m (erlaubte Abweichung: 0,05 m) | 25 | 31,25 | 11,18
+43 | auf der Erde | 12,8 | 4 | 10 | 1,6 | 6,4 m (erlaubte Abweichung: 0,05 m) | 51,2 | 10,24 | 14,31
+44 | auf dem Mond | 12,8 | 3 | 1,6 | 4 | 12 m (erlaubte Abweichung: 0,05 m) | 38,4 | 48 | 10,73
+45 | auf dem Mond | 12,8 | 7 | 1,6 | 4 | 28 m (erlaubte Abweichung: 0,05 m) | 89,6 | 112 | 25,04
+46 | auf dem Mond | 9,8 | 4 | 1,6 | 3,5 | 14 m (erlaubte Abweichung: 0,05 m) | 39,2 | 49 | 12,52
+47 | auf dem Mars | 7,4 | 8 | 3,7 | 2 | 16 m (erlaubte Abweichung: 0,05 m) | 59,2 | 32 | 21,76
+48 | auf der Erde | 24,2 | 6 | 10 | 2,2 | 13,2 m (erlaubte Abweichung: 0,05 m) | 145,2 | 29,04 | 29,52
+49 | auf der Erde | 31,25 | 4 | 10 | 2,5 | 10 m (erlaubte Abweichung: 0,05 m) | 125 | 25 | 22,36
+50 | auf dem Mars | 16,65 | 5 | 3,7 | 3 | 15 m (erlaubte Abweichung: 0,05 m) | 83,25 | 45 | 20,4
+51 | auf der Erde | 16,2 | 7 | 10 | 1,8 | 12,6 m (erlaubte Abweichung: 0,05 m) | 113,4 | 22,68 | 28,17
+52 | auf der Erde | 31,25 | 6 | 10 | 2,5 | 15 m (erlaubte Abweichung: 0,05 m) | 187,5 | 37,5 | 33,54
+53 | auf der Erde | 45 | 4 | 10 | 3 | 12 m (erlaubte Abweichung: 0,05 m) | 180 | 36 | 26,83
+54 | auf dem Mars | 7,4 | 7 | 3,7 | 2 | 14 m (erlaubte Abweichung: 0,05 m) | 51,8 | 28 | 19,04
+55 | auf der Erde | 11,25 | 5 | 10 | 1,5 | 7,5 m (erlaubte Abweichung: 0,05 m) | 56,25 | 11,25 | 16,77
+56 | auf dem Mond | 1,8 | 7 | 1,6 | 1,5 | 10,5 m (erlaubte Abweichung: 0,05 m) | 12,6 | 15,75 | 9,39
+57 | auf der Erde | 16,2 | 8 | 10 | 1,8 | 14,4 m (erlaubte Abweichung: 0,05 m) | 129,6 | 25,92 | 32,2
+58 | auf der Erde | 11,25 | 6 | 10 | 1,5 | 9 m (erlaubte Abweichung: 0,05 m) | 67,5 | 13,5 | 20,12
+59 | auf dem Mond | 3,2 | 6 | 1,6 | 2 | 12 m (erlaubte Abweichung: 0,05 m) | 19,2 | 24 | 10,73
+60 | auf der Erde | 20 | 5 | 10 | 2 | 10 m (erlaubte Abweichung: 0,05 m) | 100 | 20 | 22,36
+61 | auf der Erde | 28,8 | 5 | 10 | 2,4 | 12 m (erlaubte Abweichung: 0,05 m) | 144 | 28,8 | 26,83
+62 | auf der Erde | 12,8 | 8 | 10 | 1,6 | 12,8 m (erlaubte Abweichung: 0,05 m) | 102,4 | 20,48 | 28,62
+63 | auf dem Mond | 20 | 3 | 1,6 | 5 | 15 m (erlaubte Abweichung: 0,05 m) | 60 | 75 | 13,42
+64 | auf der Erde | 7,2 | 6 | 10 | 1,2 | 7,2 m (erlaubte Abweichung: 0,05 m) | 43,2 | 8,64 | 16,1
+65 | auf der Erde | 28,8 | 7 | 10 | 2,4 | 16,8 m (erlaubte Abweichung: 0,05 m) | 201,6 | 40,32 | 37,57
+66 | auf der Erde | 16,2 | 5 | 10 | 1,8 | 9 m (erlaubte Abweichung: 0,05 m) | 81 | 16,2 | 20,12
+67 | auf der Erde | 20 | 4 | 10 | 2 | 8 m (erlaubte Abweichung: 0,05 m) | 80 | 16 | 17,89
 ```

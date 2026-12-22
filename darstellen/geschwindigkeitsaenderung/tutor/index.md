@@ -45,7 +45,7 @@ Beschreiben, wann sich eine Bewegung beschleunigt, verlangsamt oder die Richtung
 
 Nach dieser Seite kannst du an einer Bewegungsspur beschreiben, wann ein Körper schneller oder langsamer wird oder seine Richtung ändert. Du weißt schon, was Geschwindigkeit ist, und kannst eine Spur lesen.
 
-Ein Wagen fährt auf einem glatten Boden nach rechts. Die Kamera setzt alle 1 s einen Punkt. Der Regler „Tempo“ stellt das Anfangstempo ein. Der Regler „Antrieb“ schiebt den Wagen die ganze Zeit nach rechts. Die Einheit N steht für Newton, die Einheit der Kraft. Was das genau ist, lernst du später. Hier zählt nur, was sich an der Spur ändert. Sage vorher, wie die Punkte bei Antrieb 0 liegen. Stelle ihn dann auf 0 und danach höher. Vergleiche die Abstände der Punkte.
+Ein Wagen fährt auf einem glatten Boden nach rechts. Die Kamera setzt alle 1 s einen Punkt. Der Regler „Tempo“ stellt das Anfangstempo ein. Der Regler „Antrieb“ schiebt den Wagen die ganze Zeit nach rechts. Die Einheit N steht für Newton, die Einheit der Kraft. Was das genau ist, lernst du später. Hier zählt nur, was sich an der Spur ändert. Sage vorher, wie die Punkte bei Antrieb 0 liegen. Stelle ihn dann auf 0 und danach höher. Vergleiche die Abstände der Punkte an der Meterskala. „Noch einmal ablaufen“ zeigt, wie die Punkte nacheinander entstehen.
 
 Interaktiv: Ein Wagen fährt mit 4 m/s nach rechts, die Kamera setzt alle 1 s einen Punkt. Ohne Antrieb liegen die Punkte 4 m auseinander, bei 0, 4, 8, 12 m. Mit Antrieb rücken die Punkte immer weiter auseinander, der Wagen wird schneller.
 
@@ -67,7 +67,7 @@ Auch eine Kurve mit gleichem Tempo ändert die Geschwindigkeit, weil sich die Ri
 
 ### Bremsen und Kurve
 
-Probiere zwei weitere Fälle. Ein Klotz rutscht mit Tempo 10 m/s nach rechts. Mit der Auswahl „Boden“ wählst du „ohne Reibung“, Eis, Holz oder Gummi. Reibung heißt: Der Boden hält den Klotz beim Rutschen zurück. Je rauer der Boden, desto stärker bremst er. Sage vorher, auf welchem Boden die Punkte am schnellsten zusammenrücken, und sieh nach. Die Kugel darunter wird waagerecht von einem Dach geworfen. Der Regler „Tempo“ stellt ihr Tempo ein. Achte auf die Form der Spur und auf die Abstände. Sage danach, ob sich bei ihr das Tempo, die Richtung oder beides ändert.
+Probiere zwei weitere Fälle. Ein Klotz rutscht nach rechts, der Regler „Tempo“ stellt sein Anfangstempo ein. Mit der Auswahl „Boden“ wählst du „ohne Reibung“, Eis, Holz oder Gummi. Reibung heißt: Der Boden hält den Klotz beim Rutschen zurück. Je rauer der Boden, desto stärker bremst er. Sage vorher, auf welchem Boden die Punkte am schnellsten zusammenrücken, und sieh nach. Die Kugel darunter wird waagerecht von einem Dach geworfen. Der Regler „Tempo“ stellt ihr Tempo ein, „Los“ wirft sie. Neben den Punkten stehen die Zeiten, alle 0,5 s ein Punkt. Achte auf die Form der Spur und auf die Abstände. Sage danach, ob sich bei ihr das Tempo, die Richtung oder beides ändert.
 
 Interaktiv: Ein Klotz rutscht mit 10 m/s nach rechts. Auf Eis rücken die Punkte nur langsam zusammen. Auf Holz und Gummi rücken sie schnell zusammen, der Klotz wird langsamer und bleibt stehen. Auf Gummi geschieht das nach etwa 1,7 s.
 
@@ -87,7 +87,7 @@ Interaktiv: Eine Kugel verlässt waagerecht ein Dach von 10 m Höhe. Ihre Bahn i
 
 ### Aufgabe aenderung-erkennen
 
-- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
+- Was zu tun ist: Drei Autos fahren gleichförmig, jedes mit einer Bewegungsspur mit eigenem Takt (Zeiten und Orte an den Punkten). Das Kind wählt die Reihenfolge vom schnellsten zum langsamsten. Oder: Eine Bewegungsspur über einer Meterskala, die nicht bei 0 m und 0 s beginnt; die Zeiten stehen über den Punkten. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. Über den Punkten stehen Uhrzeit und Tempo; die Uhr zeigt beim ersten Punkt nicht 0 s, der Takt ist nicht 1 s. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
 - Aufgabe: „Ein Körper bewegt sich, die Kamera setzt Punkte. Zeit und Ort stehen an den Punkten. Was ändert sich an seiner Bewegung? {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
@@ -97,7 +97,7 @@ Interaktiv: Eine Kugel verlässt waagerecht ein Dach von 10 m Höhe. Ihre Bahn i
   - F3: Das Tempo in m/s als Weite genommen: als flöge die Kugel genau 1 s.
   - F4: „Jede Bewegung hat eine Kraft in Bewegungsrichtung“: ohne Kraft müsste der Körper anhalten.
   - F5: Jede Bewegung bleibt in der Spur gleich: Tempo und Richtung ändern sich nicht von selbst.
-  - F6: Das Endtempo durch die Zeit geteilt, obwohl das Auto nicht aus dem Stand startet.
+  - F6: Die Änderung des Tempos durch die Uhrzeit am Ende geteilt statt durch die Zeit zwischen den Punkten.
   - F7: Die Fallzeit gleichmäßig mit der Höhe wachsen lassen.
 - Link zu Nummer n: `../?aenderung-erkennen=n&via=tutor#aenderung-erkennen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
@@ -109,28 +109,68 @@ Nr. | angaben | Lösung | F5
 3 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
 4 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
 5 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
-6 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
-7 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
-8 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
-9 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
-10 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+6 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+7 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+8 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+9 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+10 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
 11 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
-12 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
-13 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
-14 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
-15 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
-16 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
-17 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
-18 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+12 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+13 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+14 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+15 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+16 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+17 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+18 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
 19 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
 20 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
-21 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
-22 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+21 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+22 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
 23 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
-24 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
-25 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
-26 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
-27 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+24 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+25 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+26 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+27 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+28 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+29 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+30 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+31 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+32 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+33 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+34 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+35 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+36 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+37 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+38 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+39 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+40 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+41 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+42 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+43 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+44 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+45 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+46 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+47 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+48 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+49 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+50 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+51 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+52 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+53 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+54 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+55 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+56 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+57 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+58 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+59 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+60 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+61 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Tempo und Richtung bleiben gleich | –
+62 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+63 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+64 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+65 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Das Tempo sinkt, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
+66 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Die Bahn ist gekrümmt: die Richtung ändert sich | Tempo und Richtung bleiben gleich
+67 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Das Tempo wächst, die Bahn bleibt gerade | Tempo und Richtung bleiben gleich
 ```
 
 ### Aufgabe orte-folgen

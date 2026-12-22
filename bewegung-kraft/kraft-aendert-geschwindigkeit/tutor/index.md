@@ -57,11 +57,11 @@ Die Geschwindigkeit hat einen **Betrag**, das Tempo in m/s, und eine **Richtung*
 
 Wie die Kraft zur Bewegung steht und was sich ändert:
 - Die Kraft | Die Geschwindigkeit
-- zeigt in Bewegungsrichtung | Das Tempo wächst, die Richtung bleibt.
-- zeigt gegen die Bewegungsrichtung | Das Tempo sinkt, die Richtung bleibt.
-- zeigt quer zur Bewegungsrichtung | Die Richtung ändert sich, die Bahn wird krumm, das Tempo bleibt.
-- zeigt schräg zur Bewegungsrichtung | Tempo und Richtung ändern sich beide.
-- ist 0 N (keine Kraft, oder die Kräfte heben sich auf) | Tempo und Richtung ändern sich nicht, auch bei einem Auto, das gleichmäßig fährt: Motor und Reibung heben sich auf. Warum das so ist, erklärt die nächste Seite „Trägheitsprinzip“.
+- zeigt mit der Bewegung | Das Tempo wächst, die Richtung bleibt.
+- zeigt gegen die Bewegung | Das Tempo sinkt, die Richtung bleibt.
+- zeigt quer zur Bewegung | Die Richtung ändert sich, die Bahn wird krumm, das Tempo bleibt.
+- zeigt schräg zur Bewegung | Tempo und Richtung ändern sich beide.
+- ist 0 N | Tempo und Richtung bleiben, auch beim Auto, bei dem sich Motor und Reibung aufheben (Seite „Trägheitsprinzip“).
 
 Gegen die Bewegungsrichtung: Der Wagen in der Spur unten fährt mit 5 m/s über Holz. Die Reibung zeigt gegen die Fahrt. Von Punkt zu Punkt sinkt das Tempo, am Ende steht der Wagen.
 
@@ -89,7 +89,7 @@ Die Gesamtkraft zeigt dorthin, wohin sich die Geschwindigkeit ändert, nicht dor
 
 ### Aufgabe kraft-aus-spur
 
-- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
+- Was zu tun ist: Drei Autos fahren gleichförmig, jedes mit einer Bewegungsspur mit eigenem Takt (Zeiten und Orte an den Punkten). Das Kind wählt die Reihenfolge vom schnellsten zum langsamsten. Oder: Eine Bewegungsspur über einer Meterskala, die nicht bei 0 m und 0 s beginnt; die Zeiten stehen über den Punkten. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. Über den Punkten stehen Uhrzeit und Tempo; die Uhr zeigt beim ersten Punkt nicht 0 s, der Takt ist nicht 1 s. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
 - Aufgabe: „Ein Körper bewegt sich, die Kamera setzt Punkte. Welche Kraft wirkt gleich am Anfang insgesamt auf ihn? Lies es an der Spur ab, dann läuft die Bewegung ab. {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
@@ -99,7 +99,7 @@ Die Gesamtkraft zeigt dorthin, wohin sich die Geschwindigkeit ändert, nicht dor
   - F3: Das Tempo in m/s als Weite genommen: als flöge die Kugel genau 1 s.
   - F4: „Jede Bewegung hat eine Kraft in Bewegungsrichtung“: ohne Kraft müsste der Körper anhalten.
   - F5: Jede Bewegung bleibt in der Spur gleich: Tempo und Richtung ändern sich nicht von selbst.
-  - F6: Das Endtempo durch die Zeit geteilt, obwohl das Auto nicht aus dem Stand startet.
+  - F6: Die Änderung des Tempos durch die Uhrzeit am Ende geteilt statt durch die Zeit zwischen den Punkten.
   - F7: Die Fallzeit gleichmäßig mit der Höhe wachsen lassen.
 - Link zu Nummer n: `../?kraft-aus-spur=n&via=tutor#kraft-aus-spur`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
@@ -111,35 +111,75 @@ Nr. | angaben | Lösung | F4
 3 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
 4 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
 5 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
-6 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
-7 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
-8 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
-9 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
-10 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+6 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+7 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+8 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+9 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+10 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
 11 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
-12 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
-13 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
-14 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
-15 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
-16 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
-17 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
-18 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+12 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+13 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+14 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+15 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+16 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+17 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+18 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
 19 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
 20 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
-21 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
-22 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+21 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+22 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
 23 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
-24 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
-25 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
-26 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
-27 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+24 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+25 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+26 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+27 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+28 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+29 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+30 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+31 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+32 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+33 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+34 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+35 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+36 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+37 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+38 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+39 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+40 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+41 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+42 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+43 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+44 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+45 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+46 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+47 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+48 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+49 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+50 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+51 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+52 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+53 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+54 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+55 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
+56 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+57 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+58 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+59 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+60 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+61 | Die Spur zeigt eine Bewegung mit dem Fall „keine“. | Keine Kraft, oder die Kräfte heben sich auf | Eine Kraft in Bewegungsrichtung
+62 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+63 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+64 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+65 | Die Spur zeigt eine Bewegung mit dem Fall „gegen“. | Eine Kraft gegen die Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+66 | Die Spur zeigt eine Bewegung mit dem Fall „quer“. | Eine Kraft quer zur Bewegungsrichtung | Eine Kraft in Bewegungsrichtung
+67 | Die Spur zeigt eine Bewegung mit dem Fall „mit“. | Eine Kraft in Bewegungsrichtung | –
 ```
 
 ### Aufgabe kraftrichtung-zuordnen
 
 - Aufgabe: Welche Gesamtkraft ändert die Bewegung in diesen Fällen? Ordne zu.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
-- Lösung: Eine Kugel an einer Schnur kreist auf glattem Tisch mit gleichem Tempo. – Kraft quer zur Bewegungsrichtung; Eine Kiste rutscht über den Boden und bleibt stehen. – Kraft gegen die Bewegungsrichtung; Ein Stein fällt und wird immer schneller. – Kraft in Bewegungsrichtung
+- Lösung: Eine Kugel an einer Schnur kreist auf glattem Tisch mit gleichem Tempo. – Kraft quer zur Bewegung; Eine Kiste rutscht über den Boden und bleibt stehen. – Kraft gegen die Bewegung; Ein Stein fällt und wird immer schneller. – Kraft mit der Bewegung
 - Erklärung: Wird der Körper schneller, zeigt die Kraft mit der Bewegung. Wird er langsamer, zeigt sie dagegen. Ändert sich nur die Richtung, steht sie quer.
 - Link: [../?via=tutor#kraftrichtung-zuordnen](../?via=tutor#kraftrichtung-zuordnen)
 

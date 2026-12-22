@@ -28,11 +28,11 @@
 </ul>
 <h2>Wo das Kind gerade ist</h2>
 <ul>
-<li>Die erste Nachricht des Kindes nennt diese Seite und je Aufgabe die Nummer, die das Kind gerade vor sich hat, z. B. <code>?massband-lesen=12</code>. Schlag die Nummern unten bei den Aufgaben nach. Kommt das Kind mit „Hilfe“, nennt <code>uebung=</code> die Aufgabe und <code>abschnitt=</code> ihren Abschnitt.</li>
+<li>Die erste Nachricht des Kindes nennt diese Seite und je Aufgabe die Nummer, die das Kind gerade vor sich hat, z. B. <code>?strich-wert=12</code>. Schlag die Nummern unten bei den Aufgaben nach. Kommt das Kind mit „Hilfe“, nennt <code>uebung=</code> die Aufgabe und <code>abschnitt=</code> ihren Abschnitt.</li>
 <li>Steht in der Nachricht „Die App sagt: …“, hat die App das zur Eingabe des Kindes gemeldet. Setz dort an, ohne es zu wiederholen.</li>
 <li>Eine Zeile wie „…, Nr. 16: richtig im 2. Versuch.“ kommt von „Zurück“ in der App: Aufgabe, Nummer und wie weit das Kind damit kam.</li>
 <li>„Ich habe auf … geübt:“ kommt von „Zurück zum Tutor“: diese Seite mit den Nummern, dann je geübter Aufgabe, wie es lief, bei einer falschen mit Eingabe und Meldung der App. Setz bei den falschen an, eine nach der anderen.</li>
-<li>Jede Nummer hat einen Link: die Adresse der Seite, also dieser Tutor-Seite ohne <code>tutor/</code> und ohne <code>?…</code>, mit der Nummer und <code>via=tutor</code>, z. B. <code>…/messen/strecke-zeit/?massband-lesen=12&amp;via=tutor#massband-lesen</code>. Schick ihn immer als volle Adresse, mit Schema und Host dieser Tutor-Seite (z. B. <code>https://</code>). Zum Weiterüben nimm eine andere Nummer der Aufgabe und nenn ihren Text. Sag dazu: „Löse sie in der App und drück dann ‚Zurück‘. Füg die Zeile hier ein.“</li>
+<li>Jede Nummer hat einen Link: die Adresse der Seite, also dieser Tutor-Seite ohne <code>tutor/</code> und ohne <code>?…</code>, mit der Nummer und <code>via=tutor</code>, z. B. <code>…/messen/strecke-zeit/?strich-wert=12&amp;via=tutor#strich-wert</code>. Schick ihn immer als volle Adresse, mit Schema und Host dieser Tutor-Seite (z. B. <code>https://</code>). Zum Weiterüben nimm eine andere Nummer der Aufgabe und nenn ihren Text. Sag dazu: „Löse sie in der App und drück dann ‚Zurück‘. Füg die Zeile hier ein.“</li>
 </ul>
 <h2>Besondere Anforderungen</h2>
 <p>Nennt die Adresse dieser Seite <code>bedarf=</code>, gilt jeder Abschnitt, den sie nennt, mehrere durch Komma getrennt. Er geht dem oben Gesagten vor; widersprechen sich zwei, gilt der strengere. Ohne <code>bedarf=</code> gilt keiner.</p>
@@ -48,275 +48,348 @@
 <p>Länge mit dem Maßband und Zeit mit der Stoppuhr messen, ablesen und in passenden Einheiten angeben.</p>
 <h3>Ausprobieren</h3>
 <p>Nach dieser Seite kannst du Strecken und Zeiten messen und in passenden Einheiten angeben.</p>
-<p>Hier siehst du ein Maßband in Zentimetern (cm). Ein Gegenstand liegt daran, er beginnt nicht bei 0. Der Regler „Ende des Gegenstands“ schiebt sein rechtes Ende, der Anfang bleibt stehen. Unter dem Band steht, von wo bis wo der Gegenstand reicht. Schiebe den Regler. Wie lang ist der Gegenstand jedes Mal?</p>
+<p>Stell dir vor, deine Klasse lässt Spielzeugautos über den Schulflur rollen. Wer gewinnt, soll nicht das Gefühl entscheiden. Darum messt ihr: die Strecke mit einem Maßband, die Zeit mit einer Stoppuhr.</p>
+<p>Hier siehst du ein Stück Maßband in Zentimetern (cm). Darüber liegt ein Gegenstand, der nicht bei 0 beginnt. Der Regler „Ende des Gegenstands“ schiebt sein rechtes Ende, der Anfang bleibt stehen. Schiebe den Regler und lies Anfang und Ende an der Skala ab. Der Regler zeigt dir zur Kontrolle, wo das Ende steht. Wie lang ist der Gegenstand jedes Mal?</p>
 <p>Interaktiv: Ein Maßband in Zentimetern. Ein Gegenstand liegt daran. Sein Anfang steht bei 23 cm, sein Ende bei 61 cm. Er ist 61 − 23 = 38 cm lang. Schiebt man das Ende auf 50 cm, ist er 27 cm lang.</p>
 <h3>Länge und Zeit angeben</h3>
-<p>Eine <strong>Strecke</strong> misst du in Metern (m), Zentimetern (cm) oder Millimetern (mm). Beginnt der Gegenstand bei 23 cm und endet bei 61 cm, ist er $61 - 23 = 38$ cm lang. Die Länge ist der Unterschied zwischen Ende und Anfang.</p>
+<p>Eine <strong>Strecke</strong> misst du in Metern (m), Zentimetern (cm) oder Millimetern (mm). Beginnt der Gegenstand bei 23 cm und endet bei 61 cm, ist er $61 - 23 = 38$ cm lang. Die Länge ist der Unterschied zwischen Ende und Anfang. Weil 1 m = 100 cm sind, sind 38 cm genau $38 : 100 = 0{,}38$ m, und 0,07 m sind 7 cm.</p>
+<p>Nicht jeder Strich hat eine Zahl. Den Wert eines Strichs rechnest du aus. Auf dem Maßband oben stehen die Zahlen alle 5 cm, dazwischen liegen 4 Striche. Vier Striche teilen die 5 cm in <strong>5</strong> gleiche Stücke, ein Strich ist also $5\ \text{cm} : 5 = 1$ cm wert. Es gibt immer ein Stück mehr als Striche. Auf einem anderen Maßband mit Zahlen alle 2 cm und 3 Strichen dazwischen ist ein Strich $2\ \text{cm} : 4 = 0{,}5$ cm wert.</p>
 <p>Einheiten für Strecke und Zeit:</p>
 <ul>
 <li>Größe | Umrechnung</li>
 <li>Strecke | 1 m = 100 cm</li>
 <li>Strecke | 1 cm = 10 mm</li>
-<li>Strecke | 1 km = 1000 m</li>
 <li>Zeit | 1 min = 60 s</li>
-<li>Zeit | 1 h = 60 min</li>
 </ul>
-<p>Den Wert eines Strichs rechnest du aus. Nimm zwei Zahlen nebeneinander, zum Beispiel 10 cm und 11 cm, und zähle die Striche dazwischen, hier 9. Neun Striche teilen die Strecke in 10 gleiche Stücke, ein Strich ist also $1\ \text{cm} : 10 = 1\ \text{mm}$ wert. Es gibt immer ein Stück mehr als Striche.</p>
-<p>Eine <strong>Zeit</strong> misst du in Sekunden (s) und Minuten (min). Die Stoppuhr zeigt „1:35,4“. Das heißt 1 min, 35 s und 4 Zehntelsekunden. In Sekunden sind das $60 + 35 + 0{,}4 = 95{,}4$ s.</p>
+<p>Eine <strong>Zeit</strong> misst du in Sekunden (s) und Minuten (min). Unsere Stoppuhr hat keine Ziffernanzeige, sie hat Zeiger. Der große <strong>Sekundenzeiger</strong> macht in 60 s eine Runde, die Zahlen am Rand sind Sekunden. Darunter zählt der <strong>Minutenzähler</strong> die vollen Minuten: Sein Dreieck springt nach jeder Runde einen Strich weiter.</p>
+<p>Eine <strong>Dauer</strong> ist wie eine Länge ein Unterschied: Stand beim Stopp minus Stand beim Start. Steht die Uhr beim Start auf 0 min 50 s und beim Stopp auf 2 min 5 s, rechnest du beide erst in Sekunden um: 50 s und $2 \cdot 60 + 5 = 125$ s. Die Dauer ist $125 - 50 = 75$ s. Wer „2 min 5 s“ wie die Zahl 205 liest und $205 - 50$ rechnet, zählt eine Minute als 100 Sekunden.</p>
 <p><strong>Merke: Merke</strong></p>
-<p>Die Zahl am Ende des Gegenstands ist nicht seine Länge, wenn das Band nicht bei 0 beginnt. Eine Minute hat 60 Sekunden, nicht 100. Der Zeiger der Stoppuhr zeigt nur die Sekunden der laufenden Minute.</p>
-<h3>Stoppuhr und Spur</h3>
-<p>Die Stoppuhr hat Zeiger und Digitalanzeige. Der Zeiger macht in 60 s eine Runde, die Zahlen am Rand sind Sekunden. Die Minuten stehen nur in der Digitalanzeige. Der Regler „Zeit“ stellt eine Zeit ein, „Start“, „Stopp“ und „Auf 0 stellen“ steuern die Uhr. Stelle erst 1:35,4 ein und sieh nach, wo der Zeiger steht. Stelle dann 2:35,4 ein. Was bleibt gleich, was ändert sich?</p>
-<p>Interaktiv: Eine Stoppuhr zeigt 1:35,4. Das sind 1 min, 35 s und 4 Zehntelsekunden, zusammen 95,4 s.</p>
-<p>Eine Kamera blitzt in gleichen Zeitabständen, so misst man Bewegungen. Jeder Punkt zeigt, wo ein Auto bei einem Blitz war. Alle Punkte zusammen heißen <strong>Bewegungsspur</strong>. Unter jedem Punkt steht die Zeit. Der Regler „Takt“ stellt ein, wie viele Sekunden zwischen zwei Blitzen vergehen. Das Auto fährt mit 4 m/s. Sage vorher, wie weit die Punkte bei einem Takt von 2 s auseinander liegen, und stelle ihn dann ein.</p>
-<p>Interaktiv: Ein Auto fährt nach rechts. Die Kamera blitzt alle 1 s. Die Punkte liegen bei 0 m, 4 m, 8 m, 12 m und so weiter, unter ihnen stehen die Zeiten 0 s, 1 s, 2 s und so weiter. Bei einem Takt von 2 s liegen die Punkte bei 0 m, 8 m, 16 m. Die Strecke zwischen zwei Punkten ist der Unterschied ihrer Orte.</p>
+<p>Länge = Ende minus Anfang. Dauer = Stopp minus Start, beides vorher in Sekunden.</p>
+<h3>Stoppuhr und Bewegungsspur</h3>
+<p>Die Stoppuhr unten hat einen Sekundenzeiger und einen Minutenzähler. „Start“ lässt sie laufen, „Stopp“ hält sie an, „Auf 0 stellen“ setzt sie zurück. Der Regler „Zeit“ stellt eine Zeit in Sekunden direkt ein. Stelle 95 s ein: Wo steht der Zeiger, wo der Minutenzähler? Stelle dann 155 s ein. Was bleibt gleich, was ändert sich?</p>
+<p>Interaktiv: Eine Stoppuhr mit Zeigern, sie steht auf 0. Bei 95 s steht der Sekundenzeiger auf 35 und der Minutenzähler auf 1: 1 min 35 s. Bei 155 s steht der Sekundenzeiger wieder auf 35, der Minutenzähler auf 2.</p>
+<p>Stell dir vor, ein Auto fährt nachts an einer Kamera vorbei. Die Kamera blitzt in gleichen Zeitabständen und hält bei jedem Blitz fest, wo das Auto gerade ist. Alle Punkte zusammen heißen <strong>Bewegungsspur</strong>. Die Zeit zwischen zwei Blitzen heißt <strong>Takt</strong>.</p>
+<p>Unter der Spur liegt eine Meterskala, über den Punkten stehen die Zeiten der Blitze. Der Regler „Takt“ stellt ein, wie viele Sekunden zwischen zwei Blitzen vergehen. Das Auto fährt in jeder Sekunde 4 m weit. Überlege vorher, wie weit die Punkte bei einem Takt von 2 s auseinander liegen, und stelle ihn dann ein.</p>
+<p>Zähle beim Ablesen die Abstände, nicht die Punkte: Vom ersten bis zum fünften Punkt sind es <strong>4</strong> Takte. Bei einem Takt von 1 s sind das 4 s, nicht 5 s.</p>
+<p>Interaktiv: Ein Auto fährt nach rechts. Die Kamera blitzt alle 1 s. Die Punkte liegen bei 0 m, 4 m, 8 m, 12 m und so weiter, über ihnen stehen die Zeiten 0 s, 1 s, 2 s und so weiter. Bei einem Takt von 2 s liegen die Punkte bei 0 m, 8 m, 16 m. Vom ersten bis zum fünften Punkt vergehen 4 Takte.</p>
 <h3>Übung</h3>
 <ul>
+<li><p>Aufgabe <code>strich-wert</code> (unten)</p>
+</li>
 <li><p>Aufgabe <code>massband-lesen</code> (unten)</p>
 </li>
 <li><p>Aufgabe <code>stoppuhr-lesen</code> (unten)</p>
 </li>
 </ul>
-<p>Interaktiv: Eine Stoppuhr, nur das Zifferblatt ohne Digitalanzeige. Der Zeiger steht genau auf 23 Sekunden.</p>
+<p>Interaktiv: Eine Stoppuhr, nur das Zifferblatt, der Minutenzähler ist verdeckt. Der Sekundenzeiger steht genau auf 23 Sekunden.</p>
 <ul>
-<li><p>Aufgabe <code>zeiger-ohne-minuten</code> (unten)</p>
-</li>
-<li><p>Aufgabe <code>strich-wert</code> (unten)</p>
-</li>
+<li>Aufgabe <code>zeiger-ohne-minuten</code> (unten)</li>
 </ul>
-<p>Interaktiv: Ein Auto fährt nach rechts, die Kamera blitzt alle 2 s. Die fünf Punkte liegen bei 0 m, 8 m, 16 m, 24 m und 32 m. Unter ihnen stehen die Zeiten 0 s, 2 s, 4 s, 6 s und 8 s.</p>
+<p>Interaktiv: Ein Auto fährt nach rechts über eine Meterskala, die Kamera blitzt alle 0,5 s. Die sieben Punkte liegen bei 0 m, 2 m, 4 m, 6 m, 8 m, 10 m und 12 m.</p>
 <ul>
 <li><p>Aufgabe <code>spur-strecke</code> (unten)</p>
 </li>
 <li><p>Aufgabe <code>spur-zeit</code> (unten)</p>
 </li>
 </ul>
-<h3>Aufgabe massband-lesen</h3>
-<ul>
-<li>Was zu tun ist: Ein Maßband in cm oder m, Ausschnitt ohne Null. Ein Gegenstand liegt von einer Marke zur anderen. Das Kind liest beide Marken ab und gibt die Länge in der anderen Einheit an (cm in m oder m in cm). Oder: Eine Stoppuhr mit Zeiger und Digitalanzeige „m:ss,z“. Das Kind gibt die Zeit in s an. Nach „Prüfen“ läuft die Uhr die letzten Sekunden in Echtzeit. Oder: Eine Zeigerwaage in kg oder g, oder eine Balkenwaage mit Gewichtsstücken in g. Das Kind gibt die Masse in der anderen Einheit an. Oder: Ein Federkraftmesser mit ungewöhnlicher Teilung (zum Beispiel 4 Striche auf 5 N). Das Kind gibt die Kraft in N an. Oder: Eine Bahn mit zwei Lichtschranken. An den Schranken stehen zwei Uhrzeiten, der Ort an der Skala. Das Kind gibt das Tempo in m/s an; danach fährt der Körper in Echtzeit durch.</li>
-<li>Aufgabe: „Wie lang ist der Gegenstand am Maßband? Rechne in die Einheit um, die über dem Eingabefeld steht. {angaben}“</li>
-<li>Antwortformat: Eine Zahl in der Einheit, nach der gefragt ist (Komma oder Punkt); danach „Prüfen“.</li>
-<li>Was als richtig zählt: Richtig ist der Wert, den das gezeigte Gerät anzeigt, umgerechnet in die gefragte Einheit, innerhalb der Toleranz der Aufgabe (ein Viertel Teilstrich bei Zeigern, etwa ein halbes Zentimeter beim Maßband).</li>
-<li>Typische Fehler (die Meldung der App passt zu einem davon):<ul>
-<li>F1: Nur die Marke am Ende des Gegenstands abgelesen, obwohl der Gegenstand nicht bei null beginnt.</li>
-<li>F2: Minuten und Sekunden wie eine Dezimalzahl gelesen: 1:35,4 als 1,35 s.</li>
-<li>F3: Eine Minute als hundert Sekunden gerechnet: 1:35,4 als 135 s.</li>
-<li>F4: Die Zahl an der Waage genommen, ohne in die gefragte Einheit umzurechnen (g und kg).</li>
-<li>F5: Teilstriche gezählt und die Zahl der Striche als Newton genommen.</li>
-<li>F6: Den Abstand der Schranken durch die zweite Uhrzeit geteilt, obwohl die Uhr schon vor der ersten Schranke lief.</li>
-</ul>
-</li>
-<li>Link zu Nummer n: <code>../?massband-lesen=n&amp;via=tutor#massband-lesen</code></li>
-<li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.</li>
-</ul>
-<pre><code>Nr. | angaben | Lösung | F1
-1 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 35 cm und endet bei 47 cm. | 0,12 m | 0,47 m
-2 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,64 m und endet bei 0,88 m. | 24 cm | 88 cm
-3 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 39 cm und endet bei 52 cm. | 0,13 m | 0,52 m
-4 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,76 m und endet bei 1 m. | 24 cm | 100 cm
-5 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 38 cm und endet bei 76 cm. | 0,38 m | 0,76 m
-6 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,52 m und endet bei 0,66 m. | 14 cm | 66 cm
-7 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 10 cm und endet bei 24 cm. | 0,14 m | 0,24 m
-8 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,28 m und endet bei 0,62 m. | 34 cm | 62 cm
-9 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 18 cm und endet bei 58 cm. | 0,4 m | 0,58 m
-10 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,5 m und endet bei 0,92 m. | 42 cm | 92 cm
-11 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 30 cm und endet bei 60 cm. | 0,3 m | 0,6 m
-12 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,36 m und endet bei 0,52 m. | 16 cm | 52 cm
-13 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 33 cm und endet bei 57 cm. | 0,24 m | 0,57 m
-14 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,46 m und endet bei 0,72 m. | 26 cm | 72 cm
-15 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 19 cm und endet bei 44 cm. | 0,25 m | 0,44 m
-16 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,58 m und endet bei 0,76 m. | 18 cm | 76 cm
-17 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 37 cm und endet bei 55 cm. | 0,18 m | 0,55 m
-18 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,44 m und endet bei 0,76 m. | 32 cm | 76 cm
-19 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 12 cm und endet bei 35 cm. | 0,23 m | 0,35 m
-20 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,66 m und endet bei 0,92 m. | 26 cm | 92 cm
-21 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 27 cm und endet bei 54 cm. | 0,27 m | 0,54 m
-22 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,58 m und endet bei 0,78 m. | 20 cm | 78 cm
-23 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 13 cm und endet bei 27 cm. | 0,14 m | 0,27 m
-24 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,4 m und endet bei 0,84 m. | 44 cm | 84 cm
-25 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 34 cm und endet bei 74 cm. | 0,4 m | 0,74 m
-26 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,5 m und endet bei 0,86 m. | 36 cm | 86 cm
-27 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 26 cm und endet bei 38 cm. | 0,12 m | 0,38 m
-28 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,46 m und endet bei 0,82 m. | 36 cm | 82 cm
-29 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 18 cm und endet bei 35 cm. | 0,17 m | 0,35 m
-30 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,72 m und endet bei 1,12 m. | 40 cm | 112 cm
-31 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 37 cm und endet bei 77 cm. | 0,4 m | 0,77 m
-32 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,44 m und endet bei 0,82 m. | 38 cm | 82 cm
-33 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 32 cm und endet bei 69 cm. | 0,37 m | 0,69 m
-34 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,56 m und endet bei 0,96 m. | 40 cm | 96 cm
-35 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 10 cm und endet bei 39 cm. | 0,29 m | 0,39 m
-36 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,78 m und endet bei 1,22 m. | 44 cm | 122 cm
-37 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 31 cm und endet bei 76 cm. | 0,45 m | 0,76 m
-38 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,64 m und endet bei 1,04 m. | 40 cm | 104 cm
-39 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 13 cm und endet bei 50 cm. | 0,37 m | 0,5 m
-40 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,58 m und endet bei 0,98 m. | 40 cm | 98 cm
-41 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 44 cm und endet bei 73 cm. | 0,29 m | 0,73 m
-42 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,56 m und endet bei 0,84 m. | 28 cm | 84 cm
-43 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 50 cm und endet bei 71 cm. | 0,21 m | 0,71 m
-44 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,7 m und endet bei 0,88 m. | 18 cm | 88 cm
-45 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 11 cm und endet bei 54 cm. | 0,43 m | 0,54 m
-46 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,22 m und endet bei 0,64 m. | 42 cm | 64 cm
-47 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 35 cm und endet bei 50 cm. | 0,15 m | 0,5 m
-48 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,72 m und endet bei 1,02 m. | 30 cm | 102 cm
-49 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 25 cm und endet bei 57 cm. | 0,32 m | 0,57 m
-50 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,52 m und endet bei 0,68 m. | 16 cm | 68 cm
-51 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 16 cm und endet bei 30 cm. | 0,14 m | 0,3 m
-52 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,32 m und endet bei 0,46 m. | 14 cm | 46 cm
-53 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 12 cm und endet bei 51 cm. | 0,39 m | 0,51 m
-54 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,36 m und endet bei 0,7 m. | 34 cm | 70 cm
-55 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 28 cm und endet bei 69 cm. | 0,41 m | 0,69 m
-56 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,28 m und endet bei 0,56 m. | 28 cm | 56 cm
-57 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 40 cm und endet bei 58 cm. | 0,18 m | 0,58 m
-58 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,5 m und endet bei 0,84 m. | 34 cm | 84 cm
-59 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 26 cm und endet bei 58 cm. | 0,32 m | 0,58 m
-60 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,38 m und endet bei 0,58 m. | 20 cm | 58 cm
-61 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 32 cm und endet bei 68 cm. | 0,36 m | 0,68 m
-62 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,66 m und endet bei 0,86 m. | 20 cm | 86 cm
-63 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 19 cm und endet bei 33 cm. | 0,14 m | 0,33 m
-64 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,72 m und endet bei 0,98 m. | 26 cm | 98 cm
-65 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 14 cm und endet bei 38 cm. | 0,24 m | 0,38 m
-66 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,28 m und endet bei 0,42 m. | 14 cm | 42 cm
-67 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 50 cm und endet bei 76 cm. | 0,26 m | 0,76 m
-</code></pre>
-<h3>Aufgabe stoppuhr-lesen</h3>
-<ul>
-<li>Was zu tun ist: Ein Maßband in cm oder m, Ausschnitt ohne Null. Ein Gegenstand liegt von einer Marke zur anderen. Das Kind liest beide Marken ab und gibt die Länge in der anderen Einheit an (cm in m oder m in cm). Oder: Eine Stoppuhr mit Zeiger und Digitalanzeige „m:ss,z“. Das Kind gibt die Zeit in s an. Nach „Prüfen“ läuft die Uhr die letzten Sekunden in Echtzeit. Oder: Eine Zeigerwaage in kg oder g, oder eine Balkenwaage mit Gewichtsstücken in g. Das Kind gibt die Masse in der anderen Einheit an. Oder: Ein Federkraftmesser mit ungewöhnlicher Teilung (zum Beispiel 4 Striche auf 5 N). Das Kind gibt die Kraft in N an. Oder: Eine Bahn mit zwei Lichtschranken. An den Schranken stehen zwei Uhrzeiten, der Ort an der Skala. Das Kind gibt das Tempo in m/s an; danach fährt der Körper in Echtzeit durch.</li>
-<li>Aufgabe: „Wie viele Sekunden zeigt die Stoppuhr insgesamt? {angaben}“</li>
-<li>Antwortformat: Eine Zahl in der Einheit, nach der gefragt ist (Komma oder Punkt); danach „Prüfen“.</li>
-<li>Was als richtig zählt: Richtig ist der Wert, den das gezeigte Gerät anzeigt, umgerechnet in die gefragte Einheit, innerhalb der Toleranz der Aufgabe (ein Viertel Teilstrich bei Zeigern, etwa ein halbes Zentimeter beim Maßband).</li>
-<li>Typische Fehler (die Meldung der App passt zu einem davon):<ul>
-<li>F1: Nur die Marke am Ende des Gegenstands abgelesen, obwohl der Gegenstand nicht bei null beginnt.</li>
-<li>F2: Minuten und Sekunden wie eine Dezimalzahl gelesen: 1:35,4 als 1,35 s.</li>
-<li>F3: Eine Minute als hundert Sekunden gerechnet: 1:35,4 als 135 s.</li>
-<li>F4: Die Zahl an der Waage genommen, ohne in die gefragte Einheit umzurechnen (g und kg).</li>
-<li>F5: Teilstriche gezählt und die Zahl der Striche als Newton genommen.</li>
-<li>F6: Den Abstand der Schranken durch die zweite Uhrzeit geteilt, obwohl die Uhr schon vor der ersten Schranke lief.</li>
-</ul>
-</li>
-<li>Link zu Nummer n: <code>../?stoppuhr-lesen=n&amp;via=tutor#stoppuhr-lesen</code></li>
-<li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.</li>
-</ul>
-<pre><code>Nr. | angaben | Lösung | F2 | F3
-1 | Die Stoppuhr zeigt 2:03,5 (Minuten, Sekunden, Zehntelsekunden). | 123,5 s | 2,03 s | 203 s
-2 | Die Stoppuhr zeigt 3:21,0 (Minuten, Sekunden, Zehntelsekunden). | 201 s | 3,21 s | 321 s
-3 | Die Stoppuhr zeigt 3:05,0 (Minuten, Sekunden, Zehntelsekunden). | 185 s | 3,05 s | 305 s
-4 | Die Stoppuhr zeigt 3:21,2 (Minuten, Sekunden, Zehntelsekunden). | 201,2 s | 3,21 s | 321 s
-5 | Die Stoppuhr zeigt 3:46,0 (Minuten, Sekunden, Zehntelsekunden). | 226 s | 3,46 s | 346 s
-6 | Die Stoppuhr zeigt 2:03,0 (Minuten, Sekunden, Zehntelsekunden). | 123 s | 2,03 s | 203 s
-7 | Die Stoppuhr zeigt 1:06,9 (Minuten, Sekunden, Zehntelsekunden). | 66,9 s | 1,06 s | 106 s
-8 | Die Stoppuhr zeigt 1:38,0 (Minuten, Sekunden, Zehntelsekunden). | 98 s | 1,38 s | 138 s
-9 | Die Stoppuhr zeigt 1:50,0 (Minuten, Sekunden, Zehntelsekunden). | 110 s | 1,5 s | 150 s
-10 | Die Stoppuhr zeigt 2:54,6 (Minuten, Sekunden, Zehntelsekunden). | 174,6 s | 2,54 s | 254 s
-11 | Die Stoppuhr zeigt 2:32,0 (Minuten, Sekunden, Zehntelsekunden). | 152 s | 2,32 s | 232 s
-12 | Die Stoppuhr zeigt 1:07,0 (Minuten, Sekunden, Zehntelsekunden). | 67 s | 1,07 s | 107 s
-13 | Die Stoppuhr zeigt 2:23,0 (Minuten, Sekunden, Zehntelsekunden). | 143 s | 2,23 s | 223 s
-14 | Die Stoppuhr zeigt 2:26,0 (Minuten, Sekunden, Zehntelsekunden). | 146 s | 2,26 s | 226 s
-15 | Die Stoppuhr zeigt 1:25,0 (Minuten, Sekunden, Zehntelsekunden). | 85 s | 1,25 s | 125 s
-16 | Die Stoppuhr zeigt 2:11,7 (Minuten, Sekunden, Zehntelsekunden). | 131,7 s | 2,11 s | 211 s
-17 | Die Stoppuhr zeigt 3:13,0 (Minuten, Sekunden, Zehntelsekunden). | 193 s | 3,13 s | 313 s
-18 | Die Stoppuhr zeigt 2:36,0 (Minuten, Sekunden, Zehntelsekunden). | 156 s | 2,36 s | 236 s
-19 | Die Stoppuhr zeigt 1:21,4 (Minuten, Sekunden, Zehntelsekunden). | 81,4 s | 1,21 s | 121 s
-20 | Die Stoppuhr zeigt 3:24,0 (Minuten, Sekunden, Zehntelsekunden). | 204 s | 3,24 s | 324 s
-21 | Die Stoppuhr zeigt 2:28,0 (Minuten, Sekunden, Zehntelsekunden). | 148 s | 2,28 s | 228 s
-22 | Die Stoppuhr zeigt 2:16,2 (Minuten, Sekunden, Zehntelsekunden). | 136,2 s | 2,16 s | 216 s
-23 | Die Stoppuhr zeigt 1:06,0 (Minuten, Sekunden, Zehntelsekunden). | 66 s | 1,06 s | 106 s
-24 | Die Stoppuhr zeigt 1:56,0 (Minuten, Sekunden, Zehntelsekunden). | 116 s | 1,56 s | 156 s
-25 | Die Stoppuhr zeigt 2:49,5 (Minuten, Sekunden, Zehntelsekunden). | 169,5 s | 2,49 s | 249 s
-26 | Die Stoppuhr zeigt 2:44,0 (Minuten, Sekunden, Zehntelsekunden). | 164 s | 2,44 s | 244 s
-27 | Die Stoppuhr zeigt 2:04,0 (Minuten, Sekunden, Zehntelsekunden). | 124 s | 2,04 s | 204 s
-28 | Die Stoppuhr zeigt 2:42,7 (Minuten, Sekunden, Zehntelsekunden). | 162,7 s | 2,42 s | 242 s
-29 | Die Stoppuhr zeigt 1:11,0 (Minuten, Sekunden, Zehntelsekunden). | 71 s | 1,11 s | 111 s
-30 | Die Stoppuhr zeigt 3:51,0 (Minuten, Sekunden, Zehntelsekunden). | 231 s | 3,51 s | 351 s
-31 | Die Stoppuhr zeigt 3:49,7 (Minuten, Sekunden, Zehntelsekunden). | 229,7 s | 3,49 s | 349 s
-32 | Die Stoppuhr zeigt 2:47,0 (Minuten, Sekunden, Zehntelsekunden). | 167 s | 2,47 s | 247 s
-33 | Die Stoppuhr zeigt 2:49,1 (Minuten, Sekunden, Zehntelsekunden). | 169,1 s | 2,49 s | 249 s
-34 | Die Stoppuhr zeigt 1:31,0 (Minuten, Sekunden, Zehntelsekunden). | 91 s | 1,31 s | 131 s
-35 | Die Stoppuhr zeigt 3:55,0 (Minuten, Sekunden, Zehntelsekunden). | 235 s | 3,55 s | 355 s
-36 | Die Stoppuhr zeigt 2:58,0 (Minuten, Sekunden, Zehntelsekunden). | 178 s | 2,58 s | 258 s
-37 | Die Stoppuhr zeigt 3:50,0 (Minuten, Sekunden, Zehntelsekunden). | 230 s | 3,5 s | 350 s
-38 | Die Stoppuhr zeigt 1:45,0 (Minuten, Sekunden, Zehntelsekunden). | 105 s | 1,45 s | 145 s
-39 | Die Stoppuhr zeigt 2:48,0 (Minuten, Sekunden, Zehntelsekunden). | 168 s | 2,48 s | 248 s
-40 | Die Stoppuhr zeigt 3:31,0 (Minuten, Sekunden, Zehntelsekunden). | 211 s | 3,31 s | 331 s
-41 | Die Stoppuhr zeigt 3:18,5 (Minuten, Sekunden, Zehntelsekunden). | 198,5 s | 3,18 s | 318 s
-42 | Die Stoppuhr zeigt 3:11,0 (Minuten, Sekunden, Zehntelsekunden). | 191 s | 3,11 s | 311 s
-43 | Die Stoppuhr zeigt 1:54,0 (Minuten, Sekunden, Zehntelsekunden). | 114 s | 1,54 s | 154 s
-44 | Die Stoppuhr zeigt 1:54,4 (Minuten, Sekunden, Zehntelsekunden). | 114,4 s | 1,54 s | 154 s
-45 | Die Stoppuhr zeigt 2:08,0 (Minuten, Sekunden, Zehntelsekunden). | 128 s | 2,08 s | 208 s
-46 | Die Stoppuhr zeigt 3:32,0 (Minuten, Sekunden, Zehntelsekunden). | 212 s | 3,32 s | 332 s
-47 | Die Stoppuhr zeigt 2:36,7 (Minuten, Sekunden, Zehntelsekunden). | 156,7 s | 2,36 s | 236 s
-48 | Die Stoppuhr zeigt 2:09,0 (Minuten, Sekunden, Zehntelsekunden). | 129 s | 2,09 s | 209 s
-49 | Die Stoppuhr zeigt 1:03,4 (Minuten, Sekunden, Zehntelsekunden). | 63,4 s | 1,03 s | 103 s
-50 | Die Stoppuhr zeigt 1:48,0 (Minuten, Sekunden, Zehntelsekunden). | 108 s | 1,48 s | 148 s
-51 | Die Stoppuhr zeigt 1:40,0 (Minuten, Sekunden, Zehntelsekunden). | 100 s | 1,4 s | 140 s
-52 | Die Stoppuhr zeigt 2:51,7 (Minuten, Sekunden, Zehntelsekunden). | 171,7 s | 2,51 s | 251 s
-53 | Die Stoppuhr zeigt 1:28,0 (Minuten, Sekunden, Zehntelsekunden). | 88 s | 1,28 s | 128 s
-54 | Die Stoppuhr zeigt 3:14,0 (Minuten, Sekunden, Zehntelsekunden). | 194 s | 3,14 s | 314 s
-55 | Die Stoppuhr zeigt 2:39,7 (Minuten, Sekunden, Zehntelsekunden). | 159,7 s | 2,39 s | 239 s
-56 | Die Stoppuhr zeigt 2:37,0 (Minuten, Sekunden, Zehntelsekunden). | 157 s | 2,37 s | 237 s
-57 | Die Stoppuhr zeigt 1:13,0 (Minuten, Sekunden, Zehntelsekunden). | 73 s | 1,13 s | 113 s
-58 | Die Stoppuhr zeigt 2:42,8 (Minuten, Sekunden, Zehntelsekunden). | 162,8 s | 2,42 s | 242 s
-59 | Die Stoppuhr zeigt 3:26,6 (Minuten, Sekunden, Zehntelsekunden). | 206,6 s | 3,26 s | 326 s
-60 | Die Stoppuhr zeigt 1:24,0 (Minuten, Sekunden, Zehntelsekunden). | 84 s | 1,24 s | 124 s
-61 | Die Stoppuhr zeigt 1:03,0 (Minuten, Sekunden, Zehntelsekunden). | 63 s | 1,03 s | 103 s
-62 | Die Stoppuhr zeigt 3:27,5 (Minuten, Sekunden, Zehntelsekunden). | 207,5 s | 3,27 s | 327 s
-63 | Die Stoppuhr zeigt 2:18,0 (Minuten, Sekunden, Zehntelsekunden). | 138 s | 2,18 s | 218 s
-64 | Die Stoppuhr zeigt 3:20,0 (Minuten, Sekunden, Zehntelsekunden). | 200 s | 3,2 s | 320 s
-65 | Die Stoppuhr zeigt 3:18,3 (Minuten, Sekunden, Zehntelsekunden). | 198,3 s | 3,18 s | 318 s
-66 | Die Stoppuhr zeigt 3:52,9 (Minuten, Sekunden, Zehntelsekunden). | 232,9 s | 3,52 s | 352 s
-67 | Die Stoppuhr zeigt 1:43,0 (Minuten, Sekunden, Zehntelsekunden). | 103 s | 1,43 s | 143 s
-</code></pre>
-<h3>Aufgabe zeiger-ohne-minuten</h3>
-<ul>
-<li>Aufgabe: Von der Stoppuhr über dieser Frage ist nur das Zifferblatt zu sehen, die Digitalanzeige ist verdeckt. Welche Anzeigen sind möglich?</li>
-<li>Antwortformat: alle richtigen Antworten wählen</li>
-<li>Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):<ul>
-<li>✗ 2:32,0 – Minuten und Sekunden sind vertauscht. Der Zeiger gibt die Sekunden an. Lies ab, wo er steht.</li>
-<li>✓ 1:23,0 – Der Zeiger hat eine Runde gemacht und steht wieder bei den Sekunden. Eine Runde sind 60 s.</li>
-<li>✓ 0:23,0 – Der Zeiger zeigt die Sekunden der laufenden Minute. Wie viele Minuten schon vergangen sind, sieht man am Zeiger nicht.</li>
-<li>✗ 1:03,0 – Bei dieser Anzeige stünde der Zeiger an einer anderen Stelle. Vergleiche die Sekunden mit dem Zeiger.</li>
-<li>✓ 2:23,0 – Auch nach zwei Runden steht der Zeiger an derselben Stelle.</li>
-</ul>
-</li>
-<li>Lösung: 1:23,0; 0:23,0; 2:23,0</li>
-<li>Erklärung: Der Zeiger zeigt nur die Sekunden. Die Minuten zeigt allein die Digitalanzeige.</li>
-<li>Link: <a href="../?via=tutor#zeiger-ohne-minuten">../?via=tutor#zeiger-ohne-minuten</a></li>
-</ul>
 <h3>Aufgabe strich-wert</h3>
 <ul>
-<li>Aufgabe: „Auf einem Maßband stehen die Zahlen alle {d} cm. Zwischen zwei Zahlen liegen {n} Striche. Wie viele Millimeter ist der Abstand von einem Strich zum nächsten?“</li>
-<li>Antwortformat: eine Zahl eintippen (mm)</li>
-<li>Tipp der App: „Zwei Zahlen sind {d} cm voneinander entfernt. Wie viele Stücke liegen dazwischen, wenn {n} Striche sie teilen?“</li>
+<li>Aufgabe: „Auf einem Maßband stehen die Zahlen alle {p.d} cm. Zwischen zwei Zahlen liegen {p.n} Striche ohne Zahl. Ein Bleistift endet genau am {k}. Strich nach der Zahl {Z}. Bei wie vielen Zentimetern endet er?“</li>
+<li>Antwortformat: eine Zahl eintippen (cm)</li>
+<li>Tipp der App: „{p.n} Striche teilen die {p.d} cm zwischen zwei Zahlen. In wie viele Stücke?“</li>
 <li>Lösungsweg:<ul>
-<li>{n} Striche teilen die {d} cm in {n} + 1 gleiche Stücke. {d} cm sind {d} · 10 mm. Ein Stück ist {answer} mm.</li>
+<li>{p.n} Striche teilen die {p.d} cm in {p.n} + 1 gleiche Stücke. Ein Strich ist also {p.d} cm : ({p.n} + 1) wert.</li>
+<li>Vom Strich bei {Z} cm bis zum Ende des Bleistifts zählst du {k}-mal diesen Wert dazu. Er endet bei {answer} cm.</li>
 </ul>
 </li>
 <li>Typische Fehler und was die App sagt:<ul>
-<li>F1: „Du hast durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich lange Stücke entstehen zwischen den beiden Zahlen?“</li>
-<li>F2: „Das ist der Abstand in cm. Gefragt sind mm.“</li>
+<li>F1: „Du hast den Abstand der Zahlen durch die Zahl der Striche geteilt. Zeichne es auf. Wie viele gleich lange Stücke entstehen zwischen zwei Zahlen?“</li>
+<li>F2: „Ein Strich ist hier nicht 1 cm wert. Bestimme zuerst, was ein Strich wert ist.“</li>
 </ul>
 </li>
 <li>Link zu Nummer n: <code>../?strich-wert=n&amp;via=tutor#strich-wert</code></li>
 <li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. <code>{answer}</code> ist die Lösung.</li>
 </ul>
-<pre><code>Nr. | d | n | Lösung | F1 | F2
-1 | 1 | 4 | 2 mm | 2,5 | 0,2
-2 | 10 | 4 | 20 mm | 25 | 2
-3 | 5 | 4 | 10 mm | 12,5 | 1
-4 | 2 | 4 | 4 mm | 5 | 0,4
-5 | 5 | 9 | 5 mm | 5,555556 | 0,5
-6 | 2 | 9 | 2 mm | 2,222222 | 0,2
-7 | 1 | 9 | 1 mm | 1,111111 | 0,1
-8 | 10 | 9 | 10 mm | 11,111111 | 1
+<pre><code>Nr. | p.d | p.n | k | Z | Lösung | F1 | F2
+1 | 1 | 9 | 3 | 28 | 28,3 cm | 28,333333 | 31
+2 | 2 | 4 | 1 | 18 | 18,4 cm | 18,5 | 19
+3 | 2 | 4 | 4 | 12 | 13,6 cm | 14 | 16
+4 | 1 | 9 | 4 | 36 | 36,4 cm | 36,444444 | 40
+5 | 10 | 3 | 1 | 30 | 32,5 cm | 33,333333 | 31
+6 | 1 | 1 | 1 | 24 | 24,5 cm | 25 | 25
+7 | 2 | 9 | 6 | 36 | 37,2 cm | 37,333333 | 42
+8 | 1 | 9 | 8 | 25 | 25,8 cm | 25,888889 | 33
+9 | 1 | 9 | 9 | 59 | 59,9 cm | 60 | 68
+10 | 1 | 9 | 5 | 9 | 9,5 cm | 9,555556 | 14
+11 | 1 | 1 | 1 | 53 | 53,5 cm | 54 | 54
+12 | 2 | 9 | 6 | 20 | 21,2 cm | 21,333333 | 26
+13 | 2 | 4 | 3 | 4 | 5,2 cm | 5,5 | 7
+14 | 1 | 9 | 4 | 29 | 29,4 cm | 29,444444 | 33
+15 | 2 | 3 | 2 | 46 | 47 cm | 47,333333 | 48
+16 | 1 | 9 | 4 | 21 | 21,4 cm | 21,444444 | 25
+17 | 2 | 3 | 1 | 54 | 54,5 cm | 54,666667 | 55
+18 | 1 | 9 | 2 | 44 | 44,2 cm | 44,222222 | 46
+19 | 10 | 4 | 4 | 30 | 38 cm | 40 | 34
+20 | 2 | 3 | 3 | 4 | 5,5 cm | 6 | 7
+21 | 1 | 3 | 1 | 50 | 50,25 cm | 50,333333 | 51
+22 | 1 | 9 | 6 | 7 | 7,6 cm | 7,666667 | 13
+23 | 2 | 9 | 8 | 42 | 43,6 cm | 43,777778 | 50
+24 | 2 | 4 | 2 | 12 | 12,8 cm | 13 | 14
+25 | 2 | 9 | 9 | 56 | 57,8 cm | 58 | 65
+26 | 1 | 3 | 2 | 2 | 2,5 cm | 2,666667 | 4
+27 | 10 | 4 | 3 | 40 | 46 cm | 47,5 | 43
+28 | 5 | 9 | 6 | 15 | 18 cm | 18,333333 | 21
+29 | 1 | 9 | 4 | 46 | 46,4 cm | 46,444444 | 50
+30 | 2 | 4 | 3 | 48 | 49,2 cm | 49,5 | 51
+31 | 10 | 4 | 2 | 50 | 54 cm | 55 | 52
+32 | 1 | 9 | 4 | 10 | 10,4 cm | 10,444444 | 14
+33 | 1 | 3 | 3 | 26 | 26,75 cm | 27 | 29
+34 | 1 | 9 | 7 | 39 | 39,7 cm | 39,777778 | 46
+35 | 1 | 9 | 7 | 5 | 5,7 cm | 5,777778 | 12
+36 | 2 | 9 | 3 | 46 | 46,6 cm | 46,666667 | 49
+37 | 2 | 3 | 1 | 46 | 46,5 cm | 46,666667 | 47
+38 | 1 | 9 | 9 | 54 | 54,9 cm | 55 | 63
+39 | 2 | 9 | 5 | 8 | 9 cm | 9,111111 | 13
+40 | 1 | 1 | 1 | 8 | 8,5 cm | 9 | 9
+41 | 1 | 3 | 1 | 46 | 46,25 cm | 46,333333 | 47
+42 | 1 | 9 | 9 | 5 | 5,9 cm | 6 | 14
+43 | 1 | 9 | 8 | 49 | 49,8 cm | 49,888889 | 57
+44 | 2 | 9 | 3 | 14 | 14,6 cm | 14,666667 | 17
+45 | 10 | 3 | 3 | 20 | 27,5 cm | 30 | 23
+46 | 1 | 3 | 2 | 15 | 15,5 cm | 15,666667 | 17
+47 | 2 | 3 | 3 | 8 | 9,5 cm | 10 | 11
+48 | 1 | 3 | 3 | 35 | 35,75 cm | 36 | 38
+49 | 2 | 4 | 4 | 26 | 27,6 cm | 28 | 30
+50 | 2 | 9 | 6 | 54 | 55,2 cm | 55,333333 | 60
+51 | 1 | 9 | 2 | 23 | 23,2 cm | 23,222222 | 25
+52 | 1 | 9 | 7 | 45 | 45,7 cm | 45,777778 | 52
+53 | 5 | 9 | 6 | 30 | 33 cm | 33,333333 | 36
+54 | 2 | 9 | 3 | 50 | 50,6 cm | 50,666667 | 53
+55 | 1 | 9 | 4 | 40 | 40,4 cm | 40,444444 | 44
+56 | 1 | 9 | 7 | 40 | 40,7 cm | 40,777778 | 47
+57 | 5 | 1 | 1 | 10 | 12,5 cm | 15 | 11
+58 | 1 | 9 | 6 | 4 | 4,6 cm | 4,666667 | 10
+59 | 5 | 9 | 9 | 55 | 59,5 cm | 60 | 64
+60 | 2 | 9 | 3 | 42 | 42,6 cm | 42,666667 | 45
+61 | 2 | 9 | 2 | 44 | 44,4 cm | 44,444444 | 46
+62 | 1 | 9 | 8 | 57 | 57,8 cm | 57,888889 | 65
+63 | 1 | 9 | 9 | 26 | 26,9 cm | 27 | 35
+64 | 2 | 9 | 2 | 58 | 58,4 cm | 58,444444 | 60
+65 | 2 | 4 | 4 | 42 | 43,6 cm | 44 | 46
+66 | 1 | 9 | 7 | 30 | 30,7 cm | 30,777778 | 37
+67 | 5 | 9 | 5 | 60 | 62,5 cm | 62,777778 | 65
 </code></pre>
+<h3>Aufgabe massband-lesen</h3>
+<ul>
+<li>Was zu tun ist: Ein Maßband in cm (Zahlen alle 2 cm, Striche alle 0,5 cm) oder in m (Zahlen alle 0,2 m, Striche alle 5 cm), Ausschnitt ohne Null. Ein Gegenstand liegt zwischen zwei Strichen. Das Kind bestimmt den Wert eines Strichs, liest beide Marken ab und gibt die Länge in der anderen Einheit an. Oder: Zwei Bilder einer Stoppuhr ohne Ziffern (Sekundenzeiger und Minutenzähler): beim Start und beim Stopp. Das Kind gibt die Dauer in s an; meist geht sie über eine volle Minute hinweg. Oder: Eine Zeigerwaage in kg oder g, oder eine Balkenwaage mit Gewichtsstücken in g, oft auch links neben dem Körper. Das Kind gibt die Masse des Körpers in der anderen Einheit an. Oder: Zwei Bilder eines Federkraftmessers mit ungewöhnlicher Teilung (zum Beispiel 4 Striche auf 5 N): ohne Last (Zeiger meist nicht auf 0) und mit dem Körper. Das Kind gibt die Kraft in N an. Oder: Eine Bahn mit zwei Lichtschranken. Für jede Schranke zeigt eine Uhr mit Zeiger und Skala die Zeit, den Ort zeigt die Skala der Bahn. Das Kind gibt das Tempo in m/s an; danach fährt der Körper in Echtzeit durch.</li>
+<li>Aufgabe: „Wie lang ist der Gegenstand am Maßband? Rechne in die Einheit um, die über dem Eingabefeld steht. {angaben}“</li>
+<li>Antwortformat: Eine Zahl in der Einheit, nach der gefragt ist (Komma oder Punkt); danach „Prüfen“.</li>
+<li>Was als richtig zählt: Richtig ist der Wert, den das gezeigte Gerät anzeigt, umgerechnet in die gefragte Einheit, innerhalb der Toleranz der Aufgabe (ein Viertel Teilstrich bei Zeigern, etwa ein halbes Zentimeter beim Maßband).</li>
+<li>Typische Fehler (die Meldung der App passt zu einem davon):<ul>
+<li>F1: Nur die Marke am Ende des Gegenstands abgelesen, obwohl der Gegenstand nicht bei null beginnt.</li>
+<li>F2: Ende minus Anfang gerechnet, aber nicht in die gefragte Einheit umgerechnet.</li>
+<li>F3: Den Wert eines Strichs falsch bestimmt: den Abstand zweier Zahlen durch die Zahl der Striche geteilt statt durch die Zahl der Stücke.</li>
+<li>F4: Die Zeiten wie Dezimalzahlen abgezogen: 2:05 minus 0:50 als 205 − 50.</li>
+<li>F5: Nur den Stand beim Stopp abgelesen und den Stand beim Start vergessen.</li>
+<li>F6: Nur die Sekundenzeiger verglichen und die Minuten vergessen.</li>
+<li>F7: Die Masse abgelesen, aber nicht in die gefragte Einheit umgerechnet (g und kg).</li>
+<li>F8: Bei der Balkenwaage nur die Gewichtsstücke rechts zusammengezählt und die Gewichtsstücke neben dem Körper vergessen.</li>
+<li>F9: Teilstriche gezählt und die Zahl der Striche als Newton genommen.</li>
+<li>F10: Nur das Bild mit dem Körper abgelesen und den verschobenen Nullpunkt nicht abgezogen.</li>
+<li>F11: Den Abstand der Schranken durch die zweite Uhrzeit geteilt, obwohl die Uhr schon vor der ersten Schranke lief.</li>
+<li>F12: Den Ort der zweiten Schranke durch ihre Uhrzeit geteilt, obwohl die Uhren schon vor dem Losfahren liefen.</li>
+</ul>
+</li>
+<li>Link zu Nummer n: <code>../?massband-lesen=n&amp;via=tutor#massband-lesen</code></li>
+<li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.</li>
+</ul>
+<pre><code>Nr. | angaben | Lösung | F1 | F2 | F3
+1 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 23,5 cm und endet bei 36,5 cm. | 0,13 m | 0,365 m | 13 m | 0,1267 m
+2 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,65 m und endet bei 0,95 m. | 30 cm | 95 cm | 0,3 cm | 33,3333 cm
+3 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 23,5 cm und endet bei 30,5 cm. | 0,07 m | 0,305 m | 7 m | 0,0667 m
+4 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,3 m und endet bei 0,45 m. | 15 cm | 45 cm | 0,15 cm | 13,3333 cm
+5 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 16,5 cm und endet bei 31,5 cm. | 0,15 m | 0,315 m | 15 m | 0,1533 m
+6 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,5 m und endet bei 0,65 m. | 15 cm | 65 cm | 0,15 cm | 13,3333 cm
+7 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 25,5 cm und endet bei 37 cm. | 0,115 m | 0,37 m | 11,5 m | 0,1133 m
+8 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,3 m und endet bei 0,75 m. | 45 cm | 75 cm | 0,45 cm | 46,6667 cm
+9 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 13,5 cm und endet bei 28,5 cm. | 0,15 m | 0,285 m | 15 m | 0,1467 m
+10 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 25,5 cm und endet bei 39 cm. | 0,135 m | 0,39 m | 13,5 m | 0,1333 m
+11 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,35 m und endet bei 0,5 m. | 15 cm | 50 cm | 0,15 cm | 13,3333 cm
+12 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 12,5 cm und endet bei 23,5 cm. | 0,11 m | 0,235 m | 11 m | 0,1133 m
+13 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,3 m und endet bei 0,65 m. | 35 cm | 65 cm | 0,35 cm | 33,3333 cm
+14 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 17 cm und endet bei 28,5 cm. | 0,115 m | 0,285 m | 11,5 m | 0,1133 m
+15 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 30,5 cm und endet bei 39 cm. | 0,085 m | 0,39 m | 8,5 m | 0,0867 m
+16 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,45 m und endet bei 0,9 m. | 45 cm | 90 cm | 0,45 cm | 46,6667 cm
+17 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 29,5 cm und endet bei 43 cm. | 0,135 m | 0,43 m | 13,5 m | 0,1333 m
+18 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 24,5 cm und endet bei 43 cm. | 0,185 m | 0,43 m | 18,5 m | 0,1867 m
+19 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,3 m und endet bei 0,55 m. | 25 cm | 55 cm | 0,25 cm | 26,6667 cm
+20 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 12,5 cm und endet bei 19 cm. | 0,065 m | 0,19 m | 6,5 m | 0,0667 m
+21 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 23 cm und endet bei 35,5 cm. | 0,125 m | 0,355 m | 12,5 m | 0,1267 m
+22 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 21,5 cm und endet bei 34,5 cm. | 0,13 m | 0,345 m | 13 m | 0,1267 m
+23 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,45 m und endet bei 0,95 m. | 50 cm | 95 cm | 0,5 cm | 53,3333 cm
+24 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 19,5 cm und endet bei 29 cm. | 0,095 m | 0,29 m | 9,5 m | 0,0933 m
+25 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,75 m und endet bei 1,3 m. | 55 cm | 130 cm | 0,55 cm | 53,3333 cm
+26 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 32,5 cm und endet bei 39 cm. | 0,065 m | 0,39 m | 6,5 m | 0,0667 m
+27 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 26,5 cm und endet bei 43 cm. | 0,165 m | 0,43 m | 16,5 m | 0,1667 m
+28 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,55 m und endet bei 1,1 m. | 55 cm | 110 cm | 0,55 cm | 53,3333 cm
+29 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 25,5 cm und endet bei 34,5 cm. | 0,09 m | 0,345 m | 9 m | 0,0867 m
+30 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,7 m und endet bei 1,25 m. | 55 cm | 125 cm | 0,55 cm | 53,3333 cm
+31 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 10,5 cm und endet bei 27 cm. | 0,165 m | 0,27 m | 16,5 m | 0,1667 m
+32 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,5 m und endet bei 1,05 m. | 55 cm | 105 cm | 0,55 cm | 53,3333 cm
+33 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 26,5 cm und endet bei 33 cm. | 0,065 m | 0,33 m | 6,5 m | 0,0667 m
+34 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,25 m und endet bei 0,55 m. | 30 cm | 55 cm | 0,3 cm | 33,3333 cm
+35 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 35,5 cm und endet bei 48,5 cm. | 0,13 m | 0,485 m | 13 m | 0,1267 m
+36 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,55 m und endet bei 0,9 m. | 35 cm | 90 cm | 0,35 cm | 33,3333 cm
+37 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 11 cm und endet bei 17,5 cm. | 0,065 m | 0,175 m | 6,5 m | 0,0667 m
+38 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,55 m und endet bei 1,05 m. | 50 cm | 105 cm | 0,5 cm | 46,6667 cm
+39 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 33,5 cm und endet bei 44,5 cm. | 0,11 m | 0,445 m | 11 m | 0,1067 m
+40 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 25 cm und endet bei 40,5 cm. | 0,155 m | 0,405 m | 15,5 m | 0,1533 m
+41 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 21 cm und endet bei 35,5 cm. | 0,145 m | 0,355 m | 14,5 m | 0,1467 m
+42 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 22,5 cm und endet bei 29,5 cm. | 0,07 m | 0,295 m | 7 m | 0,0733 m
+43 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 11,5 cm und endet bei 29 cm. | 0,175 m | 0,29 m | 17,5 m | 0,1733 m
+44 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 11,5 cm und endet bei 20,5 cm. | 0,09 m | 0,205 m | 9 m | 0,0867 m
+45 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 26,5 cm und endet bei 41,5 cm. | 0,15 m | 0,415 m | 15 m | 0,1533 m
+46 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,5 m und endet bei 0,95 m. | 45 cm | 95 cm | 0,45 cm | 46,6667 cm
+47 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 33,5 cm und endet bei 49 cm. | 0,155 m | 0,49 m | 15,5 m | 0,1533 m
+48 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,25 m und endet bei 0,7 m. | 45 cm | 70 cm | 0,45 cm | 46,6667 cm
+49 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 36,5 cm und endet bei 53 cm. | 0,165 m | 0,53 m | 16,5 m | 0,1667 m
+50 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 18,5 cm und endet bei 25 cm. | 0,065 m | 0,25 m | 6,5 m | 0,0667 m
+51 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,7 m und endet bei 1,05 m. | 35 cm | 105 cm | 0,35 cm | 33,3333 cm
+52 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 13 cm und endet bei 24,5 cm. | 0,115 m | 0,245 m | 11,5 m | 0,1133 m
+53 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 27 cm und endet bei 39,5 cm. | 0,125 m | 0,395 m | 12,5 m | 0,1267 m
+54 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,35 m und endet bei 0,9 m. | 55 cm | 90 cm | 0,55 cm | 53,3333 cm
+55 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 36,5 cm und endet bei 49,5 cm. | 0,13 m | 0,495 m | 13 m | 0,1333 m
+56 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,7 m und endet bei 0,95 m. | 25 cm | 95 cm | 0,25 cm | 26,6667 cm
+57 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 15,5 cm und endet bei 31 cm. | 0,155 m | 0,31 m | 15,5 m | 0,1533 m
+58 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 32,5 cm und endet bei 51 cm. | 0,185 m | 0,51 m | 18,5 m | 0,1867 m
+59 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,25 m und endet bei 0,75 m. | 50 cm | 75 cm | 0,5 cm | 53,3333 cm
+60 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 17 cm und endet bei 23,5 cm. | 0,065 m | 0,235 m | 6,5 m | 0,0667 m
+61 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 22,5 cm und endet bei 29 cm. | 0,065 m | 0,29 m | 6,5 m | 0,0667 m
+62 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 11 cm und endet bei 19,5 cm. | 0,085 m | 0,195 m | 8,5 m | 0,0867 m
+63 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,35 m und endet bei 0,7 m. | 35 cm | 70 cm | 0,35 cm | 33,3333 cm
+64 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 17 cm und endet bei 26,5 cm. | 0,095 m | 0,265 m | 9,5 m | 0,0933 m
+65 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 31,5 cm und endet bei 41 cm. | 0,095 m | 0,41 m | 9,5 m | 0,0933 m
+66 | Das Maßband zeigt m. Der Gegenstand beginnt bei 0,7 m und endet bei 0,85 m. | 15 cm | 85 cm | 0,15 cm | 13,3333 cm
+67 | Das Maßband zeigt cm. Der Gegenstand beginnt bei 23,5 cm und endet bei 35 cm. | 0,115 m | 0,35 m | 11,5 m | 0,1133 m
+</code></pre>
+<h3>Aufgabe stoppuhr-lesen</h3>
+<ul>
+<li>Was zu tun ist: Ein Maßband in cm (Zahlen alle 2 cm, Striche alle 0,5 cm) oder in m (Zahlen alle 0,2 m, Striche alle 5 cm), Ausschnitt ohne Null. Ein Gegenstand liegt zwischen zwei Strichen. Das Kind bestimmt den Wert eines Strichs, liest beide Marken ab und gibt die Länge in der anderen Einheit an. Oder: Zwei Bilder einer Stoppuhr ohne Ziffern (Sekundenzeiger und Minutenzähler): beim Start und beim Stopp. Das Kind gibt die Dauer in s an; meist geht sie über eine volle Minute hinweg. Oder: Eine Zeigerwaage in kg oder g, oder eine Balkenwaage mit Gewichtsstücken in g, oft auch links neben dem Körper. Das Kind gibt die Masse des Körpers in der anderen Einheit an. Oder: Zwei Bilder eines Federkraftmessers mit ungewöhnlicher Teilung (zum Beispiel 4 Striche auf 5 N): ohne Last (Zeiger meist nicht auf 0) und mit dem Körper. Das Kind gibt die Kraft in N an. Oder: Eine Bahn mit zwei Lichtschranken. Für jede Schranke zeigt eine Uhr mit Zeiger und Skala die Zeit, den Ort zeigt die Skala der Bahn. Das Kind gibt das Tempo in m/s an; danach fährt der Körper in Echtzeit durch.</li>
+<li>Aufgabe: „Mia läuft eine Runde um den Sportplatz. Bens Stoppuhr läuft schon seit dem Training, er stellt sie nicht auf 0. Er liest sie ab, als Mia losläuft, und noch einmal, als sie ankommt. Wie viele Sekunden dauerte Mias Runde? Eine Sekunde daneben zählt noch als richtig. {angaben}“</li>
+<li>Antwortformat: Eine Zahl in der Einheit, nach der gefragt ist (Komma oder Punkt); danach „Prüfen“.</li>
+<li>Was als richtig zählt: Richtig ist der Wert, den das gezeigte Gerät anzeigt, umgerechnet in die gefragte Einheit, innerhalb der Toleranz der Aufgabe (ein Viertel Teilstrich bei Zeigern, etwa ein halbes Zentimeter beim Maßband).</li>
+<li>Typische Fehler (die Meldung der App passt zu einem davon):<ul>
+<li>F1: Nur die Marke am Ende des Gegenstands abgelesen, obwohl der Gegenstand nicht bei null beginnt.</li>
+<li>F2: Ende minus Anfang gerechnet, aber nicht in die gefragte Einheit umgerechnet.</li>
+<li>F3: Den Wert eines Strichs falsch bestimmt: den Abstand zweier Zahlen durch die Zahl der Striche geteilt statt durch die Zahl der Stücke.</li>
+<li>F4: Die Zeiten wie Dezimalzahlen abgezogen: 2:05 minus 0:50 als 205 − 50.</li>
+<li>F5: Nur den Stand beim Stopp abgelesen und den Stand beim Start vergessen.</li>
+<li>F6: Nur die Sekundenzeiger verglichen und die Minuten vergessen.</li>
+<li>F7: Die Masse abgelesen, aber nicht in die gefragte Einheit umgerechnet (g und kg).</li>
+<li>F8: Bei der Balkenwaage nur die Gewichtsstücke rechts zusammengezählt und die Gewichtsstücke neben dem Körper vergessen.</li>
+<li>F9: Teilstriche gezählt und die Zahl der Striche als Newton genommen.</li>
+<li>F10: Nur das Bild mit dem Körper abgelesen und den verschobenen Nullpunkt nicht abgezogen.</li>
+<li>F11: Den Abstand der Schranken durch die zweite Uhrzeit geteilt, obwohl die Uhr schon vor der ersten Schranke lief.</li>
+<li>F12: Den Ort der zweiten Schranke durch ihre Uhrzeit geteilt, obwohl die Uhren schon vor dem Losfahren liefen.</li>
+</ul>
+</li>
+<li>Link zu Nummer n: <code>../?stoppuhr-lesen=n&amp;via=tutor#stoppuhr-lesen</code></li>
+<li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.</li>
+</ul>
+<pre><code>Nr. | angaben | Lösung | F4 | F5 | F6
+1 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 8 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 3 s. | 175 s | 295 s | 243 s | 55 s
+2 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 24 s. Beim Stopp steht der Minutenzähler auf 5 min und der Sekundenzeiger auf 7 s. | 163 s | 283 s | 307 s | 43 s
+3 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 9 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 3 s. | 114 s | 194 s | 243 s | 54 s
+4 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 24 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 34 s. | 70 s | 110 s | 214 s | 10 s
+5 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 46 s. Beim Stopp steht der Minutenzähler auf 5 min und der Sekundenzeiger auf 11 s. | 145 s | 265 s | 311 s | 25 s
+6 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 8 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 3 s. | 115 s | 195 s | 183 s | 55 s
+7 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 11 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 7 s. | 176 s | 296 s | 187 s | 56 s
+8 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 39 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 47 s. | 128 s | 208 s | 167 s | 8 s
+9 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 50 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 8 s. | 138 s | 258 s | 188 s | 18 s
+10 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 53 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 35 s. | 162 s | 282 s | 275 s | 42 s
+11 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 34 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 19 s. | 165 s | 285 s | 259 s | 45 s
+12 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 11 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 40 s. | 149 s | 229 s | 160 s | 29 s
+13 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 26 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 3 s. | 97 s | 177 s | 183 s | 37 s
+14 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 29 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 14 s. | 105 s | 185 s | 194 s | 45 s
+15 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 28 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 11 s. | 103 s | 183 s | 131 s | 43 s
+16 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 15 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 49 s. | 94 s | 134 s | 169 s | 34 s
+17 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 17 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 8 s. | 111 s | 191 s | 248 s | 51 s
+18 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 38 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 19 s. | 101 s | 181 s | 199 s | 41 s
+19 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 24 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 10 s. | 166 s | 286 s | 190 s | 46 s
+20 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 27 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 47 s. | 80 s | 120 s | 227 s | 20 s
+21 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 30 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 9 s. | 99 s | 179 s | 189 s | 39 s
+22 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 19 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 5 s. | 106 s | 186 s | 185 s | 46 s
+23 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 11 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 5 s. | 114 s | 194 s | 125 s | 54 s
+24 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 56 s. Beim Stopp steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 58 s. | 62 s | 102 s | 118 s | 2 s
+25 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 49 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 27 s. | 158 s | 278 s | 267 s | 38 s
+26 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 45 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 22 s. | 97 s | 177 s | 202 s | 37 s
+27 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 9 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 2 s. | 113 s | 193 s | 182 s | 53 s
+28 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 43 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 56 s. | 133 s | 213 s | 236 s | 13 s
+29 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 15 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 5 s. | 110 s | 190 s | 125 s | 50 s
+30 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 51 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 21 s. | 90 s | 170 s | 261 s | 30 s
+31 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 49 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 34 s. | 105 s | 185 s | 274 s | 45 s
+32 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 47 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 52 s. | 125 s | 205 s | 232 s | 5 s
+33 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 44 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 26 s. | 102 s | 182 s | 206 s | 42 s
+34 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 49 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 7 s. | 78 s | 158 s | 187 s | 18 s
+35 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 33 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 22 s. | 169 s | 289 s | 202 s | 49 s
+36 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 55 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 58 s. | 63 s | 103 s | 238 s | 3 s
+37 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 57 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 3 s. | 126 s | 246 s | 243 s | 6 s
+38 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 50 s. Beim Stopp steht der Minutenzähler auf 5 min und der Sekundenzeiger auf 4 s. | 134 s | 254 s | 304 s | 14 s
+39 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 45 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 23 s. | 98 s | 178 s | 143 s | 38 s
+40 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 48 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 51 s. | 123 s | 203 s | 231 s | 3 s
+41 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 33 s. Beim Stopp steht der Minutenzähler auf 5 min und der Sekundenzeiger auf 19 s. | 166 s | 286 s | 319 s | 46 s
+42 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 30 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 23 s. | 173 s | 293 s | 263 s | 53 s
+43 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 21 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 10 s. | 109 s | 189 s | 250 s | 49 s
+44 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 15 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 21 s. | 126 s | 206 s | 261 s | 6 s
+45 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 53 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 39 s. | 106 s | 186 s | 159 s | 46 s
+46 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 53 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 23 s. | 150 s | 270 s | 203 s | 30 s
+47 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 12 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 5 s. | 173 s | 293 s | 245 s | 53 s
+48 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 34 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 42 s. | 68 s | 108 s | 222 s | 8 s
+49 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 38 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 27 s. | 109 s | 189 s | 207 s | 49 s
+50 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 13 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 4 s. | 111 s | 191 s | 184 s | 51 s
+51 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 11 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 4 s. | 113 s | 193 s | 124 s | 53 s
+52 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 8 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 32 s. | 144 s | 224 s | 152 s | 24 s
+53 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 49 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 4 s. | 135 s | 255 s | 184 s | 15 s
+54 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 41 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 13 s. | 92 s | 172 s | 133 s | 32 s
+55 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 51 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 34 s. | 163 s | 283 s | 274 s | 43 s
+56 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 31 s. Beim Stopp steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 52 s. | 81 s | 121 s | 112 s | 21 s
+57 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 18 s. Beim Stopp steht der Minutenzähler auf 5 min und der Sekundenzeiger auf 3 s. | 165 s | 285 s | 303 s | 45 s
+58 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 40 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 26 s. | 106 s | 186 s | 206 s | 46 s
+59 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 38 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 10 s. | 92 s | 172 s | 190 s | 32 s
+60 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 17 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 29 s. | 132 s | 212 s | 149 s | 12 s
+61 | Beim Start steht der Minutenzähler auf 1 min und der Sekundenzeiger auf 43 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 35 s. | 172 s | 292 s | 275 s | 52 s
+62 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 17 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 4 s. | 107 s | 187 s | 244 s | 47 s
+63 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 12 s. Beim Stopp steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 3 s. | 111 s | 191 s | 123 s | 51 s
+64 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 29 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 50 s. | 81 s | 121 s | 230 s | 21 s
+65 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 27 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 15 s. | 168 s | 288 s | 195 s | 48 s
+66 | Beim Start steht der Minutenzähler auf 0 min und der Sekundenzeiger auf 8 s. Beim Stopp steht der Minutenzähler auf 3 min und der Sekundenzeiger auf 2 s. | 174 s | 294 s | 182 s | 54 s
+67 | Beim Start steht der Minutenzähler auf 2 min und der Sekundenzeiger auf 29 s. Beim Stopp steht der Minutenzähler auf 4 min und der Sekundenzeiger auf 15 s. | 106 s | 186 s | 255 s | 46 s
+</code></pre>
+<h3>Aufgabe zeiger-ohne-minuten</h3>
+<ul>
+<li>Aufgabe: Von der Stoppuhr direkt über dieser Frage ist nur das Zifferblatt zu sehen, der Minutenzähler ist verdeckt. Welche Zeiten sind möglich?</li>
+<li>Antwortformat: alle richtigen Antworten wählen</li>
+<li>Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):<ul>
+<li>✗ 2 min 32 s – Minuten und Sekunden sind vertauscht. Der Zeiger gibt die Sekunden an. Lies ab, wo er steht.</li>
+<li>✓ 1 min 23 s – Der Zeiger hat eine Runde gemacht und steht wieder bei den Sekunden. Eine Runde sind 60 s.</li>
+<li>✓ 0 min 23 s – Der Zeiger zeigt die Sekunden der laufenden Minute. Wie viele Minuten schon vergangen sind, sieht man am Zeiger nicht.</li>
+<li>✗ 23 min 0 s – Die Zahlen am Rand des Zifferblatts sind Sekunden, keine Minuten. Die Minuten zählt nur der Minutenzähler.</li>
+<li>✓ 2 min 23 s – Auch nach zwei Runden steht der Zeiger an derselben Stelle.</li>
+</ul>
+</li>
+<li>Lösung: 1 min 23 s; 0 min 23 s; 2 min 23 s</li>
+<li>Erklärung: Der Zeiger zeigt nur die Sekunden. Die vollen Minuten zeigt allein der Minutenzähler.</li>
+<li>Link: <a href="../?via=tutor#zeiger-ohne-minuten">../?via=tutor#zeiger-ohne-minuten</a></li>
+</ul>
 <h3>Aufgabe spur-strecke</h3>
 <ul>
-<li>Aufgabe: Die Spur über dieser Frage zeigt ein Auto. Wie viele Meter fährt es vom zweiten bis zum fünften Punkt, von links gezählt?</li>
+<li>Aufgabe: Die Kamera über dieser Spur blitzt alle 0,5 s. Wie viele Meter fährt das Auto vom zweiten bis zum fünften Punkt, von links gezählt?</li>
 <li>Antwortformat: eine Zahl eintippen (m)</li>
-<li>Lösung: 24 m</li>
-<li>Erklärung: Die Strecke ist der Unterschied der Orte, nicht der Ort selbst.</li>
+<li>Lösung: 6 m</li>
+<li>Erklärung: Die Strecke ist der Unterschied der Orte, die du an der Meterskala abliest, nicht der Ort selbst.</li>
 <li>Typische Fehler und was die App sagt:<ul>
-<li>32: Das ist der Ort des fünften Punktes. Gefragt ist die Strecke zwischen zwei Punkten.</li>
-<li>8: Das ist nur die Strecke zwischen zwei Nachbarpunkten. Die Frage reicht über mehrere Takte.</li>
+<li>8: Das ist der Ort des fünften Punktes. Gefragt ist die Strecke zwischen zwei Punkten.</li>
+<li>2: Das ist nur die Strecke zwischen zwei Nachbarpunkten. Die Frage reicht über mehrere Takte.</li>
 </ul>
 </li>
 <li>Link: <a href="../?via=tutor#spur-strecke">../?via=tutor#spur-strecke</a></li>
@@ -325,11 +398,11 @@
 <ul>
 <li>Aufgabe: Wie viele Sekunden vergehen in derselben Spur vom zweiten bis zum fünften Punkt?</li>
 <li>Antwortformat: eine Zahl eintippen (s)</li>
-<li>Lösung: 6 s</li>
-<li>Erklärung: Die Zeit dazwischen ist der Unterschied der Zeiten, nicht eine Anzahl von Punkten.</li>
+<li>Lösung: 1,5 s</li>
+<li>Erklärung: Vom zweiten bis zum fünften Punkt liegen drei Abstände, jeder dauert einen Takt.</li>
 <li>Typische Fehler und was die App sagt:<ul>
-<li>8: Das ist die Zeit am fünften Punkt. Gefragt ist die Zeit zwischen zwei Punkten.</li>
-<li>4: Du hast Punkte gezählt. Gefragt sind Sekunden zwischen zwei Zeiten.</li>
+<li>2: Du hast die Punkte gezählt oder die Zeit am fünften Punkt genommen. Zähle die Abstände vom zweiten bis zum fünften Punkt. Jeder Abstand dauert einen Takt.</li>
+<li>3: Du hast mit einem Takt von 1 s gerechnet. Die Kamera blitzt aber öfter.</li>
 </ul>
 </li>
 <li>Link: <a href="../?via=tutor#spur-zeit">../?via=tutor#spur-zeit</a></li>

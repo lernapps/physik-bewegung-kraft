@@ -45,7 +45,7 @@ Erklären, warum man an Kraft spart, aber an Weg zahlt: Kraft mal Weg bleibt gle
 
 Nach dieser Seite kannst du erklären, warum man an Kraft spart, aber an Weg zahlt. Du kennst schon Hebel und Flaschenzug: Beide verkleinern die Kraft, bei vier tragenden Seilen zum Beispiel auf ein Viertel der Last. Was kostet das?
 
-Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Der Pfeil „Zug“ zeigt deine Zugkraft. Das rechte Lineal misst den Handweg, das linke die Hubhöhe der Kiste. Die Marken auf dem Seil liegen 0,5 m auseinander. Unter der Zeichnung steht „Kraft · Weg“ an der Hand und an der Kiste. Die Zahlen auf den Seilstücken zählen die tragenden Seile. Der Regler „Tragende Seile“ steht auf 2 Seilen. Ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab und vergleiche die beiden Zeilen „Kraft · Weg“. Stelle dann mit „Tragende Seile“ 3 und 4 Seile ein und wiederhole.
+Hier hängt eine Kiste mit 600 N an einem Flaschenzug. Wie auf der Seite „Rollen und Flaschenzug“ zeigt der Pfeil „Zug“ deine Zugkraft, das rechte Lineal den Handweg und das linke die Hubhöhe; die Nummern zählen die tragenden Seile. Neu stehen unter der Zeichnung zwei Zeilen „Kraft · Weg“: an der Hand und an der Kiste. Das Zeichen ≈ heißt: gerundet. Der Regler „Tragende Seile“ steht auf 2. Ziehe mit dem Regler „Seil ziehen“ 2 m Seil. Lies Zugkraft, Handweg und Hubhöhe ab und vergleiche die beiden Zeilen „Kraft · Weg“. Stelle dann mit „Tragende Seile“ 3 und 4 Seile ein und wiederhole.
 
 Interaktiv: Ein Flaschenzug mit einer Last von 600 N. Bei 4 tragenden Seilen ist die Zugkraft 150 N. Zieht man 2 m Seil, steigt die Kiste 0,5 m. Kraft mal Weg ist an der Hand 150 N · 2 m = 300 N·m und an der Kiste 600 N · 0,5 m = 300 N·m. Bei 2 Seilen: 300 N, 2 m Seil, 1 m Hub, je 600 N·m.
 
@@ -55,13 +55,15 @@ Mit mehr tragenden Seilen wird die Zugkraft kleiner, aber du ziehst mehr Seil. A
 
 $s_\text{Seil} = n \cdot h$
 
-Bei 4 Seilen, 600 N Last und 0,5 m Hub ziehst du mit 150 N über 2 m. An der Hand ist $150\ \text{N} \cdot 2\ \text{m} = 300\ \text{N·m}$, an der Kiste $600\ \text{N} \cdot 0{,}5\ \text{m} = 300\ \text{N·m}$. Das ist immer so (Reibung weggelassen). Die Einheit N·m steht hier für Kraft mal Weg, nicht wie beim Hebelgesetz für Kraft mal Hebelarm.
+Die tragenden Seile zählst du wie gelernt: alle Seilstücke am unteren Block, das freie Ende nur, wenn es von einer unteren Rolle nach oben zur Hand läuft. Eine Umlenkrolle zählt nicht mit. Bei 3 tragenden Seilen und 0,8 m Hubhöhe ziehst du $3 \cdot 0{,}8\ \text{m} = 2{,}4\ \text{m}$ Seil.
+
+Bei 4 Seilen, 600 N Last und 0,5 m Hub ziehst du mit 150 N über 2 m. An der Hand ist $150\ \text{N} \cdot 2\ \text{m} = 300\ \text{N·m}$, an der Kiste $600\ \text{N} \cdot 0{,}5\ \text{m} = 300\ \text{N·m}$. Das ist immer so (Reibung weggelassen). Die Einheit N·m steht hier für Kraft mal Weg, nicht wie beim Hebelgesetz für Kraft mal Hebelarm. Rechne vorher um: die Masse in kg mal 10 N/kg ergibt die Last in N, Wege in cm teilst du durch 100 für m.
 
 - **Goldene Regel der Mechanik**: Was man an Kraft spart, muss man an Weg zugeben. Kraft mal Weg, in N·m, ist an der Hand und an der Last gleich groß.
 
 $F_1 \cdot s_1 = F_2 \cdot s_2$
 
-Auch der Hebel folgt der Regel. Die Hand am längeren Kraftarm bewegt sich weiter als die Last. Die Wege verhalten sich wie die Hebelarme: $s_1 : s_2 = a_1 : a_2$. Im Bild (es zeigt nur das Gleichgewicht, nichts bewegt sich) ist der Kraftarm 1,5-mal so lang wie der Lastarm. Dein Weg wäre 1,5-mal so lang wie der Weg der Last, deine Kraft aber nur zwei Drittel der Last.
+Auch der Hebel folgt der Regel. Die Hand am längeren Kraftarm bewegt sich weiter als die Last. Die Wege verhalten sich wie die Hebelarme: $s_1 : s_2 = a_1 : a_2$. Der Kraftarm reicht dabei vom Drehpunkt bis zur Hand, nicht bis zum Ende des Hebels. Im Bild (es zeigt nur das Gleichgewicht, nichts bewegt sich) ist der Kraftarm 1,5-mal so lang wie der Lastarm. Dein Weg wäre 1,5-mal so lang wie der Weg der Last, deine Kraft aber nur zwei Drittel der Last.
 
 Interaktiv: Ein Hebel im Gleichgewicht: Last 60 N im Abstand 0,4 m, Kraft 40 N im Abstand 0,6 m. Kraft mal Hebelarm ist auf beiden Seiten 24 N·m. Hebt die Last 4 cm, geht die Hand 6 cm nach unten. Kraft mal Weg ist beide Male 2,4 N·m.
 
@@ -83,95 +85,110 @@ Keine Maschine spart Kraft und Weg zugleich.
 
 ### Aufgabe seilweg-lesen
 
-- Was zu tun ist: Eine Zeichnung zu Wippe, Hebel, Rolle oder Flaschenzug mit den Zahlen darin (Masse, Platz, Last, Hebelarm, Zugkraft). Das Kind liest sie ab und gibt Platz, Kraft, Zahl der Seile, Seilweg oder eine Auswahl an. Nach „Prüfen“ läuft der Vorgang in Echtzeit mit seiner Antwort.
-- Aufgabe: „Wie viel Seil musst du ziehen? {angaben}“
-- Antwortformat: Ein Platz von 1 bis 5, eine Zahl oder eine Auswahl; danach „Prüfen“.
-- Was als richtig zählt: Richtig ist, was die Rechnung aus WandlerRechnung.ts für die gezeigte Zeichnung ergibt: Masse mal Platz gleich, Kraft mal Hebelarm gleich, Zugkraft gleich Last durch Seile, Seilweg gleich Seile mal Hubhöhe.
+- Was zu tun ist: Eine Zeichnung zu Wippe, Hebel, Rolle oder Flaschenzug; die Zahlen stehen nur in der Zeichnung (Masse, Platz, Skala, Last, Ziel). Die Zahl der tragenden Seile steht nirgends, das Kind zählt sie. Es gibt Platz, Kraft, Zahl der Seile oder Seilweg an. Nach „Prüfen“ läuft der Vorgang in Echtzeit mit seiner Antwort.
+- Aufgabe: „Die Kiste soll bis zur gestrichelten Linie „Ziel“ steigen. Wie viele Meter Seil musst du ziehen? Zähle die tragenden Seile an der Zeichnung. {angaben}“
+- Antwortformat: Ein Platz von 1 bis 5 oder eine Zahl; danach „Prüfen“.
+- Was als richtig zählt: Richtig ist, was die Rechnung aus WandlerRechnung.ts für die gezeigte Zeichnung ergibt: Masse mal Platz links zusammen gleich rechts, Kraft mal Hebelarm gleich, Zugkraft gleich Last (Masse mal 10 N/kg) durch tragende Seile, Seilweg gleich Seile mal Hubhöhe.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Gleich weit weg wie das andere Kind gesetzt, obwohl die Massen verschieden sind.
-  - F2: „Je schwerer, desto weiter außen“: den Platz im Verhältnis der Massen gewählt statt umgekehrt.
-  - F3: Die Kraft gleich der Last gesetzt, als änderte der Hebel nichts.
-  - F4: Die Last durch den Kraftarm geteilt und den Lastarm vergessen.
-  - F5: Die Hebelarme vertauscht: Last mal Kraftarm durch Lastarm.
-  - F6: „Jede Rolle halbiert die Kraft“: die Rollen gezählt statt die tragenden Seile.
-  - F7: Abgerundet statt aufgerundet: ein Seil zu wenig, die Zugkraft bleibt zu groß.
-  - F8: Den Seilweg gleich der Hubhöhe gesetzt: „Die Kiste steigt so weit, wie ich ziehe“.
-  - F9: Die Hubhöhe durch die Zahl der Seile geteilt statt mit ihr malgenommen.
-  - F10: „Eine Rolle spart immer Kraft“: bei der festen Rolle die halbe Kraft gewählt.
-  - F11: „Die Zugrichtung ändert die Kraft“: bei schräger Zugrichtung eine andere Kraft gewählt.
-  - F12: Bei der losen Rolle die doppelte Kraft gewählt, weil man mehr Seil zieht.
+  - F1: Gleich weit weg wie Lisa gesetzt, obwohl die Massen verschieden sind.
+  - F2: Nur Lisa genommen und Tim auf der linken Seite vergessen (Verhältnis der Massen umgekehrt).
+  - F3: Die Massen links zusammengezählt, als säßen beide auf Lisas Platz.
+  - F4: „Je schwerer, desto weiter außen“: den Platz im Verhältnis der Massen gewählt statt umgekehrt.
+  - F5: Die Kraft gleich der Summe der Lasten gesetzt, als änderte der Hebel nichts.
+  - F6: Nur eine Last (die äußere) genommen und die zweite Last vergessen.
+  - F7: Die Lasten addiert und mit dem Hebelarm der äußeren Last gerechnet.
+  - F8: Als Kraftarm das Ende der Skala genommen statt der Stelle, an der die Kraft drückt.
+  - F9: Die Hebelarme vertauscht.
+  - F10: „Jede Rolle halbiert die Kraft“: so oft halbiert, bis die Kraft reicht.
+  - F11: Last durch Zugkraft gerundet statt aufgerundet: ein Seil zu wenig, die Zugkraft bleibt zu groß.
+  - F12: Last durch Zugkraft abgerundet.
+  - F13: Die Masse in kg wie eine Kraft in N genommen.
+  - F14: Den Seilweg gleich der Hubhöhe gesetzt: „Die Kiste steigt so weit, wie ich ziehe“.
+  - F15: Die Rollen gezählt statt der tragenden Seile.
+  - F16: Jedes senkrechte Seilstück gezählt, auch das freie Ende, das nach unten zur Hand läuft.
+  - F17: Die Hubhöhe durch die Zahl der Seile geteilt statt mit ihr malgenommen.
+  - F18: „Eine Rolle halbiert die Kraft“: die Last in N halbiert, egal wie viele Seile tragen.
+  - F19: Die Rollen gezählt statt der tragenden Seile und die Last durch die Zahl der Rollen geteilt.
+  - F20: Jedes senkrechte Seilstück gezählt, auch das freie Ende, das von einer oberen Rolle nach unten zur Hand läuft.
+  - F21: Die Masse in kg nicht in die Last in N umgerechnet.
+  - F22: „Eine Rolle ändert die Kraft nicht“: die ganze Last in N genommen.
+  - F23: „Eine Rolle halbiert die Kraft“: die Last in N halbiert, egal wie viele Seile tragen.
+  - F24: Die Rollen gezählt statt der tragenden Seile und die Last durch die Zahl der Rollen geteilt.
+  - F25: Jedes senkrechte Seilstück gezählt, auch das freie Ende, das von einer oberen Rolle nach unten zur Hand läuft.
+  - F26: Die Masse in kg nicht in die Last in N umgerechnet.
+  - F27: „Jede Rolle halbiert die Kraft“: die Last so oft halbiert, wie es Rollen gibt.
 - Link zu Nummer n: `../?seilweg-lesen=n&via=tutor#seilweg-lesen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
-Nr. | angaben | Lösung | F8 | F9
-1 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 0,8 m steigen. | 1,6 m | 0,8 m | 0,4 m
-2 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 1 m steigen. | 3 m | 1 m | 0,33 m
-3 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 1 m steigen. | 4 m | 1 m | 0,25 m
-4 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 1,2 m steigen. | 6 m | 1,2 m | 0,24 m
-5 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,8 m steigen. | 4,8 m | 0,8 m | 0,13 m
-6 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 0,4 m steigen. | 1,2 m | 0,4 m | 0,13 m
-7 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 0,4 m steigen. | 1,6 m | 0,4 m | 0,1 m
-8 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 0,5 m steigen. | 2,5 m | 0,5 m | 0,1 m
-9 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,6 m steigen. | 3,6 m | 0,6 m | 0,1 m
-10 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 0,8 m steigen. | 1,6 m | 0,8 m | 0,4 m
-11 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 0,5 m steigen. | 1,5 m | 0,5 m | 0,17 m
-12 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 0,8 m steigen. | 3,2 m | 0,8 m | 0,2 m
-13 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 0,6 m steigen. | 3 m | 0,6 m | 0,12 m
-14 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,5 m steigen. | 3 m | 0,5 m | 0,08 m
-15 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 1 m steigen. | 3 m | 1 m | 0,33 m
-16 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 0,6 m steigen. | 2,4 m | 0,6 m | 0,15 m
-17 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 0,4 m steigen. | 2 m | 0,4 m | 0,08 m
-18 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,8 m steigen. | 4,8 m | 0,8 m | 0,13 m
-19 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 0,6 m steigen. | 1,2 m | 0,6 m | 0,3 m
-20 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 0,8 m steigen. | 2,4 m | 0,8 m | 0,27 m
-21 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 0,4 m steigen. | 1,6 m | 0,4 m | 0,1 m
-22 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 0,8 m steigen. | 1,6 m | 0,8 m | 0,4 m
-23 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 0,6 m steigen. | 1,8 m | 0,6 m | 0,2 m
-24 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 0,5 m steigen. | 2,5 m | 0,5 m | 0,1 m
-25 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 1 m steigen. | 6 m | 1 m | 0,17 m
-26 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 1 m steigen. | 2 m | 1 m | 0,5 m
-27 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 0,6 m steigen. | 1,8 m | 0,6 m | 0,2 m
-28 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 0,8 m steigen. | 3,2 m | 0,8 m | 0,2 m
-29 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 0,8 m steigen. | 4 m | 0,8 m | 0,16 m
-30 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,4 m steigen. | 2,4 m | 0,4 m | 0,07 m
-31 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 1,2 m steigen. | 2,4 m | 1,2 m | 0,6 m
-32 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 0,8 m steigen. | 2,4 m | 0,8 m | 0,27 m
-33 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 1 m steigen. | 4 m | 1 m | 0,25 m
-34 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 0,4 m steigen. | 2 m | 0,4 m | 0,08 m
-35 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,8 m steigen. | 4,8 m | 0,8 m | 0,13 m
-36 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 1,2 m steigen. | 2,4 m | 1,2 m | 0,6 m
-37 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 0,8 m steigen. | 2,4 m | 0,8 m | 0,27 m
-38 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 1,2 m steigen. | 4,8 m | 1,2 m | 0,3 m
-39 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 1,2 m steigen. | 6 m | 1,2 m | 0,24 m
-40 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,4 m steigen. | 2,4 m | 0,4 m | 0,07 m
-41 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 0,4 m steigen. | 0,8 m | 0,4 m | 0,2 m
-42 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 0,8 m steigen. | 2,4 m | 0,8 m | 0,27 m
-43 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 1,2 m steigen. | 4,8 m | 1,2 m | 0,3 m
-44 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 0,6 m steigen. | 3 m | 0,6 m | 0,12 m
-45 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,6 m steigen. | 3,6 m | 0,6 m | 0,1 m
-46 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 0,4 m steigen. | 0,8 m | 0,4 m | 0,2 m
-47 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 0,4 m steigen. | 1,6 m | 0,4 m | 0,1 m
-48 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 0,5 m steigen. | 2,5 m | 0,5 m | 0,1 m
-49 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 0,4 m steigen. | 0,8 m | 0,4 m | 0,2 m
-50 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,5 m steigen. | 3 m | 0,5 m | 0,08 m
-51 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 0,5 m steigen. | 2 m | 0,5 m | 0,13 m
-52 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 1,2 m steigen. | 6 m | 1,2 m | 0,24 m
-53 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,4 m steigen. | 2,4 m | 0,4 m | 0,07 m
-54 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 1,2 m steigen. | 3,6 m | 1,2 m | 0,4 m
-55 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 0,6 m steigen. | 2,4 m | 0,6 m | 0,15 m
-56 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 1 m steigen. | 5 m | 1 m | 0,2 m
-57 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 1 m steigen. | 2 m | 1 m | 0,5 m
-58 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 0,6 m steigen. | 1,2 m | 0,6 m | 0,3 m
-59 | Der Flaschenzug hat 5 tragende Seile. Die Kiste soll 0,4 m steigen. | 2 m | 0,4 m | 0,08 m
-60 | Der Flaschenzug hat 2 tragende Seile. Die Kiste soll 1,2 m steigen. | 2,4 m | 1,2 m | 0,6 m
-61 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 1 m steigen. | 3 m | 1 m | 0,33 m
-62 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 1 m steigen. | 4 m | 1 m | 0,25 m
-63 | Der Flaschenzug hat 6 tragende Seile. Die Kiste soll 0,6 m steigen. | 3,6 m | 0,6 m | 0,1 m
-64 | Der Flaschenzug hat 3 tragende Seile. Die Kiste soll 0,4 m steigen. | 1,2 m | 0,4 m | 0,13 m
-65 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 1,2 m steigen. | 4,8 m | 1,2 m | 0,3 m
-66 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 0,5 m steigen. | 2 m | 0,5 m | 0,13 m
-67 | Der Flaschenzug hat 4 tragende Seile. Die Kiste soll 0,8 m steigen. | 3,2 m | 0,8 m | 0,2 m
+Nr. | angaben | Lösung | F14 | F15 | F16 | F17
+1 | Rollen: 3 oben, 3 unten. 6 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 2,4 m | 0,4 m | – | 2,8 m | 0,07 m
+2 | Rollen: 0 oben, 1 unten. 1 Seilstück zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 1,2 m | 0,6 m | 0,6 m | – | 0,3 m
+3 | Rollen: 1 oben, 1 unten und eine Umlenkrolle. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 1,6 m | 0,8 m | 2,4 m | 2,4 m | 0,4 m
+4 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 2 m | 0,5 m | 2,5 m | 2,5 m | 0,13 m
+5 | Rollen: 2 oben, 1 unten. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 1,5 m über dem Boden. | 4,5 m | 1,5 m | – | 6 m | 0,5 m
+6 | Rollen: 1 oben, 1 unten. 2 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 3,6 m | 1,2 m | 2,4 m | – | 0,4 m
+7 | Rollen: 2 oben, 1 unten und eine Umlenkrolle. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 1,2 m | 0,4 m | 1,6 m | 1,6 m | 0,13 m
+8 | Rollen: 1 oben, 1 unten und eine Umlenkrolle. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 1 m | 0,5 m | 1,5 m | 1,5 m | 0,25 m
+9 | Rollen: 1 oben, 1 unten. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 2,4 m | 1,2 m | – | 3,6 m | 0,6 m
+10 | Rollen: 1 oben, 1 unten. 2 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 1,8 m | 0,6 m | 1,2 m | – | 0,2 m
+11 | Rollen: 1 oben, 1 unten und eine Umlenkrolle. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 0,8 m | 0,4 m | 1,2 m | 1,2 m | 0,2 m
+12 | Rollen: 1 oben, 1 unten und eine Umlenkrolle. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 1,6 m | 0,8 m | 2,4 m | 2,4 m | 0,4 m
+13 | Rollen: 1 oben, 1 unten. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 1,2 m | 0,6 m | – | 1,8 m | 0,3 m
+14 | Rollen: 0 oben, 1 unten. 1 Seilstück zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 1,2 m | 0,6 m | 0,6 m | – | 0,3 m
+15 | Rollen: 1 oben, 1 unten und eine Umlenkrolle. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 1,6 m | 0,8 m | 2,4 m | 2,4 m | 0,4 m
+16 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 4,8 m | 1,2 m | 6 m | 6 m | 0,3 m
+17 | Rollen: 2 oben, 1 unten. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 3,6 m | 1,2 m | – | 4,8 m | 0,4 m
+18 | Rollen: 2 oben, 2 unten. 4 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 4 m | 0,8 m | 3,2 m | – | 0,16 m
+19 | Rollen: 2 oben, 1 unten und eine Umlenkrolle. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 3,6 m | 1,2 m | 4,8 m | 4,8 m | 0,4 m
+20 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 2 m | 0,5 m | 2,5 m | 2,5 m | 0,13 m
+21 | Rollen: 2 oben, 2 unten. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 3,2 m | 0,8 m | – | 4 m | 0,2 m
+22 | Rollen: 1 oben, 1 unten. 2 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 3,6 m | 1,2 m | 2,4 m | – | 0,4 m
+23 | Rollen: 2 oben, 1 unten und eine Umlenkrolle. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 1,2 m | 0,4 m | 1,6 m | 1,6 m | 0,13 m
+24 | Rollen: 3 oben, 3 unten. 6 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 2,4 m | 0,4 m | – | 2,8 m | 0,07 m
+25 | Rollen: 2 oben, 3 unten. 5 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 3,6 m | 0,6 m | 3 m | – | 0,1 m
+26 | Rollen: 1 oben, 1 unten und eine Umlenkrolle. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 1 m über dem Boden. | 2 m | 1 m | 3 m | 3 m | 0,5 m
+27 | Rollen: 2 oben, 1 unten und eine Umlenkrolle. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 1 m über dem Boden. | 3 m | 1 m | 4 m | 4 m | 0,33 m
+28 | Rollen: 2 oben, 1 unten. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 3,6 m | 1,2 m | – | 4,8 m | 0,4 m
+29 | Rollen: 2 oben, 2 unten. 4 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 2 m | 0,4 m | 1,6 m | – | 0,08 m
+30 | Rollen: 1 oben, 1 unten und eine Umlenkrolle. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 1 m | 0,5 m | 1,5 m | 1,5 m | 0,25 m
+31 | Rollen: 1 oben, 1 unten und eine Umlenkrolle. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 1 m über dem Boden. | 2 m | 1 m | 3 m | 3 m | 0,5 m
+32 | Rollen: 2 oben, 2 unten. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 3,2 m | 0,8 m | – | 4 m | 0,2 m
+33 | Rollen: 1 oben, 1 unten. 2 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 1,2 m | 0,4 m | 0,8 m | – | 0,13 m
+34 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 2,4 m | 0,6 m | 3 m | 3 m | 0,15 m
+35 | Rollen: 1 oben, 1 unten und eine Umlenkrolle. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 1,6 m | 0,8 m | 2,4 m | 2,4 m | 0,4 m
+36 | Rollen: 2 oben, 1 unten. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 3,6 m | 1,2 m | – | 4,8 m | 0,4 m
+37 | Rollen: 0 oben, 1 unten. 1 Seilstück zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 1,5 m über dem Boden. | 3 m | 1,5 m | 1,5 m | – | 0,75 m
+38 | Rollen: 2 oben, 1 unten und eine Umlenkrolle. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 3,6 m | 1,2 m | 4,8 m | 4,8 m | 0,4 m
+39 | Rollen: 2 oben, 1 unten und eine Umlenkrolle. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 1,5 m | 0,5 m | 2 m | 2 m | 0,17 m
+40 | Rollen: 3 oben, 2 unten. 5 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 2,5 m | 0,5 m | – | 3 m | 0,1 m
+41 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 2,4 m | 0,6 m | 3 m | 3 m | 0,15 m
+42 | Rollen: 3 oben, 3 unten. 6 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 3,6 m | 0,6 m | – | 4,2 m | 0,1 m
+43 | Rollen: 1 oben, 2 unten. 3 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 1,6 m | 0,4 m | 1,2 m | – | 0,1 m
+44 | Rollen: 2 oben, 1 unten und eine Umlenkrolle. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 2,4 m | 0,8 m | 3,2 m | 3,2 m | 0,27 m
+45 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 4,8 m | 1,2 m | 6 m | 6 m | 0,3 m
+46 | Rollen: 2 oben, 1 unten. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 1,2 m | 0,4 m | – | 1,6 m | 0,13 m
+47 | Rollen: 2 oben, 3 unten. 5 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 3 m | 0,5 m | 2,5 m | – | 0,08 m
+48 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 2,4 m | 0,6 m | 3 m | 3 m | 0,15 m
+49 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 2 m | 0,5 m | 2,5 m | 2,5 m | 0,13 m
+50 | Rollen: 2 oben, 2 unten. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 3,2 m | 0,8 m | – | 4 m | 0,2 m
+51 | Rollen: 2 oben, 3 unten. 5 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 3,6 m | 0,6 m | 3 m | – | 0,1 m
+52 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 1,6 m | 0,4 m | 2 m | 2 m | 0,1 m
+53 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 2,4 m | 0,6 m | 3 m | 3 m | 0,15 m
+54 | Rollen: 3 oben, 2 unten. 5 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 2,5 m | 0,5 m | – | 3 m | 0,1 m
+55 | Rollen: 2 oben, 2 unten. 4 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 4 m | 0,8 m | 3,2 m | – | 0,16 m
+56 | Rollen: 1 oben, 1 unten und eine Umlenkrolle. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 1 m über dem Boden. | 2 m | 1 m | 3 m | 3 m | 0,5 m
+57 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 1 m über dem Boden. | 4 m | 1 m | 5 m | 5 m | 0,25 m
+58 | Rollen: 1 oben, 1 unten. 2 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 0,8 m | 0,4 m | – | 1,2 m | 0,2 m
+59 | Rollen: 0 oben, 1 unten. 1 Seilstück zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,8 m über dem Boden. | 1,6 m | 0,8 m | 0,8 m | – | 0,4 m
+60 | Rollen: 2 oben, 1 unten und eine Umlenkrolle. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 1,2 m | 0,4 m | 1,6 m | 1,6 m | 0,13 m
+61 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 1,2 m über dem Boden. | 4,8 m | 1,2 m | 6 m | 6 m | 0,3 m
+62 | Rollen: 3 oben, 3 unten. 6 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 3 m | 0,5 m | – | 3,5 m | 0,08 m
+63 | Rollen: 1 oben, 2 unten. 3 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 2 m | 0,5 m | 1,5 m | – | 0,13 m
+64 | Rollen: 2 oben, 1 unten und eine Umlenkrolle. 3 Seilstücke zwischen den Blöcken, festes Ende unten. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,4 m über dem Boden. | 1,2 m | 0,4 m | 1,6 m | 1,6 m | 0,13 m
+65 | Rollen: 2 oben, 2 unten und eine Umlenkrolle. 4 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft über die Umlenkrolle nach unten zur Hand. Das Ziel liegt 0,6 m über dem Boden. | 2,4 m | 0,6 m | 3 m | 3 m | 0,15 m
+66 | Rollen: 3 oben, 3 unten. 6 Seilstücke zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer oberen Rolle nach unten zur Hand. Das Ziel liegt 0,5 m über dem Boden. | 3 m | 0,5 m | – | 3,5 m | 0,08 m
+67 | Rollen: 0 oben, 1 unten. 1 Seilstück zwischen den Blöcken, festes Ende oben. Das freie Ende läuft von einer unteren Rolle nach oben zur Hand. Das Ziel liegt 1,5 m über dem Boden. | 3 m | 1,5 m | 1,5 m | – | 0,75 m
 ```
 
 ### Aufgabe vier-seile-vergleich
@@ -202,170 +219,174 @@ Nr. | angaben | Lösung | F8 | F9
 
 ### Aufgabe seilweg-berechnen
 
-- Aufgabe: „Eine Kiste mit {L} N Last wird mit einem Flaschenzug {h} m hochgezogen. Du ziehst mit {F} N. Wie viele Meter Seil ziehst du? Reibung und das Gewicht der Rollen lassen wir weg.“
+- Aufgabe: „Eine Kiste mit {m} kg Masse wird mit einem Flaschenzug {h} cm hochgezogen. Du ziehst mit {F} N. Wie viele Meter Seil ziehst du? Rechne mit g = 10 N/kg. Reibung und das Gewicht der Rollen lassen wir weg.“
 - Antwortformat: eine Zahl eintippen (m)
-- Tipp der App: „Kraft mal Weg ist an der Hand und an der Kiste gleich. Die Last und die Hubhöhe geben dir Kraft mal Weg an der Kiste.“
+- Tipp der App: „Rechne zuerst die Last in N und die Hubhöhe in m aus. Kraft mal Weg ist an der Hand und an der Kiste gleich.“
 - Lösungsweg:
-  - $F \cdot s = {L}\ \text{N} \cdot {h}\ \text{m}$, also $s = \frac{{L}\ \text{N} \cdot {h}\ \text{m}}{{F}\ \text{N}} = {answer}\ \text{m}$.
+  - Last: ${m}\ \text{kg} \cdot 10\ \text{N/kg}$. Hubhöhe: ${h}\ \text{cm} : 100$ in m.
+  - Kraft mal Weg an der Kiste gleich an der Hand: $s = \frac{{m} \cdot 10\ \text{N} \cdot {h} : 100\ \text{m}}{{F}\ \text{N}} = {answer}\ \text{m}$.
 - Typische Fehler und was die App sagt:
   - F1: „Du hast den Seilweg gleich der Hubhöhe gesetzt. Die Hand muss mehr Seil ziehen, weil du Kraft sparst.“
-  - F2: „Du hast geteilt, wo du malnehmen musst. Weniger Kraft heißt mehr Weg, nicht weniger.“
-  - F3: „Das ist die Zahl der tragenden Seile. Der Seilweg ist diese Zahl mal die Hubhöhe.“
+  - F2: „Du hast mit der Masse in kg gerechnet. Kraft mal Weg braucht die Last in N.“
+  - F3: „Die Hubhöhe steht in cm. Gefragt ist der Seilweg in m.“
+  - F4: „Das ist die Zahl der tragenden Seile. Der Seilweg ist diese Zahl mal die Hubhöhe.“
 - Link zu Nummer n: `../?seilweg-berechnen=n&via=tutor#seilweg-berechnen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | L | h | F | Lösung | F1 | F2 | F3
-1 | 900 | 1,5 | 180 | 7,5 m | 1,5 | 0,3 | 5
-2 | 480 | 0,5 | 120 | 2 m | 0,5 | 0,125 | 4
-3 | 240 | 0,5 | 80 | 1,5 m | 0,5 | 0,166667 | 3
-4 | 480 | 0,8 | 120 | 3,2 m | 0,8 | 0,2 | 4
-5 | 480 | 1,2 | 120 | 4,8 m | 1,2 | 0,3 | 4
-6 | 480 | 1,2 | 80 | 7,2 m | 1,2 | 0,2 | 6
-7 | 480 | 0,5 | 80 | 3 m | 0,5 | 0,083333 | 6
-8 | 240 | 2 | 120 | 4 m | 2 | 1 | 2
-9 | 720 | 2 | 120 | 12 m | 2 | 0,333333 | 6
-10 | 240 | 2 | 60 | 8 m | 2 | 0,5 | 4
-11 | 240 | 1,5 | 60 | 6 m | 1,5 | 0,375 | 4
-12 | 600 | 1,2 | 200 | 3,6 m | 1,2 | 0,4 | 3
-13 | 720 | 2 | 180 | 8 m | 2 | 0,5 | 4
-14 | 720 | 0,5 | 180 | 2 m | 0,5 | 0,125 | 4
-15 | 360 | 0,5 | 120 | 1,5 m | 0,5 | 0,166667 | 3
-16 | 480 | 1,5 | 80 | 9 m | 1,5 | 0,25 | 6
-17 | 360 | 1,5 | 180 | 3 m | 1,5 | 0,75 | 2
-18 | 240 | 0,5 | 60 | 2 m | 0,5 | 0,125 | 4
-19 | 600 | 2 | 100 | 12 m | 2 | 0,333333 | 6
-20 | 720 | 1,2 | 120 | 7,2 m | 1,2 | 0,2 | 6
-21 | 360 | 1,5 | 120 | 4,5 m | 1,5 | 0,5 | 3
-22 | 360 | 1,2 | 60 | 7,2 m | 1,2 | 0,2 | 6
-23 | 240 | 0,8 | 80 | 2,4 m | 0,8 | 0,266667 | 3
-24 | 720 | 1,2 | 180 | 4,8 m | 1,2 | 0,3 | 4
-25 | 480 | 2 | 80 | 12 m | 2 | 0,333333 | 6
-26 | 720 | 1,5 | 180 | 6 m | 1,5 | 0,375 | 4
-27 | 240 | 1,5 | 80 | 4,5 m | 1,5 | 0,5 | 3
-28 | 900 | 2 | 150 | 12 m | 2 | 0,333333 | 6
-29 | 900 | 1,2 | 180 | 6 m | 1,2 | 0,24 | 5
-30 | 600 | 1,5 | 120 | 7,5 m | 1,5 | 0,3 | 5
-31 | 360 | 0,5 | 90 | 2 m | 0,5 | 0,125 | 4
-32 | 240 | 0,5 | 120 | 1 m | 0,5 | 0,25 | 2
-33 | 360 | 0,5 | 180 | 1 m | 0,5 | 0,25 | 2
-34 | 900 | 0,5 | 150 | 3 m | 0,5 | 0,083333 | 6
-35 | 600 | 1,2 | 120 | 6 m | 1,2 | 0,24 | 5
-36 | 900 | 1,2 | 150 | 7,2 m | 1,2 | 0,2 | 6
-37 | 240 | 0,5 | 40 | 3 m | 0,5 | 0,083333 | 6
-38 | 600 | 0,5 | 200 | 1,5 m | 0,5 | 0,166667 | 3
-39 | 600 | 1,2 | 100 | 7,2 m | 1,2 | 0,2 | 6
-40 | 480 | 1,5 | 120 | 6 m | 1,5 | 0,375 | 4
-41 | 600 | 0,5 | 150 | 2 m | 0,5 | 0,125 | 4
-42 | 720 | 0,8 | 180 | 3,2 m | 0,8 | 0,2 | 4
-43 | 480 | 2 | 120 | 8 m | 2 | 0,5 | 4
-44 | 900 | 2 | 180 | 10 m | 2 | 0,4 | 5
-45 | 360 | 0,5 | 60 | 3 m | 0,5 | 0,083333 | 6
-46 | 240 | 1,2 | 60 | 4,8 m | 1,2 | 0,3 | 4
-47 | 360 | 1,2 | 120 | 3,6 m | 1,2 | 0,4 | 3
-48 | 360 | 2 | 120 | 6 m | 2 | 0,666667 | 3
-49 | 360 | 1,2 | 90 | 4,8 m | 1,2 | 0,3 | 4
-50 | 900 | 0,8 | 150 | 4,8 m | 0,8 | 0,133333 | 6
-51 | 360 | 1,2 | 180 | 2,4 m | 1,2 | 0,6 | 2
-52 | 360 | 1,5 | 60 | 9 m | 1,5 | 0,25 | 6
-53 | 600 | 0,5 | 120 | 2,5 m | 0,5 | 0,1 | 5
-54 | 360 | 0,8 | 60 | 4,8 m | 0,8 | 0,133333 | 6
-55 | 240 | 2 | 80 | 6 m | 2 | 0,666667 | 3
-56 | 240 | 1,2 | 80 | 3,6 m | 1,2 | 0,4 | 3
-57 | 600 | 1,5 | 150 | 6 m | 1,5 | 0,375 | 4
-58 | 240 | 1,2 | 40 | 7,2 m | 1,2 | 0,2 | 6
-59 | 600 | 0,8 | 100 | 4,8 m | 0,8 | 0,133333 | 6
-60 | 480 | 0,8 | 80 | 4,8 m | 0,8 | 0,133333 | 6
-61 | 600 | 2 | 120 | 10 m | 2 | 0,4 | 5
-62 | 240 | 0,8 | 60 | 3,2 m | 0,8 | 0,2 | 4
-63 | 360 | 0,8 | 120 | 2,4 m | 0,8 | 0,266667 | 3
-64 | 600 | 1,2 | 150 | 4,8 m | 1,2 | 0,3 | 4
-65 | 360 | 2 | 60 | 12 m | 2 | 0,333333 | 6
-66 | 240 | 1,5 | 120 | 3 m | 1,5 | 0,75 | 2
-67 | 600 | 0,8 | 120 | 4 m | 0,8 | 0,16 | 5
+Nr. | m | h | F | Lösung | F1 | F2 | F3 | F4
+1 | 90 | 120 | 180 | 6 m | 1,2 | 0,6 | 600 | 5
+2 | 48 | 50 | 120 | 2 m | 0,5 | 0,2 | 200 | 4
+3 | 24 | 40 | 80 | 1,2 m | 0,4 | 0,12 | 120 | 3
+4 | 48 | 80 | 120 | 3,2 m | 0,8 | 0,32 | 320 | 4
+5 | 48 | 80 | 80 | 4,8 m | 0,8 | 0,48 | 480 | 6
+6 | 48 | 40 | 80 | 2,4 m | 0,4 | 0,24 | 240 | 6
+7 | 24 | 150 | 120 | 3 m | 1,5 | 0,3 | 300 | 2
+8 | 72 | 150 | 120 | 9 m | 1,5 | 0,9 | 900 | 6
+9 | 24 | 150 | 60 | 6 m | 1,5 | 0,6 | 600 | 4
+10 | 24 | 120 | 60 | 4,8 m | 1,2 | 0,48 | 480 | 4
+11 | 60 | 80 | 200 | 2,4 m | 0,8 | 0,24 | 240 | 3
+12 | 72 | 150 | 180 | 6 m | 1,5 | 0,6 | 600 | 4
+13 | 72 | 40 | 180 | 1,6 m | 0,4 | 0,16 | 160 | 4
+14 | 36 | 50 | 120 | 1,5 m | 0,5 | 0,15 | 150 | 3
+15 | 48 | 40 | 120 | 1,6 m | 0,4 | 0,16 | 160 | 4
+16 | 48 | 120 | 80 | 7,2 m | 1,2 | 0,72 | 720 | 6
+17 | 36 | 120 | 180 | 2,4 m | 1,2 | 0,24 | 240 | 2
+18 | 24 | 40 | 60 | 1,6 m | 0,4 | 0,16 | 160 | 4
+19 | 60 | 150 | 100 | 9 m | 1,5 | 0,9 | 900 | 6
+20 | 72 | 60 | 120 | 3,6 m | 0,6 | 0,36 | 360 | 6
+21 | 36 | 120 | 120 | 3,6 m | 1,2 | 0,36 | 360 | 3
+22 | 36 | 60 | 60 | 3,6 m | 0,6 | 0,36 | 360 | 6
+23 | 24 | 50 | 80 | 1,5 m | 0,5 | 0,15 | 150 | 3
+24 | 72 | 80 | 180 | 3,2 m | 0,8 | 0,32 | 320 | 4
+25 | 72 | 80 | 120 | 4,8 m | 0,8 | 0,48 | 480 | 6
+26 | 48 | 150 | 80 | 9 m | 1,5 | 0,9 | 900 | 6
+27 | 72 | 120 | 180 | 4,8 m | 1,2 | 0,48 | 480 | 4
+28 | 24 | 120 | 80 | 3,6 m | 1,2 | 0,36 | 360 | 3
+29 | 90 | 150 | 150 | 9 m | 1,5 | 0,9 | 900 | 6
+30 | 90 | 80 | 180 | 4 m | 0,8 | 0,4 | 400 | 5
+31 | 60 | 120 | 120 | 6 m | 1,2 | 0,6 | 600 | 5
+32 | 36 | 40 | 90 | 1,6 m | 0,4 | 0,16 | 160 | 4
+33 | 24 | 40 | 120 | 0,8 m | 0,4 | 0,08 | 80 | 2
+34 | 36 | 40 | 180 | 0,8 m | 0,4 | 0,08 | 80 | 2
+35 | 90 | 40 | 150 | 2,4 m | 0,4 | 0,24 | 240 | 6
+36 | 60 | 60 | 120 | 3 m | 0,6 | 0,3 | 300 | 5
+37 | 90 | 80 | 150 | 4,8 m | 0,8 | 0,48 | 480 | 6
+38 | 24 | 40 | 40 | 2,4 m | 0,4 | 0,24 | 240 | 6
+39 | 60 | 40 | 200 | 1,2 m | 0,4 | 0,12 | 120 | 3
+40 | 60 | 60 | 100 | 3,6 m | 0,6 | 0,36 | 360 | 6
+41 | 48 | 120 | 120 | 4,8 m | 1,2 | 0,48 | 480 | 4
+42 | 60 | 40 | 150 | 1,6 m | 0,4 | 0,16 | 160 | 4
+43 | 72 | 50 | 180 | 2 m | 0,5 | 0,2 | 200 | 4
+44 | 48 | 150 | 120 | 6 m | 1,5 | 0,6 | 600 | 4
+45 | 90 | 150 | 180 | 7,5 m | 1,5 | 0,75 | 750 | 5
+46 | 36 | 40 | 60 | 2,4 m | 0,4 | 0,24 | 240 | 6
+47 | 24 | 80 | 60 | 3,2 m | 0,8 | 0,32 | 320 | 4
+48 | 36 | 60 | 120 | 1,8 m | 0,6 | 0,18 | 180 | 3
+49 | 36 | 150 | 120 | 4,5 m | 1,5 | 0,45 | 450 | 3
+50 | 36 | 80 | 90 | 3,2 m | 0,8 | 0,32 | 320 | 4
+51 | 90 | 50 | 150 | 3 m | 0,5 | 0,3 | 300 | 6
+52 | 36 | 80 | 180 | 1,6 m | 0,8 | 0,16 | 160 | 2
+53 | 36 | 80 | 60 | 4,8 m | 0,8 | 0,48 | 480 | 6
+54 | 60 | 40 | 120 | 2 m | 0,4 | 0,2 | 200 | 5
+55 | 36 | 50 | 60 | 3 m | 0,5 | 0,3 | 300 | 6
+56 | 24 | 80 | 80 | 2,4 m | 0,8 | 0,24 | 240 | 3
+57 | 48 | 50 | 80 | 3 m | 0,5 | 0,3 | 300 | 6
+58 | 60 | 80 | 150 | 3,2 m | 0,8 | 0,32 | 320 | 4
+59 | 24 | 60 | 40 | 3,6 m | 0,6 | 0,36 | 360 | 6
+60 | 60 | 50 | 100 | 3 m | 0,5 | 0,3 | 300 | 6
+61 | 60 | 80 | 120 | 4 m | 0,8 | 0,4 | 400 | 5
+62 | 48 | 60 | 80 | 3,6 m | 0,6 | 0,36 | 360 | 6
+63 | 60 | 150 | 120 | 7,5 m | 1,5 | 0,75 | 750 | 5
+64 | 24 | 50 | 60 | 2 m | 0,5 | 0,2 | 200 | 4
+65 | 60 | 60 | 150 | 2,4 m | 0,6 | 0,24 | 240 | 4
+66 | 36 | 40 | 120 | 1,2 m | 0,4 | 0,12 | 120 | 3
+67 | 24 | 80 | 40 | 4,8 m | 0,8 | 0,48 | 480 | 6
 ```
 
 ### Aufgabe hebel-weg
 
-- Aufgabe: „Mit einem Hebel hebst du eine Last um {s} cm. Der Lastarm ist {la} cm lang, der Kraftarm {ka} cm. Wie viele Zentimeter bewegt sich deine Hand am Ende des Kraftarms?“
+- Aufgabe: „Ein Hebel ist {g} cm lang. Der Drehpunkt liegt {la} cm vom Ende an der Last. Du drückst nicht am anderen Ende, sondern {d} cm davor. Die Last steigt um {s} cm. Wie viele Zentimeter bewegt sich deine Hand?“
 - Antwortformat: eine Zahl eintippen (cm)
-- Tipp der App: „Die Wege verhalten sich wie die Hebelarme. Wie oft passt der Lastarm in den Kraftarm?“
+- Tipp der App: „Bestimme zuerst den Kraftarm vom Drehpunkt bis zur Hand. Die Wege verhalten sich wie die Hebelarme.“
 - Lösungsweg:
-  - $\frac{s_\text{Kraft}}{{s}\ \text{cm}} = \frac{{ka}\ \text{cm}}{{la}\ \text{cm}}$, also $s_\text{Kraft} = {answer}\ \text{cm}$.
+  - Kraftarm: $({g} - {la} - {d})\ \text{cm}$, Lastarm: ${la}\ \text{cm}$.
+  - $s_\text{Hand} = {s}\ \text{cm} \cdot \frac{({g} - {la} - {d})\ \text{cm}}{{la}\ \text{cm}} = {answer}\ \text{cm}$.
 - Typische Fehler und was die App sagt:
   - F1: „Die Wege sind nur gleich, wenn die Hebelarme gleich lang sind. Ein Punkt weiter außen läuft einen längeren Weg.“
-  - F2: „Du hast die Hebelarme vertauscht. Die Hand am längeren Arm geht weiter, nicht kürzer.“
-  - F3: „Du hast mit dem Kraftarm malgenommen, aber nicht durch den Lastarm geteilt. Die Wege verhalten sich wie die Hebelarme.“
+  - F2: „Du hast mit der Hand am Ende gerechnet. Der Kraftarm reicht vom Drehpunkt nur bis zu deiner Hand.“
+  - F3: „Du hast die Hebelarme vertauscht. Die Hand am längeren Arm geht weiter, nicht kürzer.“
+  - F4: „Du hast den Lastarm nicht abgezogen. Der Kraftarm beginnt am Drehpunkt.“
 - Link zu Nummer n: `../?hebel-weg=n&via=tutor#hebel-weg`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | s | la | ka | Lösung | F1 | F2 | F3
-1 | 4 | 20 | 80 | 16 cm | 4 | 1 | 320
-2 | 2 | 10 | 60 | 12 cm | 2 | 0,333333 | 120
-3 | 2 | 10 | 120 | 24 cm | 2 | 0,166667 | 240
-4 | 4 | 25 | 50 | 8 cm | 4 | 2 | 200
-5 | 5 | 20 | 80 | 20 cm | 5 | 1,25 | 400
-6 | 2 | 20 | 75 | 7,5 cm | 2 | 0,533333 | 150
-7 | 3 | 25 | 50 | 6 cm | 3 | 1,5 | 150
-8 | 4 | 15 | 30 | 8 cm | 4 | 2 | 120
-9 | 8 | 30 | 120 | 32 cm | 8 | 2 | 960
-10 | 2 | 20 | 60 | 6 cm | 2 | 0,666667 | 120
-11 | 2 | 25 | 90 | 7,2 cm | 2 | 0,555556 | 180
-12 | 4 | 30 | 75 | 10 cm | 4 | 1,6 | 300
-13 | 3 | 40 | 100 | 7,5 cm | 3 | 1,2 | 300
-14 | 2 | 20 | 80 | 8 cm | 2 | 0,5 | 160
-15 | 2 | 15 | 60 | 8 cm | 2 | 0,5 | 120
-16 | 6 | 25 | 120 | 28,8 cm | 6 | 1,25 | 720
-17 | 6 | 20 | 120 | 36 cm | 6 | 1 | 720
-18 | 5 | 20 | 50 | 12,5 cm | 5 | 2 | 250
-19 | 3 | 10 | 30 | 9 cm | 3 | 1 | 90
-20 | 6 | 25 | 90 | 21,6 cm | 6 | 1,666667 | 540
-21 | 2 | 20 | 120 | 12 cm | 2 | 0,333333 | 240
-22 | 3 | 10 | 60 | 18 cm | 3 | 0,5 | 180
-23 | 5 | 20 | 40 | 10 cm | 5 | 2,5 | 200
-24 | 3 | 15 | 120 | 24 cm | 3 | 0,375 | 360
-25 | 8 | 30 | 90 | 24 cm | 8 | 2,666667 | 720
-26 | 4 | 20 | 60 | 12 cm | 4 | 1,333333 | 240
-27 | 8 | 40 | 90 | 18 cm | 8 | 3,555556 | 720
-28 | 6 | 40 | 80 | 12 cm | 6 | 3 | 480
-29 | 2 | 10 | 80 | 16 cm | 2 | 0,25 | 160
-30 | 3 | 20 | 100 | 15 cm | 3 | 0,6 | 300
-31 | 3 | 15 | 40 | 8 cm | 3 | 1,125 | 120
-32 | 5 | 20 | 100 | 25 cm | 5 | 1 | 500
-33 | 6 | 30 | 75 | 15 cm | 6 | 2,4 | 450
-34 | 4 | 25 | 60 | 9,6 cm | 4 | 1,666667 | 240
-35 | 2 | 40 | 90 | 4,5 cm | 2 | 0,888889 | 180
-36 | 2 | 40 | 100 | 5 cm | 2 | 0,8 | 200
-37 | 3 | 25 | 75 | 9 cm | 3 | 1 | 225
-38 | 6 | 20 | 50 | 15 cm | 6 | 2,4 | 300
-39 | 3 | 30 | 120 | 12 cm | 3 | 0,75 | 360
-40 | 3 | 15 | 60 | 12 cm | 3 | 0,75 | 180
-41 | 5 | 25 | 90 | 18 cm | 5 | 1,388889 | 450
-42 | 2 | 20 | 40 | 4 cm | 2 | 1 | 80
-43 | 5 | 25 | 75 | 15 cm | 5 | 1,666667 | 375
-44 | 6 | 20 | 40 | 12 cm | 6 | 3 | 240
-45 | 6 | 30 | 100 | 20 cm | 6 | 1,8 | 600
-46 | 4 | 40 | 90 | 9 cm | 4 | 1,777778 | 360
-47 | 4 | 40 | 80 | 8 cm | 4 | 2 | 320
-48 | 4 | 20 | 40 | 8 cm | 4 | 2 | 160
-49 | 2 | 25 | 50 | 4 cm | 2 | 1 | 100
-50 | 2 | 20 | 90 | 9 cm | 2 | 0,444444 | 180
-51 | 4 | 40 | 120 | 12 cm | 4 | 1,333333 | 480
-52 | 2 | 25 | 120 | 9,6 cm | 2 | 0,416667 | 240
-53 | 3 | 10 | 50 | 15 cm | 3 | 0,6 | 150
-54 | 3 | 25 | 60 | 7,2 cm | 3 | 1,25 | 180
-55 | 3 | 20 | 120 | 18 cm | 3 | 0,5 | 360
-56 | 3 | 20 | 50 | 7,5 cm | 3 | 1,2 | 150
-57 | 3 | 10 | 90 | 27 cm | 3 | 0,333333 | 270
-58 | 5 | 25 | 50 | 10 cm | 5 | 2,5 | 250
-59 | 6 | 40 | 90 | 13,5 cm | 6 | 2,666667 | 540
-60 | 5 | 30 | 75 | 12,5 cm | 5 | 2 | 375
-61 | 2 | 10 | 90 | 18 cm | 2 | 0,222222 | 180
-62 | 2 | 15 | 120 | 16 cm | 2 | 0,25 | 240
-63 | 4 | 30 | 120 | 16 cm | 4 | 1 | 480
-64 | 4 | 20 | 50 | 10 cm | 4 | 1,6 | 200
-65 | 6 | 40 | 120 | 18 cm | 6 | 2 | 720
-66 | 5 | 30 | 90 | 15 cm | 5 | 1,666667 | 450
-67 | 6 | 20 | 75 | 22,5 cm | 6 | 1,6 | 450
+Nr. | g | la | d | s | Lösung | F1 | F2 | F3 | F4
+1 | 90 | 20 | 20 | 4 | 10 cm | 4 | 14 | 1,6 | 14
+2 | 60 | 10 | 15 | 6 | 21 cm | 6 | 30 | 1,714286 | 27
+3 | 60 | 15 | 15 | 5 | 10 cm | 5 | 15 | 2,5 | 15
+4 | 100 | 15 | 20 | 3 | 13 cm | 3 | 17 | 0,692308 | 16
+5 | 100 | 25 | 20 | 6 | 13,2 cm | 6 | 18 | 2,727273 | 19,2
+6 | 90 | 20 | 5 | 2 | 6,5 cm | 2 | 7 | 0,615385 | 8,5
+7 | 100 | 15 | 10 | 3 | 15 cm | 3 | 17 | 0,6 | 18
+8 | 80 | 20 | 5 | 6 | 16,5 cm | 6 | 18 | 2,181818 | 22,5
+9 | 100 | 25 | 5 | 5 | 14 cm | 5 | 15 | 1,785714 | 19
+10 | 60 | 10 | 15 | 4 | 14 cm | 4 | 20 | 1,142857 | 18
+11 | 60 | 10 | 20 | 5 | 15 cm | 5 | 25 | 1,666667 | 20
+12 | 120 | 20 | 15 | 4 | 17 cm | 4 | 20 | 0,941176 | 21
+13 | 150 | 30 | 5 | 3 | 11,5 cm | 3 | 12 | 0,782609 | 14,5
+14 | 90 | 25 | 10 | 2 | 4,4 cm | 2 | 5,2 | 0,909091 | 6,4
+15 | 100 | 10 | 15 | 5 | 37,5 cm | 5 | 45 | 0,666667 | 42,5
+16 | 120 | 15 | 20 | 3 | 17 cm | 3 | 21 | 0,529412 | 20
+17 | 150 | 25 | 20 | 3 | 12,6 cm | 3 | 15 | 0,714286 | 15,6
+18 | 120 | 10 | 15 | 3 | 28,5 cm | 3 | 33 | 0,315789 | 31,5
+19 | 100 | 15 | 10 | 6 | 30 cm | 6 | 34 | 1,2 | 36
+20 | 150 | 15 | 5 | 6 | 52 cm | 6 | 54 | 0,692308 | 58
+21 | 60 | 10 | 5 | 3 | 13,5 cm | 3 | 15 | 0,666667 | 16,5
+22 | 80 | 10 | 15 | 5 | 27,5 cm | 5 | 35 | 0,909091 | 32,5
+23 | 100 | 25 | 20 | 2 | 4,4 cm | 2 | 6 | 0,909091 | 6,4
+24 | 150 | 10 | 15 | 3 | 37,5 cm | 3 | 42 | 0,24 | 40,5
+25 | 90 | 10 | 15 | 4 | 26 cm | 4 | 32 | 0,615385 | 30
+26 | 80 | 20 | 10 | 4 | 10 cm | 4 | 12 | 1,6 | 14
+27 | 120 | 25 | 5 | 4 | 14,4 cm | 4 | 15,2 | 1,111111 | 18,4
+28 | 120 | 25 | 20 | 6 | 18 cm | 6 | 22,8 | 2 | 24
+29 | 150 | 20 | 5 | 6 | 37,5 cm | 6 | 39 | 0,96 | 43,5
+30 | 80 | 25 | 5 | 4 | 8 cm | 4 | 8,8 | 2 | 12
+31 | 80 | 10 | 15 | 2 | 11 cm | 2 | 14 | 0,363636 | 13
+32 | 60 | 10 | 5 | 6 | 27 cm | 6 | 30 | 1,333333 | 33
+33 | 100 | 25 | 15 | 5 | 12 cm | 5 | 15 | 2,083333 | 17
+34 | 150 | 10 | 10 | 2 | 26 cm | 2 | 28 | 0,153846 | 28
+35 | 80 | 10 | 20 | 6 | 30 cm | 6 | 42 | 1,2 | 36
+36 | 120 | 25 | 10 | 4 | 13,6 cm | 4 | 15,2 | 1,176471 | 17,6
+37 | 80 | 20 | 5 | 2 | 5,5 cm | 2 | 6 | 0,727273 | 7,5
+38 | 120 | 20 | 20 | 4 | 16 cm | 4 | 20 | 1 | 20
+39 | 100 | 10 | 15 | 6 | 45 cm | 6 | 54 | 0,8 | 51
+40 | 90 | 15 | 15 | 6 | 24 cm | 6 | 30 | 1,5 | 30
+41 | 100 | 10 | 20 | 6 | 42 cm | 6 | 54 | 0,857143 | 48
+42 | 60 | 15 | 5 | 6 | 16 cm | 6 | 18 | 2,25 | 22
+43 | 80 | 15 | 20 | 3 | 9 cm | 3 | 13 | 1 | 12
+44 | 90 | 10 | 15 | 3 | 19,5 cm | 3 | 24 | 0,461538 | 22,5
+45 | 90 | 10 | 5 | 2 | 15 cm | 2 | 16 | 0,266667 | 17
+46 | 80 | 15 | 5 | 2 | 8 cm | 2 | 8,666667 | 0,5 | 10
+47 | 60 | 10 | 5 | 4 | 18 cm | 4 | 20 | 0,888889 | 22
+48 | 90 | 10 | 10 | 4 | 28 cm | 4 | 32 | 0,571429 | 32
+49 | 150 | 20 | 20 | 3 | 16,5 cm | 3 | 19,5 | 0,545455 | 19,5
+50 | 100 | 10 | 10 | 6 | 48 cm | 6 | 54 | 0,75 | 54
+51 | 150 | 25 | 5 | 3 | 14,4 cm | 3 | 15 | 0,625 | 17,4
+52 | 80 | 15 | 20 | 2 | 6 cm | 2 | 8,666667 | 0,666667 | 8
+53 | 120 | 10 | 10 | 4 | 40 cm | 4 | 44 | 0,4 | 44
+54 | 80 | 10 | 5 | 6 | 39 cm | 6 | 42 | 0,923077 | 45
+55 | 100 | 10 | 20 | 2 | 14 cm | 2 | 18 | 0,285714 | 16
+56 | 60 | 15 | 15 | 6 | 12 cm | 6 | 18 | 3 | 18
+57 | 90 | 10 | 20 | 6 | 36 cm | 6 | 48 | 1 | 42
+58 | 120 | 10 | 15 | 5 | 47,5 cm | 5 | 55 | 0,526316 | 52,5
+59 | 80 | 10 | 15 | 4 | 22 cm | 4 | 28 | 0,727273 | 26
+60 | 120 | 10 | 15 | 6 | 57 cm | 6 | 66 | 0,631579 | 63
+61 | 90 | 20 | 5 | 6 | 19,5 cm | 6 | 21 | 1,846154 | 25,5
+62 | 120 | 20 | 20 | 5 | 20 cm | 5 | 25 | 1,25 | 25
+63 | 60 | 15 | 5 | 3 | 8 cm | 3 | 9 | 1,125 | 11
+64 | 100 | 15 | 5 | 3 | 16 cm | 3 | 17 | 0,5625 | 19
+65 | 60 | 10 | 10 | 4 | 16 cm | 4 | 20 | 1 | 20
+66 | 80 | 20 | 10 | 6 | 15 cm | 6 | 18 | 2,4 | 21
+67 | 100 | 15 | 10 | 4 | 20 cm | 4 | 22,666667 | 0,8 | 24
 ```

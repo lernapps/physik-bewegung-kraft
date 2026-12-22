@@ -46,7 +46,7 @@ Beschleunigung als Änderung des Tempos pro Sekunde erklären: an einem Auto, da
 Nach dieser Seite kannst du die Beschleunigung berechnen: wie stark sich das Tempo in einer Sekunde ändert.
 Du weißt schon, dass ein Auto beim Anfahren schneller wird und beim Bremsen langsamer. Mit „Tempo“ meinen wir den Betrag der Geschwindigkeit, also die Zahl in m/s.
 
-Ein Modellauto mit 1 kg Masse steht still und fährt an. Die Kamera setzt jede Sekunde einen Punkt. Unter jedem Punkt stehen die Zeit und das Tempo in m/s.
+Ein Modellauto mit 1 kg Masse steht still und fährt an. Die Kamera setzt jede Sekunde einen Punkt. Über jedem Punkt stehen die Zeit und das Tempo in m/s.
 Der Regler „Antrieb“ stellt in N ein, wie stark das Auto angetrieben wird. Das Auto startet immer mit Tempo 0.
 Stelle den Antrieb auf 1, auf 2 und auf 4 und vergleiche: Wie viele m/s kommen in jeder Sekunde dazu? „Noch einmal ablaufen“ zeigt die Fahrt in Echtzeit.
 
@@ -66,6 +66,10 @@ Ein Auto fährt mit 4 m/s los und hat nach 3 s ein Tempo von 13 m/s. Das Tempo h
 $a = \frac{13\ \text{m/s} - 4\ \text{m/s}}{3\ \text{s}} = \frac{9\ \text{m/s}}{3\ \text{s}} = 3\ \text{m/s}^2$
 
 Die Einheit ist m/s², gesprochen „Meter pro Sekunde zum Quadrat“. 3 m/s² heißt: In jeder Sekunde kommen 3 m/s dazu.
+
+Oft zeigt die Uhr am Anfang nicht 0 s. Fährt das Auto, als die Uhr 2 s zeigt, mit 4 m/s und bei 5 s mit 13 m/s, ist
+$\Delta t = 5\ \text{s} - 2\ \text{s} = 3$ s, nicht 5 s. In einer Bewegungsspur zählst du für $\Delta t$ die Abstände
+zwischen den Punkten mal den Takt. Ist der Takt 0,5 s, kommt von Punkt zu Punkt nur die Hälfte von $a$ dazu.
 
 **Merke: Merke**
 
@@ -99,8 +103,8 @@ Rechne km/h zuerst in m/s um (km/h geteilt durch 3,6). Bremst ein Auto, wird das
 
 ### Aufgabe beschleunigung-lesen
 
-- Was zu tun ist: Zwei Autos fahren gleichförmig, jedes mit einer Bewegungsspur (ein Punkt je Takt, mit Zeit und Ort). Das Kind wählt das schnellere Auto oder „gleich“. Oder: Eine Bewegungsspur mit Zeit und Ort an jedem Punkt. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. An den Punkten stehen Zeit und Tempo. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
-- Aufgabe: „Das Auto fährt gleichmäßig beschleunigt. Wie groß ist seine Beschleunigung? Zeit und Tempo stehen an den Punkten. {angaben}“
+- Was zu tun ist: Drei Autos fahren gleichförmig, jedes mit einer Bewegungsspur mit eigenem Takt (Zeiten und Orte an den Punkten). Das Kind wählt die Reihenfolge vom schnellsten zum langsamsten. Oder: Eine Bewegungsspur über einer Meterskala, die nicht bei 0 m und 0 s beginnt; die Zeiten stehen über den Punkten. Das Kind gibt die Geschwindigkeit in m/s an. Oder: Eine Kugel verlässt waagerecht eine Kante. Ort, Höhe und Tempo stehen an der Bühne. Das Kind tippt den Landepunkt oder gibt ihn in m ein; danach läuft die Bühne in Echtzeit. Oder: Eine Bewegungsspur ohne Kraftpfeile. Das Kind wählt, welche Kraft wirkt: mit, gegen, quer zur Bewegung oder keine. Oder: Eine Bewegungsspur. Das Kind wählt, was sich ändert: das Tempo (größer oder kleiner), die Richtung oder nichts. Oder: Ein Auto beschleunigt. Über den Punkten stehen Uhrzeit und Tempo; die Uhr zeigt beim ersten Punkt nicht 0 s, der Takt ist nicht 1 s. Das Kind gibt die Beschleunigung in m/s² an. Oder: Eine Kugel fällt aus der Ruhe aus einer Höhe, auf Erde oder Mond. Das Kind gibt die Fallzeit in s an; danach fällt die Kugel in Echtzeit.
+- Aufgabe: „Das Auto fährt gleichmäßig beschleunigt. Über den Punkten stehen die Uhrzeit und das Tempo. Wie groß ist seine Beschleunigung? {angaben}“
 - Antwortformat: Eine Auswahl, eine Zahl oder ein Tipp auf den Boden; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mechanik.ts für die gezeigte Bühne ergibt, bei Zahlen innerhalb der Toleranz.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -109,128 +113,166 @@ Rechne km/h zuerst in m/s um (km/h geteilt durch 3,6). Bremst ein Auto, wird das
   - F3: Das Tempo in m/s als Weite genommen: als flöge die Kugel genau 1 s.
   - F4: „Jede Bewegung hat eine Kraft in Bewegungsrichtung“: ohne Kraft müsste der Körper anhalten.
   - F5: Jede Bewegung bleibt in der Spur gleich: Tempo und Richtung ändern sich nicht von selbst.
-  - F6: Das Endtempo durch die Zeit geteilt, obwohl das Auto nicht aus dem Stand startet.
+  - F6: Die Änderung des Tempos durch die Uhrzeit am Ende geteilt statt durch die Zeit zwischen den Punkten.
   - F7: Die Fallzeit gleichmäßig mit der Höhe wachsen lassen.
 - Link zu Nummer n: `../?beschleunigung-lesen=n&via=tutor#beschleunigung-lesen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F6
-1 | Anfangstempo 2 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 3 m/s² | 3,33 m/s²
-2 | Anfangstempo 4 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 4 m/s² | 5,33 m/s²
-3 | Anfangstempo 2 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 4 m/s² | 4,67 m/s²
-4 | Anfangstempo 2 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 2 m/s² | 2,33 m/s²
-5 | Anfangstempo 0 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 2 m/s² | –
-6 | Anfangstempo 2 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 2 m/s² | 2,67 m/s²
-7 | Anfangstempo 6 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 3 m/s² | 4 m/s²
-8 | Anfangstempo 4 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 3 m/s² | 4,33 m/s²
-9 | Anfangstempo 4 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 3 m/s² | 3,67 m/s²
-10 | Anfangstempo 4 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 2 m/s² | 3,33 m/s²
-11 | Anfangstempo 3 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 3 m/s² | 3,5 m/s²
-12 | Anfangstempo 3 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 4 m/s² | 4,5 m/s²
-13 | Anfangstempo 4 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 4 m/s² | 4,67 m/s²
-14 | Anfangstempo 3 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 3 m/s² | 4 m/s²
-15 | Anfangstempo 6 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 2 m/s² | 4 m/s²
-16 | Anfangstempo 0 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 3 m/s² | –
-17 | Anfangstempo 2 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 3 m/s² | 3,67 m/s²
-18 | Anfangstempo 3 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 2 m/s² | 3 m/s²
-19 | Anfangstempo 2 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 4 m/s² | 4,33 m/s²
-20 | Anfangstempo 6 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 2 m/s² | 3 m/s²
-21 | Anfangstempo 6 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 4 m/s² | 6 m/s²
-22 | Anfangstempo 6 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 3 m/s² | 5 m/s²
-23 | Anfangstempo 6 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 4 m/s² | 5 m/s²
-24 | Anfangstempo 3 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 4 m/s² | 5 m/s²
-25 | Anfangstempo 4 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 2 m/s² | 2,67 m/s²
-26 | Anfangstempo 0 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 2 m/s² | –
-27 | Anfangstempo 0 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 4 m/s² | –
-28 | Anfangstempo 0 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 4 m/s² | –
-29 | Anfangstempo 0 m/s, Takt 1 s; die Tempowerte stehen an den Punkten. | 3 m/s² | –
-30 | Anfangstempo 3 m/s, Takt 2 s; die Tempowerte stehen an den Punkten. | 2 m/s² | 2,5 m/s²
+1 | Vier Punkte im Takt 0,5 s, der erste bei 4 s mit 5 m/s, der letzte bei 5,5 s mit 7,4 m/s. | 1,6 m/s² | 0,44 m/s²
+2 | Vier Punkte im Takt 0,5 s, der erste bei 3 s mit 3 m/s, der letzte bei 4,5 s mit 6,6 m/s. | 2,4 m/s² | 0,8 m/s²
+3 | Vier Punkte im Takt 0,5 s, der erste bei 1 s mit 4 m/s, der letzte bei 2,5 s mit 7 m/s. | 2 m/s² | 1,2 m/s²
+4 | Vier Punkte im Takt 0,5 s, der erste bei 1 s mit 2 m/s, der letzte bei 2,5 s mit 8 m/s. | 4 m/s² | 2,4 m/s²
+5 | Vier Punkte im Takt 2 s, der erste bei 3 s mit 2 m/s, der letzte bei 9 s mit 14 m/s. | 2 m/s² | 1,33 m/s²
+6 | Vier Punkte im Takt 0,5 s, der erste bei 1 s mit 6 m/s, der letzte bei 2,5 s mit 8,1 m/s. | 1,4 m/s² | 0,84 m/s²
+7 | Vier Punkte im Takt 0,5 s, der erste bei 3 s mit 8 m/s, der letzte bei 4,5 s mit 8,6 m/s. | 0,4 m/s² | 0,13 m/s²
+8 | Vier Punkte im Takt 1,5 s, der erste bei 3 s mit 3 m/s, der letzte bei 7,5 s mit 5,7 m/s. | 0,6 m/s² | 0,36 m/s²
+9 | Vier Punkte im Takt 2 s, der erste bei 4 s mit 2 m/s, der letzte bei 10 s mit 6,8 m/s. | 0,8 m/s² | 0,48 m/s²
+10 | Vier Punkte im Takt 1,5 s, der erste bei 1 s mit 2 m/s, der letzte bei 5,5 s mit 8,3 m/s. | 1,4 m/s² | 1,15 m/s²
+11 | Vier Punkte im Takt 1,5 s, der erste bei 3 s mit 5 m/s, der letzte bei 7,5 s mit 11,3 m/s. | 1,4 m/s² | 0,84 m/s²
+12 | Vier Punkte im Takt 0,5 s, der erste bei 4 s mit 5 m/s, der letzte bei 5,5 s mit 6,5 m/s. | 1 m/s² | 0,27 m/s²
+13 | Vier Punkte im Takt 1,5 s, der erste bei 1 s mit 1 m/s, der letzte bei 5,5 s mit 8,2 m/s. | 1,6 m/s² | 1,31 m/s²
+14 | Vier Punkte im Takt 1,5 s, der erste bei 2 s mit 5 m/s, der letzte bei 6,5 s mit 10,4 m/s. | 1,2 m/s² | 0,83 m/s²
+15 | Vier Punkte im Takt 1,5 s, der erste bei 2 s mit 4 m/s, der letzte bei 6,5 s mit 7,6 m/s. | 0,8 m/s² | 0,55 m/s²
+16 | Vier Punkte im Takt 0,5 s, der erste bei 2 s mit 7 m/s, der letzte bei 3,5 s mit 9,4 m/s. | 1,6 m/s² | 0,69 m/s²
+17 | Vier Punkte im Takt 0,5 s, der erste bei 1 s mit 5 m/s, der letzte bei 2,5 s mit 8 m/s. | 2 m/s² | 1,2 m/s²
+18 | Vier Punkte im Takt 1,5 s, der erste bei 1 s mit 5 m/s, der letzte bei 5,5 s mit 10,4 m/s. | 1,2 m/s² | 0,98 m/s²
+19 | Vier Punkte im Takt 0,5 s, der erste bei 4 s mit 4 m/s, der letzte bei 5,5 s mit 4,6 m/s. | 0,4 m/s² | 0,11 m/s²
+20 | Vier Punkte im Takt 0,5 s, der erste bei 4 s mit 6 m/s, der letzte bei 5,5 s mit 7,8 m/s. | 1,2 m/s² | 0,33 m/s²
+21 | Vier Punkte im Takt 2 s, der erste bei 2 s mit 7 m/s, der letzte bei 8 s mit 15,4 m/s. | 1,4 m/s² | 1,05 m/s²
+22 | Vier Punkte im Takt 0,5 s, der erste bei 1 s mit 2 m/s, der letzte bei 2,5 s mit 4,4 m/s. | 1,6 m/s² | 0,96 m/s²
+23 | Vier Punkte im Takt 0,5 s, der erste bei 2 s mit 6 m/s, der letzte bei 3,5 s mit 6,9 m/s. | 0,6 m/s² | 0,26 m/s²
+24 | Vier Punkte im Takt 2 s, der erste bei 1 s mit 3 m/s, der letzte bei 7 s mit 9 m/s. | 1 m/s² | 0,86 m/s²
+25 | Vier Punkte im Takt 0,5 s, der erste bei 2 s mit 4 m/s, der letzte bei 3,5 s mit 5,5 m/s. | 1 m/s² | 0,43 m/s²
+26 | Vier Punkte im Takt 2 s, der erste bei 1 s mit 5 m/s, der letzte bei 7 s mit 13,4 m/s. | 1,4 m/s² | 1,2 m/s²
+27 | Vier Punkte im Takt 2 s, der erste bei 3 s mit 6 m/s, der letzte bei 9 s mit 13,2 m/s. | 1,2 m/s² | 0,8 m/s²
+28 | Vier Punkte im Takt 0,5 s, der erste bei 1 s mit 3 m/s, der letzte bei 2,5 s mit 4,2 m/s. | 0,8 m/s² | 0,48 m/s²
+29 | Vier Punkte im Takt 2 s, der erste bei 1 s mit 4 m/s, der letzte bei 7 s mit 22 m/s. | 3 m/s² | 2,57 m/s²
+30 | Vier Punkte im Takt 2 s, der erste bei 1 s mit 6 m/s, der letzte bei 7 s mit 18 m/s. | 2 m/s² | 1,71 m/s²
+31 | Vier Punkte im Takt 2 s, der erste bei 4 s mit 3 m/s, der letzte bei 10 s mit 10,2 m/s. | 1,2 m/s² | 0,72 m/s²
+32 | Vier Punkte im Takt 2 s, der erste bei 1 s mit 5 m/s, der letzte bei 7 s mit 14,6 m/s. | 1,6 m/s² | 1,37 m/s²
+33 | Vier Punkte im Takt 2 s, der erste bei 2 s mit 1 m/s, der letzte bei 8 s mit 10,6 m/s. | 1,6 m/s² | 1,2 m/s²
+34 | Vier Punkte im Takt 1,5 s, der erste bei 4 s mit 6 m/s, der letzte bei 8,5 s mit 7,8 m/s. | 0,4 m/s² | 0,21 m/s²
+35 | Vier Punkte im Takt 2 s, der erste bei 1 s mit 3 m/s, der letzte bei 7 s mit 27 m/s. | 4 m/s² | 3,43 m/s²
+36 | Vier Punkte im Takt 2 s, der erste bei 3 s mit 1 m/s, der letzte bei 9 s mit 9,4 m/s. | 1,4 m/s² | 0,93 m/s²
+37 | Vier Punkte im Takt 2 s, der erste bei 4 s mit 1 m/s, der letzte bei 10 s mit 13 m/s. | 2 m/s² | 1,2 m/s²
+38 | Vier Punkte im Takt 2 s, der erste bei 1 s mit 5 m/s, der letzte bei 7 s mit 7,4 m/s. | 0,4 m/s² | 0,34 m/s²
+39 | Vier Punkte im Takt 2 s, der erste bei 3 s mit 1 m/s, der letzte bei 9 s mit 13 m/s. | 2 m/s² | 1,33 m/s²
+40 | Vier Punkte im Takt 1,5 s, der erste bei 3 s mit 6 m/s, der letzte bei 7,5 s mit 19,5 m/s. | 3 m/s² | 1,8 m/s²
+41 | Vier Punkte im Takt 1,5 s, der erste bei 3 s mit 7 m/s, der letzte bei 7,5 s mit 14,2 m/s. | 1,6 m/s² | 0,96 m/s²
+42 | Vier Punkte im Takt 0,5 s, der erste bei 1 s mit 5 m/s, der letzte bei 2,5 s mit 11 m/s. | 4 m/s² | 2,4 m/s²
+43 | Vier Punkte im Takt 0,5 s, der erste bei 4 s mit 1 m/s, der letzte bei 5,5 s mit 5,5 m/s. | 3 m/s² | 0,82 m/s²
+44 | Vier Punkte im Takt 2 s, der erste bei 2 s mit 7 m/s, der letzte bei 8 s mit 9,4 m/s. | 0,4 m/s² | 0,3 m/s²
+45 | Vier Punkte im Takt 2 s, der erste bei 4 s mit 4 m/s, der letzte bei 10 s mit 6,4 m/s. | 0,4 m/s² | 0,24 m/s²
+46 | Vier Punkte im Takt 0,5 s, der erste bei 3 s mit 4 m/s, der letzte bei 4,5 s mit 6,4 m/s. | 1,6 m/s² | 0,53 m/s²
+47 | Vier Punkte im Takt 2 s, der erste bei 2 s mit 2 m/s, der letzte bei 8 s mit 10,4 m/s. | 1,4 m/s² | 1,05 m/s²
+48 | Vier Punkte im Takt 1,5 s, der erste bei 1 s mit 7 m/s, der letzte bei 5,5 s mit 12,4 m/s. | 1,2 m/s² | 0,98 m/s²
+49 | Vier Punkte im Takt 0,5 s, der erste bei 1 s mit 3 m/s, der letzte bei 2,5 s mit 5,1 m/s. | 1,4 m/s² | 0,84 m/s²
+50 | Vier Punkte im Takt 0,5 s, der erste bei 1 s mit 4 m/s, der letzte bei 2,5 s mit 4,9 m/s. | 0,6 m/s² | 0,36 m/s²
+51 | Vier Punkte im Takt 0,5 s, der erste bei 4 s mit 4 m/s, der letzte bei 5,5 s mit 5,2 m/s. | 0,8 m/s² | 0,22 m/s²
+52 | Vier Punkte im Takt 2 s, der erste bei 4 s mit 7 m/s, der letzte bei 10 s mit 15,4 m/s. | 1,4 m/s² | 0,84 m/s²
+53 | Vier Punkte im Takt 1,5 s, der erste bei 2 s mit 3 m/s, der letzte bei 6,5 s mit 6,6 m/s. | 0,8 m/s² | 0,55 m/s²
+54 | Vier Punkte im Takt 1,5 s, der erste bei 2 s mit 6 m/s, der letzte bei 6,5 s mit 8,7 m/s. | 0,6 m/s² | 0,42 m/s²
+55 | Vier Punkte im Takt 0,5 s, der erste bei 3 s mit 2 m/s, der letzte bei 4,5 s mit 5,6 m/s. | 2,4 m/s² | 0,8 m/s²
+56 | Vier Punkte im Takt 1,5 s, der erste bei 1 s mit 6 m/s, der letzte bei 5,5 s mit 12,3 m/s. | 1,4 m/s² | 1,15 m/s²
+57 | Vier Punkte im Takt 1,5 s, der erste bei 1 s mit 3 m/s, der letzte bei 5,5 s mit 8,4 m/s. | 1,2 m/s² | 0,98 m/s²
+58 | Vier Punkte im Takt 0,5 s, der erste bei 3 s mit 2 m/s, der letzte bei 4,5 s mit 3,5 m/s. | 1 m/s² | 0,33 m/s²
+59 | Vier Punkte im Takt 2 s, der erste bei 3 s mit 8 m/s, der letzte bei 9 s mit 17,6 m/s. | 1,6 m/s² | 1,07 m/s²
+60 | Vier Punkte im Takt 0,5 s, der erste bei 2 s mit 2 m/s, der letzte bei 3,5 s mit 5,6 m/s. | 2,4 m/s² | 1,03 m/s²
+61 | Vier Punkte im Takt 2 s, der erste bei 2 s mit 7 m/s, der letzte bei 8 s mit 25 m/s. | 3 m/s² | 2,25 m/s²
+62 | Vier Punkte im Takt 1,5 s, der erste bei 3 s mit 5 m/s, der letzte bei 7,5 s mit 7,7 m/s. | 0,6 m/s² | 0,36 m/s²
+63 | Vier Punkte im Takt 0,5 s, der erste bei 1 s mit 1 m/s, der letzte bei 2,5 s mit 3,4 m/s. | 1,6 m/s² | 0,96 m/s²
+64 | Vier Punkte im Takt 1,5 s, der erste bei 2 s mit 5 m/s, der letzte bei 6,5 s mit 23 m/s. | 4 m/s² | 2,77 m/s²
+65 | Vier Punkte im Takt 0,5 s, der erste bei 4 s mit 2 m/s, der letzte bei 5,5 s mit 3,8 m/s. | 1,2 m/s² | 0,33 m/s²
+66 | Vier Punkte im Takt 0,5 s, der erste bei 4 s mit 7 m/s, der letzte bei 5,5 s mit 10,6 m/s. | 2,4 m/s² | 0,65 m/s²
+67 | Vier Punkte im Takt 0,5 s, der erste bei 2 s mit 3 m/s, der letzte bei 3,5 s mit 6,6 m/s. | 2,4 m/s² | 1,03 m/s²
 ```
 
 ### Aufgabe beschleunigung-berechnen
 
-- Aufgabe: „Ein Auto fährt mit {v0} m/s an einem Schild vorbei und gibt Gas. {t} s später fährt es {v1} m/s. Wie groß ist seine Beschleunigung in m/s²?“
+- Aufgabe: „Eine Stoppuhr läuft. Als sie {t0} s zeigt, fährt ein Auto mit {v0} m/s an einem Schild vorbei. Als sie {t1} s zeigt, fährt es {v1} m/s. Wie groß ist seine Beschleunigung in m/s²?“
 - Antwortformat: eine Zahl eintippen (m/s²)
-- Tipp der App: „Rechne erst aus, um wie viel m/s das Tempo wächst, und teile dann durch die Zeit.“
+- Tipp der App: „Rechne Δv = Endtempo minus Anfangstempo und Δt = Uhrzeit am Ende minus Uhrzeit am Anfang.“
 - Lösungsweg:
-  - $\Delta v = {v1}\ \text{m/s} - {v0}\ \text{m/s}$: So viel ändert sich das Tempo.
-  - $a = \frac{\Delta v}{{t}\ \text{s}} = {answer}\ \text{m/s}^2$: Die Änderung geschieht in {t} s.
+  - $\Delta v = {v1}\ \text{m/s} - {v0}\ \text{m/s}$ und $\Delta t = {t1}\ \text{s} - {t0}\ \text{s}$.
+  - $a = \frac{\Delta v}{\Delta t} = {answer}\ \text{m/s}^2$.
 - Typische Fehler und was die App sagt:
-  - F1: „Du hast das Endtempo durch die Zeit geteilt. Das Auto startet nicht bei 0: Nimm die Änderung des Tempos.“
-  - F2: „Das ist die Änderung des Tempos in {t} s. Die Beschleunigung gilt für eine Sekunde: Teile durch die Zeit.“
+  - F1: „Du hast das Endtempo durch die Uhrzeit geteilt. Das Auto fährt am Schild schon, und die Uhr steht dort nicht auf 0.“
+  - F2: „Die Änderung des Tempos stimmt. Sie geschieht aber nicht in {t1} s: Die Uhr stand am Schild schon auf {t0} s.“
+  - F3: „Prüfe das Vorzeichen: Wird das Auto schneller oder langsamer?“
 - Link zu Nummer n: `../?beschleunigung-berechnen=n&via=tutor#beschleunigung-berechnen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | v0 | t | v1 | Lösung | F1 | F2
-1 | 7 | 3 | 19 | 4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 6,333333 | 12
-2 | 2 | 4 | 22 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,5 | 20
-3 | 7 | 5 | 21 | 2,8 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,2 | 14
-4 | 6 | 2 | 11 | 2,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,5 | 5
-5 | 6 | 3 | 12 | 2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4 | 6
-6 | 2 | 3 | 17 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,666667 | 15
-7 | 8 | 3 | 17 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,666667 | 9
-8 | 8 | 2 | 11 | 1,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,5 | 3
-9 | 4 | 5 | 21 | 3,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,2 | 17
-10 | 5 | 4 | 23 | 4,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,75 | 18
-11 | 8 | 2 | 18 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 9 | 10
-12 | 2 | 5 | 25 | 4,6 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5 | 23
-13 | 5 | 5 | 21 | 3,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,2 | 16
-14 | 6 | 5 | 13 | 1,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,6 | 7
-15 | 7 | 3 | 10 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,333333 | 3
-16 | 3 | 5 | 18 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,6 | 15
-17 | 8 | 4 | 28 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 7 | 20
-18 | 6 | 5 | 19 | 2,6 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,8 | 13
-19 | 5 | 5 | 26 | 4,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,2 | 21
-20 | 4 | 2 | 11 | 3,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,5 | 7
-21 | 5 | 5 | 20 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4 | 15
-22 | 6 | 4 | 22 | 4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,5 | 16
-23 | 7 | 3 | 22 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 7,333333 | 15
-24 | 2 | 3 | 14 | 4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,666667 | 12
-25 | 8 | 4 | 20 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5 | 12
-26 | 4 | 5 | 28 | 4,8 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,6 | 24
-27 | 4 | 5 | 27 | 4,6 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,4 | 23
-28 | 8 | 5 | 30 | 4,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 6 | 22
-29 | 4 | 5 | 11 | 1,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,2 | 7
-30 | 4 | 5 | 29 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,8 | 25
-31 | 6 | 4 | 18 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,5 | 12
-32 | 8 | 5 | 21 | 2,6 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,2 | 13
-33 | 6 | 5 | 22 | 3,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,4 | 16
-34 | 2 | 2 | 12 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 6 | 10
-35 | 6 | 5 | 11 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,2 | 5
-36 | 7 | 5 | 14 | 1,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,8 | 7
-37 | 4 | 5 | 15 | 2,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3 | 11
-38 | 8 | 5 | 14 | 1,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,8 | 6
-39 | 8 | 2 | 14 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 7 | 6
-40 | 2 | 5 | 23 | 4,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,6 | 21
-41 | 7 | 5 | 24 | 3,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,8 | 17
-42 | 4 | 5 | 25 | 4,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5 | 21
-43 | 8 | 5 | 29 | 4,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,8 | 21
-44 | 7 | 5 | 16 | 1,8 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,2 | 9
-45 | 6 | 5 | 21 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,2 | 15
-46 | 7 | 5 | 29 | 4,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,8 | 22
-47 | 5 | 5 | 16 | 2,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,2 | 11
-48 | 6 | 4 | 16 | 2,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4 | 10
-49 | 8 | 3 | 20 | 4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 6,666667 | 12
-50 | 8 | 5 | 19 | 2,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,8 | 11
-51 | 3 | 5 | 13 | 2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,6 | 10
-52 | 3 | 5 | 12 | 1,8 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,4 | 9
-53 | 4 | 2 | 14 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 7 | 10
-54 | 3 | 2 | 12 | 4,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 6 | 9
-55 | 7 | 4 | 11 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,75 | 4
-56 | 3 | 5 | 16 | 2,6 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,2 | 13
-57 | 4 | 4 | 10 | 1,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,5 | 6
-58 | 5 | 4 | 17 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,25 | 12
-59 | 4 | 4 | 14 | 2,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,5 | 10
-60 | 8 | 5 | 24 | 3,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,8 | 16
-61 | 6 | 3 | 21 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 7 | 15
-62 | 6 | 5 | 15 | 1,8 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3 | 9
-63 | 5 | 5 | 12 | 1,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,4 | 7
-64 | 2 | 4 | 12 | 2,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3 | 10
-65 | 6 | 4 | 10 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,5 | 4
-66 | 6 | 5 | 12 | 1,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,4 | 6
-67 | 5 | 5 | 30 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 6 | 25
+Nr. | t0 | v0 | t1 | v1 | Lösung | F1 | F2 | F3
+1 | 5 | 11 | 7 | 2 | −4,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,285714 | −1,285714 | 4,5
+2 | 5 | 14 | 12 | 21 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,75 | 0,583333 | −1
+3 | 6 | 24 | 8 | 16 | −4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2 | −1 | 4
+4 | 3 | 19 | 8 | 5 | −2,8 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,625 | −1,75 | 2,8
+5 | 2 | 14 | 9 | 7 | −1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,777778 | −0,777778 | 1
+6 | 4 | 5 | 6 | 2 | −1,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,333333 | −0,5 | 1,5
+7 | 1 | 17 | 4 | 11 | −2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,75 | −1,5 | 2
+8 | 3 | 21 | 7 | 5 | −4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,714286 | −2,285714 | 4
+9 | 3 | 21 | 8 | 3 | −3,6 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,375 | −2,25 | 3,6
+10 | 4 | 19 | 6 | 27 | 4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,5 | 1,333333 | −4
+11 | 1 | 9 | 3 | 18 | 4,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 6 | 3 | −4,5
+12 | 6 | 10 | 8 | 7 | −1,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,875 | −0,375 | 1,5
+13 | 3 | 18 | 10 | 4 | −2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,4 | −1,4 | 2
+14 | 4 | 2 | 9 | 10 | 1,6 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,111111 | 0,888889 | −1,6
+15 | 1 | 14 | 5 | 2 | −3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,4 | −2,4 | 3
+16 | 2 | 19 | 7 | 29 | 2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,142857 | 1,428571 | −2
+17 | 6 | 13 | 11 | 21 | 1,6 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,909091 | 0,727273 | −1,6
+18 | 5 | 21 | 7 | 23 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,285714 | 0,285714 | −1
+19 | 2 | 10 | 6 | 24 | 3,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4 | 2,333333 | −3,5
+20 | 1 | 5 | 7 | 20 | 2,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,857143 | 2,142857 | −2,5
+21 | 5 | 15 | 10 | 25 | 2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,5 | 1 | −2
+22 | 6 | 22 | 11 | 15 | −1,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,363636 | −0,636364 | 1,4
+23 | 3 | 11 | 5 | 14 | 1,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,8 | 0,6 | −1,5
+24 | 4 | 17 | 7 | 20 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,857143 | 0,428571 | −1
+25 | 4 | 9 | 10 | 27 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,7 | 1,8 | −3
+26 | 6 | 16 | 8 | 23 | 3,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,875 | 0,875 | −3,5
+27 | 2 | 23 | 12 | 3 | −2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,25 | −1,666667 | 2
+28 | 1 | 8 | 3 | 3 | −2,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1 | −1,666667 | 2,5
+29 | 2 | 6 | 7 | 26 | 4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,714286 | 2,857143 | −4
+30 | 1 | 10 | 3 | 8 | −1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,666667 | −0,666667 | 1
+31 | 5 | 6 | 7 | 12 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,714286 | 0,857143 | −3
+32 | 4 | 21 | 9 | 16 | −1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,777778 | −0,555556 | 1
+33 | 1 | 9 | 4 | 15 | 2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,75 | 1,5 | −2
+34 | 4 | 19 | 9 | 3 | −3,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,333333 | −1,777778 | 3,2
+35 | 4 | 15 | 7 | 21 | 2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3 | 0,857143 | −2
+36 | 3 | 18 | 8 | 27 | 1,8 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,375 | 1,125 | −1,8
+37 | 4 | 19 | 8 | 15 | −1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,875 | −0,5 | 1
+38 | 3 | 24 | 5 | 28 | 2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5,6 | 0,8 | −2
+39 | 2 | 15 | 7 | 27 | 2,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,857143 | 1,714286 | −2,4
+40 | 4 | 18 | 7 | 21 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3 | 0,428571 | −1
+41 | 3 | 10 | 8 | 19 | 1,8 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,375 | 1,125 | −1,8
+42 | 3 | 20 | 8 | 12 | −1,6 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,5 | −1 | 1,6
+43 | 5 | 19 | 10 | 12 | −1,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,2 | −0,7 | 1,4
+44 | 2 | 10 | 6 | 26 | 4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 4,333333 | 2,666667 | −4
+45 | 6 | 18 | 8 | 22 | 2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,75 | 0,5 | −2
+46 | 4 | 6 | 8 | 24 | 4,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3 | 2,25 | −4,5
+47 | 3 | 18 | 12 | 9 | −1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,75 | −0,75 | 1
+48 | 3 | 13 | 7 | 5 | −2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,714286 | −1,142857 | 2
+49 | 6 | 19 | 8 | 11 | −4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,375 | −1 | 4
+50 | 4 | 12 | 6 | 22 | 5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,666667 | 1,666667 | −5
+51 | 4 | 13 | 7 | 4 | −3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,571429 | −1,285714 | 3
+52 | 5 | 21 | 10 | 27 | 1,2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,7 | 0,6 | −1,2
+53 | 6 | 12 | 11 | 26 | 2,8 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,363636 | 1,272727 | −2,8
+54 | 6 | 14 | 9 | 23 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,555556 | 1 | −3
+55 | 3 | 19 | 10 | 12 | −1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,2 | −0,7 | 1
+56 | 2 | 21 | 12 | 4 | −1,7 m/s² (erlaubte Abweichung: 0,05 m/s²) | 0,333333 | −1,416667 | 1,7
+57 | 4 | 20 | 7 | 23 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,285714 | 0,428571 | −1
+58 | 5 | 13 | 9 | 17 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,888889 | 0,444444 | −1
+59 | 1 | 6 | 3 | 8 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,666667 | 0,666667 | −1
+60 | 4 | 7 | 9 | 24 | 3,4 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,666667 | 1,888889 | −3,4
+61 | 6 | 3 | 11 | 12 | 1,8 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,090909 | 0,818182 | −1,8
+62 | 5 | 10 | 7 | 12 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,714286 | 0,285714 | −1
+63 | 4 | 19 | 6 | 14 | −2,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,333333 | −0,833333 | 2,5
+64 | 3 | 13 | 5 | 16 | 1,5 m/s² (erlaubte Abweichung: 0,05 m/s²) | 3,2 | 0,6 | −1,5
+65 | 6 | 24 | 10 | 16 | −2 m/s² (erlaubte Abweichung: 0,05 m/s²) | 1,6 | −0,8 | 2
+66 | 1 | 9 | 3 | 15 | 3 m/s² (erlaubte Abweichung: 0,05 m/s²) | 5 | 2 | −3
+67 | 3 | 18 | 10 | 25 | 1 m/s² (erlaubte Abweichung: 0,05 m/s²) | 2,5 | 0,7 | −1
 ```
 
 ### Aufgabe beschleunigung-kmh
@@ -245,60 +287,79 @@ Nr. | v0 | t | v1 | Lösung | F1 | F2
   - F1: „Du hast km/h nicht in m/s umgerechnet. Die Einheit m/s² braucht m/s: km/h geteilt durch 3,6.“
   - F2: „Das ist die Änderung des Tempos in m/s. Teile noch durch die Zeit, in der sie geschieht.“
   - F3: „Du hast das Endtempo genommen. Das Auto fährt schon am Schild mit {v0} km/h: Nimm die Änderung.“
+  - F4: „Prüfe das Vorzeichen: Wird das Auto schneller oder langsamer?“
 - Link zu Nummer n: `../?beschleunigung-kmh=n&via=tutor#beschleunigung-kmh`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | v0 | t | v1 | Lösung | F1 | F2 | F3
-1 | 54 | 5 | 90 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 10 | 5
-2 | 36 | 4 | 54 | 1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | 4,5 | 5 | 3,75
-3 | 72 | 10 | 90 | 0,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 1,8 | 5 | 2,5
-4 | 54 | 5 | 126 | 4 m/s² (erlaubte Abweichung: 0,01 m/s²) | 14,4 | 20 | 7
-5 | 54 | 4 | 72 | 1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | 4,5 | 5 | 5
-6 | 54 | 5 | 72 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 5 | 4
-7 | 36 | 10 | 126 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 25 | 3,5
-8 | 54 | 4 | 90 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 10 | 6,25
-9 | 36 | 10 | 72 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 10 | 2
-10 | 36 | 10 | 54 | 0,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 1,8 | 5 | 1,5
-11 | 72 | 10 | 126 | 1,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 5,4 | 15 | 3,5
-12 | 36 | 4 | 72 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 10 | 5
-13 | 72 | 5 | 108 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 10 | 6
-14 | 54 | 10 | 108 | 1,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 5,4 | 15 | 3
-15 | 72 | 4 | 90 | 1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | 4,5 | 5 | 6,25
-16 | 36 | 5 | 72 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 10 | 4
-17 | 18 | 10 | 108 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 25 | 3
-18 | 36 | 5 | 54 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 5 | 3
-19 | 18 | 5 | 36 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 5 | 2
-20 | 54 | 4 | 108 | 3,75 m/s² (erlaubte Abweichung: 0,01 m/s²) | 13,5 | 15 | 7,5
-21 | 54 | 10 | 72 | 0,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 1,8 | 5 | 2
-22 | 18 | 5 | 90 | 4 m/s² (erlaubte Abweichung: 0,01 m/s²) | 14,4 | 20 | 5
-23 | 18 | 4 | 36 | 1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | 4,5 | 5 | 2,5
-24 | 54 | 10 | 126 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 20 | 3,5
-25 | 18 | 5 | 72 | 3 m/s² (erlaubte Abweichung: 0,01 m/s²) | 10,8 | 15 | 4
-26 | 54 | 10 | 90 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 10 | 2,5
-27 | 18 | 10 | 90 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 20 | 2,5
-28 | 18 | 4 | 54 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 10 | 3,75
-29 | 36 | 10 | 108 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 20 | 3
-30 | 36 | 4 | 90 | 3,75 m/s² (erlaubte Abweichung: 0,01 m/s²) | 13,5 | 15 | 6,25
-31 | 72 | 10 | 108 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 10 | 3
-32 | 18 | 10 | 72 | 1,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 5,4 | 15 | 2
-33 | 18 | 2 | 36 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 5 | 5
-34 | 36 | 10 | 90 | 1,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 5,4 | 15 | 2,5
-35 | 54 | 2 | 72 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 5 | 10
-36 | 18 | 10 | 36 | 0,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 1,8 | 5 | 1
-37 | 18 | 5 | 54 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 10 | 3
-38 | 36 | 5 | 90 | 3 m/s² (erlaubte Abweichung: 0,01 m/s²) | 10,8 | 15 | 5
-39 | 36 | 2 | 54 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 5 | 7,5
-40 | 54 | 5 | 108 | 3 m/s² (erlaubte Abweichung: 0,01 m/s²) | 10,8 | 15 | 6
-41 | 72 | 5 | 126 | 3 m/s² (erlaubte Abweichung: 0,01 m/s²) | 10,8 | 15 | 7
-42 | 36 | 5 | 108 | 4 m/s² (erlaubte Abweichung: 0,01 m/s²) | 14,4 | 20 | 6
-43 | 72 | 4 | 126 | 3,75 m/s² (erlaubte Abweichung: 0,01 m/s²) | 13,5 | 15 | 8,75
-44 | 72 | 4 | 108 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 10 | 7,5
-45 | 72 | 2 | 90 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 5 | 12,5
-46 | 72 | 5 | 90 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 5 | 5
-47 | 18 | 4 | 72 | 3,75 m/s² (erlaubte Abweichung: 0,01 m/s²) | 13,5 | 15 | 5
-48 | 18 | 10 | 126 | 3 m/s² (erlaubte Abweichung: 0,01 m/s²) | 10,8 | 30 | 3,5
-49 | 18 | 10 | 54 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 10 | 1,5
+Nr. | v0 | t | v1 | Lösung | F1 | F2 | F3 | F4
+1 | 90 | 5 | 72 | −1 m/s² (erlaubte Abweichung: 0,01 m/s²) | −3,6 | −5 | 4 | 1
+2 | 72 | 4 | 18 | −3,75 m/s² (erlaubte Abweichung: 0,01 m/s²) | −13,5 | −15 | 1,25 | 3,75
+3 | 108 | 10 | 72 | −1 m/s² (erlaubte Abweichung: 0,01 m/s²) | −3,6 | −10 | 2 | 1
+4 | 126 | 4 | 72 | −3,75 m/s² (erlaubte Abweichung: 0,01 m/s²) | −13,5 | −15 | 5 | 3,75
+5 | 72 | 5 | 54 | −1 m/s² (erlaubte Abweichung: 0,01 m/s²) | −3,6 | −5 | 3 | 1
+6 | 72 | 10 | 36 | −1 m/s² (erlaubte Abweichung: 0,01 m/s²) | −3,6 | −10 | 1 | 1
+7 | 90 | 5 | 54 | −2 m/s² (erlaubte Abweichung: 0,01 m/s²) | −7,2 | −10 | 3 | 2
+8 | 54 | 10 | 126 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 20 | 3,5 | −2
+9 | 72 | 10 | 18 | −1,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −5,4 | −15 | 0,5 | 1,5
+10 | 72 | 2 | 108 | 5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 18 | 10 | 15 | −5
+11 | 90 | 4 | 18 | −5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −18 | −20 | 1,25 | 5
+12 | 36 | 5 | 108 | 4 m/s² (erlaubte Abweichung: 0,01 m/s²) | 14,4 | 20 | 6 | −4
+13 | 36 | 4 | 54 | 1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | 4,5 | 5 | 3,75 | −1,25
+14 | 54 | 4 | 36 | −1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | −4,5 | −5 | 2,5 | 1,25
+15 | 126 | 5 | 108 | −1 m/s² (erlaubte Abweichung: 0,01 m/s²) | −3,6 | −5 | 6 | 1
+16 | 54 | 4 | 126 | 5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 18 | 20 | 8,75 | −5
+17 | 126 | 4 | 90 | −2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −9 | −10 | 6,25 | 2,5
+18 | 126 | 8 | 90 | −1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | −4,5 | −10 | 3,125 | 1,25
+19 | 18 | 10 | 90 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 20 | 2,5 | −2
+20 | 72 | 5 | 108 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 10 | 6 | −2
+21 | 36 | 4 | 108 | 5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 18 | 20 | 7,5 | −5
+22 | 108 | 5 | 90 | −1 m/s² (erlaubte Abweichung: 0,01 m/s²) | −3,6 | −5 | 5 | 1
+23 | 126 | 8 | 18 | −3,75 m/s² (erlaubte Abweichung: 0,01 m/s²) | −13,5 | −30 | 0,625 | 3,75
+24 | 36 | 2 | 72 | 5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 18 | 10 | 10 | −5
+25 | 90 | 10 | 54 | −1 m/s² (erlaubte Abweichung: 0,01 m/s²) | −3,6 | −10 | 1,5 | 1
+26 | 36 | 5 | 72 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 10 | 4 | −2
+27 | 108 | 4 | 54 | −3,75 m/s² (erlaubte Abweichung: 0,01 m/s²) | −13,5 | −15 | 3,75 | 3,75
+28 | 54 | 2 | 90 | 5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 18 | 10 | 12,5 | −5
+29 | 18 | 5 | 54 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 10 | 3 | −2
+30 | 54 | 4 | 18 | −2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −9 | −10 | 1,25 | 2,5
+31 | 108 | 10 | 54 | −1,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −5,4 | −15 | 1,5 | 1,5
+32 | 108 | 2 | 90 | −2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −9 | −5 | 12,5 | 2,5
+33 | 18 | 4 | 36 | 1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | 4,5 | 5 | 2,5 | −1,25
+34 | 90 | 5 | 18 | −4 m/s² (erlaubte Abweichung: 0,01 m/s²) | −14,4 | −20 | 1 | 4
+35 | 72 | 5 | 126 | 3 m/s² (erlaubte Abweichung: 0,01 m/s²) | 10,8 | 15 | 7 | −3
+36 | 90 | 4 | 108 | 1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | 4,5 | 5 | 7,5 | −1,25
+37 | 108 | 10 | 90 | −0,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −1,8 | −5 | 2,5 | 0,5
+38 | 18 | 10 | 72 | 1,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 5,4 | 15 | 2 | −1,5
+39 | 36 | 10 | 72 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 10 | 2 | −1
+40 | 72 | 10 | 126 | 1,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 5,4 | 15 | 3,5 | −1,5
+41 | 90 | 8 | 54 | −1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | −4,5 | −10 | 1,875 | 1,25
+42 | 72 | 5 | 18 | −3 m/s² (erlaubte Abweichung: 0,01 m/s²) | −10,8 | −15 | 1 | 3
+43 | 54 | 10 | 90 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 10 | 2,5 | −1
+44 | 90 | 2 | 72 | −2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −9 | −5 | 10 | 2,5
+45 | 18 | 4 | 90 | 5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 18 | 20 | 6,25 | −5
+46 | 18 | 5 | 108 | 5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 18 | 25 | 6 | −5
+47 | 54 | 5 | 72 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 5 | 4 | −1
+48 | 108 | 8 | 36 | −2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −9 | −20 | 1,25 | 2,5
+49 | 18 | 2 | 36 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 5 | 5 | −2,5
+50 | 54 | 5 | 18 | −2 m/s² (erlaubte Abweichung: 0,01 m/s²) | −7,2 | −10 | 1 | 2
+51 | 54 | 5 | 126 | 4 m/s² (erlaubte Abweichung: 0,01 m/s²) | 14,4 | 20 | 7 | −4
+52 | 126 | 10 | 108 | −0,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −1,8 | −5 | 3 | 0,5
+53 | 18 | 8 | 54 | 1,25 m/s² (erlaubte Abweichung: 0,01 m/s²) | 4,5 | 10 | 1,875 | −1,25
+54 | 18 | 5 | 36 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 5 | 2 | −1
+55 | 126 | 10 | 18 | −3 m/s² (erlaubte Abweichung: 0,01 m/s²) | −10,8 | −30 | 0,5 | 3
+56 | 54 | 4 | 90 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 10 | 6,25 | −2,5
+57 | 90 | 10 | 72 | −0,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | −1,8 | −5 | 2 | 0,5
+58 | 36 | 10 | 108 | 2 m/s² (erlaubte Abweichung: 0,01 m/s²) | 7,2 | 20 | 3 | −2
+59 | 54 | 10 | 108 | 1,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 5,4 | 15 | 3 | −1,5
+60 | 90 | 2 | 108 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 5 | 15 | −2,5
+61 | 72 | 10 | 108 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 10 | 3 | −1
+62 | 126 | 5 | 54 | −4 m/s² (erlaubte Abweichung: 0,01 m/s²) | −14,4 | −20 | 3 | 4
+63 | 108 | 10 | 36 | −2 m/s² (erlaubte Abweichung: 0,01 m/s²) | −7,2 | −20 | 1 | 2
+64 | 90 | 5 | 108 | 1 m/s² (erlaubte Abweichung: 0,01 m/s²) | 3,6 | 5 | 6 | −1
+65 | 54 | 8 | 126 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 20 | 4,375 | −2,5
+66 | 72 | 2 | 90 | 2,5 m/s² (erlaubte Abweichung: 0,01 m/s²) | 9 | 5 | 12,5 | −2,5
+67 | 54 | 10 | 18 | −1 m/s² (erlaubte Abweichung: 0,01 m/s²) | −3,6 | −10 | 0,5 | 1
 ```
 
 ### Aufgabe bremsen-beschleunigung

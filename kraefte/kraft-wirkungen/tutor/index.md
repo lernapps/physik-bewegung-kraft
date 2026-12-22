@@ -45,7 +45,11 @@ Erklären, dass eine Kraft einen Körper verformen oder seine Bewegung ändern k
 
 Nach dieser Seite kannst du erklären, dass eine Kraft einen Körper verformen oder seine Bewegung ändern kann. Du weißt schon, wie sich Tempo und Richtung ändern. Jetzt suchst du die Ursache.
 
-Die erste Zeichnung zeigt eine Feder, die links an einer Wand hängt. Rechts zieht eine Kraft an ihr. Eine Kraft misst man in Newton (N). Der Pfeil zeigt, in welche Richtung sie zieht. Der Regler „Kraft“ stellt sie von 0 bis 10 N ein. Die Skala unter der Feder zeigt in cm, wie weit sich die Feder dehnt. Diese **Dehnung** ist die Verlängerung gegenüber der Feder ohne Zug. Stelle verschiedene Kräfte ein und vergleiche die Dehnung.
+Stell dir vor, du ziehst im Sportunterricht an einem Expander mit Stahlfedern. Ziehst du sanft, wird er nur ein wenig länger. Ziehst du fester, wird er viel länger. Wie das genau zusammenhängt, zeigt die erste Zeichnung.
+
+Du siehst eine Feder, die links an einer Wand befestigt ist. Rechts zieht eine Kraft an ihr. Eine Kraft misst man in Newton (N). Der **Kraftpfeil** F zeigt, in welche Richtung sie zieht; über ihm steht, wie groß sie ist. Die Skala unter der Feder zeigt in cm, wie weit sich die Feder dehnt. Diese **Dehnung** ist die Verlängerung gegenüber der Feder ohne Zug.
+
+Der Regler „Kraft“ stellt die Kraft von 0 bis 10 N ein. Stelle verschiedene Kräfte ein und vergleiche jedes Mal die Dehnung.
 
 Interaktiv: Eine Feder ist links an einer Wand befestigt, rechts zieht eine Kraft an ihr. Bei 6 N dehnt sie sich um 3 cm, bei 4 N um 2 cm, bei 10 N um 5 cm. Je 2 N wird sie 1 cm länger.
 
@@ -83,7 +87,7 @@ Eine Kraft ist keine Energie. Sie steckt nicht in einem Körper und wird nicht a
 
 - Aufgabe: Ordne jeder Lage zu, was sich ändert.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
-- Lösung: Eine Radfahrerin tritt an und fährt aus dem Stand los. – Das Tempo wird größer.; Ein Auto bremst vor einer roten Ampel. – Das Tempo wird kleiner.; Ein Hammerwerfer lässt die Kugel an der Kette gleichmäßig kreisen. – Die Richtung ändert sich, das Tempo bleibt.; Ein Schwamm wird zusammengedrückt. – Der Körper wird verformt.; Ein Auto fährt in eine Kurve und wird dabei langsamer. – Richtung und Tempo ändern sich.
+- Lösung: Eine Radfahrerin tritt an und fährt aus dem Stand los. – Das Tempo wird größer.; Ein Auto bremst vor einer roten Ampel. – Das Tempo wird kleiner.; Ein Hammerwerfer lässt die Kugel an der Kette gleichmäßig kreisen. – Nur die Richtung.; Ein Schwamm wird zusammengedrückt. – Die Form des Körpers.; Ein Auto fährt in eine Kurve und wird dabei langsamer. – Tempo und Richtung.
 - Erklärung: Eine Kraft verformt einen Körper oder ändert Tempo und Richtung.
 - Link: [../?via=tutor#wirkungen-zuordnen](../?via=tutor#wirkungen-zuordnen)
 
