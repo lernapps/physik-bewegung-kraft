@@ -51,7 +51,7 @@ Interaktiv: Ein Klotz von 4 kg gleitet mit 4 m/s los. Auf Holz hält er nach 1,6
 
 ### Reibung bremst
 
-**Reibung** ist eine Kraft zwischen zwei Flächen, die sich berühren. Gleitet ein Körper, zeigt sie gegen seine Bewegung und bremst ihn. Wie groß sie ist, hängt von zwei Dingen ab: vom Boden und davon, wie stark der Körper auf den Boden drückt. Ein rauer Boden bremst stärker als ein glatter. Ein schwerer Körper drückt stärker auf den Boden und wird darum stärker gebremst.
+**Reibung** ist eine Kraft zwischen zwei Flächen, die sich berühren. Gleitet ein Körper, zeigt sie gegen seine Bewegung und bremst ihn. Wie groß sie ist, hängt von zwei Dingen ab: vom Boden und davon, wie stark der Körper auf den Boden drückt. Ein rauer Boden bremst stärker als ein glatter. Ein schwerer Körper drückt stärker auf den Boden, darum ist die Reibungskraft auf ihn größer. Er muss aber auch mehr Masse abbremsen: Sein Bremsweg ist darum nicht kürzer.
 
 Der Klotz von 4 kg mit 4 m/s auf drei Böden:
 - Boden | Reibung | Er hält an nach
