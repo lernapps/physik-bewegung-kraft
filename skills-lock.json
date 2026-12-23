@@ -38,7 +38,7 @@
     "lernapps-content-questions": {
       "source": "@lernapps/tooling",
       "sourceType": "node_modules",
-      "computedHash": "eef547a4243b52368530fcdbb359952fc35f5cdf8a0a5f8ed2d70aa0500487b4",
+      "computedHash": "6d6cb9bea84fbe3bfd47360284654642526613ee235f37d3769d74343c289bb4",
       "skillPath": "skills/content/lernapps-content-questions/SKILL.md",
       "version": "0.26.6"
     },
@@ -52,14 +52,14 @@
     "lernapps-exercise-patterns": {
       "source": "@lernapps/tooling",
       "sourceType": "node_modules",
-      "computedHash": "0d253d2d843407725adf16c511d4927341a5adbb1d43f8062bbf2753418bd2ed",
+      "computedHash": "90b1f884dca0e0287edb906d6377740ea69dad639da062ecee7795c6c6b37ff3",
       "skillPath": "skills/content/lernapps-exercise-patterns/SKILL.md",
       "version": "0.26.6"
     },
     "lernapps-explainer": {
       "source": "@lernapps/tooling",
       "sourceType": "node_modules",
-      "computedHash": "57c489d0bb4d45d3cab7773f9ce861c80f26124c05c5826b54640ffbe83020c9",
+      "computedHash": "0513105eec57af55fa79dcc490151794c22ce9808f15a72cdb049dcb4065a5e6",
       "skillPath": "skills/archetypes/lernapps-explainer/SKILL.md",
       "version": "0.26.6"
     },
@@ -87,7 +87,7 @@
     "lernapps-learner-check": {
       "source": "@lernapps/tooling",
       "sourceType": "node_modules",
-      "computedHash": "d77766a16a362a8218c64a674d439b8d6ee4f90033598d2373342eeb4af74b1f",
+      "computedHash": "bd97c1086e38754e11aecd16d9aa7da4b7811daca68ae566863142748644e740",
       "skillPath": "skills/process/lernapps-learner-check/SKILL.md",
       "version": "0.26.6"
     },
